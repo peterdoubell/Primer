@@ -6,14 +6,17 @@ from fastapi.testclient import TestClient
 
 from primer.report_templates import render
 from primer.server import app
-from tools.authoring.examination_additions_20261112 import CT_GALLBLADDER, source_rows
+from tools.authoring.examination_additions_20261112 import source_rows
+from tools.authoring.static_gallbladder import STATIC_GALLBLADDER
 
 RAD = Path(__file__).resolve().parents[1]/'data/radiology'
 CT = {'ct.liver-mass','ct.liver-lirads','ct.liver-lirads-calculated'}
+STATIC = CT | {'ra.liver-masses','ra.liver-lirads','liver.lirads-calculated','ra.pancreatic-cysts',
+               'ra.ct-pancreatitis','ra.ct-pancreatic-cancer'}
 PREVIOUS = 'c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44'
 
 
-def test_only_six_ct_findings_change_and_their_patient_input_gate_is_preserved():
+def test_only_stone_and_sludge_fields_change_in_the_nine_static_reports():
     old = json.loads(gzip.decompress((RAD/'descriptor-history'/(PREVIOUS+'.json.gz')).read_bytes()))
     packed = gzip.decompress((RAD/'descriptor-reporting.json.gz').read_bytes())
     assert packed == (RAD/'descriptor-reporting.json').read_bytes()
@@ -26,35 +29,35 @@ def test_only_six_ct_findings_change_and_their_patient_input_gate_is_preserved()
         for before, after in zip(prev, form['investigations']):
             if before == after:
                 continue
-            assert after['id'] in CT
+            assert after['id'] in STATIC
             section, = [s for s in after['sections'] if s['anatomy_id']=='gallbladder-lumen']
             prev_section, = [s for s in before['sections'] if s['id']==section['id']]
             for n, field in enumerate(section['findings']):
                 key=field['id'].rsplit(':',1)[1]
-                if key not in CT_GALLBLADDER: continue
+                if key not in STATIC_GALLBLADDER: continue
                 prior=prev_section['findings'][n]
                 assert field['id'] == prior['id'] and field.get('requires_any') == prior.get('requires_any')
-                assert field['text']==CT_GALLBLADDER[key] and 'mobile' in prior['text'].lower()
+                assert field['text']==STATIC_GALLBLADDER[key] and 'mobile' in prior['text'].lower()
                 assert 'mobile' not in field['text'].lower() and 'impacted' not in field['text'].lower()
                 changed.append((after['id'], key))
                 prev_section['findings'][n]=field
             assert before==after
-    assert set(changed) == {(exam, field) for exam in CT for field in CT_GALLBLADDER}
+    assert set(changed) == {(exam, field) for exam in STATIC for field in STATIC_GALLBLADDER}
 
 
 def test_ct_selector_matches_authoring_and_ultrasound_retains_positional_observations():
     with TestClient(app) as client:
-        for exam in sorted(CT|{'ra.ultrasound-gallbladder'}):
+        for exam in sorted(STATIC|{'ra.ultrasound-gallbladder'}):
             ref=client.get('/api/radiology/modules/'+exam).json()['radiology_reference']
             inv, = [i for i in ref['structured_form']['descriptor_form']['investigations'] if i['id']==exam]
             row=next(s for s in inv['sections'] if s['anatomy_id']=='gallbladder-lumen')
             findings={f['id'].rsplit(':',1)[1]:f['text'] for f in row['findings']}
-            if exam in CT:
-                assert {k:findings[k] for k in CT_GALLBLADDER} == CT_GALLBLADDER
+            if exam in STATIC:
+                assert {k:findings[k] for k in STATIC_GALLBLADDER} == STATIC_GALLBLADDER
             else:
                 assert 'mobile calculus' in findings['stones'] and 'Mobile layering' in findings['sludge']
                 cloned, = source_rows([row],'CT')
-                assert all(f['text']==CT_GALLBLADDER[f['id']] for f in cloned['findings'] if f['id'] in CT_GALLBLADDER)
+                assert all(f['text']==STATIC_GALLBLADDER[f['id']] for f in cloned['findings'] if f['id'] in STATIC_GALLBLADDER)
 
 
 def test_lirads_drafts_require_selection_for_cirrhotic_morphology():
