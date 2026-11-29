@@ -1,0 +1,72 @@
+import gzip
+import json
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from primer.report_templates import render
+from primer.server import app
+from tools.authoring.examination_additions_20261112 import CT_GALLBLADDER, source_rows
+
+RAD = Path(__file__).resolve().parents[1]/'data/radiology'
+CT = {'ct.liver-mass','ct.liver-lirads','ct.liver-lirads-calculated'}
+PREVIOUS = 'c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44'
+
+
+def test_only_six_ct_findings_change_and_their_patient_input_gate_is_preserved():
+    old = json.loads(gzip.decompress((RAD/'descriptor-history'/(PREVIOUS+'.json.gz')).read_bytes()))
+    packed = gzip.decompress((RAD/'descriptor-reporting.json.gz').read_bytes())
+    assert packed == (RAD/'descriptor-reporting.json').read_bytes()
+    current = json.loads(packed)
+    changed = []
+    assert current['summary'] == old['summary']
+    for guide, form in current['forms'].items():
+        prev = old['forms'][guide]['investigations']
+        assert [i['id'] for i in form['investigations']] == [i['id'] for i in prev]
+        for before, after in zip(prev, form['investigations']):
+            if before == after:
+                continue
+            assert after['id'] in CT
+            section, = [s for s in after['sections'] if s['anatomy_id']=='gallbladder-lumen']
+            prev_section, = [s for s in before['sections'] if s['id']==section['id']]
+            for n, field in enumerate(section['findings']):
+                key=field['id'].rsplit(':',1)[1]
+                if key not in CT_GALLBLADDER: continue
+                prior=prev_section['findings'][n]
+                assert field['id'] == prior['id'] and field.get('requires_any') == prior.get('requires_any')
+                assert field['text']==CT_GALLBLADDER[key] and 'mobile' in prior['text'].lower()
+                assert 'mobile' not in field['text'].lower() and 'impacted' not in field['text'].lower()
+                changed.append((after['id'], key))
+                prev_section['findings'][n]=field
+            assert before==after
+    assert set(changed) == {(exam, field) for exam in CT for field in CT_GALLBLADDER}
+
+
+def test_ct_selector_matches_authoring_and_ultrasound_retains_positional_observations():
+    with TestClient(app) as client:
+        for exam in sorted(CT|{'ra.ultrasound-gallbladder'}):
+            ref=client.get('/api/radiology/modules/'+exam).json()['radiology_reference']
+            inv, = [i for i in ref['structured_form']['descriptor_form']['investigations'] if i['id']==exam]
+            row=next(s for s in inv['sections'] if s['anatomy_id']=='gallbladder-lumen')
+            findings={f['id'].rsplit(':',1)[1]:f['text'] for f in row['findings']}
+            if exam in CT:
+                assert {k:findings[k] for k in CT_GALLBLADDER} == CT_GALLBLADDER
+            else:
+                assert 'mobile calculus' in findings['stones'] and 'Mobile layering' in findings['sludge']
+                cloned, = source_rows([row],'CT')
+                assert all(f['text']==CT_GALLBLADDER[f['id']] for f in cloned['findings'] if f['id'] in CT_GALLBLADDER)
+
+
+def test_lirads_drafts_require_selection_for_cirrhotic_morphology():
+    files = ['abdomen.json','additions-20261112.json']
+    templates = {k:v for name in files for k,v in json.loads((RAD/'report-templates'/name).read_bytes())['templates'].items()}
+    for key in ['ct.liver-lirads','ra.liver-lirads','ct.liver-lirads-calculated','liver.lirads-calculated']:
+        template=templates[key]
+        normal=render(template,normal=True)
+        assert 'Cirrhotic liver morphology.' not in normal
+        assert 'If routine HCC surveillance remains indicated, continue in 6 months.' in normal
+        if key in ('ct.liver-lirads','ra.liver-lirads'):
+            section=next(s for s in template['sections'] if s['heading']=='Background liver')
+            assert section['normal']=='Smooth liver contour.'
+            assert 'Cirrhotic liver morphology.' in section['options']
+            assert 'Cirrhotic liver morphology.' in render(template)

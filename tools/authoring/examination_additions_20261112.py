@@ -130,6 +130,13 @@ def compiled_rows(identifier):
     raise KeyError(identifier)
 
 
+# A static CT describes the number, location and appearance of intraluminal findings.
+CT_GALLBLADDER = {
+    'stones': 'The gallbladder contains [a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum].',
+    'sludge': 'The gallbladder contains [layering material consistent with sludge / indeterminate masslike intraluminal material].',
+}
+
+
 def source_rows(sections, modality):
     rows = []
     for section in sections:
@@ -145,6 +152,8 @@ def source_rows(sections, modality):
             # Hepatobiliary-phase signal intensity applies to the MRI parent.
             if modality == 'CT' and section.get('anatomy_id') == 'hepatic-observation' and local == 'hb':
                 continue
+            if modality == 'CT' and section.get('anatomy_id') == 'gallbladder-lumen' and local in CT_GALLBLADDER:
+                text = CT_GALLBLADDER[local]
             if text is None:
                 dropped.add(local)
                 continue

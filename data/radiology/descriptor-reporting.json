@@ -185736,7 +185736,7 @@
                 {
                   "id": "ct.liver-mass:gallbladder-lumen:stones",
                   "label": "Calculi",
-                  "text": "The gallbladder contains [a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus].",
+                  "text": "The gallbladder contains [a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum].",
                   "segments": [
                     {
                       "text": "The gallbladder contains "
@@ -185756,26 +185756,26 @@
                       "required": true,
                       "options": [
                         {
-                          "value": "a single mobile calculus",
-                          "label": "a single mobile calculus"
+                          "value": "a single calculus",
+                          "label": "a single calculus"
                         },
                         {
-                          "value": "multiple mobile calculi",
-                          "label": "multiple mobile calculi"
+                          "value": "multiple calculi",
+                          "label": "multiple calculi"
                         },
                         {
-                          "value": "an impacted neck calculus",
-                          "label": "an impacted neck calculus"
+                          "value": "a calculus in the gallbladder neck",
+                          "label": "a calculus in the gallbladder neck"
                         },
                         {
-                          "value": "an impacted infundibular calculus",
-                          "label": "an impacted infundibular calculus"
+                          "value": "a calculus in the infundibulum",
+                          "label": "a calculus in the infundibulum"
                         }
                       ],
-                      "source_token": "[a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus]",
+                      "source_token": "[a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum]",
                       "source_span": {
                         "start": 25,
-                        "end": 141,
+                        "end": 133,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -185794,7 +185794,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "c82e1810fd3d16ca7e3528b1fff523a5f2952d50f84bdcb8b209483dfff06fdf"
+                    "statement_sha256": "e80aad5b05d48bc0c93bb9576681ee0051f326f2ec6d7dbabbbc245721325730"
                   },
                   "requires_context": false
                 },
@@ -185853,35 +185853,38 @@
                 {
                   "id": "ct.liver-mass:gallbladder-lumen:sludge",
                   "label": "Sludge",
-                  "text": "[Mobile layering / Non-mobile tumefactive] sludge is present in the gallbladder.",
+                  "text": "The gallbladder contains [layering material consistent with sludge / indeterminate masslike intraluminal material].",
                   "segments": [
+                    {
+                      "text": "The gallbladder contains "
+                    },
                     {
                       "slot": "slot-1"
                     },
                     {
-                      "text": " sludge is present in the gallbladder."
+                      "text": "."
                     }
                   ],
                   "slots": [
                     {
                       "id": "slot-1",
                       "kind": "choice",
-                      "label": "Description",
+                      "label": "The gallbladder contains",
                       "required": true,
                       "options": [
                         {
-                          "value": "Mobile layering",
-                          "label": "Mobile layering"
+                          "value": "layering material consistent with sludge",
+                          "label": "layering material consistent with sludge"
                         },
                         {
-                          "value": "Non-mobile tumefactive",
-                          "label": "Non-mobile tumefactive"
+                          "value": "indeterminate masslike intraluminal material",
+                          "label": "indeterminate masslike intraluminal material"
                         }
                       ],
-                      "source_token": "[Mobile layering / Non-mobile tumefactive]",
+                      "source_token": "[layering material consistent with sludge / indeterminate masslike intraluminal material]",
                       "source_span": {
-                        "start": 0,
-                        "end": 42,
+                        "start": 25,
+                        "end": 114,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -185900,7 +185903,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "eb2789df237bd341d12b659905a2c88d4ad3a994be24b88c2ff72645859ffe2f"
+                    "statement_sha256": "265fcd0416de0a386ef3cef927435a268333f617d766a7caa5171f8e1b73c7b1"
                   },
                   "requires_context": false
                 },
@@ -191650,7 +191653,7 @@
                 {
                   "id": "ct.liver-lirads:gallbladder-lumen:stones",
                   "label": "Calculi",
-                  "text": "The gallbladder contains [a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus].",
+                  "text": "The gallbladder contains [a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum].",
                   "segments": [
                     {
                       "text": "The gallbladder contains "
@@ -191670,26 +191673,26 @@
                       "required": true,
                       "options": [
                         {
-                          "value": "a single mobile calculus",
-                          "label": "a single mobile calculus"
+                          "value": "a single calculus",
+                          "label": "a single calculus"
                         },
                         {
-                          "value": "multiple mobile calculi",
-                          "label": "multiple mobile calculi"
+                          "value": "multiple calculi",
+                          "label": "multiple calculi"
                         },
                         {
-                          "value": "an impacted neck calculus",
-                          "label": "an impacted neck calculus"
+                          "value": "a calculus in the gallbladder neck",
+                          "label": "a calculus in the gallbladder neck"
                         },
                         {
-                          "value": "an impacted infundibular calculus",
-                          "label": "an impacted infundibular calculus"
+                          "value": "a calculus in the infundibulum",
+                          "label": "a calculus in the infundibulum"
                         }
                       ],
-                      "source_token": "[a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus]",
+                      "source_token": "[a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum]",
                       "source_span": {
                         "start": 25,
-                        "end": 141,
+                        "end": 133,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -191708,7 +191711,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "c82e1810fd3d16ca7e3528b1fff523a5f2952d50f84bdcb8b209483dfff06fdf"
+                    "statement_sha256": "e80aad5b05d48bc0c93bb9576681ee0051f326f2ec6d7dbabbbc245721325730"
                   },
                   "requires_context": false
                 },
@@ -191767,35 +191770,38 @@
                 {
                   "id": "ct.liver-lirads:gallbladder-lumen:sludge",
                   "label": "Sludge",
-                  "text": "[Mobile layering / Non-mobile tumefactive] sludge is present in the gallbladder.",
+                  "text": "The gallbladder contains [layering material consistent with sludge / indeterminate masslike intraluminal material].",
                   "segments": [
+                    {
+                      "text": "The gallbladder contains "
+                    },
                     {
                       "slot": "slot-1"
                     },
                     {
-                      "text": " sludge is present in the gallbladder."
+                      "text": "."
                     }
                   ],
                   "slots": [
                     {
                       "id": "slot-1",
                       "kind": "choice",
-                      "label": "Description",
+                      "label": "The gallbladder contains",
                       "required": true,
                       "options": [
                         {
-                          "value": "Mobile layering",
-                          "label": "Mobile layering"
+                          "value": "layering material consistent with sludge",
+                          "label": "layering material consistent with sludge"
                         },
                         {
-                          "value": "Non-mobile tumefactive",
-                          "label": "Non-mobile tumefactive"
+                          "value": "indeterminate masslike intraluminal material",
+                          "label": "indeterminate masslike intraluminal material"
                         }
                       ],
-                      "source_token": "[Mobile layering / Non-mobile tumefactive]",
+                      "source_token": "[layering material consistent with sludge / indeterminate masslike intraluminal material]",
                       "source_span": {
-                        "start": 0,
-                        "end": 42,
+                        "start": 25,
+                        "end": 114,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -191814,7 +191820,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "eb2789df237bd341d12b659905a2c88d4ad3a994be24b88c2ff72645859ffe2f"
+                    "statement_sha256": "265fcd0416de0a386ef3cef927435a268333f617d766a7caa5171f8e1b73c7b1"
                   },
                   "requires_context": false
                 },
@@ -197512,7 +197518,7 @@
                 {
                   "id": "ct.liver-lirads-calculated:gallbladder-lumen:stones",
                   "label": "Calculi",
-                  "text": "The gallbladder contains [a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus].",
+                  "text": "The gallbladder contains [a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum].",
                   "segments": [
                     {
                       "text": "The gallbladder contains "
@@ -197532,26 +197538,26 @@
                       "required": true,
                       "options": [
                         {
-                          "value": "a single mobile calculus",
-                          "label": "a single mobile calculus"
+                          "value": "a single calculus",
+                          "label": "a single calculus"
                         },
                         {
-                          "value": "multiple mobile calculi",
-                          "label": "multiple mobile calculi"
+                          "value": "multiple calculi",
+                          "label": "multiple calculi"
                         },
                         {
-                          "value": "an impacted neck calculus",
-                          "label": "an impacted neck calculus"
+                          "value": "a calculus in the gallbladder neck",
+                          "label": "a calculus in the gallbladder neck"
                         },
                         {
-                          "value": "an impacted infundibular calculus",
-                          "label": "an impacted infundibular calculus"
+                          "value": "a calculus in the infundibulum",
+                          "label": "a calculus in the infundibulum"
                         }
                       ],
-                      "source_token": "[a single mobile calculus / multiple mobile calculi / an impacted neck calculus / an impacted infundibular calculus]",
+                      "source_token": "[a single calculus / multiple calculi / a calculus in the gallbladder neck / a calculus in the infundibulum]",
                       "source_span": {
                         "start": 25,
-                        "end": 141,
+                        "end": 133,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -197570,7 +197576,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "c82e1810fd3d16ca7e3528b1fff523a5f2952d50f84bdcb8b209483dfff06fdf"
+                    "statement_sha256": "e80aad5b05d48bc0c93bb9576681ee0051f326f2ec6d7dbabbbc245721325730"
                   },
                   "requires_context": false
                 },
@@ -197629,35 +197635,38 @@
                 {
                   "id": "ct.liver-lirads-calculated:gallbladder-lumen:sludge",
                   "label": "Sludge",
-                  "text": "[Mobile layering / Non-mobile tumefactive] sludge is present in the gallbladder.",
+                  "text": "The gallbladder contains [layering material consistent with sludge / indeterminate masslike intraluminal material].",
                   "segments": [
+                    {
+                      "text": "The gallbladder contains "
+                    },
                     {
                       "slot": "slot-1"
                     },
                     {
-                      "text": " sludge is present in the gallbladder."
+                      "text": "."
                     }
                   ],
                   "slots": [
                     {
                       "id": "slot-1",
                       "kind": "choice",
-                      "label": "Description",
+                      "label": "The gallbladder contains",
                       "required": true,
                       "options": [
                         {
-                          "value": "Mobile layering",
-                          "label": "Mobile layering"
+                          "value": "layering material consistent with sludge",
+                          "label": "layering material consistent with sludge"
                         },
                         {
-                          "value": "Non-mobile tumefactive",
-                          "label": "Non-mobile tumefactive"
+                          "value": "indeterminate masslike intraluminal material",
+                          "label": "indeterminate masslike intraluminal material"
                         }
                       ],
-                      "source_token": "[Mobile layering / Non-mobile tumefactive]",
+                      "source_token": "[layering material consistent with sludge / indeterminate masslike intraluminal material]",
                       "source_span": {
-                        "start": 0,
-                        "end": 42,
+                        "start": 25,
+                        "end": 114,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -197676,7 +197685,7 @@
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "eb2789df237bd341d12b659905a2c88d4ad3a994be24b88c2ff72645859ffe2f"
+                    "statement_sha256": "265fcd0416de0a386ef3cef927435a268333f617d766a7caa5171f8e1b73c7b1"
                   },
                   "requires_context": false
                 },
@@ -201508,7 +201517,7 @@
         "defaults": "none",
         "anatomic_expansion": "Original structure-specific reporting choices; references retained; no clinical approval implied."
       },
-      "schema_hash": "836bf32d4e862332958c767037737acf0ddce93e94069f480025a3fabdf34dd9",
+      "schema_hash": "0513ed378cbb20c2926e401db55137fe9ecb96233219ef91c0998dfa11da7061",
       "anatomic_sources": {
         "anatomic-additions-20261026:anatomic-body:characterisation-of-liver-masses": {
           "id": "anatomic-body:characterisation-of-liver-masses",
@@ -1913305,5 +1913314,5 @@
     "number_policy": "Only actual supplied measurements; no numeric defaults. A number picker is an input method, not a measurement source.",
     "report_policy": "All slots in selected statements must resolve before a report is complete. Preserve source statement wording."
   },
-  "schema_hash": "c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44"
+  "schema_hash": "da1473a3d9c8aa6738c79d7a0feda7f2fa6460232e188a29b5024d845dfce714"
 }
