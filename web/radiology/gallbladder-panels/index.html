@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallbladder imaging comparisons · Primer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="return" href="/app/#/node/rad.5.biliary">Return to Biliary Obstruction</a></nav>
+      <h1>Gallbladder imaging comparisons</h1>
+      <p>
+        Compare published ultrasound, CT and MRI findings. Some figures collect
+        examples from several patients. The caption gives the case context.
+      </p>
+      <p id="status" role="status">Verifying the figure index…</p>
+      <button id="retry-index" type="button" hidden>Retry figure index</button>
+      <button id="browse-all" type="button" hidden>Browse all figures</button>
+      <section id="workspace" hidden aria-label="Published figures">
+        <fieldset>
+          <legend>Source selection</legend>
+          <label for="area"
+            >Report area<select id="area">
+              <option value="">All report areas</option>
+              <option value="gallbladder-lumen">Gallbladder lumen</option>
+              <option value="gallbladder-wall">Gallbladder wall</option>
+              <option value="pericholecystic">Pericholecystic tissues</option>
+            </select></label
+          >
+          <label for="figure" class="figure-select"
+            >Published figure<select id="figure"></select
+          ></label>
+          <label for="primary">First panel<select id="primary"></select></label>
+          <label for="comparison">Comparison panel<select id="comparison"></select></label>
+        </fieldset>
+        <div class="view-controls">
+          <label for="context"><input id="context" type="checkbox" /> Show whole original figure</label>
+          <label for="scale"
+            >Image scale<select id="scale">
+              <option value="fit">Fit available width</option>
+              <option value="native">One source pixel per CSS pixel</option>
+            </select></label
+          >
+        </div>
+        <p id="area-note"></p>
+        <p id="image-status" role="status" aria-live="polite"></p>
+        <button id="retry-image" type="button" hidden>Retry source image</button>
+        <div id="panels" class="panels" hidden>
+          <figure>
+            <h2 id="left-title"></h2>
+            <div
+              id="left-scroll"
+              class="image-scroll"
+              tabindex="0"
+              role="region"
+              aria-labelledby="left-title"
+            >
+              <canvas id="left-image" role="img"></canvas>
+            </div>
+            <figcaption><p id="left-note"></p></figcaption>
+          </figure>
+          <figure id="right-panel">
+            <h2 id="right-title"></h2>
+            <div
+              id="right-scroll"
+              class="image-scroll"
+              tabindex="0"
+              role="region"
+              aria-labelledby="right-title"
+            >
+              <canvas id="right-image" role="img"></canvas>
+            </div>
+            <figcaption><p id="right-note"></p></figcaption>
+          </figure>
+        </div>
+        <figure id="original" hidden>
+          <figcaption>
+            <h2>Original figure</h2>
+            <p id="whole-dimensions"></p>
+          </figcaption>
+          <div
+            id="whole-scroll"
+            class="image-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Whole original publication figure"
+          >
+            <canvas id="whole-image" role="img"></canvas>
+          </div>
+        </figure>
+        <section class="source" aria-labelledby="caption-title">
+          <h2 id="caption-title">Published caption</h2>
+          <p id="caption"></p>
+          <p id="credit"></p>
+          <p>
+            <a id="article-link" target="_blank" rel="noopener">Figure in the source article</a> ·
+            <a
+              id="licence"
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener"
+              >CC BY 4.0</a
+            >
+          </p>
+        </section>
+      </section>
+      <section id="stone-comparison">
+        <h2>Gallstone attenuation on CT</h2>
+        <p>Compare each stone with the bile around it. These two axial contrast-enhanced images are separate published examples.</p>
+        <button id="compare-stones" type="button">Compare the two CT images</button><p id="stone-status" role="status"></p>
+        <div id="stones-pair" hidden>
+          <figure><canvas id="low-stones" role="img" aria-label="Axial CT with gallstones darker than adjacent bile"></canvas><figcaption>Lower attenuation than bile · Murphy et al., figure 3.</figcaption></figure>
+          <figure><canvas id="high-stones" role="img" aria-label="Axial CT with calcified gallstones brighter than adjacent bile"></canvas><figcaption>Higher attenuation than bile · Murphy et al., figure 4.</figcaption></figure>
+          <p><a href="https://doi.org/10.1186/s13244-019-0825-4">Murphy and colleagues, 2020</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        </div>
+      </section>
+      <section id="native-case" aria-labelledby="anatomy-title">
+        <h2 id="anatomy-title">Gallbladder anatomy on a separate CT</h2>
+        <p>
+          Case s0028 supplies a CT volume and a whole-organ gallbladder label. The section map and 3D
+          surface use that label. Lumen contents, the wall and surrounding tissue require inspection on
+          CT.
+        </p>
+        <nav id="native-links" aria-label="Gallbladder in native CT case s0028"></nav>
+      </section>
+      <section aria-labelledby="duct-title">
+        <h2 id="duct-title">Gallbladder and extrahepatic ducts in the anatomical atlas</h2>
+        <p>Follow the cystic duct to the junction between the common hepatic and common bile duct. The BodyParts3D model includes two source objects for the cystic duct. Each can be toggled individually.</p>
+        <p><a id="duct-model" target="_blank" rel="noopener" href="/app/anatomy/bp3d-biliary-4.3/index.html?from=gallbladder-panels&amp;group=gallbladder-outflow#surface">Rotate the gallbladder and duct junction in 3D</a></p>
+      </section>
+      <p class="scope">
+        The panels illustrate findings in the published cases. Use the current patient’s acquisition and
+        clinical information for reporting.
+      </p>
+    </main>
+  </body>
+</html>

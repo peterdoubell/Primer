@@ -211,6 +211,7 @@
 
   const objectGroups = new Map([
     ['common-bile', ['FJ3079-common-bile']],
+    ['gallbladder-outflow', ['FJ2817', 'FJ3080', 'FJ4526', 'FJ3079-common-hepatic', 'FJ3079-common-bile']],
     ['right-tree', ['FJ3123', 'FJ3072', 'FJ3071', 'FJ3108', 'FJ3109', 'FJ3110']],
     ['left-tree', ['FJ3096', 'FJ1883', 'FJ5812', 'FJ3089', 'FJ3088', 'FJ3090', 'FJ3103', 'FJ5819', 'FJ3104', 'FJ3105']]
   ]);

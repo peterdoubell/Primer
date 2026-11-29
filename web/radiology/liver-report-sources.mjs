@@ -26,7 +26,7 @@ const ducts = {
 function study(file, query, anchor, label) {
   return {label, href:anatomy + file + '?' + new URLSearchParams(query) + (anchor ? '#' + anchor : '')};
 }
-export function sourcesFor(exam, key) {
+function liverSources(exam, key) {
   if (!exams.has(exam)) return null;
   if (Object.hasOwn(segments, key)) {
     const [region, slice] = segments[key], params = {from:exam, region, slice};
@@ -72,6 +72,29 @@ export function sourcesFor(exam, key) {
              {label:'Tumour crossing segments VI and VII on MRI', href:anatomy+'phlf-center2-24/index.html'}]};
   }
   return null;
+}
+
+const additionalGallbladderExams = new Set([
+  'ra.ultrasound-gallbladder', 'ra.liver-masses', 'ra.liver-lirads', 'liver.lirads-calculated',
+  'ra.ct-pancreatitis', 'ra.ct-pancreatic-cancer', 'ra.pancreatic-cysts'
+]);
+const gallbladderAreas = new Map([
+  ['gallbladder-lumen', 'Compare the lumen on published ultrasound and CT'],
+  ['gallbladder-wall', 'Compare published images of the gallbladder wall'],
+  ['pericholecystic', 'Inspect the gallbladder–liver interface and surrounding inflammation']
+]);
+
+export function sourcesFor(exam, key) {
+  const liver = liverSources(exam, key);
+  const capRow = exam === 'ct.chest-abdomen-pelvis' && key === 'gallbladder-pancreas-and-spleen';
+  const area = capRow ? 'gallbladder-wall' : key;
+  if (!(capRow || exams.has(exam) || additionalGallbladderExams.has(exam)) || !gallbladderAreas.has(area)) {
+    return liver;
+  }
+  const extra = {label: gallbladderAreas.get(area),
+    href: '/app/radiology/gallbladder-panels/index.html?' + new URLSearchParams({from: exam, area})};
+  return {note: liver?.note || 'The labelled panels open in a separate teaching reader.',
+    links: [...(liver?.links || []), extra]};
 }
 
 export function showSources(container, exam, section) {
