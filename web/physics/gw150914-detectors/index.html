@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two detectors, one chirp · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Lessons">
+        <a href="/app/#/node/phys.5.gr-cosmo">General Relativity and Cosmology</a> ·
+        <a href="/app/#/node/phys.4.experiment">The Art of Experiment</a>
+      </nav>
+      <header>
+        <h1>Two detectors, one chirp</h1>
+        <p>
+          On 14 September 2015, the LIGO detectors at Livingston and Hanford recorded GW150914. Shift
+          one trace against the other to measure a timing difference, then explore which source
+          directions fit it.
+        </p>
+      </header>
+      <div class="photos">
+        <figure>
+          <img id="photo-l" alt="Aerial view of the Livingston interferometer site in Louisiana" />
+          <figcaption>
+            <strong>Livingston · L1</strong> Louisiana
+            <a href="https://www.ligo.caltech.edu/image/ligo20150731b">Photograph</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img id="photo-h" alt="Aerial view of the Hanford interferometer site in Washington" />
+          <figcaption>
+            <strong>Hanford · H1</strong> Washington
+            <a href="https://www.ligo.caltech.edu/image/ligo20150731d">Photograph</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="credit">Photographs courtesy of Caltech/MIT/LIGO Laboratory.</p>
+      <p role="status" id="status">Loading the six source time series…</p>
+      <button id="retry" hidden>Retry source data</button>
+      <div id="study" inert>
+        <section>
+          <h2>Align the detector traces</h2>
+          <div class="controls">
+            <label for="series"
+              >Figure 1 series<select id="series">
+                <option value="observed">Observed strain</option>
+                <option value="waveform">Numerical-relativity waveform</option>
+                <option value="residual">Published residual</option>
+              </select></label
+            >
+            <label for="window"
+              >Correlation window<select id="window">
+                <option value="early">Early · 270–330 ms</option>
+                <option value="chirp" selected>Chirp · 340–420 ms</option>
+                <option value="late">Late · 422–447 ms</option>
+              </select></label
+            >
+            <label for="delay"
+              >H1 delay (ms) <output id="delay-output"></output
+              ><input id="delay" type="range" min="-10.2" max="10.2" step=".1" value="0"
+            /></label>
+            <label class="check" for="invert"
+              ><input id="invert" type="checkbox" checked /> Invert H1 for comparison</label
+            >
+          </div>
+          <p>
+            Positive delay moves the Hanford trace earlier on this plot. At a Livingston time <i>t</i>,
+            the overlay reads Hanford at <i>t + delay</i>. The shaded window determines the correlation
+            score.
+          </p>
+          <canvas
+            id="traces"
+            tabindex="0"
+            width="960"
+            height="300"
+            role="img"
+            aria-label="Livingston and time-shifted Hanford strain. Click or use left and right arrows to inspect a sample."
+          ></canvas>
+          <div class="legend">
+            <span class="l">Livingston L1</span><span class="h">Hanford H1, adjusted</span>
+          </div>
+          <p id="sample" role="status"></p>
+          <p id="score" role="status"></p>
+          <canvas
+            id="correlations"
+            width="960"
+            height="150"
+            tabindex="0"
+            role="img"
+            aria-label="Correlation versus tested delay. Select a delay or use left and right arrows."
+          ></canvas>
+          <div class="actions">
+            <button id="search">Find highest correlation</button
+            ><button id="published">Use published 6.9 ms comparison</button
+            ><button id="zero">Reset delay</button>
+          </div>
+          <p>
+            The discovery analysis reported that Hanford received the wave 6.9 ms later than Livingston,
+            with an interval from 6.5 to 7.4 ms. The classroom scan tests −10 to +10 ms in 0.1 ms steps.
+            It uses Pearson correlation over the selected window and linear interpolation of the
+            released samples. The published interval comes from the collaboration’s parameter analysis.
+          </p>
+        </section>
+        <div class="panels">
+          <section>
+            <h2>A ring of possible directions</h2>
+            <p id="baseline"></p>
+            <canvas
+              id="globe"
+              tabindex="0"
+              width="520"
+              height="375"
+              role="img"
+              aria-label="Rotatable Earth-fixed unit sphere showing two detector directions, the baseline and the ring of incoming source directions. Drag or use the arrow keys to rotate."
+            ></canvas>
+            <div class="controls">
+              <label for="longitude"
+                >View longitude<input
+                  id="longitude"
+                  type="range"
+                  min="-180"
+                  max="180"
+                  step="1"
+                  value="-101" /></label
+              ><label for="latitude"
+                >View latitude<input id="latitude" type="range" min="-87" max="87" step="1" value="26"
+              /></label>
+            </div>
+            <p id="ring-result" role="status"></p>
+            <p>
+              H1 and L1 mark the detectors’ geocentric directions. The gold ring gives directions toward
+              a distant source in Earth-fixed axes. Its faint half is on the far side. A single arrival
+              difference constrains one projection of the incoming wave direction.
+            </p>
+          </section>
+          <section>
+            <h2>Follow the chirp in frequency</h2>
+            <div class="controls">
+              <label for="site"
+                >Detector<select id="site">
+                  <option value="L">Livingston</option>
+                  <option value="H">Hanford</option>
+                </select></label
+              >
+              <label for="hann"
+                >Hann window<select id="hann">
+                  <option value="256">15.625 ms</option>
+                  <option value="512" selected>31.25 ms</option>
+                  <option value="1024">62.5 ms</option>
+                </select></label
+              >
+            </div>
+            <canvas
+              id="spectrum"
+              tabindex="0"
+              width="520"
+              height="375"
+              role="img"
+              aria-label="Local amplitude spectrum of the selected detector in its original time frame. Click or use the arrow keys to inspect a cell."
+            ></canvas>
+            <div
+              class="colour-scale"
+              aria-label="Relative local amplitude from minus 30 to zero decibels"
+            >
+              <span>≤ −30 dB</span><i></i><span>0 dB</span>
+            </div>
+            <p id="freq-result" role="status"></p>
+            <p id="spectral-grid"></p>
+          </section>
+        </div>
+      </div>
+      <details>
+        <summary>Source, units and analysis</summary>
+        <p>
+          The six original Figure 1 tables include detector observations, a projected
+          numerical-relativity model, and the collaboration’s residuals. The release applies a 35–350 Hz
+          bandpass and removes strong instrumental lines. Strain is dimensionless and the plotted values
+          are multiplied by 10²¹. Time is relative to 09:50:45 UTC on 14 September 2015 (GPS
+          1126259462). Each file retains its native 16,384 Hz sample grid and time origin.
+        </p>
+        <p>
+          The spectrum shows Hann-weighted sinusoidal amplitudes in the original detector frame. Its
+          colour scale spans −30 to 0 dB relative to the largest amplitude in that panel. The timing
+          sphere uses a plane wave in vacuum, the detector vertex positions in the Earth-centred frame
+          and <i>c</i> = 299,792,458 m/s. Antenna response, calibration uncertainty and a sky
+          probability posterior require additional modelling.
+        </p>
+        <p>
+          Data by the LIGO Scientific Collaboration and Virgo Collaboration, distributed through the
+          Gravitational Wave Open Science Center.
+          <a href="https://gwosc.org/events/GW150914/">Figure 1 and original tables</a> ·
+          <a href="https://doi.org/10.7935/K5MW2F23">Data release</a> ·
+          <a href="https://doi.org/10.1103/PhysRevLett.116.061102">Discovery paper</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a> ·
+          <a href="https://lscsoft.docs.ligo.org/lalsuite/7.26/lal/_l_a_l_detectors_8h_source.html"
+            >LAL detector vertex constants</a
+          >
+          · <a href="https://www.ligo.caltech.edu/page/image-use-policy">Photograph terms</a>
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
