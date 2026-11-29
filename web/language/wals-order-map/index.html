@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Word order around the world · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Lessons">
+        <a href="/app/#/node/lang.2.grammar">Grammar</a> ·
+        <a href="/app/#/node/lang.3.linguistics-intro">Introduction to linguistics</a> ·
+        <a href="/app/#/node/lang.4.linguistics">Linguistics</a>
+      </nav>
+      <header>
+        <h1>Word order around the world</h1>
+        <p>
+          Explore Matthew S. Dryer’s WALS records for clause order and the position of adpositions.
+          Select a language on the map or compare the two features in the table.
+        </p>
+      </header>
+      <p id="status" role="status">Loading the published language records…</p>
+      <button type="button" id="retry" hidden>Retry atlas</button>
+      <details class="terms">
+        <summary>Read the order symbols</summary>
+        <p>
+          In “the bird found a seed”, <strong>the bird</strong> is the subject (S),
+          <strong>found</strong> is the verb (V) and <strong>a seed</strong> is the object (O). This
+          sequence is SVO.
+        </p>
+        <p>
+          An adposition relates a noun phrase to another part of the sentence. In “after lunch”, the
+          preposition <strong>after</strong> precedes the noun phrase <strong>lunch</strong>. A
+          postposition follows its noun phrase.
+        </p>
+      </details>
+      <div id="workspace" inert>
+        <fieldset>
+          <legend>Records</legend>
+          <label for="feature"
+            >Map feature<select id="feature">
+              <option value="81A">Subject, object and verb</option>
+              <option value="85A">Adposition and noun phrase</option>
+            </select></label
+          >
+          <label for="area"
+            >Macroarea<select id="area">
+              <option value="">All macroareas</option>
+            </select></label
+          >
+          <label for="family"
+            >Language family<select id="family">
+              <option value="">All families</option>
+            </select></label
+          >
+          <label for="sample"
+            >WALS sample<select id="sample">
+              <option value="all">All available records</option>
+              <option value="s100">WALS 100-language sample</option>
+              <option value="s200">WALS 200-language sample</option>
+            </select></label
+          >
+          <label for="category">Mapped value<select id="category"></select></label>
+          <button id="clear">Reset filters</button>
+        </fieldset>
+        <p id="coverage" aria-live="polite"></p>
+        <div class="layout">
+          <section class="map-card">
+            <h2>Language locations</h2>
+            <div class="map-tools">
+              <label for="projection"
+                >View<select id="projection">
+                  <option value="flat">World map</option>
+                  <option value="globe">Rotating globe</option>
+                </select></label
+              >
+              <label for="base"
+                >Background<select id="base">
+                  <option value="coast">Coastlines</option>
+                  <option value="satellite">Satellite composite</option>
+                </select></label
+              >
+              <label for="zoom"
+                >Zoom<input type="range" id="zoom" min="1" max="6" step=".25" value="1" /></label
+              ><button id="focus-map">Centre on record</button><button id="reset-map">Reset map</button>
+            </div>
+            <canvas
+              id="map"
+              width="1000"
+              height="500"
+              role="img"
+              tabindex="0"
+              aria-label="Language reference points on the world map. Select a point or choose a language from the list. Use the arrow keys to move the view."
+            ></canvas>
+            <p id="camera"></p>
+            <p id="photo-state" role="status" hidden></p>
+            <button id="photo-retry" hidden>Retry satellite composite</button>
+            <div id="legend" aria-label="Map legend"></div>
+            <label id="nearby-control" for="nearby" hidden
+              >Nearby records<select id="nearby"></select
+            ></label>
+          </section>
+          <section class="detail">
+            <h2>Language record</h2>
+            <label for="search"
+              >Find a language<input
+                type="search"
+                id="search"
+                placeholder="Language name or WALS code"
+                autocomplete="off"
+            /></label>
+            <label for="record">Matching records<select id="record"></select></label>
+            <p id="matches"></p>
+            <div id="detail"></div>
+          </section>
+        </div>
+        <section>
+          <h2>Compare the two features</h2>
+          <p id="paired"></p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                Languages with both observations. Select a count to map those records.
+              </caption>
+              <thead id="cross-head"></thead>
+              <tbody id="cross-body"></tbody>
+            </table>
+          </div>
+          <p id="pair-note" aria-live="polite"></p>
+          <button id="clear-pair" hidden>Clear table selection</button>
+        </section>
+        <section class="exercise">
+          <h2>Reconstruct a recorded order</h2>
+          <p id="clues"></p>
+          <div id="tiles" aria-label="Choose roles in order"></div>
+          <p id="answer" aria-live="polite"></p>
+          <div class="actions">
+            <button id="undo">Undo last role</button><button id="check">Check order</button
+            ><button id="next">New record</button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </section>
+      </div>
+      <details>
+        <summary>What the atlas records</summary>
+        <p>
+          Feature 81A describes dominant constituent order in transitive declarative clauses with
+          nominal subjects and objects. Feature 85A records the position of an adposition with respect
+          to its noun phrase. A language can have several constructions. “No dominant order” and “No
+          adpositions” are published categories. A missing observation has no classification here.
+        </p>
+        <p>
+          Each point is a reference location from WALS. A language can be spoken across a much larger
+          area. Counts describe languages in the displayed sample. Family, sampling and missing records
+          affect comparisons.
+        </p>
+        <p>
+          Matthew S. Dryer, chapters 81 and 85, in
+          <em>The World Atlas of Language Structures Online</em>, edited by Dryer and Martin Haspelmath.
+          Data release v2020.6, CC BY 4.0. Map and exercises by Primer.
+          <a href="https://wals.info/chapter/81">Clause order</a> ·
+          <a href="https://wals.info/chapter/85">Adpositions</a> ·
+          <a href="https://doi.org/10.5281/zenodo.23010827">Data release</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a>
+        </p>
+        <p>
+          Coastlines from Natural Earth at 1:110 million, public domain. Satellite imagery by Reto
+          Stöckli, NASA Earth Observatory, using the July 2004 Blue Marble: Next Generation composite.
+          <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> ·
+          <a
+            href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+            >NASA source image</a
+          >
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
