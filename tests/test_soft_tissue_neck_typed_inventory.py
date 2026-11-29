@@ -125,7 +125,7 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
         detail = next(r for r in live['rows'] if r['investigation_id'] == exam)
         assert detail['report_sections'] == 31 and detail['inventory']['typed_evidence_records'] == evidence
         assert len(detail['source_context_links']) == 18
-        for kind, partial in {'clinical_image': 18, 'schematic': 18, 'model': 19}.items():
+        for kind, partial in {'clinical_image': 20, 'schematic': 18, 'model': 19}.items():
             counts = detail['representations'][kind]
             assert (counts['required'], counts['source_linked'], counts['partial'], counts['missing']) == (
                 targets, partial, partial, targets - partial)

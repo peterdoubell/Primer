@@ -717,6 +717,9 @@ def build(exam, root=ROOT):
             },
         ],
         source_contexts=contexts({'investigation_id': exam, 'anatomical_requirements': targets}, root),
+        published_clinical_images=published_gallbladder_links(
+            {'investigation_id': exam, 'anatomical_requirements': targets}, root
+        ),
         counts={
             'anatomical_requirements': len(targets),
             'representation_obligations': len(targets) * 3,
@@ -825,7 +828,150 @@ def references(inventory, root=ROOT):
             + '#surface',
         )
     )
-    return links
+    return links + inventory['published_clinical_images']
+
+
+# Each entry names one visible anatomical target, source view and verified display rectangle.
+# The two CT views in Morgan figure 6 belong to the same case. Only the middle view shows
+# the two straight arrows that point to stranding in the pericholecystic fat.
+PUBLISHED_CT_PANELS = (
+    (
+        'PMC12181115',
+        4,
+        'b',
+        'gallbladder_wall',
+        'gallbladder-wall',
+        (869, 0, 568, 554),
+        '056c5f5df7de17fa1bb9de33869c7dd9caa858578149718c52f380374b210820',
+        'The CT arrowheads mark focal irregularity and discontinuity of the gallbladder wall in the published gangrenous case.',
+    ),
+    (
+        'PMC12181115',
+        6,
+        'middle',
+        'pericholecystic',
+        'pericholecystic',
+        (561, 0, 634, 617),
+        '8c76876dee5feaed35b6e5849eb363201380e916bd01fa5b909236e35ede8fac',
+        'Two yellow arrows on the middle CT view mark stranding in the fat around the gallbladder in the published perforation case.',
+    ),
+    (
+        'PMC5359147',
+        3,
+        'b',
+        'pericholecystic',
+        'pericholecystic',
+        (655, 0, 647, 650),
+        '4b33e46ebdf62312940ec657fd0e74a438a8127af53138bd4e6ef06d76e00e4d',
+        'The CT arrows mark low-density tissue between the gallbladder wall and the adjacent liver in a published case of annular adenocarcinoma.',
+    ),
+)
+
+
+def published_gallbladder_links(inventory, root=ROOT):
+    """Bind the three reviewed CT display rectangles to their visible pathological interfaces."""
+    from PIL import Image
+
+    review_path = 'docs/gallbladder-published-source-review/original-source-review.json'
+    review = read(root, review_path)
+    manifest_path = 'web/radiology/gallbladder-panels/manifest.json'
+    reader = read(root, manifest_path)
+    exam = inventory['investigation_id']
+    targets = {t['id']: t for t in inventory['anatomical_requirements']}
+    result = []
+    for article_id, number, panel_id, key, area, bounds, pixel_sha, basis in PUBLISHED_CT_PANELS:
+        figure_id = f'{article_id.lower()}-fig{number}'
+        (original,) = [
+            f for f in review['figures'] if f['pmcid'] == article_id and f['figure_number'] == number
+        ]
+        (article,) = [a for a in review['articles'] if a['pmcid'] == article_id]
+        (figure,) = [f for f in reader['figures'] if f['id'] == figure_id]
+        (panel,) = [p for p in figure['panels'] if p['id'] == panel_id]
+        credit = reader['articles'][article_id]
+        if (
+            original['source_panel_roles'][panel_id] != 'CT'
+            or panel['modality'] != 'CT'
+            or figure['article'] != article_id
+            or figure['number'] != number
+            or area not in figure['areas']
+            or figure['caption'] != original['source_caption']
+            or list(bounds) != panel['bounds']
+            or pixel_sha != panel['pixel_sha256']
+        ):
+            raise ValueError('Published figure, panel, modality or CT identification differs: ' + figure_id)
+        if (
+            article['license'] != 'CC BY 4.0'
+            or any(credit[k] != article[k] for k in ['doi', 'copyright', 'authors', 'license', 'license_url'])
+            or review['separately_credited_figure_excluded'] == {'pmcid': article_id, 'figure': number}
+        ):
+            raise ValueError('Source attribution or figure rights differ: ' + figure_id)
+        # Resolve only these fixed local publisher image filenames.
+        ext = 'jpg' if (article_id, number) == ('PMC12181115', 4) else 'png'
+        filename = f'gallbladder-{figure_id}.{ext}'
+        asset = root / 'web/reference-media/radiology-open' / filename
+        if (
+            figure['src'] != '/app/reference-media/radiology-open/' + filename
+            or hashlib.sha256(asset.read_bytes()).hexdigest() != original['sha256']
+            or figure['sha256'] != original['sha256']
+        ):
+            raise ValueError('Published source bytes differ: ' + figure_id)
+        x, y, w, h = bounds
+        with Image.open(asset) as im:
+            if (
+                im.mode != original['pixel_mode']
+                or im.size != (original['width'], original['height'])
+                or im.mode != figure['mode']
+                or im.size != (figure['width'], figure['height'])
+                or x < 0
+                or y < 0
+                or w <= 0
+                or h <= 0
+                or x + w > im.width
+                or y + h > im.height
+                or hashlib.sha256(im.crop((x, y, x + w, y + h)).tobytes()).hexdigest() != pixel_sha
+            ):
+                raise ValueError('Published CT display pixels differ: ' + figure_id)
+        target = targets[exam + '.anatomy.' + key]
+        if target['source_section_id'] != area:
+            raise ValueError('CT panel refers to another report structure')
+        query = urlencode({'from': exam, 'area': area, 'figure': figure_id, 'panel': panel_id})
+        result.append(
+            dict(
+                investigation_id=exam,
+                requirement_id=target['id'],
+                representation='clinical_image',
+                status='partial',
+                source_id='published-gallbladder-ct',
+                source_modality='CT',
+                source_disease_state='pathological',
+                source_figure=figure_id,
+                source_panel=panel_id,
+                source_case=figure_id,
+                source_image_path=figure['src'],
+                source_sha256=original['sha256'],
+                source_pixel_mode=original['pixel_mode'],
+                source_caption_sha256=hashlib.sha256(original['source_caption'].encode()).hexdigest(),
+                source_panel_bounds=list(bounds),
+                source_panel_pixel_sha256=pixel_sha,
+                citation={
+                    'pmcid': article_id,
+                    'doi': article['doi'],
+                    'authors': article['authors'],
+                    'publisher_page': article['source_article_url'],
+                    'copyright': article['copyright'],
+                    'license': article['license'],
+                    'license_url': article['license_url'],
+                },
+                anatomy_role=target['tissue_class'],
+                side=target['laterality'],
+                basis=basis,
+                clinical_approval=False,
+                current_patient_registration=False,
+                complete_extent=False,
+                href='/app/radiology/gallbladder-panels/index.html?' + query,
+            )
+        )
+    return result
 
 
 def contexts(inventory, root=ROOT):

@@ -172,10 +172,10 @@ def test_partial_sources_name_only_displayed_objects_and_never_multiply_coverage
             assert query['display'] == [
                 {'clinical_image': 'raw', 'schematic': 'map', 'model': 'outline'}[r['representation']]
             ]
-    assert Counter(r['representation'] for r in links) == {'clinical_image': 18, 'schematic': 25, 'model': 26}
+    assert Counter(r['representation'] for r in links) == {'clinical_image': 21, 'schematic': 25, 'model': 26}
     # Two different source studies of a region remain one partial obligation.
     unique = {(r['requirement_id'], r['representation']) for r in links}
-    assert Counter(kind for _, kind in unique) == {'clinical_image': 18, 'schematic': 18, 'model': 19}
+    assert Counter(kind for _, kind in unique) == {'clinical_image': 20, 'schematic': 18, 'model': 19}
     branches = {t['id'] for t in targets.values() if t['tissue_class'] == 'named_vein'}
     assert len(branches) == 6 and not branches & {r['requirement_id'] for r in links}
     iv = {targets[k]['id'] for k in targets if k.endswith(('segment_4a', 'segment_4b'))}
@@ -186,9 +186,7 @@ def test_partial_sources_name_only_displayed_objects_and_never_multiply_coverage
     assert not [
         r
         for r in links
-        if r['requirement_id'].endswith(
-            ('gallbladder_wall', 'gallbladder_lumen', 'pericholecystic', 'right_lung_base', 'left_lung_base')
-        )
+        if r['requirement_id'].endswith(('gallbladder_lumen', 'right_lung_base', 'left_lung_base'))
     ]
 
 
@@ -202,3 +200,66 @@ def test_a_stronger_or_different_target_cannot_gain_source_credit(property, valu
     target[property] = value
     with pytest.raises(ValueError, match='inventory differs'):
         liver.references(item)
+
+
+@pytest.mark.parametrize('exam', liver.EXAMS)
+def test_only_three_reviewed_disease_state_CT_panels_gain_partial_image_credit(exam):
+    item = liver.build(exam)
+    links = liver.published_gallbladder_links(item)
+    assert (
+        links
+        == item['published_clinical_images']
+        == liver.read(liver.ROOT, liver.OUTPUTS[exam])['published_clinical_images']
+    )
+    expected = {
+        ('pmc12181115-fig4', 'b'): 'gallbladder_wall',
+        ('pmc12181115-fig6', 'middle'): 'pericholecystic',
+        ('pmc5359147-fig3', 'b'): 'pericholecystic',
+    }
+    assert {
+        (r['source_figure'], r['source_panel']): r['requirement_id'].split('.anatomy.')[1] for r in links
+    } == expected
+    assert {r['representation'] for r in links} == {'clinical_image'}
+    for r in links:
+        params = parse_qs(urlsplit(r['href']).query)
+        assert params == {
+            'from': [exam],
+            'area': [r['requirement_id'].split('.anatomy.')[1].replace('_', '-')],
+            'figure': [r['source_figure']],
+            'panel': [r['source_panel']],
+        }
+        assert r['citation']['license'] == 'CC BY 4.0' and r['citation']['authors'] and r['citation']['doi']
+        assert r['source_disease_state'] == 'pathological' and r['source_modality'] == 'CT'
+        assert r['status'] == 'partial' and not any(
+            r[k] for k in ['clinical_approval', 'current_patient_registration', 'complete_extent']
+        )
+    independent_targets = {r['requirement_id'] for r in links}
+    assert len(independent_targets) == 2
+
+
+@pytest.mark.parametrize('change', ['mixed_modality', 'crop', 'caption', 'attribution'])
+def test_different_source_panel_or_attribution_cannot_receive_ct_image_credit(tmp_path, change):
+    import json
+    import shutil
+
+    source_dir = 'web/radiology/gallbladder-panels'
+    path = source_dir + '/manifest.json'
+    manifest = liver.read(liver.ROOT, path)
+    first = next(f for f in manifest['figures'] if f['id'] == 'pmc12181115-fig4')
+    panel = next(p for p in first['panels'] if p['id'] == 'b')
+    if change == 'mixed_modality':
+        panel['modality'] = 'Ultrasound'
+    elif change == 'crop':
+        panel['bounds'][0] += 1
+    elif change == 'caption':
+        first['caption'] = 'Different case'
+    else:
+        manifest['articles'][first['article']]['license'] = 'CC0'
+    (tmp_path / source_dir).mkdir(parents=True)
+    (tmp_path / path).write_text(json.dumps(manifest))
+    review = 'docs/gallbladder-published-source-review/original-source-review.json'
+    (tmp_path / review).parent.mkdir(parents=True)
+    shutil.copyfile(liver.ROOT / review, tmp_path / review)
+    item = liver.read(liver.ROOT, liver.OUTPUTS['ct.liver-mass'])
+    with pytest.raises(ValueError, match='Published figure|Source attribution'):
+        liver.published_gallbladder_links(item, tmp_path)
