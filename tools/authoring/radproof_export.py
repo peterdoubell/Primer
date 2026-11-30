@@ -136,7 +136,9 @@ def dictation_text(item, acquisition, title):
     """Clinical history, comparison, the study name, then the study's headings, each with a blank to fill."""
     draft = rt.render_dictation(item, acquisition)
     study = draft['text'].split('\n\n', 2)[2].splitlines()
-    name = draft['title'] if item.get('dictation') else title
+    # A draft with a study name of its own (the prostate department's) keeps it; otherwise the name is the
+    # study title as this export writes it, with {side} and radiograph{s}.
+    name = draft['title'] if draft['title'] != item['title'] else title
     return '\n'.join([*HISTORY, title_heading(name), *(SECTION.get(line, line) for line in study[1:])])
 
 

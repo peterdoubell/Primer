@@ -3,6 +3,13 @@
   "revision": "2026-11-15",
   "templates": {
     "ra.mammography": {
+      "dictation": {
+        "title": "Bilateral screening mammography / Bilateral diagnostic mammography",
+        "technique": "Radiograph.",
+        "findings": [
+          "Category B: scattered areas of fibroglandular density.\nNo suspicious mass.\nNo suspicious calcifications.\nNo asymmetry or architectural distortion.\nNormal skin and nipples.\nNo suspicious axillary lymph nodes.\nNo prior mammograms available.\n[]"
+        ]
+      },
       "title": "Bilateral screening mammography / Bilateral diagnostic mammography",
       "radiograph": true,
       "sections": [
@@ -28,6 +35,13 @@
       "recommendation": "Routine screening mammography."
     },
     "template:breast-calcifications-report": {
+      "dictation": {
+        "title": "Diagnostic mammography with magnification views",
+        "technique": "Radiograph.",
+        "findings": [
+          "Category B: scattered areas of fibroglandular density.\nNo suspicious calcifications.\nNo associated mass, distortion or skin change.\n[]"
+        ]
+      },
       "title": "Diagnostic mammography with magnification views",
       "radiograph": true,
       "sections": [
@@ -47,7 +61,7 @@
     },
     "ra.ultrasound-breast": {
       "dictation": {
-        "title": "Ultrasound breast",
+        "title": "Ultrasound right breast / Ultrasound left breast / Ultrasound both breasts",
         "technique": "Targeted ultrasound of the breast and axilla.",
         "findings": [
           "Normal fibroglandular tissue.\nNo focal lesions.\nNo duct dilatation or skin thickening.\nNo suspicious axillary lymph nodes.\n[]\nBI-RADS []."
@@ -73,6 +87,13 @@
       "impression": "No sonographic abnormality (BI-RADS 1)."
     },
     "ra.mri-breast": {
+      "dictation": {
+        "title": "MRI both breasts with contrast",
+        "technique": "Axial T2, DWI with ADC; dynamic T1 fat-sat before and after gadolinium with subtraction and kinetic curves.",
+        "findings": [
+          "Scattered fibroglandular tissue with minimal background parenchymal enhancement.\nNo suspicious focus.\nNo suspicious mass.\nNo suspicious non-mass enhancement.\nNormal skin, nipples and chest wall.\nNo suspicious lymph nodes.\nNormal visualised chest, liver and bones.\n[]"
+        ]
+      },
       "title": "MRI both breasts with contrast",
       "radiograph": false,
       "technique": {"normal": "Axial T2, DWI with ADC; dynamic T1 fat-sat before and after gadolinium with subtraction and kinetic curves.",
@@ -100,6 +121,13 @@
       "impression": "No MRI evidence of malignancy (BI-RADS 1)."
     },
     "ra.breast-implants": {
+      "dictation": {
+        "title": "MRI breast implants",
+        "technique": "Axial T2; axial and sagittal silicone-only and silicone-suppressed sequences.",
+        "findings": [
+          "Bilateral implants in satisfactory position.\nIntact implant shells.\nNo contour abnormality.\nNo intracapsular or extracapsular rupture.\nNo significant peri-implant fluid or capsular mass.\nNo suspicious breast lesion or lymphadenopathy.\n[]"
+        ]
+      },
       "title": "MRI breast implants",
       "radiograph": false,
       "technique": {"normal": "Axial T2; axial and sagittal silicone-only and silicone-suppressed sequences.",
@@ -120,6 +148,13 @@
       "impression": "Intact breast implants."
     },
     "ra.male-breast": {
+      "dictation": {
+        "title": "Mammography, male breast",
+        "technique": "Bilateral mammography and targeted ultrasound of the male breast.",
+        "findings": [
+          "No gynaecomastia.\nNo discrete mass.\nNormal nipple and skin.\nNo suspicious axillary lymph nodes.\n[]"
+        ]
+      },
       "title": "Mammography, male breast",
       "radiograph": false,
       "technique": {"normal": "Bilateral mammography and targeted ultrasound of the male breast.",
@@ -140,6 +175,13 @@
       "impression": "No suspicious breast abnormality (BI-RADS 1)."
     },
     "ra.breast-cancer-staging": {
+      "dictation": {
+        "title": "MRI both breasts, staging",
+        "technique": "Axial T2, DWI with ADC; dynamic T1 fat-sat before and after gadolinium with subtraction and kinetic curves; both axillae included.",
+        "findings": [
+          "No index tumour identified.\nNo multifocal, multicentric or contralateral disease.\nNo skin, nipple, pectoralis or chest wall involvement.\nNo suspicious axillary, internal mammary or supraclavicular nodes.\nNo distant metastasis.\n[]"
+        ]
+      },
       "title": "MRI both breasts, staging",
       "radiograph": false,
       "technique": {"normal": "Axial T2, DWI with ADC; dynamic T1 fat-sat before and after gadolinium with subtraction and kinetic curves; both axillae included.",

@@ -133,13 +133,19 @@ def test_bilateral_and_multi_region_studies_group_their_headings():
 def test_a_subheading_is_set_out_in_every_layout():
     report = rt.quick_report('msk.mri-wrist')
     assert report['headings'][:5] == ['Protocol', 'Findings', 'Bones and alignment', 'Distal radius and ulna', 'Scaphoid']
-    assert '\n\nIntrinsic ligaments:\nScapholunate ligament: []\nLunotriquetral ligament: []\n\nExtrinsic ligaments:\n' in report['dictation']['text']
+    # A study without text of its own lists its headings with a blank each, subheadings set apart.
+    plain = {key: value for key, value in rt.library()['msk.mri-wrist'].items() if key != 'dictation'}
+    assert ('\n\nIntrinsic ligaments:\nScapholunate ligament: []\nLunotriquetral ligament: []\n\nExtrinsic ligaments:\n'
+            in rt.render_dictation(plain, 'Protocol')['text'])
     assert '\n\nIntrinsic ligaments:\nScapholunate ligament:\n• Intact.\nLunotriquetral ligament:\n• Intact.\n\n' in report['normal']
     assert 'Scapholunate ligament:\n• Intact.\n• [Partial / Complete] tear of the [volar / membranous / dorsal] component' in report['template']
     dictation = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
     # RadProof sets out a part of a report in bold; the headings under it keep their blanks.
     # Bold and underline only for section headings: a subheading stands apart, plain.
-    assert '\n\nIntrinsic ligaments:\nScapholunate ligament: []\nLunotriquetral ligament: []\n\nExtrinsic ligaments:\n' in dictation['msk.mri-wrist']
+    assert ('\n\nIntrinsic ligaments:\nScapholunate ligament: []\nLunotriquetral ligament: []\n\nExtrinsic ligaments:\n'
+            in radproof_export.dictation_text(plain, 'Protocol', 'MRI {side} wrist'))
+    # Since 2026-11-30 the wrist's own dictation lines are rapid text: a group normal in the same words is said once.
+    assert 'Intact intrinsic ligaments.\nIntact extrinsic ligaments.\n' in dictation['msk.mri-wrist']
     # Every template opens with clinical history and comparison, then the study title: no heading is all capitals.
     assert dictation['msk.mri-wrist'].startswith(
         '**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__MRI {side} wrist:__**\n**__Protocol:__**\n')
@@ -150,8 +156,10 @@ def test_a_subheading_is_set_out_in_every_layout():
         assert lines[:6] == radproof_export.HISTORY, identifier
         # Only a title that is acronyms throughout (CT KUB, FDG PET/CT) is in capitals.
         assert title != title.upper() or library[identifier]['title'] == library[identifier]['title'].upper(), title
-    assert '**__Findings:__**\nBones and alignment:\nDistal radius and ulna: []\n' in dictation['msk.mri-wrist']
-    assert '\n\nLumbar discs:\nT12-L1: []\nL1-2: []\nL2-3: []\nL3-4: []\nL4-5: []\nL5-S1: []\n\n' in dictation['ra.mri-lumbar-disc']
+    assert '\n\n**__Findings:__**\n' in dictation['msk.mri-wrist']
+    lumbar = {key: value for key, value in rt.library()['ra.mri-lumbar-disc'].items() if key != 'dictation'}
+    assert ('\n\nLumbar discs:\nT12-L1: []\nL1-2: []\nL2-3: []\nL3-4: []\nL4-5: []\nL5-S1: []\n\n'
+            in radproof_export.dictation_text(lumbar, 'Protocol', 'MRI lumbar spine'))
     for text in dictation.values():
         assert '[ ]' not in text
         # Bold and underline only for section headings, each a whole line; everything else is plain.
@@ -269,19 +277,18 @@ def test_mri_cervical_spine_keeps_its_protocol_in_the_uniform_layout():
     uniformity throughout reports, the cervical spine upgraded where appropriate and its protocol unchanged."""
     item = rt.library()['neuro.mri-spine-cervical']
     protocol = 'Sagittal T1 and T2 weighted sequences. Axial T2 and T2* sequences. Right and left sagittal oblique T2 sequences.'
-    assert item['technique']['normal'] == protocol and 'dictation' not in item
+    assert item['technique']['normal'] == protocol
     assert _headings('neuro.mri-spine-cervical') == [
         'Alignment', 'Vertebrae', 'Posterior fossa and craniocervical junction', 'Spinal cord',
         'C2-3', 'C3-4', 'C4-5', 'C5-6', 'C6-7', 'C7-T1',
         'Facet and uncovertebral joints', 'Paraspinal soft tissues', 'Vertebral arteries and thyroid', 'Lung apices']
-    # The same layout as every other MRI: Protocol, Findings, stacked headings, Impression and Recommendation.
+    # The same layout as every other MRI: Protocol, Findings, Impression and Recommendation.
     dictation = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
-    assert dictation['neuro.mri-spine-cervical'] == (
+    # Rapid text since 2026-11-30: its normal report already written under Findings, then a free line.
+    assert dictation['neuro.mri-spine-cervical'].startswith(
         '**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__MRI cervical spine:__**\n**__Protocol:__**\n'
-        + protocol + '\n\n**__Findings:__**\nAlignment: []\nVertebrae: []\nPosterior fossa and craniocervical junction: []\n'
-        'Spinal cord: []\n\nCervical discs:\nC2-3: []\nC3-4: []\nC4-5: []\nC5-6: []\nC6-7: []\nC7-T1: []\n\n'
-        'Facet and uncovertebral joints: []\nParaspinal soft tissues: []\nVertebral arteries and thyroid: []\nLung apices: []\n\n'
-        '**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
+        + protocol + '\n\n**__Findings:__**\nNormal vertebral body alignment.\n')
+    assert dictation['neuro.mri-spine-cervical'].endswith('Clear lung apices.\n[]\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     # The normal report says what his template says, in his words.
     normal = {template['id']: template['text'] for template in radproof_export.export()}['neuro.mri-spine-cervical']
     for sentence in ('Normal vertebral body alignment.', 'Normal marrow and intervertebral disc signal.',
@@ -320,14 +327,10 @@ def test_ct_chest_abdomen_and_pelvis_is_the_staging_scan_without_the_neck():
     assert PRISM['practice_studies']['CT chest, abdomen and pelvis'] == 'ct.chest-abdomen-pelvis'
     dictation = {template['id']: template for template in radproof_export.export(dictation=True)}
     assert dictation['ct.chest-abdomen-pelvis']['name'] == 'CT chest, abdomen and pelvis with contrast'
-    assert dictation['ct.chest-abdomen-pelvis']['text'] == (
+    assert dictation['ct.chest-abdomen-pelvis']['text'].startswith(
         '**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__CT chest, abdomen and pelvis with contrast:__**\n'
         '**__Technique:__**\nArterial phase chest and upper abdomen. Portal venous abdomen and pelvis.\n\n'
-        '**__Findings:__**\nChest:\nLungs and airways: []\nPleura and pericardium: []\nThoracic lymph nodes: []\n'
-        'Heart and great vessels: []\n\nAbdomen and pelvis:\nLiver: []\nGallbladder, pancreas and spleen: []\n'
-        'Adrenal glands: []\nKidneys and bladder: []\nBowel and peritoneum: []\nReproductive organs: []\n'
-        'Abdominal and pelvic lymph nodes: []\n\nBones: []\nTarget lesions: []\n\n'
-        '**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
+        '**__Findings:__**\nNo pulmonary nodule, mass or consolidation.\nNo pleural or pericardial effusion.\n')
     # The click builder has a row for each heading and takes the same technique by default.
     from primer.reporting_bridge import descriptor_forms
     investigation = next(i for form in descriptor_forms()['forms'].values() for i in form['investigations']
@@ -436,10 +439,10 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
         lines = rapid.lines(identifier, item)
         assert item['dictation'] == rapid.draft(identifier, item)
         body = '\n'.join(lines)
-        title = item['dictation']['title']
-        assert title == radproof_export.study_title(item['title'])
+        assert item['dictation']['title'] == item['title']  # Primer shows the title; the export writes {side}
+        title = radproof_export.study_title(item['title'])
         assert rt.quick_report(identifier)['dictation']['text'] == (
-            f"Clinical history:\n[]\n\nComparison:\n[]\n\n{title}\n{body}\n\nImpression:\n[]\n\nRecommendation:\n[]")
+            f"Clinical history:\n[]\n\nComparison:\n[]\n\n{item['title']}\n{body}\n\nImpression:\n[]\n\nRecommendation:\n[]")
         assert exported[identifier] == (
             f"**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__{title}:__**\n{body}"
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')

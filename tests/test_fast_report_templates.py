@@ -237,6 +237,7 @@ def test_a_subheading_groups_two_or_more_adjacent_headings():
     assert '\nPleura:\n• No pleural effusion or pneumothorax.' in text and '\n\nPleura:' not in text
     # The headings after the subheading's paragraph stack one under another.
     assert '\n\nHeart and mediastinum:\n' in text and '\n\nHila:' not in text and '\nCentral trachea.' not in text
+    item.pop('dictation', None)  # the library's own study now carries rapid text
     draft = rt.render_dictation(item, None)['text']
     assert '\nChest:\nLungs: []\nPleura: []\n\nHeart and mediastinum: []\nHila: []\nDiaphragm: []\n' in draft
 

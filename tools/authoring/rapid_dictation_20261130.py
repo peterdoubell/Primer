@@ -233,13 +233,27 @@ MEASURES = {
 }
 assert set(MEASURES) <= set(REMAINING)
 IDENTIFIERS = [*TEXT, *REMAINING]
+# Radiographs and every other modality (Peter, 2026-11-30: "add rapid text for the radiograph templates and all
+# other modalities"): each performed study takes its own normal report and a free line, as the remaining
+# ultrasound studies do; a CT or an MRI keeps its Technique or Protocol and Findings above it. Not included: the
+# two studies that already carry text of their own (the prostate department's draft, his densitometry lines),
+# the studies with a Procedure heading, and the worksheets that are not performed studies.
+OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
+NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
+
+
+def rapid(identifier, item):
+    """Whether the study's dictation lines are rapid text written by this script."""
+    return identifier in IDENTIFIERS or (
+        identifier not in OWN_TEXT and identifier not in NOT_PERFORMED
+        and 'Procedure' not in {section['heading'] for section in item['sections']})
 
 
 def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
     if identifier in TEXT:
         return TEXT[identifier]
-    normal = radproof_export.findings(item, False)
+    normal = radproof_export.findings(item, identifier in radproof_export.MULTI_REGION)
     for old, new in MEASURES.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
     return [*normal, '[]']
@@ -247,7 +261,8 @@ def lines(identifier, item):
 
 def draft(identifier, item):
     """His lines as one paragraph under the study name."""
-    return {'title': radproof_export.study_title(item['title']), 'technique': item['technique']['normal'],
+    # A draft needs an acquisition line; only a CT or an MRI prints it, and a radiograph has none of its own.
+    return {'title': item['title'], 'technique': item.get('technique', {}).get('normal', 'Radiograph.'),
             'findings': ['\n'.join(lines(identifier, item))]}
 
 
@@ -262,8 +277,8 @@ def block(value):
 def rewrite(text):
     """A library file with the dictation text of each of its studies above written in."""
     templates = json.loads(text)['templates']
-    for identifier in IDENTIFIERS:
-        if identifier not in templates:
+    for identifier, item in templates.items():
+        if not rapid(identifier, item):
             continue
         opening = f'    "{identifier}": {{\n'
         start = text.index(opening) + len(opening)
