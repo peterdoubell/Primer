@@ -451,6 +451,10 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert 'Crown-rump length = [] mm. Heart rate = [] bpm.' in exported['us.early-pregnancy']
     assert 'Right renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].' in exported['us.renal-doppler']
     assert 'Right ICA/CCA ratio = [].' in exported['ra.carotid-obstruction']
+    assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
+    assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
+    assert 'Conus terminates at [] with normal pulsation.\n' in exported['ra.ultrasound-neonatal-spine']
+    assert all('[]' in '\n'.join(rapid.lines(identifier, library[identifier])[:-1]) for identifier in rapid.MEASURES)
     assert 'Basilar artery: mean flow velocity = [] cm/s.' in exported['us.transcranial-doppler']
     assert 'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees.' in exported['ra.ultrasound-ddh']
     listed = {identifier for identifier, item in _performed().items()

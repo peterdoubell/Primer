@@ -191,12 +191,58 @@ REMAINING = '''
     msk.ultrasound-hand msk.ultrasound-nerves-upper-limb msk.ultrasound-soft-tissue-mass ra.cervical-lymph-nodes
     ra.ultrasound-neonatal-brain ra.paediatric-neck-masses ra.paediatric-cystic-abdominal-masses
     ra.paediatric-solid-abdominal-masses ra.ultrasound-neonatal-spine'''.split()
+# Measurement blanks for the remaining studies (Peter, 2026-11-30: "add measurement blanks to ... every other
+# template"): where a study routinely reports a measurement, the normal line that covers it gains a blank, or
+# gives way to a line with one (None drops a line the new one makes redundant). Studies of compressibility,
+# continuity or absence (the venous duplex studies, hernias, tendons, implants) report no routine measurement
+# and stay as they are.
+KIDNEYS = 'The right kidney measures [] mm, the left [] mm in bipolar length.'
+MEASURES = {
+    'ra.ultrasound-acute-abdomen': [('Patent portal vein with hepatopetal flow.', 'Patent portal vein with hepatopetal flow. Portal vein diameter = [] mm.'),
+                                    ('No biliary dilatation.', 'No biliary dilatation. CBD = [] mm.'),
+                                    ('Normal right kidney.', KIDNEYS), ('Normal left kidney.', None)],
+    'ra.appendicitis': [('Normal compressible appendix, under 6 mm in diameter.', 'Normal compressible appendix. Diameter = [] mm.')],
+    'ra.ultrasound-bile-duct-stones': [('Normal calibre common bile duct.', 'Normal calibre common bile duct. CBD = [] mm.')],
+    'ra.ultrasound-gallbladder': [('Normal gallbladder wall thickness.', 'Gallbladder wall thickness = [] mm.'),
+                                  ('No biliary dilatation.', 'No biliary dilatation. CBD = [] mm.')],
+    'ra.ultrasound-gi-tract': [('Normal small bowel wall thickness and peristalsis.', 'Normal small bowel peristalsis. Wall thickness = [] mm.')],
+    'ra.ultrasound-ibd': [('Normal terminal ileal wall thickness and stratification.', 'Normal terminal ileal stratification. Wall thickness = [] mm.')],
+    'us.venous-insufficiency': [('Competent saphenofemoral junction and great saphenous vein.',
+                                 'Competent saphenofemoral junction and great saphenous vein. Diameter = [] mm. Reflux time = [] s.'),
+                                ('Competent saphenopopliteal junction and small saphenous vein.',
+                                 'Competent saphenopopliteal junction and small saphenous vein. Diameter = [] mm. Reflux time = [] s.')],
+    'ra.ultrasound-paediatric-scrotum': [('Normal size, echotexture and position of the right testis.', 'Normal echotexture and position of the right testis. Volume = [] mL.'),
+                                         ('Normal size, echotexture and position of the left testis.', 'Normal echotexture and position of the left testis. Volume = [] mL.')],
+    'ra.ovarian-cysts': [('Normal uterus and endometrium.', 'Normal uterus and endometrium. Endometrial thickness = [] mm.'),
+                         ('Normal right ovary.', 'Normal right ovary. Volume = [] mL.'), ('Normal left ovary.', 'Normal left ovary. Volume = [] mL.')],
+    'msk.ultrasound-ankle': [('Intact Achilles tendon.', 'Intact Achilles tendon. Thickness = [] mm.'),
+                             ('Normal plantar fascia.', 'Normal plantar fascia. Thickness = [] mm.')],
+    'msk.ultrasound-foot': [('Normal plantar fascia thickness.', 'Plantar fascia thickness = [] mm.')],
+    'msk.ultrasound-elbow': [('Normal ulnar nerve in the cubital tunnel, without subluxation.',
+                              'Normal ulnar nerve in the cubital tunnel, without subluxation. Cross-sectional area = [] mm².')],
+    'msk.ultrasound-wrist': [('Normal median nerve calibre and echotexture at the carpal tunnel.',
+                              'Normal median nerve echotexture at the carpal tunnel. Cross-sectional area = [] mm².')],
+    'msk.ultrasound-nerves-upper-limb': [('Normal median nerve calibre and echotexture at the carpal tunnel and forearm.',
+                                          'Normal median nerve echotexture. Cross-sectional area = [] mm² at the carpal tunnel.'),
+                                         ('Normal ulnar nerve at the elbow and wrist.', 'Normal ulnar nerve. Cross-sectional area = [] mm² at the elbow.')],
+    'ra.ultrasound-neonatal-brain': [('Normal ventricular size.', 'Normal ventricular size. Ventricular index = [] mm on the right, [] mm on the left.')],
+    'ra.paediatric-cystic-abdominal-masses': [('Normal kidneys and bladder.', 'Normal kidneys and bladder. ' + KIDNEYS)],
+    'ra.paediatric-solid-abdominal-masses': [('Normal kidneys and adrenal glands.', 'Normal kidneys and adrenal glands. ' + KIDNEYS)],
+    'ra.ultrasound-neonatal-spine': [('Conus terminates above the L2-3 disc with normal pulsation.', 'Conus terminates at [] with normal pulsation.'),
+                                     ('Normal filum terminale.', 'Normal filum terminale. Thickness = [] mm.')],
+}
+assert set(MEASURES) <= set(REMAINING)
 IDENTIFIERS = [*TEXT, *REMAINING]
 
 
 def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
-    return TEXT.get(identifier) or [*radproof_export.findings(item, False), '[]']
+    if identifier in TEXT:
+        return TEXT[identifier]
+    normal = radproof_export.findings(item, False)
+    for old, new in MEASURES.get(identifier, []):
+        normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
+    return [*normal, '[]']
 
 
 def draft(identifier, item):
