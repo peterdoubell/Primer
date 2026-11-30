@@ -98,8 +98,8 @@ def test_global_reconciliation_retains_all_report_rows_without_module_alias_shor
     data = json.loads(before_structure_display_names((ROOT / REQUIREMENTS).read_bytes()))
     result = reporting_reconciliation(ROOT, data)
     assert result == read("docs/mullerian-reporting-inventory/reporting-reconciliation.json")
-    assert (result["current_investigations"], result["current_report_rows"]) == (335, 7070)
-    assert (result["expanded_investigation_identities"], result["without_dedicated_inventory"]) == (99, 236)
+    assert (result["current_investigations"], result["current_report_rows"]) == (346, 7428)
+    assert (result["expanded_investigation_identities"], result["without_dedicated_inventory"]) == (99, 247)
     rows = {r["investigation_id"]: r for r in result["investigations"]}
     assert rows["ra.thoracolumbar-injury"]["relationship"] == "declared_duplicate_pathway_with_unresolved_instantiation"
     levels = [r for r in rows["ra.thoracolumbar-injury"]["report_rows"] if r["candidate_requirements"] and r["candidate_requirements"][0]["relationship"] == "explicit_level_instance_of_unresolved_template"]

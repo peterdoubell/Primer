@@ -25,7 +25,7 @@ PROTOCOLS = [
         'Subtraction images from matched precontrast and postcontrast acquisitions.',
         'Renal DWI and ADC maps.',
     ), (RENAL, BODY)),
-    ('ra.mri-lumbar-disc', 'Lumbar disc and canal series', (
+    ('ra.mri-lumbar-disc mri.spine-lumbar-contrast', 'Lumbar disc and canal series', (
         'Sagittal lumbar T1- and T2-weighted images.',
         'Axial T2-weighted images through the assessed disc levels.',
         'Sagittal lumbar STIR or equivalent fat-suppressed fluid-sensitive images.',
@@ -70,7 +70,7 @@ PROTOCOLS = [
         'Whole-body STIR or equivalent fat-suppressed fluid-sensitive survey.',
         'Whole-body diffusion-weighted imaging with ADC maps.',
     ), (RP + 'whole-body-mri',)),
-    ('neuro.mri-brain-routine mri.brain-anatomy', 'Brain survey series', (
+    ('neuro.mri-brain-routine mri.brain-anatomy mri.brain-contrast', 'Brain survey series', (
         'Brain T1, T2 and FLAIR imaging.', 'Brain DWI and ADC maps.',
         'Susceptibility-weighted or T2*-weighted imaging.',
     ), (BRAIN,)),
@@ -128,7 +128,7 @@ PROTOCOLS = [
         'Small-field T1-weighted and fat-suppressed fluid-sensitive images covering the ulcer and adjacent bones.',
         'Postcontrast fat-suppressed T1-weighted imaging through the ulcer and deep tissues.',
     ), (RA + 'musculoskeletal/diabetic-foot/mri-examination', BODY)),
-    ('ra.mri-muscle-injury ra.mri-muscle-disease ra.mri-hamstring mri.forearm mri.lower-leg',
+    ('ra.mri-muscle-injury ra.mri-muscle-disease ra.mri-hamstring mri.forearm mri.lower-leg mri.thigh',
      'Muscle compartment series', (
         'Axial T1-weighted and fat-suppressed fluid-sensitive images through the involved muscle compartments.',
         'Long-axis fluid-sensitive images through the symptomatic muscle and myotendinous junction.',
@@ -241,7 +241,7 @@ PROTOCOLS = [
         'Portal venous phase through the included abdomen and pelvis.',
         'Thin-section lung and soft-tissue reconstructions.',
     ), (CT,)),
-    ('neck.ct-post-treatment ct.neck-nodes', 'Contrast neck acquisition', (
+    ('neck.ct-post-treatment ct.neck-nodes ct.neck', 'Contrast neck acquisition', (
         'Postcontrast soft-tissue neck acquisition including cervical nodal stations.',
         'Multiplanar neck reformats.',
     ), (CT,)),
@@ -298,6 +298,9 @@ NONCONTRAST = {
     'ra.ct-pulmonary-nodules': ('lungs', 'Thin-section lung reconstructions for nodule comparison.'),
     'ra.ct-covid': ('lungs', 'Thin-section lung and soft-tissue reconstructions.'),
     'ra.ct-airways': ('tracheobronchial tree', 'Thin-section multiplanar airway reconstructions.', 'Expiratory airway series.'),
+    'ct.brain-contrast': ('head from skull base to vertex', 'Brain and bone reconstructions.', 'Repeat acquisition after IV iodinated contrast.'),
+    'ct.spine-lumbar': ('lumbar spine', 'Thin-section bone reconstruction with sagittal and coronal reformats.'),
+    'ct.spine-thoracic': ('thoracic spine', 'Thin-section bone reconstruction with sagittal and coronal reformats.'),
     'msk.ct-spine-postoperative': ('operated spinal levels', 'Multiplanar bone and soft-tissue reconstructions.', 'Metal artefact reduction reconstructions.'),
 }
 for identifier, region in {

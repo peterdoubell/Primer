@@ -133,13 +133,28 @@ def title_heading(title):
 
 
 def dictation_text(item, acquisition, title):
-    """Clinical history, comparison, the study name, then the study's headings, each with a blank to fill."""
+    """The study name, then clinical history, comparison, the protocol or technique, the findings, conclusion and
+    recommendation.
+
+    The study name is the first line because the bar takes a template's first line for the study title: when Prism's
+    report already has one, whatever stood above the study name was discarded, and with it the clinical history and
+    the comparison (Peter's photo of an MRI shoulder, 2026-11-30). Protocol, Technique and Findings are subheadings,
+    typed plain (Peter, the same day: "protocol/findings subheadings should not be bolded"); the four section
+    headings every report has are bold and underlined."""
     draft = rt.render_dictation(item, acquisition)
-    study = draft['text'].split('\n\n', 2)[2].splitlines()
-    # A draft with a study name of its own (the prostate department's) keeps it; otherwise the name is the
-    # study title as this export writes it, with {side} and radiograph{s}.
+    study = draft['text'].split('\n\n', 2)[2]
+    closing = '\n\nImpression:\n[]\n\nRecommendation:\n[]'
+    assert study.endswith(closing)
+    study = study[:-len(closing)].split('\n')
+    # A draft with a study name of its own keeps it; otherwise the name is the study title as this export writes
+    # it, with {side} and radiograph{s}.
     name = draft['title'] if draft['title'] != item['title'] else title
-    return '\n'.join([*HISTORY, title_heading(name), *(SECTION.get(line, line) for line in study[1:])])
+    if acquisition:
+        assert study[1] == acquisition + ':' and study[3:5] == ['', 'Findings:']
+        body = [acquisition + ':', study[2], '', 'Findings:', *study[5:]]
+    else:
+        body = ['Findings:', *study[1:]]
+    return '\n'.join([title_heading(name), *HISTORY, *body, '', '**__Conclusion:__**', '[]', '', '**__Recommendation:__**', '[]'])
 
 
 def export(*, dictation=False):
