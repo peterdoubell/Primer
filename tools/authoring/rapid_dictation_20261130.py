@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, scrotum, soft tissue neck, thyroid and breast in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, scrotum, soft tissue neck, shoulder, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -95,6 +95,18 @@ TEXT['us.soft-tissue-neck'] = [
     'Normal muscles and soft tissues.',
     '[]',
 ]
+# Shoulder (Peter, 2026-11-30: "add rapid text for ultrasound shoulder"): he showed no template of his own for
+# it, so it is authored here from the template's own normal lines. Prism's title supplies the side.
+TEXT['ra.ultrasound-shoulder'] = [
+    'Normal long head of biceps tendon in the bicipital groove.',
+    'Intact subscapularis, supraspinatus, infraspinatus and teres minor tendons.',
+    'No subacromial-subdeltoid bursitis. No impingement on dynamic assessment.',
+    'Normal acromioclavicular joint.',
+    'No glenohumeral effusion.',
+    'No rotator cuff muscle atrophy.',
+    '[]',
+]
+TITLE['ra.ultrasound-shoulder'] = 'Ultrasound {side} shoulder'
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
