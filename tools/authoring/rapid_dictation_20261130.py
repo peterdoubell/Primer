@@ -346,6 +346,7 @@ SPINE['cardiology.echocardiography'] = list(ECHO.items())
 SPINE['ct.angiogram-carotids'] = [
     ('Right carotid: no plaque or stenosis.', ['Right carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).']),
     ('Left carotid: no plaque or stenosis.', ['Left carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).'])]
+SPINE['mri.angiogram-carotids'] = SPINE['ct.angiogram-carotids']  # Peter, the same day: the MR angiograms too
 SPINE['ra.ct-coronary'] = [('Coronary arteries: no plaque or stenosis.', ['Coronary arteries: no plaque or stenosis. CAD-RADS [].'])]
 SPINE['ra.pulmonary-hypertension'] = [('Normal right heart size.', ['Normal right heart size. RV/LV ratio = [].'])]
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}

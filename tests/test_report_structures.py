@@ -467,6 +467,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert ('LVEDD = [] mm. LVESD = [] mm. IVSd = [] mm. LVPWd = [] mm. Ejection fraction = [] %.\n' in exported['cardiology.echocardiography']
             and 'Estimated pulmonary artery systolic pressure = [] mmHg.\n[]\n' in exported['cardiology.echocardiography'])
     assert 'Internal carotid stenosis = [] % (NASCET).' in exported['ct.angiogram-carotids'] and 'RV/LV ratio = [].' in exported['ra.pulmonary-hypertension']
+    assert 'Internal carotid stenosis = [] % (NASCET).' in exported['mri.angiogram-carotids']
     assert 'Agatston score = [].' in exported['ct.calcium-score'] and 'Ascending aorta = [] mm.' in exported['ra.thoracic-aorta-measurement']
     assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
     assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
