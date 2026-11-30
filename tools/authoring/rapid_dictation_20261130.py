@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, scrotum, thyroid and breast in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, scrotum, soft tissue neck, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -82,6 +82,17 @@ TEXT['us.scrotum-adult'] = [
     'Homogeneous echotexture. No focal lesions. Normal vascularity.',
     'Normal epididymides.',
     'No hydrocele or varicocele.',
+    '[]',
+]
+# Soft tissue neck (Peter, 2026-11-30: "add rapid text for ultrasound soft tissue neck"): he showed no template
+# of his own for it, so it is authored here from the template's own normal lines.
+TEXT['us.soft-tissue-neck'] = [
+    'Area of concern: []',
+    'Normal parotid and submandibular glands.',
+    'Normal thyroid gland.',
+    'No cervical lymphadenopathy.',
+    'Patent carotid arteries and internal jugular veins.',
+    'Normal muscles and soft tissues.',
     '[]',
 ]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1

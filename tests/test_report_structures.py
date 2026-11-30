@@ -252,7 +252,8 @@ def test_the_soft_tissue_neck_ultrasound_surveys_the_whole_neck():
     dictation = {template['id']: template for template in radproof_export.export(dictation=True)}
     neck = dictation['us.soft-tissue-neck']
     assert neck['name'] == 'Ultrasound soft tissue neck'
-    assert '**__Ultrasound soft tissue neck:__**\nArea of concern: []\n\nSalivary and thyroid glands:\n' in neck['text']
+    # Its dictation text is rapid text since 2026-11-30: the area of concern, then the normal neck already written.
+    assert '**__Ultrasound soft tissue neck:__**\nArea of concern: []\nNormal parotid and submandibular glands.\n' in neck['text']
     # The click builder has the same structures, every finding enumerated.
     from primer.reporting_bridge import descriptor_forms
     investigation = next(i for form in descriptor_forms()['forms'].values() for i in form['investigations']
@@ -443,6 +444,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    assert 'No cervical lymphadenopathy.\nPatent carotid arteries and internal jugular veins.\n' in exported['us.soft-tissue-neck']
     assert 'Normal epididymides.\nNo hydrocele or varicocele.\n[]\n' in exported['us.scrotum-adult']
     assert ('Normal uterus. Endometrial thickness = [] mm.\nNormal ovaries.\nNo adnexal mass. No free fluid.\n'
             'Normal urinary bladder.\n[]\n' in exported['ra.ultrasound-acute-gynaecology'])
