@@ -285,6 +285,19 @@ CT_MRI_MEASURES = {
     'Normal right ventricular size and systolic function.': 'Normal right ventricular size and systolic function. Ejection fraction = [] %.',
     'Normal biventricular size and function.': 'Normal biventricular size and function. Left ventricular ejection fraction = [] %.',
 }
+# Spine MRI (Peter, 2026-11-30: "add measurement blanks to spine MRI templates"): the routine studies give each
+# disc level its own line with the canal's diameter to fill, and the conus its level; the myelopathy study
+# gives the narrowest canal diameter.
+LEVEL = '{}: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.'
+SPINE = {
+    'ra.mri-lumbar-disc': [('Lumbar discs: no disc herniation, canal stenosis or foraminal stenosis.',
+                            [LEVEL.format(level) for level in ('T12-L1', 'L1-2', 'L2-3', 'L3-4', 'L4-5', 'L5-S1')]),
+                           ('Normal conus position and signal.', ['Normal conus signal. Conus terminates at [].'])],
+    'neuro.mri-spine-cervical': [('Cervical discs: no disc herniation, canal stenosis or foraminal stenosis.',
+                                  [LEVEL.format(level) for level in ('C2-3', 'C3-4', 'C4-5', 'C5-6', 'C6-7', 'C7-T1')])],
+    'neuro.mri-spine-thoracic': [('Normal conus position and signal.', ['Normal conus signal. Conus terminates at [].'])],
+    'ra.mri-myelopathy': [('No cord compression.', ['No cord compression. Narrowest canal AP diameter = [] mm at [].'])],
+}
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -305,6 +318,8 @@ def lines(identifier, item):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
     if rt.acquisition_heading(identifier, item):
         normal = [CT_MRI_MEASURES.get(line, line) for line in normal]
+    for old, new in SPINE.get(identifier, []):
+        normal[normal.index(old):normal.index(old) + 1] = new
     return [*normal, '[]']
 
 

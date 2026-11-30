@@ -458,6 +458,8 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     used = {line for identifier, item in library.items() if rt.acquisition_heading(identifier, item) and rapid.rapid(identifier, item)
             for line in rapid.lines(identifier, item)}
     assert set(rapid.CT_MRI_MEASURES.values()) <= used and not set(rapid.CT_MRI_MEASURES) & used
+    assert ('L4-5: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\nL5-S1: no disc herniation' in exported['ra.mri-lumbar-disc']
+            and 'C7-T1: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\n' in exported['neuro.mri-spine-cervical'])
     assert 'Agatston score = [].' in exported['ct.calcium-score'] and 'Ascending aorta = [] mm.' in exported['ra.thoracic-aorta-measurement']
     assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
     assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
