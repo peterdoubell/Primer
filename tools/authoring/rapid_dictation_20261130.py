@@ -179,8 +179,7 @@ TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdom
 
 # The remaining ultrasound studies (Peter, 2026-11-30: "do the remaining ultrasound templates in one pass"). He has
 # no template of his own for these, so each takes the normal report Primer already holds for it: the template's own
-# normal lines, one sentence to a line as the normal-report export writes them, then a free line. The two
-# ultrasound-guided procedures keep their headings: a procedure is recorded, not found normal.
+# normal lines, one sentence to a line as the normal-report export writes them, then a free line.
 REMAINING = '''
     ra.ultrasound-acute-abdomen ra.transvaginal-nongynaecology ra.appendicitis ra.ultrasound-bile-duct-stones
     ra.ultrasound-gallbladder ra.ultrasound-gi-tract ra.ultrasound-ibd us.breast-implants us.male-breast
@@ -236,8 +235,8 @@ IDENTIFIERS = [*TEXT, *REMAINING]
 # Radiographs and every other modality (Peter, 2026-11-30: "add rapid text for the radiograph templates and all
 # other modalities"): each performed study takes its own normal report and a free line, as the remaining
 # ultrasound studies do; a CT or an MRI keeps its Technique or Protocol and Findings above it. Not included: the
-# two studies that already carry text of their own (the prostate department's draft, his densitometry lines),
-# the studies with a Procedure heading, and the worksheets that are not performed studies.
+# two studies that already carry text of their own (the prostate department's draft, his densitometry lines)
+# and the worksheets that are not performed studies.
 # CT and MRI (Peter, 2026-11-30: "add measurement blanks to CT and MRI templates"): a normal line about something
 # a CT or an MRI report routinely measures gains a blank, in whichever study it stands. Liver and heart size
 # are judged, not measured, and stay as they are.
@@ -376,15 +375,20 @@ def uniform(text):
     return [line if line.endswith('.') else line + ':' for line in text if line != '[]'] + ['[]']
 
 
+# Procedures (Peter, 2026-11-30: "bring uniformity to the procedure templates too"): a procedure's note in the same
+# format, its routine record already written, with a blank for what is counted or measured.
+PROCEDURE_MEASURES = {
+    'Specimens sent for histology.': 'Needle gauge = []. Number of specimens = []. Specimens sent for histology.',
+    'Straw-coloured ascites drained and sent for analysis.': 'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.',
+    'Clear CSF obtained and sent for analysis.': 'Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O.',
+}
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
 
 def rapid(identifier, item):
     """Whether the study's dictation lines are rapid text written by this script."""
-    return identifier in IDENTIFIERS or (
-        identifier not in OWN_TEXT and identifier not in NOT_PERFORMED
-        and 'Procedure' not in {section['heading'] for section in item['sections']})
+    return identifier in IDENTIFIERS or (identifier not in OWN_TEXT and identifier not in NOT_PERFORMED)
 
 
 def lines(identifier, item):
@@ -400,6 +404,7 @@ def lines(identifier, item):
         normal = [XR_MEASURES.get(line, line) for line in normal]
     elif not rt.acquisition_heading(identifier, item):
         normal = [OTHER_MEASURES.get(line, line) for line in normal]
+    normal = [PROCEDURE_MEASURES.get(line, line) for line in normal]
     for old, new in SPINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = new
     return uniform(normal)

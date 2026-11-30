@@ -448,7 +448,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
-    # The remaining ultrasound studies take their own normal report and a free line; only the two procedures list headings.
+    # The remaining ultrasound studies take their own normal report and a free line.
     assert len(rapid.REMAINING) == 33 and not set(rapid.REMAINING) & set(rapid.TEXT)
     # Studies that report measurements have a blank for each.
     assert 'Crown-rump length = [] mm. Heart rate = [] bpm.' in exported['us.early-pregnancy']
@@ -477,7 +477,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert 'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees.' in exported['ra.ultrasound-ddh']
     listed = {identifier for identifier, item in _performed().items()
               if re.search(r'ltrasound|Doppler|duplex', item['title']) and 'dictation' not in item}
-    assert listed == {'us.paracentesis', 'ra.ultrasound-joint-injection'}
+    assert not listed
     assert ('**__Ultrasound {side} ankle:__**\nIntact lateral ligaments.\n' in exported['msk.ultrasound-ankle']
             and exported['msk.ultrasound-ankle'].endswith('No ganglion, mass or collection.\n[]\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]'))
     assert '**__Ultrasound {side} knee:__**\nNormal quadriceps and patellar tendons.\n' in exported['msk.ultrasound-knee']
@@ -519,7 +519,9 @@ def test_every_rapid_text_has_one_format():
             while blank.search(rest):
                 rest = blank.sub('', rest)
             assert '[]' not in rest, where  # a measurement reads "<what> = [] <unit>"
-    # The performed studies without rapid text are the procedures and the two with lines of their own.
-    others = {identifier for identifier in _performed() if identifier not in studies}
-    assert others == rapid.OWN_TEXT | {identifier for identifier in _performed()
-                                       if 'Procedure' in _headings(identifier)}
+    # The only performed studies without rapid text are the two with lines of their own; procedures are included.
+    assert {identifier for identifier in _performed() if identifier not in studies} == rapid.OWN_TEXT
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    assert ('Informed consent obtained.\nTime-out completed.\nUltrasound-guided paracentesis at the marked site.\n'
+            'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.\nNo immediate complication.\n[]\n'
+            in exported['us.paracentesis'])
