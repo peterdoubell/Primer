@@ -32,9 +32,6 @@ TEXT = {
         'No abdominopelvic adenopathy visualised.',
         'No ascites.',
     ],
-    # The same text serves abdomen and pelvis (Peter, 2026-11-30): its free line takes the pelvic organs.
-    'us.abdomen-pelvis-female': None,
-    'us.abdomen-pelvis-male': None,
     'ra.ultrasound-thyroid': [
         'Homogeneous echotexture.',
         'No focal lesions. Normal vascularity.',
@@ -44,7 +41,14 @@ TEXT = {
         '[]',
     ],
 }
-TEXT = {identifier: lines or TEXT['us.abdomen'] for identifier, lines in TEXT.items()}
+# Abdomen and pelvis takes the abdomen's text (Peter, 2026-11-30) with fixed sentences for the pelvic organs after
+# the bladder, which he asked for; their wording is authored here in his style, not taken from a template of his.
+PELVIS = {
+    'us.abdomen-pelvis-female': ['Normal uterus. Endometrial thickness = [] mm.', 'Normal ovaries.'],
+    'us.abdomen-pelvis-male': ['Normal prostate. Prostate volume = [] ml.'],
+}
+BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
+TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
 
 def draft(identifier, item):
