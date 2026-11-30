@@ -298,6 +298,25 @@ SPINE = {
     'neuro.mri-spine-thoracic': [('Normal conus position and signal.', ['Normal conus signal. Conus terminates at [].'])],
     'ra.mri-myelopathy': [('No cord compression.', ['No cord compression. Narrowest canal AP diameter = [] mm at [].'])],
 }
+# Radiographs (Peter, 2026-11-30: "add measurement blanks to the radiograph templates"): a normal line about an
+# angle, an interval or a length the report gives gains a blank, in whichever radiograph it stands. Joint spaces,
+# alignment and heart size are judged, not measured, and stay as they are.
+XR_MEASURES = {
+    'Bone age within two standard deviations of chronological age (Greulich and Pyle).': 'Chronological age = []. Bone age = [] (Greulich and Pyle).',
+    'No abnormal talar tilt on inversion stress.': 'Talar tilt on inversion stress = [] degrees.',
+    'Normal atlantodental interval in flexion.': 'Atlantodental interval in flexion = [] mm.',
+    'Normal medial clear space and tibiofibular overlap.': 'Medial clear space = [] mm. Tibiofibular overlap = [] mm.',
+    'Normal Böhler angle.': 'Böhler angle = [] degrees.',
+    'Neutral mechanical alignment.': 'Hip-knee-ankle angle = [] degrees.',
+    'Equal leg lengths.': 'Leg length discrepancy = [] mm.',
+    'Normal mechanical lateral distal femoral and medial proximal tibial angles.':
+        'Mechanical lateral distal femoral angle = [] degrees. Medial proximal tibial angle = [] degrees.',
+    'Normal acromiohumeral interval.': 'Acromiohumeral interval = [] mm.',
+    'Normal scapholunate and lunotriquetral intervals.': 'Scapholunate interval = [] mm. Normal lunotriquetral interval.',
+    'Normal scapholunate and capitolunate angles.': 'Scapholunate angle = [] degrees. Capitolunate angle = [] degrees.',
+    'No scoliosis.': 'Cobb angle = [] degrees.',
+    'Normal acetabular coverage and version.': 'Lateral centre-edge angle = [] degrees. Alpha angle = [] degrees.',
+}
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -318,6 +337,8 @@ def lines(identifier, item):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
     if rt.acquisition_heading(identifier, item):
         normal = [CT_MRI_MEASURES.get(line, line) for line in normal]
+    if item['radiograph']:
+        normal = [XR_MEASURES.get(line, line) for line in normal]
     for old, new in SPINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = new
     return [*normal, '[]']
