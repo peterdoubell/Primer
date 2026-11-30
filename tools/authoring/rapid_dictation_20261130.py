@@ -330,6 +330,12 @@ ECHO = {
     'Normal left atrial size.': ['Normal left atrial size. Left atrial volume index = [] mL/m².'],
     'Trileaflet aortic valve without stenosis or regurgitation.':
         ['Trileaflet aortic valve without stenosis or regurgitation. Peak velocity = [] m/s. Mean gradient = [] mmHg.'],
+    'Normal mitral leaflets without stenosis or regurgitation.':
+        ['Normal mitral leaflets without stenosis or regurgitation. E velocity = [] m/s. Mean gradient = [] mmHg.'],
+    'Normal tricuspid valve without significant regurgitation.':
+        ['Normal tricuspid valve without significant regurgitation. Tricuspid regurgitation velocity = [] m/s.'],
+    'Normal pulmonary valve without significant regurgitation.':
+        ['Normal pulmonary valve without significant regurgitation. Peak velocity = [] m/s.'],
     'Normal calibre aortic root and ascending aorta.': ['Normal calibre aortic root and ascending aorta. Aortic root = [] mm. Ascending aorta = [] mm.'],
     'Normal IVC size with normal respiratory variation.': ['Normal IVC size with normal respiratory variation. IVC = [] mm.'],
     'Normal estimated pulmonary artery systolic pressure.': ['Estimated pulmonary artery systolic pressure = [] mmHg.'],
