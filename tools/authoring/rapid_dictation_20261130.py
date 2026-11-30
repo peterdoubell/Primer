@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, and thyroid in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -41,6 +41,17 @@ TEXT = {
         '[]',
     ],
 }
+# Breast (Peter, 2026-11-30: "add rapid text for ultrasound breast"): he showed no template of his own for it,
+# so the sentences are authored here in the style of his other two. One template serves right, left or both.
+TEXT['ra.ultrasound-breast'] = [
+    'Normal fibroglandular tissue.',
+    'No focal lesions.',
+    'No duct dilatation or skin thickening.',
+    'No suspicious axillary lymph nodes.',
+    '[]',
+    'BI-RADS [].',
+]
+TITLE = {'ra.ultrasound-breast': 'Ultrasound breast'}
 # Abdomen and pelvis takes the abdomen's text (Peter, 2026-11-30) with fixed sentences for the pelvic organs after
 # the bladder, which he asked for; their wording is authored here in his style, not taken from a template of his.
 PELVIS = {
@@ -53,7 +64,7 @@ TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdom
 
 def draft(identifier, item):
     """His lines as one paragraph under the study name."""
-    return {'title': item['title'], 'technique': item['technique']['normal'], 'findings': ['\n'.join(TEXT[identifier])]}
+    return {'title': TITLE.get(identifier, item['title']), 'technique': item['technique']['normal'], 'findings': ['\n'.join(TEXT[identifier])]}
 
 
 def block(value):

@@ -434,13 +434,16 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
         item = library[identifier]
         assert item['dictation'] == rapid.draft(identifier, item)
         body = '\n'.join(lines)
+        title = item['dictation']['title']
+        assert title == radproof_export.study_title(item['title'])
         assert rt.quick_report(identifier)['dictation']['text'] == (
-            f"Clinical history:\n[]\n\nComparison:\n[]\n\n{item['title']}\n{body}\n\nImpression:\n[]\n\nRecommendation:\n[]")
+            f"Clinical history:\n[]\n\nComparison:\n[]\n\n{title}\n{body}\n\nImpression:\n[]\n\nRecommendation:\n[]")
         assert exported[identifier] == (
-            f"**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__{item['title']}:__**\n{body}"
+            f"**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__{title}:__**\n{body}"
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    assert '**__Ultrasound breast:__**\nNormal fibroglandular tissue.\nNo focal lesions.\n' in exported['ra.ultrasound-breast']
     # Abdomen and pelvis, female and male, take the abdomen's text with the pelvic organs after the bladder.
     for identifier, lines in rapid.PELVIS.items():
         assert [line for line in rapid.TEXT[identifier] if line not in lines] == rapid.TEXT['us.abdomen']
