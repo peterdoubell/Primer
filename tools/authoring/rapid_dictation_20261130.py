@@ -319,6 +319,22 @@ XR_MEASURES = {
     'Normal heart size and mediastinal contours.': 'Normal heart size and mediastinal contours. Cardiothoracic ratio = [].',
     'Normal acetabular coverage and version.': 'Lateral centre-edge angle = [] degrees. Alpha angle = [] degrees.',
 }
+# Echocardiogram (Peter, 2026-11-30: "add measurement blanks to the echocardiogram template"): its normal lines
+# with a blank for each measurement an echocardiogram reports. The added wording is authored here.
+ECHO = {
+    'Normal left ventricular size, wall thickness and systolic function.':
+        ['Normal left ventricular size, wall thickness and systolic function.',
+         'LVEDD = [] mm. LVESD = [] mm. IVSd = [] mm. LVPWd = [] mm. Ejection fraction = [] %.'],
+    'Normal diastolic function.': ["Normal diastolic function. E/A = []. E/e' = []."],
+    'Normal right ventricular size and systolic function.': ['Normal right ventricular size and systolic function. TAPSE = [] mm.'],
+    'Normal left atrial size.': ['Normal left atrial size. Left atrial volume index = [] mL/m².'],
+    'Trileaflet aortic valve without stenosis or regurgitation.':
+        ['Trileaflet aortic valve without stenosis or regurgitation. Peak velocity = [] m/s. Mean gradient = [] mmHg.'],
+    'Normal calibre aortic root and ascending aorta.': ['Normal calibre aortic root and ascending aorta. Aortic root = [] mm. Ascending aorta = [] mm.'],
+    'Normal IVC size with normal respiratory variation.': ['Normal IVC size with normal respiratory variation. IVC = [] mm.'],
+    'Normal estimated pulmonary artery systolic pressure.': ['Estimated pulmonary artery systolic pressure = [] mmHg.'],
+}
+SPINE['cardiology.echocardiography'] = list(ECHO.items())
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 

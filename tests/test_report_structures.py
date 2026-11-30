@@ -464,6 +464,8 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             for line in rapid.lines(identifier, item)}
     assert set(rapid.XR_MEASURES.values()) <= seen and not set(rapid.XR_MEASURES) & seen
     assert 'Cobb angle = [] degrees.' in exported['xr.scoliosis'] and 'Acromiohumeral interval = [] mm.' in exported['xr.shoulder']
+    assert ('LVEDD = [] mm. LVESD = [] mm. IVSd = [] mm. LVPWd = [] mm. Ejection fraction = [] %.\n' in exported['cardiology.echocardiography']
+            and 'Estimated pulmonary artery systolic pressure = [] mmHg.\n[]\n' in exported['cardiology.echocardiography'])
     assert 'Agatston score = [].' in exported['ct.calcium-score'] and 'Ascending aorta = [] mm.' in exported['ra.thoracic-aorta-measurement']
     assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
     assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
