@@ -238,6 +238,53 @@ IDENTIFIERS = [*TEXT, *REMAINING]
 # ultrasound studies do; a CT or an MRI keeps its Technique or Protocol and Findings above it. Not included: the
 # two studies that already carry text of their own (the prostate department's draft, his densitometry lines),
 # the studies with a Procedure heading, and the worksheets that are not performed studies.
+# CT and MRI (Peter, 2026-11-30: "add measurement blanks to CT and MRI templates"): a normal line about something
+# a CT or an MRI report routinely measures gains a blank, in whichever study it stands. Liver and heart size
+# are judged, not measured, and stay as they are.
+AORTA = ' Maximum diameter = [] mm.'
+CT_MRI_MEASURES = {
+    'Normal calibre aorta.': 'Normal calibre aorta.' + AORTA,
+    'Normal calibre abdominal aorta.': 'Normal calibre abdominal aorta.' + AORTA,
+    'Normal calibre thoracic aorta.': 'Normal calibre thoracic aorta.' + AORTA,
+    'Normal aortic calibre.': 'Normal aortic calibre.' + AORTA,
+    'Normal calibre aorta without dissection or mural thrombus.': 'Normal calibre aorta without dissection or mural thrombus.' + AORTA,
+    'Normal calibre thoracic aorta and pulmonary arteries.':
+        'Normal calibre thoracic aorta and pulmonary arteries. Ascending aorta = [] mm. Main pulmonary artery = [] mm.',
+    'Normal calibre aorta and pulmonary arteries.':
+        'Normal calibre aorta and pulmonary arteries. Ascending aorta = [] mm. Main pulmonary artery = [] mm.',
+    'Normal calibre visualised aorta and pulmonary arteries.':
+        'Normal calibre visualised aorta and pulmonary arteries. Ascending aorta = [] mm. Main pulmonary artery = [] mm.',
+    'Normal pulmonary artery calibre.': 'Normal pulmonary artery calibre. Main pulmonary artery = [] mm.',
+    'Normal calibre aortic annulus and sinuses of Valsalva.': 'Aortic annulus = [] mm. Sinuses of Valsalva = [] mm.',
+    'Normal calibre sinotubular junction.': 'Sinotubular junction = [] mm.',
+    'Normal calibre ascending aorta.': 'Ascending aorta = [] mm.',
+    'Normal calibre aortic arch.': 'Aortic arch = [] mm.',
+    'Normal calibre descending thoracic aorta.': 'Descending thoracic aorta = [] mm.',
+    'Normal calibre right common, internal and external iliac arteries.':
+        'Normal calibre right common, internal and external iliac arteries. Common iliac artery = [] mm.',
+    'Normal calibre left common, internal and external iliac arteries.':
+        'Normal calibre left common, internal and external iliac arteries. Common iliac artery = [] mm.',
+    'Adequate sinus dimensions and coronary heights.':
+        'Sinuses of Valsalva = [] mm. Left coronary height = [] mm. Right coronary height = [] mm.',
+    'Normal calibre common hepatic and common bile ducts.': 'Normal calibre common hepatic and common bile ducts. CBD = [] mm.',
+    'Normal calibre main pancreatic duct.': 'Normal calibre main pancreatic duct. Diameter = [] mm.',
+    'Normal appendix, under 6 mm in diameter.': 'Normal appendix. Diameter = [] mm.',
+    'Normal calibre small bowel.': 'Normal calibre small bowel. Maximum diameter = [] mm.',
+    'Normal calibre large bowel.': 'Normal calibre large bowel. Maximum diameter = [] mm.',
+    'Agatston score 0.': 'Agatston score = [].',
+    'Agatston calcium score 0.': 'Agatston calcium score = [].',
+    'Bern score 0.': 'Bern score = [].',
+    'Normal Böhler angle.': 'Böhler angle = [] degrees.',
+    'Normal uterine size and zonal anatomy.': 'Normal zonal anatomy. Uterus = [] x [] x [] mm.',
+    'Normal endometrial thickness and signal.': 'Normal endometrial signal. Endometrial thickness = [] mm.',
+    'Normal right renal size and signal.': 'Normal right renal signal. Length = [] mm.',
+    'Normal left renal size and signal.': 'Normal left renal signal. Length = [] mm.',
+    'Normal pituitary size, signal and enhancement.': 'Normal pituitary signal and enhancement. Height = [] mm.',
+    'Normal left ventricular size, wall thickness and systolic function.':
+        'Normal left ventricular size, wall thickness and systolic function. Ejection fraction = [] %.',
+    'Normal right ventricular size and systolic function.': 'Normal right ventricular size and systolic function. Ejection fraction = [] %.',
+    'Normal biventricular size and function.': 'Normal biventricular size and function. Left ventricular ejection fraction = [] %.',
+}
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -256,6 +303,8 @@ def lines(identifier, item):
     normal = radproof_export.findings(item, identifier in radproof_export.MULTI_REGION)
     for old, new in MEASURES.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
+    if rt.acquisition_heading(identifier, item):
+        normal = [CT_MRI_MEASURES.get(line, line) for line in normal]
     return [*normal, '[]']
 
 

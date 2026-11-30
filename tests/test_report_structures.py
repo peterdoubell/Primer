@@ -454,6 +454,11 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert 'Crown-rump length = [] mm. Heart rate = [] bpm.' in exported['us.early-pregnancy']
     assert 'Right renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].' in exported['us.renal-doppler']
     assert 'Right ICA/CCA ratio = [].' in exported['ra.carotid-obstruction']
+    # A CT or an MRI has a blank where its normal line is about something the report measures; every such line is in use.
+    used = {line for identifier, item in library.items() if rt.acquisition_heading(identifier, item) and rapid.rapid(identifier, item)
+            for line in rapid.lines(identifier, item)}
+    assert set(rapid.CT_MRI_MEASURES.values()) <= used and not set(rapid.CT_MRI_MEASURES) & used
+    assert 'Agatston score = [].' in exported['ct.calcium-score'] and 'Ascending aorta = [] mm.' in exported['ra.thoracic-aorta-measurement']
     assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
     assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
     assert 'Conus terminates at [] with normal pulsation.\n' in exported['ra.ultrasound-neonatal-spine']
