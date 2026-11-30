@@ -35,6 +35,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mri_protocols_20261130 import PROTOCOLS  # noqa: E402
 
 DATA = ROOT / 'data' / 'radiology'
 LIBRARY = DATA / 'report-templates'
@@ -283,6 +285,7 @@ def template_text(exams):
         technique = ''
         if exam['technique']:
             normal, options = exam['technique']
+            normal = PROTOCOLS.get(exam['id'], normal)  # an MRI's fuller protocol (mri_protocols_20261130.py)
             technique = (f'      "technique": {{"normal": {dumps(normal)},\n'
                          f'                    "options": [{", ".join(dumps(option) for option in options)}]}},\n')
         blocks.append(f'    "{exam["id"]}": {{\n      "title": {dumps(exam["title"])},\n'

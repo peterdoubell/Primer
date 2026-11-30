@@ -498,7 +498,7 @@ def test_prostate_dictation_is_in_the_one_format():
     """The department's draft gave way to the format of every template (Peter, 2026-11-30)."""
     draft = rt.quick_report('ra.mri-prostate')['dictation']
     assert draft['title'] == 'MRI prostate, PI-RADS v2.1'
-    assert '\nProtocol:\nT2 in three planes' in draft['text']  # headed as every MRI acquisition is
+    assert '\nProtocol:\nT2 in axial, sagittal and coronal planes' in draft['text']  # headed as every MRI acquisition is
     assert 'Findings:\nProstate volume = [] mL. PSA density = [] ng/mL².\nPeripheral zone: no focal lesion.\n' in draft['text']
     assert 'Normal bladder and rectum.\nPI-RADS = [].\n[]\n\nImpression:' in draft['text']
 

@@ -296,7 +296,7 @@ def test_mri_cervical_spine_keeps_its_protocol_in_the_uniform_layout():
                      'Clear lung apices.', 'Cervical discs: no disc herniation, canal stenosis or foraminal stenosis.'):
         assert sentence in normal, sentence
     # Every MRI acquisition is headed Protocol.
-    assert '\n**__Protocol:__**\nT2 in three planes' in dictation['ra.mri-prostate']
+    assert '\n**__Protocol:__**\nT2 in axial, sagittal and coronal planes' in dictation['ra.mri-prostate']
     assert not [identifier for identifier, text in dictation.items()
                 if re.search(r'\bMRI?\b|\bMRCP\b', rt.library()[identifier]['title']) and '**__Technique:__**' in text]
 
@@ -592,7 +592,7 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
             assert title in template['names'], (title, identifier)
             assert template['text'].startswith('**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__')
     female = exported['mri.female-pelvis']['text']
-    assert '**__MRI female pelvis:__**\n**__Protocol:__**\nSagittal, axial and coronal T2;' in female and '\n\n**__Findings:__**\nNormal zonal anatomy.' in female
+    assert '**__MRI female pelvis:__**\n**__Protocol:__**\nSagittal T2. Axial and coronal T2, 4 mm,' in female and '\n\n**__Findings:__**\nNormal zonal anatomy.' in female
     # The lumbar spine with contrast reports every level, as the lumbar spine does.
     lumbar = [section for section in library['ra.mri-lumbar-disc']['sections']]
     contrast = [section for section in library['mri.spine-lumbar-contrast']['sections'] if section['heading'] != 'Enhancement']
@@ -641,3 +641,27 @@ def test_the_review_leaves_every_line_with_its_subject_and_said_once():
     # Procedures record what the practice's own notes record.
     assert 'Target = []. Safe access route identified.' in exported['ct.guided-biopsy']
     assert 'Level = []. Needle gauge = [].' in exported['fl.lumbar-puncture'] and 'Volume injected = [] mL.' in exported['fl.hip-arthrogram']
+
+
+def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
+    """Peter, 2026-11-30: "add protocol and findings subheadings to all MRIs (with international standard protocols
+    detailed)". Every performed MRI prints Protocol and Findings, and its protocol is written out in sentences
+    (tools/authoring/mri_protocols_20261130.py); his own cervical spine protocol stays word for word."""
+    import mri_protocols_20261130 as protocols
+    for path in protocols.LIBRARY.glob('*.json'):
+        text = path.read_text(encoding='utf-8')
+        assert protocols.rewrite(text) == text, path.name
+    library = _performed()
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    mri = [identifier for identifier, item in library.items() if rt.acquisition_heading(identifier, item) == 'Protocol']
+    assert len(mri) == 90 and set(mri) == set(protocols.PROTOCOLS) | protocols.UNCHANGED
+    for identifier in mri:
+        protocol = library[identifier]['technique']['normal']
+        text = exported[identifier]
+        assert f'**__Protocol:__**\n{protocol}\n\n**__Findings:__**\n' in text, identifier
+        if identifier in protocols.UNCHANGED:
+            continue
+        assert protocol == protocols.PROTOCOLS[identifier] and protocol.count('. ') >= 1, identifier  # sentences, not one clause
+        assert re.search(r'axial|coronal|sagittal|plane|axis|cine|station|3D', protocol, re.I), identifier
+    assert library['neuro.mri-spine-cervical']['technique']['normal'] == (
+        'Sagittal T1 and T2 weighted sequences. Axial T2 and T2* sequences. Right and left sagittal oblique T2 sequences.')
