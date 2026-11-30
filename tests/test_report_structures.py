@@ -444,6 +444,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    assert '**__Ultrasound {side} knee:__**\nNormal quadriceps and patellar tendons.\n' in exported['msk.ultrasound-knee']
     assert ('**__Ultrasound {side} shoulder:__**\nNormal long head of biceps tendon in the bicipital groove.\n'
             in exported['ra.ultrasound-shoulder'])
     assert 'No cervical lymphadenopathy.\nPatent carotid arteries and internal jugular veins.\n' in exported['us.soft-tissue-neck']
