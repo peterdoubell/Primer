@@ -161,6 +161,19 @@ TEXT['ra.ultrasound-ddh'] = [
     'Normal proximal femora.',
     '[]',
 ]
+# Transcranial Doppler (Peter, 2026-11-30: "add measurement blanks to transcranial doppler"): authored here, a
+# blank for each mean flow velocity.
+TEXT['us.transcranial-doppler'] = [
+    'Adequate temporal and suboccipital windows.',
+    'Middle cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left. Pulsatility index = [] and [].',
+    'Anterior cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
+    'Terminal internal carotid arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
+    'Posterior cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
+    'Vertebral arteries: antegrade flow. Mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
+    'Basilar artery: mean flow velocity = [] cm/s.',
+    'Lindegaard ratio = [] on the right, [] on the left.',
+    '[]',
+]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
@@ -171,7 +184,7 @@ TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdom
 REMAINING = '''
     ra.ultrasound-acute-abdomen ra.transvaginal-nongynaecology ra.appendicitis ra.ultrasound-bile-duct-stones
     ra.ultrasound-gallbladder ra.ultrasound-gi-tract ra.ultrasound-ibd us.breast-implants us.male-breast
-    us.transcranial-doppler us.abdominal-wall us.lower-limb-veins-bilateral
+    us.abdominal-wall us.lower-limb-veins-bilateral
     us.venous-duplex-lower-limb us.venous-duplex-upper-limb us.venous-insufficiency
     ra.thoracic-ultrasound ra.ultrasound-paediatric-scrotum ra.ovarian-cysts us.adnexal-orads msk.ultrasound-ankle
     msk.ultrasound-foot msk.ultrasound-hip msk.ultrasound-nerves-lower-limb msk.ultrasound-elbow msk.ultrasound-wrist
