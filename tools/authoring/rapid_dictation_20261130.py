@@ -16,7 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from primer import report_templates as rt  # noqa: E402
+import radproof_export  # noqa: E402
 
 LIBRARY = ROOT / 'data' / 'radiology' / 'report-templates'
 TEXT = {
@@ -51,7 +53,6 @@ TEXT['ra.ultrasound-breast'] = [
     '[]',
     'BI-RADS [].',
 ]
-TITLE = {'ra.ultrasound-breast': 'Ultrasound breast'}
 # Kidneys and bladder (Peter, 2026-11-30: "add rapid text for ultrasound kidneys and bladder"): his own kidney
 # and bladder sentences from the abdomen, with its free line.
 TEXT['us.renal-bladder'] = [
@@ -106,7 +107,6 @@ TEXT['ra.ultrasound-shoulder'] = [
     'No rotator cuff muscle atrophy.',
     '[]',
 ]
-TITLE['ra.ultrasound-shoulder'] = 'Ultrasound {side} shoulder'
 # Knee (Peter, 2026-11-30: "add rapid text for ultrasound knee"): he showed no template of his own for it, so
 # it is authored here from the template's own normal lines. Prism's title supplies the side.
 TEXT['msk.ultrasound-knee'] = [
@@ -119,14 +119,35 @@ TEXT['msk.ultrasound-knee'] = [
     "No Baker's cyst. Normal popliteal vessels.",
     '[]',
 ]
-TITLE['msk.ultrasound-knee'] = 'Ultrasound {side} knee'
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
+
+# The remaining ultrasound studies (Peter, 2026-11-30: "do the remaining ultrasound templates in one pass"). He has
+# no template of his own for these, so each takes the normal report Primer already holds for it: the template's own
+# normal lines, one sentence to a line as the normal-report export writes them, then a free line. The two
+# ultrasound-guided procedures keep their headings: a procedure is recorded, not found normal.
+REMAINING = '''
+    ra.ultrasound-acute-abdomen ra.transvaginal-nongynaecology ra.appendicitis ra.ultrasound-bile-duct-stones
+    ra.ultrasound-gallbladder ra.ultrasound-gi-tract ra.ultrasound-ibd us.breast-implants us.male-breast
+    us.transcranial-doppler us.abdominal-wall us.lower-limb-veins-bilateral us.early-pregnancy us.renal-doppler
+    ra.carotid-obstruction us.venous-duplex-lower-limb us.venous-duplex-upper-limb us.venous-insufficiency
+    ra.thoracic-ultrasound ra.ultrasound-paediatric-scrotum ra.ovarian-cysts us.adnexal-orads msk.ultrasound-ankle
+    msk.ultrasound-foot msk.ultrasound-hip msk.ultrasound-nerves-lower-limb msk.ultrasound-elbow msk.ultrasound-wrist
+    msk.ultrasound-hand msk.ultrasound-nerves-upper-limb msk.ultrasound-soft-tissue-mass ra.cervical-lymph-nodes
+    ra.ultrasound-ddh ra.ultrasound-neonatal-brain ra.paediatric-neck-masses ra.paediatric-cystic-abdominal-masses
+    ra.paediatric-solid-abdominal-masses ra.ultrasound-neonatal-spine'''.split()
+IDENTIFIERS = [*TEXT, *REMAINING]
+
+
+def lines(identifier, item):
+    """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
+    return TEXT.get(identifier) or [*radproof_export.findings(item, False), '[]']
 
 
 def draft(identifier, item):
     """His lines as one paragraph under the study name."""
-    return {'title': TITLE.get(identifier, item['title']), 'technique': item['technique']['normal'], 'findings': ['\n'.join(TEXT[identifier])]}
+    return {'title': radproof_export.study_title(item['title']), 'technique': item['technique']['normal'],
+            'findings': ['\n'.join(lines(identifier, item))]}
 
 
 def block(value):
@@ -140,7 +161,7 @@ def block(value):
 def rewrite(text):
     """A library file with the dictation text of each of its studies above written in."""
     templates = json.loads(text)['templates']
-    for identifier in TEXT:
+    for identifier in IDENTIFIERS:
         if identifier not in templates:
             continue
         opening = f'    "{identifier}": {{\n'

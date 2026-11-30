@@ -431,8 +431,9 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
         assert rapid.rewrite(text) == text, path.name
     library = rt.library()
     exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
-    for identifier, lines in rapid.TEXT.items():
+    for identifier in rapid.IDENTIFIERS:
         item = library[identifier]
+        lines = rapid.lines(identifier, item)
         assert item['dictation'] == rapid.draft(identifier, item)
         body = '\n'.join(lines)
         title = item['dictation']['title']
@@ -444,6 +445,13 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    # The remaining ultrasound studies take their own normal report and a free line; only the two procedures list headings.
+    assert len(rapid.REMAINING) == 38 and not set(rapid.REMAINING) & set(rapid.TEXT)
+    listed = {identifier for identifier, item in _performed().items()
+              if re.search(r'ltrasound|Doppler|duplex', item['title']) and 'dictation' not in item}
+    assert listed == {'us.paracentesis', 'ra.ultrasound-joint-injection'}
+    assert ('**__Ultrasound {side} ankle:__**\nIntact lateral ligaments.\n' in exported['msk.ultrasound-ankle']
+            and exported['msk.ultrasound-ankle'].endswith('No ganglion, mass or collection.\n[]\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]'))
     assert '**__Ultrasound {side} knee:__**\nNormal quadriceps and patellar tendons.\n' in exported['msk.ultrasound-knee']
     assert ('**__Ultrasound {side} shoulder:__**\nNormal long head of biceps tendon in the bicipital groove.\n'
             in exported['ra.ultrasound-shoulder'])
