@@ -246,7 +246,8 @@ def test_the_soft_tissue_neck_ultrasound_surveys_the_whole_neck():
         'Lymph nodes': ['Right neck', 'Left neck']}
     # The practice's general neck titles choose it; the lymph node study keeps its own.
     assert {'ultrasound soft tissue neck', 'ultrasound neck', 'sonar neck'} <= set(PRISM['titles']['us.soft-tissue-neck'])
-    assert PRISM['titles']['ra.cervical-lymph-nodes'] == ['ultrasound neck lymph nodes', 'ultrasound cervical lymph nodes']
+    assert PRISM['titles']['ra.cervical-lymph-nodes'] == ['ultrasound neck lymph nodes', 'U/S neck lymph nodes',
+                                                       'ultrasound cervical lymph nodes', 'U/S cervical lymph nodes']
     assert PRISM['practice_studies']['Ultrasound neck'] == 'us.soft-tissue-neck'
     dictation = {template['id']: template for template in radproof_export.export(dictation=True)}
     neck = dictation['us.soft-tissue-neck']
@@ -403,3 +404,40 @@ def test_densitometry_keeps_peters_line_for_each_site():
     assert item['sections'][-1]['options'] == ['[Right / Left] forearm: BMD = [ ], T-score = [ ] ([ ]).']
     # A normal T-score is -1.0 or above (WHO).
     assert all(section['normal'] == f"{section['heading']} T-score at or above -1.0." for section in item['sections'])
+
+
+def test_prism_writes_ultrasound_as_u_s():
+    """Peter's Prism titles read "U/S BREAST/S" (2026-11-30): every "ultrasound ..." title has its "U/S ..." twin."""
+    import ultrasound_us_titles_20261130 as titles
+    text = titles.PATH.read_text(encoding='utf-8')
+    assert titles.rewrite(text) == text
+    owned = {title.lower() for names in PRISM['titles'].values() for title in names}
+    for names in PRISM['titles'].values():
+        for title in names:
+            if title.lower().startswith('ultrasound '):
+                assert 'u/s ' + title.lower()[len('ultrasound '):] in owned, title
+    assert {'U/S breast', 'U/S breasts', 'U/S breast/s'} <= set(PRISM['titles']['ra.ultrasound-breast'])
+    assert {'U/S abdomen', 'U/S whole abdomen inc pelvis'} <= set(PRISM['titles']['us.abdomen'])
+    assert 'U/S thyroid' in PRISM['titles']['ra.ultrasound-thyroid']
+
+
+def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
+    """Peter's existing templates for these two (2026-11-30): the normal report already written, a blank only where a
+    measurement or a finding goes, inside the uniform layout."""
+    import rapid_dictation_20261130 as rapid
+    for path in rapid.LIBRARY.glob('*.json'):
+        text = path.read_text(encoding='utf-8')
+        assert rapid.rewrite(text) == text, path.name
+    library = rt.library()
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    for identifier, lines in rapid.TEXT.items():
+        item = library[identifier]
+        assert item['dictation'] == rapid.draft(identifier, item)
+        body = '\n'.join(lines)
+        assert rt.quick_report(identifier)['dictation']['text'] == (
+            f"Clinical history:\n[]\n\nComparison:\n[]\n\n{item['title']}\n{body}\n\nImpression:\n[]\n\nRecommendation:\n[]")
+        assert exported[identifier] == (
+            f"**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__{item['title']}:__**\n{body}"
+            '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
+    assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
+    assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']

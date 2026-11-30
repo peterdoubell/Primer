@@ -1,0 +1,87 @@
+"""Peter's rapid-reporting text for ultrasound abdomen and thyroid in the dictation layout (2026-11-30).
+
+Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
+is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
+numbers and no dictated sentences. The uniform dictation layout lists headings with a blank each, which
+leaves every sentence to dictate. So these two studies carry his text as their dictation lines, through the
+template's ``dictation`` field, as the prostate department's draft and the densitometry lines do. The
+sentences are his, word for word. The layout around them stays the house one: clinical history, comparison,
+the study name, impression and recommendation.
+
+Usage: python3 tools/authoring/rapid_dictation_20261130.py   (idempotent)
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from primer import report_templates as rt  # noqa: E402
+
+LIBRARY = ROOT / 'data' / 'radiology' / 'report-templates'
+TEXT = {
+    'us.abdomen': [
+        'No focal liver lesions or contour irregularity.',
+        'No intra or extrahepatic biliary dilatation. CBD = [] mm. [] gallbladder.',
+        'Patent portal vein with hepatopetal flow. Portal vein diameter = [] mm.',
+        'The visualised pancreas and spleen are normal.',
+        'The right kidney measures [] mm, the left [] mm in bipolar length.',
+        'Normal corticomedullary differentiation. No hydronephrosis.',
+        'Normal urinary bladder.',
+        '[]',
+        'No abdominopelvic adenopathy visualised.',
+        'No ascites.',
+    ],
+    'ra.ultrasound-thyroid': [
+        'Homogeneous echotexture.',
+        'No focal lesions. Normal vascularity.',
+        'The right lobe measures [] x [] x [] mm.',
+        'The left lobe measures [] x [] x [] mm.',
+        'The isthmus measures [] mm.',
+        '[]',
+    ],
+}
+
+
+def draft(identifier, item):
+    """His lines as one paragraph under the study name."""
+    return {'title': item['title'], 'technique': item['technique']['normal'], 'findings': ['\n'.join(TEXT[identifier])]}
+
+
+def block(value):
+    findings = ',\n'.join('          ' + json.dumps(line, ensure_ascii=False) for line in value['findings'])
+    return ('      "dictation": {\n'
+            f'        "title": {json.dumps(value["title"], ensure_ascii=False)},\n'
+            f'        "technique": {json.dumps(value["technique"], ensure_ascii=False)},\n'
+            '        "findings": [\n' + findings + '\n        ]\n      },\n')
+
+
+def rewrite(text):
+    """A library file with the dictation text of each of its studies above written in."""
+    templates = json.loads(text)['templates']
+    for identifier in TEXT:
+        if identifier not in templates:
+            continue
+        opening = f'    "{identifier}": {{\n'
+        start = text.index(opening) + len(opening)
+        # The template's own title line, at its indent: an earlier draft, if any, lies before it and is replaced.
+        title = text.index('\n      "title": ', start - 1) + 1
+        text = text[:start] + block(draft(identifier, templates[identifier])) + text[title:]
+    return text
+
+
+def main():
+    changed = 0
+    for path in sorted(LIBRARY.glob('*.json')):
+        before = path.read_text(encoding='utf-8')
+        after = rewrite(before)
+        for identifier, item in json.loads(after)['templates'].items():
+            rt.validate(identifier, item)
+        if after != before:
+            path.write_text(after, encoding='utf-8')
+            changed += 1
+    print(f'{changed} library files rewritten')
+
+
+if __name__ == '__main__':
+    main()
