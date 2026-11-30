@@ -50,7 +50,8 @@ the parts follows whole triangles over 6.0 mm.
 
 This record binds nothing. On the same day the project owner asked for the two parts to be bound
 (`docs/biliary-duct-part-binding-20261124`): the upper part binds to one requirement, because the source's own label,
-"Common hepatic duct", fits it. The lower part stays unbound.
+"Common hepatic duct", fits it. On 2026-11-30 the reader was linked from the liver investigations and both parts were
+bound there (`docs/liver-duct-part-bindings-20261130`).
 
 ## Licence
 

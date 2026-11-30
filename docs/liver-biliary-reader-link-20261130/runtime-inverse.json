@@ -1,0 +1,20 @@
+{
+ "web/app.js": {
+  "before": "3d3fbbdcc8dcf3a468b82ed24fe8e373cf3802eb2ee3aa954a97ceff7701a0b1",
+  "after": "71e54d33579c80d420cf8681bbc65a1cd9fe94bba66d2ab8413321be5790bda5",
+  "changes": [
+   {
+    "start": 3063,
+    "end": 3064,
+    "before": "  if (!['rad.5.biliary', 'ra.biliary-duct-pathology', 'ra.ultrasound-gallbladder'].includes(nodeId)) return null;\n",
+    "after": "  if (!['rad.5.biliary', 'ra.biliary-duct-pathology', 'ra.ultrasound-gallbladder', 'ra.liver-masses', 'ra.liver-lirads'].includes(nodeId)) return null;\n"
+   },
+   {
+    "start": 3066,
+    "end": 3067,
+    "before": "    el('p', {}, 'Inspect original BodyParts3D objects for the gallbladder, hepatic ducts and selected tributaries.'),\n",
+    "after": "    el('p', {}, 'Inspect original BodyParts3D objects for the gallbladder, the hepatic, common hepatic and common bile ducts and selected tributaries.'),\n"
+   }
+  ]
+ }
+}

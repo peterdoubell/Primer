@@ -13,9 +13,17 @@ PATH = 'data/radiology/radiology-asset-evidence.json'
 LOWER = 'bp3d-biliary-4.3/FJ3079-common-bile.mesh.gz'
 
 
+def as_of_this_pass():
+    """The ledger as this pass left it: the newer links (2026-11-30 duct bindings, acute panels) are peeled first."""
+    from tools.acute_abdomen_panels_compatibility import before_acute_panel_evidence
+    raw = before_acute_panel_evidence(tool.EVIDENCE.read_bytes())
+    assert second.sha(raw) == json.loads(tool.RECEIPT.read_text())['after_sha256']
+    return json.loads(raw)
+
+
 def test_the_record_is_the_one_the_tool_plans_and_states_the_division():
     review = json.loads(tool.REVIEW.read_text())
-    assets = {item['id']: item for item in json.loads(tool.EVIDENCE.read_text())['assets']}
+    assets = {item['id']: item for item in as_of_this_pass()['assets']}
     row, = review['accepted']
     item = assets[row['asset_id']]
     assert row['mesh'] == tool.PART and row['quote'] == 'Common hepatic duct' == item['name'] == item['geometry']['source_label']
@@ -33,7 +41,7 @@ def test_the_record_is_the_one_the_tool_plans_and_states_the_division():
 
 def test_the_lower_part_and_the_other_candidates_stay_unbound_with_reasons():
     review = json.loads(tool.REVIEW.read_text())
-    assets = json.loads(tool.EVIDENCE.read_text())['assets']
+    assets = as_of_this_pass()['assets']
     assert not any(item['local_path'] == 'web/anatomy/' + LOWER for item in assets)
     reason = review['not_recorded'][LOWER]
     assert 'does not name it' in reason and 'A whole is not bound to its parts' in reason

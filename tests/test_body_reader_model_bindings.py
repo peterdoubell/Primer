@@ -226,10 +226,13 @@ def test_every_other_mesh_of_the_readers_is_listed_with_its_reason():
     recorded = {row['mesh'] for row in review['accepted']}
     assert recorded | set(review['not_recorded']) == set(meshes) and not recorded & set(review['not_recorded'])
     recorded_paths = {asset['local_path'] for asset in assets.values()}
-    later = 'bp3d-biliary-4.3/FJ3079-common-hepatic.mesh.gz'   # recorded by the pass of 2026-11-24, not by this review
+    # The two parts of FJ3079 were recorded by the passes of 2026-11-24 and 2026-11-30, not by this review.
+    later = {'bp3d-biliary-4.3/FJ3079-common-hepatic.mesh.gz': 'docs/biliary-duct-part-binding-20261124',
+             'bp3d-biliary-4.3/FJ3079-common-bile.mesh.gz': 'docs/liver-duct-part-bindings-20261130'}
     for key, reason in review['not_recorded'].items():
-        assert reason and ('web/anatomy/' + key not in recorded_paths or key == later)
-    assert 'web/anatomy/' + later in recorded_paths and 'docs/biliary-duct-part-binding-20261124' in review['not_recorded'][later]
+        assert reason and ('web/anatomy/' + key not in recorded_paths or key in later)
+    for key, record in later.items():
+        assert 'web/anatomy/' + key in recorded_paths and record in review['not_recorded'][key]
     for key, mesh in meshes.items():
         reason = review['not_recorded'].get(key, '')
         if mesh['reader'] == 'hyperpic-venous' and key not in recorded:
