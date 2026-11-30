@@ -28,6 +28,7 @@ ROUTINE = {
         ra.mra-peripheral-vessels ct.angiogram-carotids mri.angiogram-carotids
         ct.angiogram-lower-limbs ct.angiogram-upper-limb ct.shoulder ra.mri-sinuses ct.sinuses
         ra.ct-temporal-bone ct.angiogram-head-neck-tinnitus ra.mri-endometriosis
+        ct.neck ct.spine-lumbar ct.spine-thoracic mri.thigh
         ct.wrist-hand msk.mri-wrist msk.mri-hand ra.mri-prostate ra.mri-ms
     """,
     3: """
@@ -41,7 +42,7 @@ ROUTINE = {
         mri.paediatric-abdomen-cystic mri.paediatric-abdomen-solid mri.paediatric-renal-tumour
         ra.mri-perianal-fistula msk.mri-brachial-plexus ct.tmj ra.mri-trigeminal
         ra.mri-cervical-cancer ra.mri-endometrial-cancer mri.female-pelvis
-        ra.intracranial-hypotension
+        ra.intracranial-hypotension ct.brain-contrast mri.brain-contrast mri.spine-lumbar-contrast
     """,
     4: """
         ct.liver-mass ct.liver-lirads ct.liver-lirads-calculated ct.abdomen-multiphase

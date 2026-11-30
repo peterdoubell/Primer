@@ -25,7 +25,7 @@ def test_all_335_reports_preserve_supplied_precision_and_have_no_initial_patient
             cases.append({'guide': guide, 'id': exam['id'], 'states': [
                 {'investigation_id': exam['id'], 'selections': {}},
                 {'investigation_id': exam['id'], 'selections': {}, 'report_fields': fields}]})
-    assert len(cases) == 335
+    assert len(cases) == 346
     script = """global.window={};require('./web/radiology-structured.js');
 const {forms,cases}=JSON.parse(require('fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(cases.map(c=>c.states.map(state=>{

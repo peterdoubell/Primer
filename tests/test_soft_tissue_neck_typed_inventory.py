@@ -107,10 +107,10 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
     with TestClient(app) as client:
         index = client.get('/api/radiology/modules').json()
         response = client.get('/api/radiology/modules/' + neck.CASE).json()
-    assert index['count'] == live['investigations'] == 335
+    assert index['count'] == live['investigations'] == 346
     assert {row['id'] for row in index['modules']} == {row['investigation_id'] for row in live['rows']}
-    assert live['report_sections'] == 7070
-    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (141, 194)
+    assert live['report_sections'] == 7428
+    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (141, 205)
     assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 5)
     cap = next(row for row in live['rows'] if row['investigation_id'] == 'ct.chest-abdomen-pelvis')
     assert cap['report_sections'] == 14 and cap['inventory']['typed_evidence_records'] == 44
@@ -160,7 +160,7 @@ def test_live_known_representation_counts_conserve_leaves_and_unknown_studies_st
         assert total['with_partial_candidates'] <= total['explicitly_bound']
         assert sum(row['representations'][kind]['required'] or 0 for row in live['rows']) == total['required']
     unknown = [row for row in live['rows'] if row['inventory_status'] == 'no_dedicated_inventory']
-    assert len(unknown) == 194
+    assert len(unknown) == 205
     assert all(row['representations'][kind]['required'] is None and not row['representations'][kind]['complete_set'] for row in unknown for kind in KINDS)
     assert all(not row['clinical_completion_claim'] for row in live['rows'])
 

@@ -14,6 +14,7 @@ CT = {'ct.liver-mass','ct.liver-lirads','ct.liver-lirads-calculated'}
 STATIC = CT | {'ra.liver-masses','ra.liver-lirads','liver.lirads-calculated','ra.pancreatic-cysts',
                'ra.ct-pancreatitis','ra.ct-pancreatic-cancer'}
 PREVIOUS = 'c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44'
+BEFORE_PAGES = '3691a9947b1ec4909b1a5f1d42a532093b0f065b06ad778632211c228470ad3e'
 
 
 def test_only_stone_and_sludge_fields_change_in_the_nine_static_reports():
@@ -22,11 +23,16 @@ def test_only_stone_and_sludge_fields_change_in_the_nine_static_reports():
     assert packed == (RAD/'descriptor-reporting.json').read_bytes()
     current = json.loads(packed)
     changed = []
-    assert current['summary'] == old['summary']
+    # Eleven examination pages were added on 2026-11-30 (anatomic-additions-20261130.json); the catalogue just before them
+    # still has this receipt's summary, and the pages themselves are outside it.
+    pages = set(json.loads((RAD/'anatomic-additions-20261130.json').read_text())['investigations'])
+    before_pages = json.loads(gzip.decompress((RAD/'descriptor-history'/(BEFORE_PAGES+'.json.gz')).read_bytes()))
+    assert before_pages['summary'] == old['summary'] and len(pages) == 11
     for guide, form in current['forms'].items():
         prev = old['forms'][guide]['investigations']
-        assert [i['id'] for i in form['investigations']] == [i['id'] for i in prev]
-        for before, after in zip(prev, form['investigations']):
+        kept = [i for i in form['investigations'] if i['id'] not in pages]
+        assert [i['id'] for i in kept] == [i['id'] for i in prev]
+        for before, after in zip(prev, kept):
             if before == after:
                 continue
             assert after['id'] in STATIC
