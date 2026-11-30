@@ -341,6 +341,13 @@ ECHO = {
     'Normal estimated pulmonary artery systolic pressure.': ['Estimated pulmonary artery systolic pressure = [] mmHg.'],
 }
 SPINE['cardiology.echocardiography'] = list(ECHO.items())
+# CT angiograms (Peter, 2026-11-30: "add measurement blanks to the CT angiogram templates"): the aortic and
+# pulmonary artery diameters above already apply; these add the stenosis, the CAD-RADS category and the RV/LV ratio.
+SPINE['ct.angiogram-carotids'] = [
+    ('Right carotid: no plaque or stenosis.', ['Right carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).']),
+    ('Left carotid: no plaque or stenosis.', ['Left carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).'])]
+SPINE['ra.ct-coronary'] = [('Coronary arteries: no plaque or stenosis.', ['Coronary arteries: no plaque or stenosis. CAD-RADS [].'])]
+SPINE['ra.pulmonary-hypertension'] = [('Normal right heart size.', ['Normal right heart size. RV/LV ratio = [].'])]
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
