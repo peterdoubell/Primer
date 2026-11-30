@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, thyroid and breast in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, scrotum, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -73,6 +73,15 @@ TEXT['ra.ultrasound-acute-gynaecology'] = [
     *PELVIS['us.abdomen-pelvis-female'],
     'No adnexal mass. No free fluid.',
     'Normal urinary bladder.',
+    '[]',
+]
+# Scrotum (Peter, 2026-11-30: "add rapid text for ultrasound scrotum"): he showed no template of his own for it,
+# so it is authored here in the style of his thyroid text.
+TEXT['us.scrotum-adult'] = [
+    'The right testis measures [] x [] x [] mm, the left [] x [] x [] mm.',
+    'Homogeneous echotexture. No focal lesions. Normal vascularity.',
+    'Normal epididymides.',
+    'No hydrocele or varicocele.',
     '[]',
 ]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1

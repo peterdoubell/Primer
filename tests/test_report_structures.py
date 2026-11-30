@@ -443,6 +443,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    assert 'Normal epididymides.\nNo hydrocele or varicocele.\n[]\n' in exported['us.scrotum-adult']
     assert ('Normal uterus. Endometrial thickness = [] mm.\nNormal ovaries.\nNo adnexal mass. No free fluid.\n'
             'Normal urinary bladder.\n[]\n' in exported['ra.ultrasound-acute-gynaecology'])
     assert ('**__Ultrasound kidneys and bladder:__**\nThe right kidney measures [] mm, the left [] mm in bipolar length.\n'
