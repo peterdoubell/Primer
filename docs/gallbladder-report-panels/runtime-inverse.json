@@ -1,0 +1,14 @@
+{
+  "web/radiology-structured.js": {
+    "before": "3be8cbcd42a122c6c7999f1a89f7aace630403ccfcc1aad3746130dd0c6a27a0",
+    "after": "bc3d3e0a9aeccad5d786ea7680bf0e932a56d2b24c69461ab03c4159d467ddf9",
+    "changes": [
+      {
+        "start": 24,
+        "end": 29,
+        "before": "    if (['ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated'].includes(exam.id)) {\n",
+        "after": "    const gallbladderRow = (['ra.ultrasound-gallbladder', 'ra.liver-masses', 'ra.liver-lirads',\n      'liver.lirads-calculated', 'ra.ct-pancreatitis', 'ra.ct-pancreatic-cancer', 'ra.pancreatic-cysts'].includes(exam.id) &&\n      ['gallbladder-lumen', 'gallbladder-wall', 'pericholecystic'].includes(section.anatomy_id)) ||\n      (exam.id === 'ct.chest-abdomen-pelvis' && section.anatomy_id === 'gallbladder-pancreas-and-spleen');\n    if (gallbladderRow || ['ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated'].includes(exam.id)) {\n"
+      }
+    ]
+  }
+}

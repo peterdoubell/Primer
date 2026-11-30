@@ -40,6 +40,46 @@ export function samplingLab(profile, record, inspect) {
     start.value = String(index);
     draw();
   }
+  function drawChart() {
+    const chart = $('profile-chart');
+    const width = Math.max(280, Math.round(chart.clientWidth));
+    chart.setAttribute('viewBox', '0 0 ' + width + ' 210');
+    chart.replaceChildren();
+    const areaFactor = (profile.spacingMm[0] * profile.spacingMm[1]) / 100;
+    const left = 53,
+      top = 23,
+      bottom = 157,
+      w = width - 12 - left,
+      bar = w / counts.length;
+    const peak = Math.max(...counts) * areaFactor;
+    const scale = (bottom - top) / peak;
+    for (const ratio of [0, 0.5, 1]) {
+      const y = bottom - ratio * (bottom - top);
+      chart.append(
+        mark('line', { x1: left, x2: width - 9, y1: y, y2: y, stroke: '#45565f' }),
+        mark('text', { x: left - 8, y: y + 4, 'text-anchor': 'end' }, fmt(ratio * peak, 1))
+      );
+    }
+    chart.append(mark('text', { x: 4, y: 13 }, 'cm²'));
+    for (let k = 0; k < counts.length; k++) {
+      const area = counts[k] * areaFactor,
+        height = area * scale;
+      const r = mark('rect', {
+        x: left + k * bar + 1,
+        y: bottom - height,
+        width: Math.max(1, bar - 2),
+        height,
+        fill: k % stride === offset ? '#ffc76a' : '#6ca2ac'
+      });
+      r.append(mark('title', {}, 'K ' + k + ' · ' + fmt(area) + ' cm²'));
+      chart.append(r);
+    }
+    for (const k of [0, 10, 20, 30, 40, 46])
+      chart.append(mark('text', { x: left + (k + 0.5) * bar, y: 177, 'text-anchor': 'middle' }, k));
+    chart.append(
+      mark('text', { x: left + w / 2, y: 198, 'text-anchor': 'middle' }, 'Axial section index K')
+    );
+  }
   function draw() {
     $('score').textContent = '';
     stride = Number(step.value);
@@ -74,39 +114,7 @@ export function samplingLab(profile, record, inspect) {
       fmt(data.sd) +
       ' mL.';
     $('sample-summary').textContent = 'Source indices ' + sampled.join(', ') + '.';
-    const chart = $('profile-chart');
-    chart.replaceChildren();
-    const left = 72,
-      top = 12,
-      bottom = 157,
-      w = 705 - left,
-      bar = w / counts.length;
-    const peak = Math.max(...counts) * areaFactor;
-    const scale = (bottom - top) / peak;
-    for (const ratio of [0, 0.5, 1]) {
-      const y = bottom - ratio * (bottom - top);
-      chart.append(
-        mark('line', { x1: left, x2: 710, y1: y, y2: y, stroke: '#45565f' }),
-        mark('text', { x: left - 8, y: y + 4, 'text-anchor': 'end' }, fmt(ratio * peak, 1))
-      );
-    }
-    chart.append(mark('text', { x: 6, y: 24 }, 'cm²'));
-    for (let k = 0; k < counts.length; k++) {
-      const area = counts[k] * areaFactor,
-        height = area * scale;
-      const r = mark('rect', {
-        x: left + k * bar + 1,
-        y: bottom - height,
-        width: Math.max(1, bar - 2),
-        height,
-        fill: k % stride === offset ? '#ffc76a' : '#6ca2ac'
-      });
-      r.append(mark('title', {}, 'K ' + k + ' · ' + fmt(area) + ' cm²'));
-      chart.append(r);
-    }
-    for (const k of [0, 10, 20, 30, 40, 46])
-      chart.append(mark('text', { x: left + (k + 0.5) * bar, y: 177, 'text-anchor': 'middle' }, k));
-    chart.append(mark('text', { x: 390, y: 198, 'text-anchor': 'middle' }, 'Axial section index K'));
+    drawChart();
     const areas = $('sample-areas');
     areas.replaceChildren();
     for (const k of sampled) {
@@ -169,5 +177,6 @@ export function samplingLab(profile, record, inspect) {
   };
   $('inspect-sample').onclick = () => inspect(Number($('sample-section').value), Number(target.value));
   resetStarts();
+  new ResizeObserver(drawChart).observe($('profile-chart'));
   $('sampling-controls').disabled = false;
 }
