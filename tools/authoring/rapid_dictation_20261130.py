@@ -119,6 +119,39 @@ TEXT['msk.ultrasound-knee'] = [
     "No Baker's cyst. Normal popliteal vessels.",
     '[]',
 ]
+# Early pregnancy, renal Doppler and carotid duplex (Peter, 2026-11-30: "add measurement blanks to early pregnancy,
+# renal doppler and carotid"): the template's normal report with a blank for each measurement the study reports.
+# The wording is authored here; the kidney lines are his own.
+TEXT['us.early-pregnancy'] = [
+    'Single intrauterine gestational sac with a yolk sac. Mean sac diameter = [] mm.',
+    'Single embryo with cardiac activity. Crown-rump length = [] mm. Heart rate = [] bpm.',
+    'Gestational age by crown-rump length = [] weeks [] days. Estimated date of delivery = [].',
+    'No subchorionic haematoma.',
+    'Closed cervix.',
+    'Normal ovaries.',
+    'No free fluid.',
+    '[]',
+]
+TEXT['us.renal-doppler'] = [
+    *TEXT['us.renal-bladder'][:2],
+    'Normal calibre abdominal aorta. Aortic peak systolic velocity = [] cm/s.',
+    'Right renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].',
+    'Left renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].',
+    'Normal intrarenal waveforms. Resistive index = [] on the right, [] on the left.',
+    'Patent renal veins.',
+    '[]',
+]
+TEXT['ra.carotid-obstruction'] = [
+    'Right common carotid artery: no plaque. Peak systolic velocity = [] cm/s.',
+    'Right internal carotid artery: no plaque or stenosis. Peak systolic velocity = [] cm/s. End-diastolic velocity = [] cm/s.',
+    'Right ICA/CCA ratio = [].',
+    'Left common carotid artery: no plaque. Peak systolic velocity = [] cm/s.',
+    'Left internal carotid artery: no plaque or stenosis. Peak systolic velocity = [] cm/s. End-diastolic velocity = [] cm/s.',
+    'Left ICA/CCA ratio = [].',
+    'Antegrade flow in both vertebral arteries.',
+    'Normal triphasic subclavian waveforms.',
+    '[]',
+]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
@@ -129,8 +162,8 @@ TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdom
 REMAINING = '''
     ra.ultrasound-acute-abdomen ra.transvaginal-nongynaecology ra.appendicitis ra.ultrasound-bile-duct-stones
     ra.ultrasound-gallbladder ra.ultrasound-gi-tract ra.ultrasound-ibd us.breast-implants us.male-breast
-    us.transcranial-doppler us.abdominal-wall us.lower-limb-veins-bilateral us.early-pregnancy us.renal-doppler
-    ra.carotid-obstruction us.venous-duplex-lower-limb us.venous-duplex-upper-limb us.venous-insufficiency
+    us.transcranial-doppler us.abdominal-wall us.lower-limb-veins-bilateral
+    us.venous-duplex-lower-limb us.venous-duplex-upper-limb us.venous-insufficiency
     ra.thoracic-ultrasound ra.ultrasound-paediatric-scrotum ra.ovarian-cysts us.adnexal-orads msk.ultrasound-ankle
     msk.ultrasound-foot msk.ultrasound-hip msk.ultrasound-nerves-lower-limb msk.ultrasound-elbow msk.ultrasound-wrist
     msk.ultrasound-hand msk.ultrasound-nerves-upper-limb msk.ultrasound-soft-tissue-mass ra.cervical-lymph-nodes
