@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, thyroid and breast in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -52,6 +52,15 @@ TEXT['ra.ultrasound-breast'] = [
     'BI-RADS [].',
 ]
 TITLE = {'ra.ultrasound-breast': 'Ultrasound breast'}
+# Kidneys and bladder (Peter, 2026-11-30: "add rapid text for ultrasound kidneys and bladder"): his own kidney
+# and bladder sentences from the abdomen, with its free line.
+TEXT['us.renal-bladder'] = [
+    'The right kidney measures [] mm, the left [] mm in bipolar length.',
+    'Normal corticomedullary differentiation. No hydronephrosis.',
+    'Normal urinary bladder.',
+    '[]',
+]
+assert set(TEXT['us.renal-bladder']) < set(TEXT['us.abdomen'])
 # Abdomen and pelvis takes the abdomen's text (Peter, 2026-11-30) with fixed sentences for the pelvic organs after
 # the bladder, which he asked for; their wording is authored here in his style, not taken from a template of his.
 PELVIS = {
