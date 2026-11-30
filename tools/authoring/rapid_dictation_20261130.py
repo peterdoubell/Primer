@@ -299,8 +299,8 @@ SPINE = {
     'ra.mri-myelopathy': [('No cord compression.', ['No cord compression. Narrowest canal AP diameter = [] mm at [].'])],
 }
 # Radiographs (Peter, 2026-11-30: "add measurement blanks to the radiograph templates"): a normal line about an
-# angle, an interval or a length the report gives gains a blank, in whichever radiograph it stands. Joint spaces,
-# alignment and heart size are judged, not measured, and stay as they are.
+# angle, an interval or a length the report gives gains a blank, in whichever radiograph it stands. Joint spaces
+# and alignment are judged, not measured, and stay as they are.
 XR_MEASURES = {
     'Bone age within two standard deviations of chronological age (Greulich and Pyle).': 'Chronological age = []. Bone age = [] (Greulich and Pyle).',
     'No abnormal talar tilt on inversion stress.': 'Talar tilt on inversion stress = [] degrees.',
@@ -315,6 +315,8 @@ XR_MEASURES = {
     'Normal scapholunate and lunotriquetral intervals.': 'Scapholunate interval = [] mm. Normal lunotriquetral interval.',
     'Normal scapholunate and capitolunate angles.': 'Scapholunate angle = [] degrees. Capitolunate angle = [] degrees.',
     'No scoliosis.': 'Cobb angle = [] degrees.',
+    # Peter, 2026-11-30: "add a cardiothoracic ratio blank to the chest radiographs".
+    'Normal heart size and mediastinal contours.': 'Normal heart size and mediastinal contours. Cardiothoracic ratio = [].',
     'Normal acetabular coverage and version.': 'Lateral centre-edge angle = [] degrees. Alpha angle = [] degrees.',
 }
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
