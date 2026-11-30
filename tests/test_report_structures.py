@@ -441,3 +441,6 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             '\n\n**__Impression:__**\n[]\n\n**__Recommendation:__**\n[]')
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
+    # Abdomen and pelvis, female and male, take the abdomen's text under their own study names.
+    assert rapid.TEXT['us.abdomen-pelvis-female'] == rapid.TEXT['us.abdomen-pelvis-male'] == rapid.TEXT['us.abdomen']
+    assert '**__Ultrasound abdomen and pelvis, female:__**\nNo focal liver lesions or contour irregularity.\n' in exported['us.abdomen-pelvis-female']

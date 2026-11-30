@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen and thyroid in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, and thyroid in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -32,6 +32,9 @@ TEXT = {
         'No abdominopelvic adenopathy visualised.',
         'No ascites.',
     ],
+    # The same text serves abdomen and pelvis (Peter, 2026-11-30): its free line takes the pelvic organs.
+    'us.abdomen-pelvis-female': None,
+    'us.abdomen-pelvis-male': None,
     'ra.ultrasound-thyroid': [
         'Homogeneous echotexture.',
         'No focal lesions. Normal vascularity.',
@@ -41,6 +44,7 @@ TEXT = {
         '[]',
     ],
 }
+TEXT = {identifier: lines or TEXT['us.abdomen'] for identifier, lines in TEXT.items()}
 
 
 def draft(identifier, item):
