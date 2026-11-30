@@ -372,6 +372,54 @@ def uniform(text):
     return [line if line.endswith('.') else line + ':' for line in text if line != '[]'] + ['[]']
 
 
+# Subheadings (Peter, 2026-11-30: "for msk mri's group findings under subheadings, e.g rotator cuff, glenoid labrum
+# complex etc. apply to all"): the lines of structures that share a subheading in the template (its ``group``) stand
+# under it as a paragraph, in every study that has subheadings. A group said in one line needs no heading over it.
+OPEN, CLOSE = '\x00open ', '\x00close'
+
+
+def bracketed(identifier, item, normal):
+    """The flat normal lines with a marker before and after the lines of each subheading.
+
+    A group the normal report says in one line ("Intact menisci.") is written out structure by structure under its
+    subheading ("Intact medial meniscus.", "Intact lateral meniscus."), unless a table above rewrites that line."""
+    rewritten = {old for table in (MEASURES, SPINE, REFINE) for old, _ in table.get(identifier, [])}
+    rewritten |= set(CT_MRI_MEASURES) | set(XR_MEASURES) | set(OTHER_MEASURES) | set(PROCEDURE_MEASURES)
+    out, at = [], 0
+    for group, members in rt._blocks([section for section in item['sections'] if not radproof_export.SUMMARY.match(section['heading'])]):
+        normals = [radproof_export.sentences(section['normal']) for section in members]
+        collapsed = group and len(normals[0]) == 1 and all(lines == normals[0] for lines in normals)
+        count = 1 if collapsed else sum(len(lines) for lines in normals)
+        rows = normal[at:at + count]
+        at += count
+        if collapsed and normals[0][0] in radproof_export.BARE and rows[0] not in rewritten:
+            rows = [radproof_export.self_contained(section['heading'], normals[0][0]) for section in members]
+        out += [OPEN + group, *rows, CLOSE] if group else rows
+    assert at == len(normal), item['title']
+    return out
+
+
+def paragraphs(lines):
+    """The markers as subheadings: a subheading over two or more lines, a blank line before and after its paragraph."""
+    out, group, held = [], None, []
+    for line in lines:
+        if line.startswith(OPEN):
+            group, held = line[len(OPEN):], []
+        elif line == CLOSE:
+            if len(held) > 1:
+                out += [*([''] if out and out[-1] != '' else []), group + ':', *held, '']
+            else:
+                out += held
+            group = None
+        elif group is not None:
+            held.append(line)
+        else:
+            out.append(line)
+    while out and out[-1] == '':
+        out.pop()
+    return out
+
+
 # Procedures (Peter, 2026-11-30: "bring uniformity to the procedure templates too"): a procedure's note in the same
 # format, its routine record already written, with a blank for what is counted or measured.
 PROCEDURE_MEASURES = {
@@ -405,8 +453,6 @@ REFINE = {
     'ra.paediatric-hip': [('No slip.', 'No slipped capital femoral epiphysis.')],
     'ra.wrist-fractures': [('No displacement.', None), ('No cast or fixation.', None)],
     'msk.ultrasound-nerves-upper-limb': [('No subluxation.', 'No ulnar nerve subluxation.')],
-    'ra.mri-elbow': [('Intact tendons.', 'Intact common extensor, common flexor, distal biceps and triceps tendons.')],
-    'ra.mri-hamstring': [('Normal muscles.', 'Normal hamstring muscles.')],
     'msk.ultrasound-foot': [('Normal tendons.', 'Normal flexor and extensor tendons.')],
     'mri.whole-body': [('Bone marrow: no focal or diffuse marrow lesion.', 'No focal or diffuse marrow lesion.')],
     'ct.calcium-score': [('Coronary calcium: no calcification.', 'No coronary artery calcification.')],
@@ -515,7 +561,10 @@ def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
     if identifier in TEXT:
         return uniform(TEXT[identifier])
-    normal = radproof_export.findings(item, identifier in radproof_export.MULTI_REGION)
+    multi_region = identifier in radproof_export.MULTI_REGION
+    normal = radproof_export.findings(item, multi_region)
+    if not multi_region:
+        normal = bracketed(identifier, item, normal)
     for old, new in MEASURES.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
     if rt.acquisition_heading(identifier, item):
@@ -529,7 +578,9 @@ def lines(identifier, item):
         normal[normal.index(old):normal.index(old) + 1] = new
     for old, new in REFINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [] if new is None else [new] if isinstance(new, str) else new
-    return uniform([*normal, *([CATEGORY[identifier]] if identifier in CATEGORY else [])])
+    marked = [*normal, *([CATEGORY[identifier]] if identifier in CATEGORY else [])]
+    body = paragraphs(marked)
+    return [*[line if line == '' or line.endswith(('.', ':')) else line + ':' for line in body], '[]']
 
 
 def draft(identifier, item):

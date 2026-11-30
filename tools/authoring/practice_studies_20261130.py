@@ -18,8 +18,7 @@ studies, thirteen practice studies were answered by a Primer template written fo
 
 Each now has a template of its own, written from Primer's existing headings for the region and the practice's
 normal report, and takes the practice's Prism titles. The narrower templates keep their own text and take titles
-that name them. These eleven templates are fast templates only: they have no examination page (no click builder
-rows, no teaching module) until one is built, which tests/test_fast_report_templates.py records.
+that name them. Their examination pages (selectable report rows) are built by examination_pages_20261130.py.
 
 Writes:
   data/radiology/report-templates/practice-studies-20261130.json   the eleven fast templates
@@ -41,7 +40,6 @@ from mri_protocols_20261130 import PROTOCOLS  # noqa: E402
 DATA = ROOT / 'data' / 'radiology'
 LIBRARY = DATA / 'report-templates'
 OUT = LIBRARY / 'practice-studies-20261130.json'
-# Fast templates without an examination page.
 IDENTIFIERS = ['ct.brain-contrast', 'mri.brain-contrast', 'xr.pelvis-hips', 'ct.neck', 'ct.spine-lumbar', 'ct.spine-thoracic',
                'mri.thigh', 'mri.spine-lumbar-contrast', 'xr.scaphoid', 'us.guided-drainage', 'mg.mammogram-ultrasound']
 

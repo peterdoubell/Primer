@@ -2,10 +2,10 @@
   "schema_version": 1,
   "reviewed_at": "2026-10-26",
   "scope": "Every current authored and compiled reporting investigation, including supplementary cardiology and general templates",
-  "current_investigations": 335,
-  "current_report_rows": 7070,
+  "current_investigations": 346,
+  "current_report_rows": 7428,
   "expanded_investigation_identities": 99,
-  "without_dedicated_inventory": 236,
+  "without_dedicated_inventory": 247,
   "relationship_counts": {
     "aggregate_with_additional_targets": 6,
     "declared_duplicate_pathway_with_unresolved_instantiation": 1,
@@ -19,7 +19,7 @@
     "related_region_new_dedicated_scope": 1,
     "related_region_new_trauma_scope": 1,
     "same_investigation_identity_requires_row_reconciliation": 99,
-    "unexpanded_distinct_investigation": 195,
+    "unexpanded_distinct_investigation": 206,
     "unexpanded_procedure_or_general_template": 15
   },
   "clinical_completion_claim": false,
@@ -33,6 +33,7 @@
     "data/radiology/anatomic-additions-20261026.json": "d406f2ea4a89ed796a98b12d0ea0ec69d41d481108ee23f445018ecf6fd6fdde",
     "data/radiology/anatomic-additions-20261112.json": "c1cc71386104c03e94739a4b3867d0e4985c962769c3645bdab2ca29ac37aaa0",
     "data/radiology/anatomic-additions-20261119.json": "12fb0b6abf9409ca5d54d0114810eb579d15f8bbb2bdc6fcadb12fbfb4f7c032",
+    "data/radiology/anatomic-additions-20261130.json": "a1b0ea45c977c220b73d1ac253747ed2db8d8abc72f3274768524deaa8cc9f44",
     "data/radiology/anatomic-body.json": "3ad58849434153de0c159d11c0941d4fd706f64d9518556e7d435f1fc77027f6",
     "data/radiology/anatomic-cardiorespiratory.json": "448688b1193ae5054ac1dcf81c7bd6c846c2b6f24488b63117e178223ebd73a0",
     "data/radiology/anatomic-neuro.json": "e34d5008fdb16620a3fb1a846f569be50b624ed2488d8b07d5f323be66f93ba3",
@@ -41,7 +42,7 @@
     "data/radiology/msk-anatomic-upper.json": "b3a45a93136c9b2389c177c386ae8c2efc59a9353131c3367882b111f7233632",
     "data/radiology/non-msk-structure-requirements.json": "31fdf084790bb82c1d010649dd19baeb0e0475077a9b0e41d98ed1e153a86374",
     "data/radiology/msk-structure-requirements.json": "46c9eb76d2160fa4a46e7ee2c6c9c9d1046fc64ecd953471c19af1c737d0aa18",
-    "data/radiology/descriptor-reporting.json": "1e557b4443420acaf4ebc279fb59966535d23cda08238be43c8cc3086168a028"
+    "data/radiology/descriptor-reporting.json": "3e4503e5bd180ef5bab78a388ee2121a59c8eedf1447a25e230542a35dde86cd"
   },
   "investigations": [
     {
@@ -2290,6 +2291,241 @@
       ]
     },
     {
+      "investigation_id": "ct.brain-contrast",
+      "guide_id": "rad.5.brain-anatomy",
+      "title": "CT brain with contrast",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "62610dd3b8301d4bc76431090bef17bd101c8220dc6865ccc57e8c891bd03654",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.brain-anatomy"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "right-frontal-lobe",
+          "label": "Right frontal lobe",
+          "section_sha256": "ce57f2b39fae1456a3abf352b7373509b1cf22a5c876b37f56880adb92deb22a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-parietal-lobe",
+          "label": "Right parietal lobe",
+          "section_sha256": "8723d28ded6d1a0d309ad3857c2549e5d5df57a8fc07af7ba9eda2e44f9cae59",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-temporal-lobe",
+          "label": "Right temporal lobe",
+          "section_sha256": "a03bbc4e2489a3d4670010d1d7d1ec16c37dcf743967770f4d4b79de952f9726",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-occipital-lobe",
+          "label": "Right occipital lobe",
+          "section_sha256": "0a55916486357e3b67ad4f1a9dee57239844bbc30006b87cd3a1063faf186c76",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-insula",
+          "label": "Right insula",
+          "section_sha256": "1e7283545952c75d0412e701dfaddbfb5c53d583f4e3128436d9df7220351c32",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-basal-ganglia",
+          "label": "Right basal ganglia",
+          "section_sha256": "3d95e352e7b62a7761c1f79a5de7a6bf389c2d79f106f10bd58ef73373f279d9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-thalamus",
+          "label": "Right thalamus",
+          "section_sha256": "b7062dcf424fc0d82c534a1b4d30776ac000b8b9fe6021c8f54d7d29c75b3366",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-cerebellar-hemisphere",
+          "label": "Right cerebellar hemisphere",
+          "section_sha256": "1ee39f27403cadfc2f33e93377c9cb033b1fd07cc82dd1406141f08b4e53aba3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-cerebellar-hemisphere",
+          "label": "Left cerebellar hemisphere",
+          "section_sha256": "758631e69adcd3bd76e54828e80cad4f1466ef1bd383de5ca849f648b0a1d3d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "midbrain",
+          "label": "Midbrain",
+          "section_sha256": "e1717e94187a18b1c82a44a41ffcf23b6320395ba712346d7661740acc796c42",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "pons",
+          "label": "Pons",
+          "section_sha256": "a971c715ca79959c245e058c86548ff7f863481a120bb3edabda28c4649cc4fc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "medulla",
+          "label": "Medulla",
+          "section_sha256": "0556124a7adbabd3fc1f48fb8c48132348f8b8ff62002582b1af82e87401da16",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-frontal-lobe",
+          "label": "Left frontal lobe",
+          "section_sha256": "ff00d60552c7c311c079e35a1daccee4c383927b4cbea0eb1db1dfde8cf69e7d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-parietal-lobe",
+          "label": "Left parietal lobe",
+          "section_sha256": "4c0b45415196c740ac9c8eaef6ff4dba8a4b1e5bf6ff343ce55009a311765c6f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-temporal-lobe",
+          "label": "Left temporal lobe",
+          "section_sha256": "3a4ac0a2159df1a8e7f9c776da284dd0b121ddda868f899fbf66e12f76ae437d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-occipital-lobe",
+          "label": "Left occipital lobe",
+          "section_sha256": "65429bacdef84f1f8440ecadd0b92c73a7fa962c8850c458757a11a2eea1dc6e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-insula",
+          "label": "Left insula",
+          "section_sha256": "029b561cd10565cd4f273cf9cbc2486bd06a0cd433cd72cc53eee6e4d7219b6e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-basal-ganglia",
+          "label": "Left basal ganglia",
+          "section_sha256": "c52c1079fff42aba45bb9b7df934d128fc9e2ec86313e5eef1578244d1340a70",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-thalamus",
+          "label": "Left thalamus",
+          "section_sha256": "1511368128e58fa4afa01630db9ca18e53c110d753344d76f601bf65fcbae27e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ventricles",
+          "label": "Ventricles",
+          "section_sha256": "4dfa20fb4796fa0cf1cde91759c14005b14a2773c409932db8fd237ceed32b8f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "basal-cisterns",
+          "label": "Basal cisterns",
+          "section_sha256": "961f1d7b8056441e69bde0c1b32cb01b00425a4193d0b59ddd6cf9a2696480f5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "extra-axial-spaces",
+          "label": "Extra-axial spaces",
+          "section_sha256": "3ef22c5382bbcaf9d8c075bb3487678b39dafd065d88046cdb98964d1f56448e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "mass-effect",
+          "label": "Mass effect",
+          "section_sha256": "f9a324dbbdbed55e26655a350e652dc092efb54c82d0ebc12c4025050bde67e5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "calvarium",
+          "label": "Calvarium",
+          "section_sha256": "1c5eb2eb8407afdceb4a3dd69c2165f321380f37db93df9f197f27c71b6f08af",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "included-paranasal-sinuses",
+          "label": "Included paranasal sinuses",
+          "section_sha256": "f396c359f13bc2ae8f67786441e2e14b0a46b1ba41ffc73c71ee547ba47410e1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "included-mastoid-air-cells",
+          "label": "Included mastoid air cells",
+          "section_sha256": "9bf40956afeaead430e82dafc4a06fff253e5b48ecf8590475edef1233a3bb49",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "enhancement",
+          "label": "Enhancement",
+          "section_sha256": "ab8a498041c3c987e18438a106c5158d66046ccf2e2f36dd0a55cce91dfe5f3f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
       "investigation_id": "ct.calcium-score",
       "guide_id": "rad.5.coronary-ct",
       "title": "CT coronary calcium score",
@@ -4156,6 +4392,474 @@
       ]
     },
     {
+      "investigation_id": "ct.neck",
+      "guide_id": "rad.5.deep-neck-spaces",
+      "title": "CT neck with contrast",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "81754537a4659df1ac72ab31488ceddd59697084b2e0a6bbca7d6581f6b74a3d",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mri-neck-spaces",
+        "ra.head-neck-malignancy"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "examination",
+          "label": "Examination performed",
+          "section_sha256": "c69e8f54a11bb96fefc74a7747c781569dc4bb92ce0a10dfb130244daf07d161",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-parotid-space",
+          "label": "Right parotid space",
+          "section_sha256": "6ff936a09f1b7828161db1b6adc41dda3ba78f830ddb5eed40487b85756da6dd",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-masticator-space",
+          "label": "Right masticator space",
+          "section_sha256": "8f64f8aa98c3bebc772b64503ce563d5def280e14a67ffb86f5d11728a7f542e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-parapharyngeal-space",
+          "label": "Right parapharyngeal space",
+          "section_sha256": "25b9cc00b96587c38782ab4b4fec9ca59c321d05b2c7562fc207e4c7226894ed",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-carotid-space",
+          "label": "Right carotid space",
+          "section_sha256": "15f72a19e0b62ce1a00c08ccea432c0bb995c72d20e84328b47a4c105a551b52",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-sublingual-space",
+          "label": "Right sublingual space",
+          "section_sha256": "5e3ddd22b7362185108ee0d0694fba4565bb9e31375add7be01353620d151151",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-submandibular-space",
+          "label": "Right submandibular space",
+          "section_sha256": "e64960df742c179c734ee80881ed27cb2a7e1b73cf425b45706df4a62fc6231d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-posterior cervical-space",
+          "label": "Right posterior cervical space",
+          "section_sha256": "1081e9e2c2a4fb7213853110c62488b94859edc0519a16fdac857fdcde590151",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-parotid-space",
+          "label": "Left parotid space",
+          "section_sha256": "cfcf923a72adea468fea37d1c118af034cbefdbb04456698121e949483b8a3b3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-masticator-space",
+          "label": "Left masticator space",
+          "section_sha256": "a11783bba76372eea585db800907cc273114462be2d519147c3fd0653a7a3bd4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-parapharyngeal-space",
+          "label": "Left parapharyngeal space",
+          "section_sha256": "b2586f7e58c6841a1c6f9c971b72d486d64931a93a876387c3fe4642358565ba",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-carotid-space",
+          "label": "Left carotid space",
+          "section_sha256": "4c50b9e013c645bdad63453a8540c55ff65b4ac8f2965c27ac48239b05420f63",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-sublingual-space",
+          "label": "Left sublingual space",
+          "section_sha256": "3f40e9a353c6d9f4c803e9545902531c5b709e96e26bc4480b19bc0e5e92d4b8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-submandibular-space",
+          "label": "Left submandibular space",
+          "section_sha256": "ec0edc892db9279d437336d8d32af4fafe334de24becd9ec264c165893ca65cc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-posterior cervical-space",
+          "label": "Left posterior cervical space",
+          "section_sha256": "3287283f39df90c263c0ff55ba2b524dc2a2e795f387e4a1cf210eff272d0769",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "retropharyngeal-space",
+          "label": "Retropharyngeal space",
+          "section_sha256": "efcff689d339cf44a4745ddf7535474576fe5f07667df34fa108f84b4fb4f65d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "danger-space",
+          "label": "Danger space",
+          "section_sha256": "ebbe5702d7c78a49c000f01853efb6e0cbd1568b3463052ef1a6cbb87228d9bc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "prevertebral-space",
+          "label": "Prevertebral space",
+          "section_sha256": "7f945bf1d14312728c65e2b345632ec5179ed2dc28ab97bf7d87d27281b3552e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "visceral-space",
+          "label": "Visceral space",
+          "section_sha256": "bf9496bafe624c036880a1713aea14705f441b19f5e3ecfd470137d6cc47796a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-parotid-gland",
+          "label": "Right parotid gland",
+          "section_sha256": "14883549a66f4eccc5b2133a9e29aadbfb57a2ad90e720eb5c1da69ceaf08b09",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-submandibular-gland",
+          "label": "Right submandibular gland",
+          "section_sha256": "365f533e6ab39f7ecd1db97534242c73676efc90d33111db66b25eba5184213b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-parotid-gland",
+          "label": "Left parotid gland",
+          "section_sha256": "9d4d2e74aa082aa7c32b88aa34bd7e1b5d5f1b6c79d673109f8735f6c460c06a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-submandibular-gland",
+          "label": "Left submandibular gland",
+          "section_sha256": "3924a41e7b6dca6b649051fcb3155a099e39c93791cdb4a5fade055ca3b5613c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-jugular",
+          "label": "Right internal jugular vein",
+          "section_sha256": "d1d13d8941f8c2d09cf965a22bf9d75bb940f8fab10aeb1c1db706ebfcb7c7be",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-jugular",
+          "label": "Left internal jugular vein",
+          "section_sha256": "095303ffa16048c9452221ecc62224f3408e2ac98922087f6ac8e1f82edbfd48",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "airway",
+          "label": "Pharyngeal and laryngeal airway",
+          "section_sha256": "ed7d6edbab7f2896069d4ef04213125bd6b5b91969a60a6b089add316de7fb8e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "midline-node-ia",
+          "label": "Midline level Ia · submental",
+          "section_sha256": "c28c534026074be27b87ec280c5f090014b753ce1f0294c0e75238d53f935e97",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-ib",
+          "label": "Right level Ib · submandibular",
+          "section_sha256": "dd9fee0a0dbaee29d347ddd7140b38476575314621bc6957e25090e05d30a857",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-iia",
+          "label": "Right level IIa · upper jugular anterior to the spinal accessory nerve",
+          "section_sha256": "de0e8eda66d2bce822103650158481b27491ffbb371dac3fcfecc56e9ba21eed",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-iib",
+          "label": "Right level IIb · upper jugular posterior to the spinal accessory nerve",
+          "section_sha256": "56ec0b83ccb0afee611d94348a92e517ac33fefc43e7971c822046c8e8923458",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-iii",
+          "label": "Right level III · mid-jugular",
+          "section_sha256": "cd8350587ffeb790079dc2298e962daf155e927850747f96f7f721d03db26984",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-iv",
+          "label": "Right level IV · lower jugular",
+          "section_sha256": "774b8ba9d9f4fc42c3599f377434e2c42d6d0a1b617a0d2e050eae9a283a517d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-va",
+          "label": "Right level Va · upper posterior triangle",
+          "section_sha256": "d0cf04372ed9df334fa33998ddc1a4c3f94229b55b0baa90808d810412768f51",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-vb",
+          "label": "Right level Vb · lower posterior triangle",
+          "section_sha256": "daf0d636a38aa2c050ff4df83ed9279fe25c1a70247c26049d2953439a937c6f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-vi",
+          "label": "Right level VI · central compartment",
+          "section_sha256": "0d23104e8ee4e63d9ffe43a1469ceabe8880fdc1f73bd58c2db6f06590794b94",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-viia",
+          "label": "Right level VIIa · retropharyngeal",
+          "section_sha256": "34bd24a1caf11cf06ddf72eeec99a108e749afdcb3373f8d265b8affdc923a9e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-viib",
+          "label": "Right level VIIb · retrostyloid",
+          "section_sha256": "806e89999cb27f11cbab544be42bb3379bb5a46665b453fc70866de57884e62f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-viii",
+          "label": "Right level VIII · parotid",
+          "section_sha256": "2279cac3fde7551c0dec2df83b328a0a458fbfb6b83773010702abc38ff483d9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-ix",
+          "label": "Right level IX · buccofacial",
+          "section_sha256": "79c062766d6164098d4356b700d1fe408fa2fe81b5146b6c301a2e5f377e0165",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-xa",
+          "label": "Right level Xa · retroauricular",
+          "section_sha256": "e18f033bd4a472ea0cec364cec333d3086f9e7f3889b98ed8a81d5a7c6300b21",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-node-xb",
+          "label": "Right level Xb · occipital",
+          "section_sha256": "c9f76d92bc32efab04c76aeefb06607773eed486b420867ee3e5785dc52d0c93",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-ib",
+          "label": "Left level Ib · submandibular",
+          "section_sha256": "2a88675563d2943ace13d391b283790a2fdac659c125929ca06b5aff1c81f70b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-iia",
+          "label": "Left level IIa · upper jugular anterior to the spinal accessory nerve",
+          "section_sha256": "a1585d97b6e44c740d8014dc15d791202c0a105d6b72f4436593186c3a2baf18",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-iib",
+          "label": "Left level IIb · upper jugular posterior to the spinal accessory nerve",
+          "section_sha256": "6daa259789cc4f259b22f4b605c6ab417710cb7967fdcfd4130f0892d084a204",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-iii",
+          "label": "Left level III · mid-jugular",
+          "section_sha256": "b5a3e2f2552163f027e2fe9ca11ec5d9efad06a1cf66aa97738a26f60f013fb4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-iv",
+          "label": "Left level IV · lower jugular",
+          "section_sha256": "efa3809624e50570a9e3c939bb357a05775f5e5b363a32535b6d659f858d77a7",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-va",
+          "label": "Left level Va · upper posterior triangle",
+          "section_sha256": "937657dffde775266614d9ca0ad7aef03f50ff73bf09edebe396ca792edf020e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-vb",
+          "label": "Left level Vb · lower posterior triangle",
+          "section_sha256": "6b17ab288a8b1132ab4c31ff650888cf73975a741951357553bc2a95b5596689",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-vi",
+          "label": "Left level VI · central compartment",
+          "section_sha256": "8fa897beea0effb926bc745448e0f31b5f66f5e1ed083f5465090b52676c4788",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-viia",
+          "label": "Left level VIIa · retropharyngeal",
+          "section_sha256": "7d196d9a194698a71189d78b152955344fbc9c78f2093e06e39e84563e1be00e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-viib",
+          "label": "Left level VIIb · retrostyloid",
+          "section_sha256": "4e5cd6ecccea7285ca10e536c9c6f2fdddf57fc9e249ee6671026264c1f82087",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-viii",
+          "label": "Left level VIII · parotid",
+          "section_sha256": "364a32a946f90c26d6412636867917ec7fe689f554eb2763991acfdf83d24513",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-ix",
+          "label": "Left level IX · buccofacial",
+          "section_sha256": "36e0a4725b020c5c2573687d68825f31c18026acc00b90c493ce22a6429a04c5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-xa",
+          "label": "Left level Xa · retroauricular",
+          "section_sha256": "ea416dd3a4d3f07944ff4c265e9f0efafff387d129911d41c5063111fd5a8e7c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-node-xb",
+          "label": "Left level Xb · occipital",
+          "section_sha256": "41ba828d1e3d1121af027df4d3a110c4fbb60fcbf250f7c3ce4d53abf6b607bb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "neck-lesion",
+          "label": "Neck lesion characterisation",
+          "section_sha256": "7b97ff6db4a1cb8220fa46fb1eaa7713e5b8b4220b15c2d98086e8d5df962df3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
       "investigation_id": "ct.neck-nodes",
       "guide_id": "rad.5.neck-nodes",
       "title": "CT neck with contrast, lymph nodes",
@@ -5363,6 +6067,542 @@
           "section_id": "sinonasal-lesion",
           "label": "Sinonasal lesion",
           "section_sha256": "f99009e34e3bda584560074ba23b856f6dfc2c293acf97b02daab6bb9fc9f248",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "ct.spine-lumbar",
+      "guide_id": "rad.4.spine-imaging",
+      "title": "CT lumbar spine",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "ff1f172f2d78a1af825c247510c028fa43791c16e2cc6face19ea1442432e490",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mri-myelopathy",
+        "ra.thoracolumbar-fractures"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "examination",
+          "label": "Examination performed",
+          "section_sha256": "c69e8f54a11bb96fefc74a7747c781569dc4bb92ce0a10dfb130244daf07d161",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "numbering",
+          "label": "Vertebral numbering",
+          "section_sha256": "57c4c0449655be47d4e7283c859ef788d81c99c08c8103c4d76988bdbb2cd069",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "alignment",
+          "label": "Lumbar alignment",
+          "section_sha256": "b7d68209ce50266535896e3794581870b42bb1d28f90711db2fddb8bcd11a460",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "cauda",
+          "label": "Cauda equina",
+          "section_sha256": "4e5483e5d717c6a3e740bfcaa03181b334dbddd05b7bc5ef4d22d6e17f2ecc75",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-body",
+          "label": "L1 vertebral body",
+          "section_sha256": "0ec83174effa07e9d82415df7fb39be84f37a69a98de2498d084d8056c5b23b8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-body",
+          "label": "L2 vertebral body",
+          "section_sha256": "52672ce421534cc4eafcd00619b8bd95bc304b0fa5702a020127a82dd71f7647",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-body",
+          "label": "L3 vertebral body",
+          "section_sha256": "957eb3c32ebe785d04781b561d5c55ff401fa973cbd6f8a774c3ca450f245484",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-body",
+          "label": "L4 vertebral body",
+          "section_sha256": "5012cc69d3a7411e7c20a4d03f5dd1ab847ed6e0cab609099caefeb88ac939a5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-body",
+          "label": "L5 vertebral body",
+          "section_sha256": "58c79a30792e65f22576f1a8d88d56342587f1cde6b56f75bd32a64f8aed8359",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "s1-body",
+          "label": "S1 vertebral body",
+          "section_sha256": "1722c4ec474c3b54a900a664c125fc4aeb499654387982c248051a62d195e0a0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-canal",
+          "label": "L1–L2 central canal",
+          "section_sha256": "311eec556eadc91adb720bc45d065416a7380a28f2900d98588d52b63725c75a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-recess",
+          "label": "Right lateral recess / L2 root",
+          "section_sha256": "d246d434d14101c3d6a096109a5b3132ba2e4a65117282f60cec2c316780cbb1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-foramen",
+          "label": "Right foramen / L1 root",
+          "section_sha256": "871176ac4e3e404287c4ac890a8f440daa222e4bf96f7ab02ddd9abaca79fac0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "47df53b72a4a91c6681bcc3959d8d70c599e91c7d7a3824601b3dc77ea1513ac",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-recess",
+          "label": "Left lateral recess / L2 root",
+          "section_sha256": "ea67137e64a1521aecb8d319a9b35094c527519b25e05928b33fb0d9fc6e454f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-foramen",
+          "label": "Left foramen / L1 root",
+          "section_sha256": "29845ade10ed88d13519c02dd7ae6c6218a7afa22b2833e16d6ea177e65811be",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "6eedce097387a82847fb17576c03d8fd9567ff1d53ba08294542ca9fbc76a06b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-canal",
+          "label": "L2–L3 central canal",
+          "section_sha256": "4407233f55d51c31216166c34089533150fefb4e65a40fafef81aab975917fbd",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-recess",
+          "label": "Right lateral recess / L3 root",
+          "section_sha256": "163eee1c29cd7df6b318ef5d26b08ff1969c05531bf68bfeb7af5d2551cb8603",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-foramen",
+          "label": "Right foramen / L2 root",
+          "section_sha256": "66969787e6575f4834bc06c11ac4a31fab665ded4010fc4d32d9b1b41c483483",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "0a556a3c952a662c5e93122f9a12cf691d86189b76624dd49fed02fbe59172d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-recess",
+          "label": "Left lateral recess / L3 root",
+          "section_sha256": "65a97d9fdbd770bf25879b6dee09cb6cac0bef99576aa71ff6f35dc1a0cad3ec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-foramen",
+          "label": "Left foramen / L2 root",
+          "section_sha256": "bcd75197307103725fb630d7eec568706e13f7671b09fea79d345f6468173050",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "7792965159f7104e7849b56d92a0d1e13e162928f8bae01e6587e897ae77901c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-canal",
+          "label": "L3–L4 central canal",
+          "section_sha256": "43a5ff96c1ca7dafb87dd1a639a6d41641d2363483600c25ff5d986cdb112913",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-recess",
+          "label": "Right lateral recess / L4 root",
+          "section_sha256": "95efc5794f89e8bc8c4b3ad45e13f0647d10981060ba0e24b435f1114483b35c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-foramen",
+          "label": "Right foramen / L3 root",
+          "section_sha256": "098ae252e8ece5880cfb693f66e8edb623a50374133202e6de6a9a981e333aca",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "99c50992454c55e77af4ca494cc27f83f2a49062dfac95819c91a87cd1b7a81a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-recess",
+          "label": "Left lateral recess / L4 root",
+          "section_sha256": "3eb32fe1b1732e1c9ab958da1f84b5b90aa8f6a33ff204cc906bcb811f716f6c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-foramen",
+          "label": "Left foramen / L3 root",
+          "section_sha256": "e7f0220568ef994c1afa4f9a75ec64ef981583c4288fbe4dd578f1db8e44ac4e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "4a260adb438eddb789d29db8e88ae73cc400e211959189df803f6fa8260ac34d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-canal",
+          "label": "L4–L5 central canal",
+          "section_sha256": "24196f9ecb060dd55cff33d4086ca535d7270a614081d04677abee36c71bf297",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-recess",
+          "label": "Right lateral recess / L5 root",
+          "section_sha256": "8ba9b09423f43ed0b58ffbdc628457a2578020a3fcfc3ed86c0e26fe774cf34b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-foramen",
+          "label": "Right foramen / L4 root",
+          "section_sha256": "593d09d604bfe2d764b0681d1d0febc3c5491f144933212899b50db05e9b0be1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "ee186173aeac45bdbcac0c8155e3d94a7652d2cbf1de9541318c0bac39bd3b74",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-recess",
+          "label": "Left lateral recess / L5 root",
+          "section_sha256": "084b10c52f3fa35cfad647735f58ef70a0bb1620920d1a62cd10b2ec25b00aaa",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-foramen",
+          "label": "Left foramen / L4 root",
+          "section_sha256": "0c1c8d3b254619570c7c140e1bd2e20e26051d639fda535c68154b0ecced97e4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "cb39cebb29bb9a293f2b9404d109ec4c2661f03d1d2a71e257de460ac24a3b0e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-canal",
+          "label": "L5–S1 central canal",
+          "section_sha256": "0cdfc58b5c595085339b18f752ba739e5ae5b391d73344e9b062de09de35fd8b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-recess",
+          "label": "Right lateral recess / S1 root",
+          "section_sha256": "7f6effbd14004e36e3dc1bc04ba0912838f8f083e5551aefe6356dc545a7f147",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-foramen",
+          "label": "Right foramen / L5 root",
+          "section_sha256": "9eab924b6e55b32f76b7ca434b4b538a910c28680eec7e3a45b0e616cce878d3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "5a602be9022b2ecf81eb4191830a70b0f4a90d4f26042a427eca709aedee9efe",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-recess",
+          "label": "Left lateral recess / S1 root",
+          "section_sha256": "e2247e71179c3d42e1ac7e4128a03b11c3fb3c8fe28a71e15016fbdcc9fa2458",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-foramen",
+          "label": "Left foramen / L5 root",
+          "section_sha256": "6084ce84ce61cb8cddc9dd54fee4a491b4d848050dd75606efbb64d574cb4262",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "f7465805240bad182362ad86bcdc1b0417d7afd4e809973ea6f24a9559609c4e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "paraspinal",
+          "label": "Paraspinal tissues",
+          "section_sha256": "d08982d433c4efc7b8d39652624726f372cb3e22ebefb6c29606e04526fcc7fc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "pars-and-posterior-elements",
+          "label": "Pars and posterior elements",
+          "section_sha256": "1046dbb6c049ca963ba290153a8af9d00d601dcbe5423ac379c0c81ea4674298",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "ct.spine-thoracic",
+      "guide_id": "rad.4.spine-imaging",
+      "title": "CT thoracic spine",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "25b2e52abb840b972e7b37f025e15da584e8674ec8fb974861b1beb9da20c80c",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mri-myelopathy",
+        "ra.thoracolumbar-fractures"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "technique",
+          "label": "Examination performed",
+          "section_sha256": "4336137a743c189c369d53954401608f8386c3ae5c4b63e0a6a85201df0f23f3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "translation",
+          "label": "Translation and rotation",
+          "section_sha256": "2b7a6dedc225c1703112113760ccd730a909972379fe3e006faacdc797f16924",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "facets",
+          "label": "Facet alignment",
+          "section_sha256": "1d7730c4c014eb1eb275f8b3edaf9ca9115fc628de57524c9e738a52145eb8a7",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "interspinous",
+          "label": "Interspinous distance",
+          "section_sha256": "885a3ca935adea50b8280567d4b15c38ea1dd21d0f3f16fd836b233c3f729f99",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "anterior-longitudinal-ligament",
+          "label": "Anterior longitudinal ligament",
+          "section_sha256": "ce50231dae71350e43cd514644a2422eb18c05fb96c72bd44b5a1b9878da3130",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "posterior-longitudinal-ligament",
+          "label": "Posterior longitudinal ligament",
+          "section_sha256": "beebbc84139ff2dc90729ac3994d02f6018182fa43075455defb4067186e9245",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ligamentum-flavum",
+          "label": "Ligamentum flavum",
+          "section_sha256": "876eda39ef4e39ce166ba2307f45f8531d3a799b9a8049b4dcf434d1e3961d3e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "interspinous-ligament",
+          "label": "Interspinous ligament",
+          "section_sha256": "dc57631a56ef17d1e75f80369d154af3e6c9c1ebf0bf3b499988614102367a77",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "supraspinous-ligament",
+          "label": "Supraspinous ligament",
+          "section_sha256": "a0d8d8f8f128f9cff8e062aa60fec28dfd988547304e8e6ff49854ed08d601f5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "epidural",
+          "label": "Epidural space",
+          "section_sha256": "b44949af304a924470ad178933a698f8d8ab2d5d7cef2ce74a0345f44a9addb5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "canal",
+          "label": "Canal compromise",
+          "section_sha256": "aa4ce82fb7d6b728671fd1b8801ea04fc4623be0dbf52c7aaeeb513a0ad890f3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "paraspinal",
+          "label": "Prevertebral and paraspinal tissues",
+          "section_sha256": "40ecfec135b37362e7ac3f124a0533fd35b81217b60a13f753a201fd37384814",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "thoracic-vertebrae",
+          "label": "Thoracic vertebrae",
+          "section_sha256": "421c02b737d9c7b1294d63a90808469c0edd68f4189f20bf2bef686922d1e889",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "discs-and-canal",
+          "label": "Discs and canal",
+          "section_sha256": "c04e4b249843ea0c1f45a376402feae754f7d9e80f5842e0d2562dcf83eb660c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "posterior-elements-and-costovertebral-joints",
+          "label": "Posterior elements and costovertebral joints",
+          "section_sha256": "3243235bcdf10f790c69daf0c6f02c319eae7aa6999e80515a24f32ce6ea57ae",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6964,6 +8204,601 @@
       ]
     },
     {
+      "investigation_id": "mg.mammogram-ultrasound",
+      "guide_id": "rad.4.breast",
+      "title": "Mammogram and breast ultrasound",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "d275e16656180a00bf4a8ae19b1025176b825f9ed05d4698bd67423c72f8c223",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mammography"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "acquisition",
+          "label": "Acquisition",
+          "section_sha256": "b3c998b3315d0175ddb0bd589a22f21ea6beb8fa4eb49f6c08bb4a0970e772d6",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "comparison",
+          "label": "Prior comparison",
+          "section_sha256": "6a8b901f16325c57119dfd21d8a39ef0d3b379e2c2c180da1d0662f0fad9ff06",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "mammo-views",
+          "label": "Technique",
+          "section_sha256": "965f9d6668f8c10cd8cb2b751150e66e6b847fe527826c9aeab8f795e6239a80",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "density",
+          "label": "Composition",
+          "section_sha256": "e3ae927344016502de5acab2015e107d5da1efb07dc95aecaae62cf9d64bbf9f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-upper-outer-quadrant",
+          "label": "Right upper outer quadrant",
+          "section_sha256": "e932c18676439892a43e80c6d8f47ff22d9ae5623cebd653f366e6f3b2ad684a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-upper-inner-quadrant",
+          "label": "Right upper inner quadrant",
+          "section_sha256": "6810105847da75da35150be043fef41e0a1ab8ea3377c15f67413b110a6f3234",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-lower-inner-quadrant",
+          "label": "Right lower inner quadrant",
+          "section_sha256": "2255eea25804a6eda14989c06a2b013d7c04cc63a3caf23ca194e9f6ce24e5b8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-lower-outer-quadrant",
+          "label": "Right lower outer quadrant",
+          "section_sha256": "edace5ece04abca1035475f0f44ce5185f792b34c601507338abbd69e7221dc6",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-retroareolar-region",
+          "label": "Right retroareolar region",
+          "section_sha256": "b0e4d4ed801d33ed0d8748f21da10bed3ad339e8b2d8a920bacbdb866212d3c5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-axillary-tail",
+          "label": "Right axillary tail",
+          "section_sha256": "e89f8d7e3a228b02e829fb4cfe6a29709edf9578bc6ad483083ef13f471033df",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-upper-outer-quadrant",
+          "label": "Left upper outer quadrant",
+          "section_sha256": "3a72aa6e5f020a81f4ed95c633230af6e56b673143591bfedc31c38fa07e7918",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-upper-inner-quadrant",
+          "label": "Left upper inner quadrant",
+          "section_sha256": "afb07ca36fa316b5d2247eb707a6ef70d8d51edbe9b4b40fa6f54d9453cdc5d6",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-lower-inner-quadrant",
+          "label": "Left lower inner quadrant",
+          "section_sha256": "98d6ef4c21a3a4294c6a2a2e29f28ebd3bbb3f1c7b065175d0fd9db378311ee6",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-lower-outer-quadrant",
+          "label": "Left lower outer quadrant",
+          "section_sha256": "a3505eb20fdc840e473bed9ff986140bb875945593de153c17fd4359ead4359c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-retroareolar-region",
+          "label": "Left retroareolar region",
+          "section_sha256": "e92fe595f41dfe5c9a86f8c5289e319161a834f175feeec881395b6530a2c091",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-axillary-tail",
+          "label": "Left axillary tail",
+          "section_sha256": "ad728ab8af0317e84709c137e65d9fc9997b5bd344a4790be2c6cc5eaeb4314c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "breast-lesion",
+          "label": "Breast lesion",
+          "section_sha256": "6eb8aa959fe553553e574e1cc748f8234f8324f15efdf7b59e73e8a51fe9e724",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "calcification-group",
+          "label": "Calcification group",
+          "section_sha256": "d89f1eee3a0b64f616178dbea4b7108f0c36eb458b5bf339ce7b1193be68e4cf",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-skin",
+          "label": "Right skin",
+          "section_sha256": "98f4aee9b538fff30a4d040d4fbf23a6ecdf008939634f8a268071c3e76c4fcf",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-nipple",
+          "label": "Right nipple",
+          "section_sha256": "0598f9c47ae164da54128b31e6bf6cae3224ee52e31cb48e997f86e7378b0334",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-skin",
+          "label": "Left skin",
+          "section_sha256": "d954bb632e769be9cd5dde7ad137b68d25a4f86050f99c095769efcc34a8f3ca",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-nipple",
+          "label": "Left nipple",
+          "section_sha256": "b77870bcf29593442310418abe7ba70667d996886735076089d4c1fd63953827",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-axillary-level-i",
+          "label": "Right axillary level I",
+          "section_sha256": "01e16f04756c65347044d67cc815510a6ac48dec57d92601bf7a14e854e128a2",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-axillary-level-ii",
+          "label": "Right axillary level II",
+          "section_sha256": "fa23f92300167045449c268ca31593a6a8ef901e7b6566f1d0a8c591e80e4249",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-axillary-level-iii",
+          "label": "Right axillary level III",
+          "section_sha256": "db90a30160c170ee80e2d6ce16306ed67c2dcd1154ef50c19dc8ef0c676d1035",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-internal-mammary-chain",
+          "label": "Right internal mammary chain",
+          "section_sha256": "1528447bdd056ac0e1fad5dd849a8f37716abd21f0364d457e2268e9ad047885",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-supraclavicular-region",
+          "label": "Right supraclavicular region",
+          "section_sha256": "3cbb8eb47df75a0589b8f7e503e12012a2c4dee9082208e8cabb9e88084f914c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-axillary-level-i",
+          "label": "Left axillary level I",
+          "section_sha256": "360ea0a921f09b293bca9fae61f12a6c321820dc3ad9ce9d856d4549566f1724",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-axillary-level-ii",
+          "label": "Left axillary level II",
+          "section_sha256": "54375de8e47dbe547dd2ab5f0815c5e85328428abb3f605324e807bf4cb75c51",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-axillary-level-iii",
+          "label": "Left axillary level III",
+          "section_sha256": "7cf11603538d0034d882bc4c345429c0bf491a615b899d2e3e65f8d2dabeec6d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-internal-mammary-chain",
+          "label": "Left internal mammary chain",
+          "section_sha256": "985fa60cb6b55ba6db023212f4aa29d7fa03d06dc5cf255d9625c3423fcd2692",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-supraclavicular-region",
+          "label": "Left supraclavicular region",
+          "section_sha256": "adbbfced5e3886bed0c5d177ea2e43c88aff179c5d48c75476b510f1be18a751",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-assessment",
+          "label": "Right assessment",
+          "section_sha256": "fa63133265d35e92f4facb497e45a9b29aee9a088506ad28d40a32eed497e955",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-assessment",
+          "label": "Left assessment",
+          "section_sha256": "9953da406641287fac99ffc1ee90541bbf3e06ab7fabc526fde21b0a0b21f1a9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "breast-next-step",
+          "label": "Recommendation",
+          "section_sha256": "9355405ac7d837056dcf4058846301c0c062d581e9b6abd131d15620a655c089",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "breast-followup",
+          "label": "Chosen follow-up interval",
+          "section_sha256": "fd2587630dcca7f2fcf88cdda881985706a84e5f9c61f3a26462a430e602a49c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-acquisition",
+          "label": "Acquisition (ultrasound)",
+          "section_sha256": "27eee5110e33bbc0af7480031f23334d521885c61276edcf3dfcfdc5b8a11ebb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-comparison",
+          "label": "Prior comparison (ultrasound)",
+          "section_sha256": "5216c5fddfdf77893922a3369915cebc988a41cad3928fe0c47503d8665d5c7e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "us-coverage",
+          "label": "Coverage",
+          "section_sha256": "00d23cdbf6083145a32204270ebfc297b497912c255ab65ac471265ff29ccb38",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "breast-us-background",
+          "label": "Background",
+          "section_sha256": "73aab64ccd0fac95f37ef575fb14d9fb6fe8145f503234bcffa5380e62d8a2a1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-upper-outer-quadrant",
+          "label": "Right upper outer quadrant (ultrasound)",
+          "section_sha256": "911fa7fe00ca86d81e9a1c3afa7ab293b8104c92b98a95300a3e4688e76ce37c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-upper-inner-quadrant",
+          "label": "Right upper inner quadrant (ultrasound)",
+          "section_sha256": "24d6de676311f3d57fb9fe3ff5c62b9a5d4116aeb59e14625780578f56dbdb71",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-lower-inner-quadrant",
+          "label": "Right lower inner quadrant (ultrasound)",
+          "section_sha256": "d15413d574e9c67d0b5495136b8d16cb60d009347cf6257de80b2bcd2f66ae6f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-lower-outer-quadrant",
+          "label": "Right lower outer quadrant (ultrasound)",
+          "section_sha256": "c80f500c580813734e10e8e98b5148315b25f4c6d3c525a4b52200a7f0e7cecb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-retroareolar-region",
+          "label": "Right retroareolar region (ultrasound)",
+          "section_sha256": "1ac4746669c1fe8d38a53be5eab3db30c8f34d6a4f83e991b70d34a5dab090ff",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-axillary-tail",
+          "label": "Right axillary tail (ultrasound)",
+          "section_sha256": "af84387cf0ddf944d4ce52a2282c796f89c72b0b06fd7f3baf92e060ace00d31",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-upper-outer-quadrant",
+          "label": "Left upper outer quadrant (ultrasound)",
+          "section_sha256": "93e375bcf3f53b485c27459d07ea101a68a35fca133b862e92ba0d5c30ac50f8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-upper-inner-quadrant",
+          "label": "Left upper inner quadrant (ultrasound)",
+          "section_sha256": "46d7df111608ff690bd38b6807bdfcf70b60214cdb0a9eb118c38913d4070783",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-lower-inner-quadrant",
+          "label": "Left lower inner quadrant (ultrasound)",
+          "section_sha256": "c5fc01801a879a1adeecb3a480c65ff41181c88c41446425056064dc1243a9a1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-lower-outer-quadrant",
+          "label": "Left lower outer quadrant (ultrasound)",
+          "section_sha256": "b2d1a4c57cc62360beb334eb6be76d187fc96a1ef490f094c8c9fcd3210dbded",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-retroareolar-region",
+          "label": "Left retroareolar region (ultrasound)",
+          "section_sha256": "dec49a2160f651b642b4570cd3d1b4b1610aa026e62b64f8a3570b7c128a9680",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-axillary-tail",
+          "label": "Left axillary tail (ultrasound)",
+          "section_sha256": "769281812c149a5610480a59c8091c70dbb9ddf72b45610ac54f1e7bf9273ebe",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-breast-lesion",
+          "label": "Breast lesion (ultrasound)",
+          "section_sha256": "13e243e5f6c5213439a2b5882e893413761fb72851b8790f355a34cbc88754c2",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-skin",
+          "label": "Right skin (ultrasound)",
+          "section_sha256": "c69699822cfd7635ba90786c26a3fccf9d8a70f66e38ab9b05f3c65f01f397d6",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-nipple",
+          "label": "Right nipple (ultrasound)",
+          "section_sha256": "3a9ae3726bd783e5f4be9f21d93d18caf86036702e489850f90fd89fc5d6caff",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-skin",
+          "label": "Left skin (ultrasound)",
+          "section_sha256": "4af6c561491ab40621335a031a9aac7584818791a3d442059ff6ac8b049f146c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-nipple",
+          "label": "Left nipple (ultrasound)",
+          "section_sha256": "ce5dffa140fa81bd7b15da612fe2f9d39520680ce25f8660222bdffee173881e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-axillary-level-i",
+          "label": "Right axillary level I (ultrasound)",
+          "section_sha256": "9e69fb6fe2adce2c26a96811308581d592b8f114bb6263770d7381e69994f295",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-axillary-level-ii",
+          "label": "Right axillary level II (ultrasound)",
+          "section_sha256": "09968d6228d314ee6db9dc00863783ab0b261317ecda70427e8b222f106283c9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-axillary-level-iii",
+          "label": "Right axillary level III (ultrasound)",
+          "section_sha256": "e3535d46ce090048a1de7b5abdc9121979f5e0aa54bd520f3993b459e4c2056a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-internal-mammary-chain",
+          "label": "Right internal mammary chain (ultrasound)",
+          "section_sha256": "b9c8714934f5155461aebddd36d4bad8f29d6ee3a737d271ae9f07114d85c217",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-supraclavicular-region",
+          "label": "Right supraclavicular region (ultrasound)",
+          "section_sha256": "88c23020640737f1a79c30334299adad27ee49f397a906ac49ec778845d80a2b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-axillary-level-i",
+          "label": "Left axillary level I (ultrasound)",
+          "section_sha256": "7aff3ab51e276cba60bade369a7245c06d4429fb71cccb8f938b69beada841b3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-axillary-level-ii",
+          "label": "Left axillary level II (ultrasound)",
+          "section_sha256": "20f184fb8b972511da9daa296a260fe519c651dd105c8bfcf36b4cd76d2f825a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-axillary-level-iii",
+          "label": "Left axillary level III (ultrasound)",
+          "section_sha256": "992495a3b1fc04074202594900d688c7893593705c9fdd7bcd549aa7448235ef",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-internal-mammary-chain",
+          "label": "Left internal mammary chain (ultrasound)",
+          "section_sha256": "75e4d90e52871d14c4befa27b8e0f38d1846907e4708e5c0d499e99d13c92da9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-supraclavicular-region",
+          "label": "Left supraclavicular region (ultrasound)",
+          "section_sha256": "345071dd2c006f74ec77ddc8f5de8c43b4baa20918c3aaacc0dbe04767febb3c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-right-assessment",
+          "label": "Right assessment (ultrasound)",
+          "section_sha256": "cc2c8a7617567404ee1840f7fb3f020f83b4dab402aff06195080081833ed447",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-left-assessment",
+          "label": "Left assessment (ultrasound)",
+          "section_sha256": "2ddf3f07d9a88d71409939d11d445416eb12106078222452bff5509e4bef34e9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-breast-next-step",
+          "label": "Recommendation (ultrasound)",
+          "section_sha256": "f20b012ff55c3de40cb1e220ae1601886ce7c4bb2e53f47c5c974a30041ab175",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ultrasound-breast-followup",
+          "label": "Chosen follow-up interval (ultrasound)",
+          "section_sha256": "ab106c20674021ae35533da1de33acb665b6cd34d358849796dd7f3ec630acf1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "duct-lesion",
+          "label": "Duct assessment",
+          "section_sha256": "6634d83fe404c97a5da0b8272db3b3b9e77a66da79d809c883130655b11207e5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
       "investigation_id": "mg.stereotactic-biopsy",
       "guide_id": "rad.4.breast",
       "title": "Right stereotactic breast biopsy",
@@ -8196,6 +10031,241 @@
           "section_id": "internal-borderzone",
           "label": "internal borderzone territory",
           "section_sha256": "8b45260d7c9c1e436efccdcedd4b113571e14dd99bd5652974fe9f872235e48a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "mri.brain-contrast",
+      "guide_id": "rad.5.brain-anatomy",
+      "title": "MRI brain with contrast",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "971eedc655597a96d98a3be3a9b8a03313c51cd10041cc619019b59d1792890b",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.brain-anatomy"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "right-frontal-lobe",
+          "label": "Right frontal lobe",
+          "section_sha256": "c195d3426d77a1fcd0bfb252664c586418363ec654a7c785aa42026401f8661d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-parietal-lobe",
+          "label": "Right parietal lobe",
+          "section_sha256": "949e8b24d31a2646ab217c13e9a3a577f55ae3c6b413ded1a51a4f06ec7ebf08",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-temporal-lobe",
+          "label": "Right temporal lobe",
+          "section_sha256": "19b71491f5c9f7ca0adc0cf66c2478e6b705b08534dae588d60977cc9ab1c91a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-occipital-lobe",
+          "label": "Right occipital lobe",
+          "section_sha256": "d11f08ffccd810c922b6b84afe3b8e847e5ab98de1ba7d6f7b62a54b0b12c245",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-insula",
+          "label": "Right insula",
+          "section_sha256": "b7da03dd56d428b737b1f7b12f4ac433ed6fc30091decce1bfb40ad7f1b3febb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-basal-ganglia",
+          "label": "Right basal ganglia",
+          "section_sha256": "780b240288e65b26b56fea628416ad79a2d93c80160870eb048bdf67583f4479",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-thalamus",
+          "label": "Right thalamus",
+          "section_sha256": "75e7594810b2026518778cd494759d85cd8347811208353b6a8c57c222f97f14",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-cerebellar-hemisphere",
+          "label": "Right cerebellar hemisphere",
+          "section_sha256": "e19b0cc954ede830deabeefa06a3a6c08e778086e69cc77f7b02880657f680c2",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-cerebellar-hemisphere",
+          "label": "Left cerebellar hemisphere",
+          "section_sha256": "2a2ba02ff2b4d42872dd15041984160925732be0893fa01dbfa176ad7db3639d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "midbrain",
+          "label": "Midbrain",
+          "section_sha256": "27f91f4fc7dcc6d9724e9f9ab349d619f83ca1848dfb72b25d27f01c7a2ce437",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "pons",
+          "label": "Pons",
+          "section_sha256": "5fdc59b0d01cecf1fb74f33fb529c07bac1a162e28d3749065117929d55ce2c5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "medulla",
+          "label": "Medulla",
+          "section_sha256": "8d99da97a6cd00b47855e46bbe44b88c1ff8cad4672997e860cd0afd7d3877b7",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-frontal-lobe",
+          "label": "Left frontal lobe",
+          "section_sha256": "3d9dcb1b7e15fc62069e9ccdf059e4f67c7dc76da6d9b5488940cf00e59095d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-parietal-lobe",
+          "label": "Left parietal lobe",
+          "section_sha256": "43bef61ff3971ae4b92145e36cc7c86d50e8862aaa01594584d1c317d1ed6a7f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-temporal-lobe",
+          "label": "Left temporal lobe",
+          "section_sha256": "5e1d7501ee9f581b273ef175e0d443ebcec27b2d6bb50e690d501f4f3f89710e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-occipital-lobe",
+          "label": "Left occipital lobe",
+          "section_sha256": "af06677818b37d2663cef52882dec10a6570372467c0c3b278acbeba406dad08",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-insula",
+          "label": "Left insula",
+          "section_sha256": "f4d7448ba468dd519065160c2fa95080511db0a492ace406ea207efc02571197",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-basal-ganglia",
+          "label": "Left basal ganglia",
+          "section_sha256": "ee8b72afa0c304df3adcb811ef355615a8be26fc7f754f688ebf413bd7405d56",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-thalamus",
+          "label": "Left thalamus",
+          "section_sha256": "51da72a0c84679864e56d3ee1fbf1b95c24e85bfb9d38275146d5886c15eb93f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ventricles",
+          "label": "Ventricles",
+          "section_sha256": "4dfa20fb4796fa0cf1cde91759c14005b14a2773c409932db8fd237ceed32b8f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "basal-cisterns",
+          "label": "Basal cisterns",
+          "section_sha256": "961f1d7b8056441e69bde0c1b32cb01b00425a4193d0b59ddd6cf9a2696480f5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "extra-axial-spaces",
+          "label": "Extra-axial spaces",
+          "section_sha256": "3ef22c5382bbcaf9d8c075bb3487678b39dafd065d88046cdb98964d1f56448e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "mass-effect",
+          "label": "Mass effect",
+          "section_sha256": "f9a324dbbdbed55e26655a350e652dc092efb54c82d0ebc12c4025050bde67e5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "calvarium",
+          "label": "Calvarium",
+          "section_sha256": "1c5eb2eb8407afdceb4a3dd69c2165f321380f37db93df9f197f27c71b6f08af",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "included-paranasal-sinuses",
+          "label": "Included paranasal sinuses",
+          "section_sha256": "f396c359f13bc2ae8f67786441e2e14b0a46b1ba41ffc73c71ee547ba47410e1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "included-mastoid-air-cells",
+          "label": "Included mastoid air cells",
+          "section_sha256": "9bf40956afeaead430e82dafc4a06fff253e5b48ecf8590475edef1233a3bb49",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "enhancement",
+          "label": "Enhancement",
+          "section_sha256": "45007ab1dbcd54a877c060166324e0205335705f8877cb4ac599deb340400499",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -11532,6 +13602,638 @@
           "section_id": "free-gas",
           "label": "Extraluminal gas",
           "section_sha256": "e7c01db3b7ce6ba0bc5bce7aaf96b7d666bf39f2f6676dcfbf1d225b9550bee4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "mri.spine-lumbar-contrast",
+      "guide_id": "rad.4.spine-imaging",
+      "title": "MRI lumbar spine with contrast",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "51e21d9257f871641e2296534c1b14a835027f6c0ae80f2e622186c5ef1b560d",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mri-myelopathy",
+        "ra.thoracolumbar-fractures"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "examination",
+          "label": "Examination performed",
+          "section_sha256": "f109a121c38a231cefb0c8fd0c33a65e87a0f04fcd3b1b514fc9c0b28b17db84",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "numbering",
+          "label": "Vertebral numbering",
+          "section_sha256": "57c4c0449655be47d4e7283c859ef788d81c99c08c8103c4d76988bdbb2cd069",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "alignment",
+          "label": "Lumbar alignment",
+          "section_sha256": "b7d68209ce50266535896e3794581870b42bb1d28f90711db2fddb8bcd11a460",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "conus",
+          "label": "Conus medullaris",
+          "section_sha256": "c2b260c9b663ef99da5d0c6e76021aea6fa1cf5ee41d9cbaa9779350439f3969",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "cauda",
+          "label": "Cauda equina",
+          "section_sha256": "4e5483e5d717c6a3e740bfcaa03181b334dbddd05b7bc5ef4d22d6e17f2ecc75",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-body",
+          "label": "L1 vertebral body",
+          "section_sha256": "2c75842b95c045913db2b8e65c6ae12a858a33b9c9a4d5430f31d4e5238d9567",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-body",
+          "label": "L2 vertebral body",
+          "section_sha256": "06b85a412aa00ace707ed3aa8ac4e7d734928b97772bf67c7b01300e1b5f9f12",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-body",
+          "label": "L3 vertebral body",
+          "section_sha256": "1555ebc3f1f1b729b7df54d64073d52f50a2121dae5abf84d47171ba87dc0401",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-body",
+          "label": "L4 vertebral body",
+          "section_sha256": "48e173a07d2843f146c2e28fa92dfb597dded37136734bcd8ab189ed3de8d57d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-body",
+          "label": "L5 vertebral body",
+          "section_sha256": "ae510fb2edd799e94afa50228c8f316d5c0a546266bc451a0b6b3ffafbdbc798",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "s1-body",
+          "label": "S1 vertebral body",
+          "section_sha256": "4793aa2ce17123c068d1c254725e8bb76b827b02ffd0c64cfa4736409b6a02b1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-disc",
+          "label": "L1–L2 disc",
+          "section_sha256": "f442fde630d341c5834d69b33a39c8460c01b95ef9901d15a7e5072d1441b947",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-canal",
+          "label": "L1–L2 central canal",
+          "section_sha256": "311eec556eadc91adb720bc45d065416a7380a28f2900d98588d52b63725c75a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-recess",
+          "label": "Right lateral recess / L2 root",
+          "section_sha256": "d246d434d14101c3d6a096109a5b3132ba2e4a65117282f60cec2c316780cbb1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-foramen",
+          "label": "Right foramen / L1 root",
+          "section_sha256": "871176ac4e3e404287c4ac890a8f440daa222e4bf96f7ab02ddd9abaca79fac0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "47df53b72a4a91c6681bcc3959d8d70c599e91c7d7a3824601b3dc77ea1513ac",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-recess",
+          "label": "Left lateral recess / L2 root",
+          "section_sha256": "ea67137e64a1521aecb8d319a9b35094c527519b25e05928b33fb0d9fc6e454f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-foramen",
+          "label": "Left foramen / L1 root",
+          "section_sha256": "29845ade10ed88d13519c02dd7ae6c6218a7afa22b2833e16d6ea177e65811be",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "6eedce097387a82847fb17576c03d8fd9567ff1d53ba08294542ca9fbc76a06b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-disc",
+          "label": "L2–L3 disc",
+          "section_sha256": "92abfd615ce254ced6efa44496c1efe458b831e5ca023d561069521514613e14",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-canal",
+          "label": "L2–L3 central canal",
+          "section_sha256": "4407233f55d51c31216166c34089533150fefb4e65a40fafef81aab975917fbd",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-recess",
+          "label": "Right lateral recess / L3 root",
+          "section_sha256": "163eee1c29cd7df6b318ef5d26b08ff1969c05531bf68bfeb7af5d2551cb8603",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-foramen",
+          "label": "Right foramen / L2 root",
+          "section_sha256": "66969787e6575f4834bc06c11ac4a31fab665ded4010fc4d32d9b1b41c483483",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "0a556a3c952a662c5e93122f9a12cf691d86189b76624dd49fed02fbe59172d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-recess",
+          "label": "Left lateral recess / L3 root",
+          "section_sha256": "65a97d9fdbd770bf25879b6dee09cb6cac0bef99576aa71ff6f35dc1a0cad3ec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-foramen",
+          "label": "Left foramen / L2 root",
+          "section_sha256": "bcd75197307103725fb630d7eec568706e13f7671b09fea79d345f6468173050",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "7792965159f7104e7849b56d92a0d1e13e162928f8bae01e6587e897ae77901c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-disc",
+          "label": "L3–L4 disc",
+          "section_sha256": "91e31196b0fb8fb18e3260aea4109cc67e96b03ec322a5b6c5bb344e159467a1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-canal",
+          "label": "L3–L4 central canal",
+          "section_sha256": "43a5ff96c1ca7dafb87dd1a639a6d41641d2363483600c25ff5d986cdb112913",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-recess",
+          "label": "Right lateral recess / L4 root",
+          "section_sha256": "95efc5794f89e8bc8c4b3ad45e13f0647d10981060ba0e24b435f1114483b35c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-foramen",
+          "label": "Right foramen / L3 root",
+          "section_sha256": "098ae252e8ece5880cfb693f66e8edb623a50374133202e6de6a9a981e333aca",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "99c50992454c55e77af4ca494cc27f83f2a49062dfac95819c91a87cd1b7a81a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-recess",
+          "label": "Left lateral recess / L4 root",
+          "section_sha256": "3eb32fe1b1732e1c9ab958da1f84b5b90aa8f6a33ff204cc906bcb811f716f6c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-foramen",
+          "label": "Left foramen / L3 root",
+          "section_sha256": "e7f0220568ef994c1afa4f9a75ec64ef981583c4288fbe4dd578f1db8e44ac4e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "4a260adb438eddb789d29db8e88ae73cc400e211959189df803f6fa8260ac34d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-disc",
+          "label": "L4–L5 disc",
+          "section_sha256": "660cddb38fcc33ddd599c468a6122c863982ebed8deaf00ac616d2bc512c4ced",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-canal",
+          "label": "L4–L5 central canal",
+          "section_sha256": "24196f9ecb060dd55cff33d4086ca535d7270a614081d04677abee36c71bf297",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-recess",
+          "label": "Right lateral recess / L5 root",
+          "section_sha256": "8ba9b09423f43ed0b58ffbdc628457a2578020a3fcfc3ed86c0e26fe774cf34b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-foramen",
+          "label": "Right foramen / L4 root",
+          "section_sha256": "593d09d604bfe2d764b0681d1d0febc3c5491f144933212899b50db05e9b0be1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "ee186173aeac45bdbcac0c8155e3d94a7652d2cbf1de9541318c0bac39bd3b74",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-recess",
+          "label": "Left lateral recess / L5 root",
+          "section_sha256": "084b10c52f3fa35cfad647735f58ef70a0bb1620920d1a62cd10b2ec25b00aaa",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-foramen",
+          "label": "Left foramen / L4 root",
+          "section_sha256": "0c1c8d3b254619570c7c140e1bd2e20e26051d639fda535c68154b0ecced97e4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "cb39cebb29bb9a293f2b9404d109ec4c2661f03d1d2a71e257de460ac24a3b0e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-disc",
+          "label": "L5–S1 disc",
+          "section_sha256": "6a5fab03be3fb854585c99280547a1a010b93ba2fd1c87274545fac3b4556dd7",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-canal",
+          "label": "L5–S1 central canal",
+          "section_sha256": "0cdfc58b5c595085339b18f752ba739e5ae5b391d73344e9b062de09de35fd8b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-recess",
+          "label": "Right lateral recess / S1 root",
+          "section_sha256": "7f6effbd14004e36e3dc1bc04ba0912838f8f083e5551aefe6356dc545a7f147",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-foramen",
+          "label": "Right foramen / L5 root",
+          "section_sha256": "9eab924b6e55b32f76b7ca434b4b538a910c28680eec7e3a45b0e616cce878d3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "5a602be9022b2ecf81eb4191830a70b0f4a90d4f26042a427eca709aedee9efe",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-recess",
+          "label": "Left lateral recess / S1 root",
+          "section_sha256": "e2247e71179c3d42e1ac7e4128a03b11c3fb3c8fe28a71e15016fbdcc9fa2458",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-foramen",
+          "label": "Left foramen / L5 root",
+          "section_sha256": "6084ce84ce61cb8cddc9dd54fee4a491b4d848050dd75606efbb64d574cb4262",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "f7465805240bad182362ad86bcdc1b0417d7afd4e809973ea6f24a9559609c4e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "paraspinal",
+          "label": "Paraspinal tissues",
+          "section_sha256": "d08982d433c4efc7b8d39652624726f372cb3e22ebefb6c29606e04526fcc7fc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "enhancement",
+          "label": "Enhancement",
+          "section_sha256": "5fc153d36c5178641f5ab55944462268186b435b05b7634c49ad9b63e5f235bc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "mri.thigh",
+      "guide_id": "rad.5.marrow-muscle",
+      "title": "MRI thigh",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "18604a61acd9f9335a4e7f86de9d4c17f3f0c8e10b47caf5e7b45250ebdb8af9",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.mri-diabetic-foot",
+        "ra.mri-muscle-injury",
+        "ra.mri-muscle-disease",
+        "ra.mri-hamstring",
+        "ra.stress-fractures"
+      ],
+      "existing_additional_scope_evidence": [
+        {
+          "index": 1,
+          "entry": {
+            "module_id": "rad.5.marrow-muscle",
+            "title": "Bone Marrow, Stress Injury, Muscle and the Diabetic Foot",
+            "classification": "msk_curriculum_umbrella",
+            "covered_by_investigation_ids": [
+              "ra.mri-diabetic-foot",
+              "ra.mri-muscle-injury",
+              "ra.mri-muscle-disease",
+              "ra.mri-hamstring",
+              "ra.stress-fractures"
+            ],
+            "status": "requires_umbrella_reconciliation",
+            "reason": "The curriculum module remains a distinct surface; the investigation union applies only after explicit modality and clinical-question selection.",
+            "unresolved_requirements": [
+              "Verify the complete union against the actual module reporting guide; do not infer module completeness from one linked investigation."
+            ]
+          }
+        }
+      ],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "laterality",
+          "label": "Side",
+          "section_sha256": "cf6091f5500a8ff9b475cdb436ca428fe16adbc20a7f7c87f4831f37e845337c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "semimembranosus-muscle",
+          "label": "Semimembranosus muscle",
+          "section_sha256": "1ff96337e26bbb562a379e1f3c3c804a82afd4957b4d53d6400b1c6e19e4004b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "semitendinosus-muscle",
+          "label": "Semitendinosus muscle",
+          "section_sha256": "5de13547fbce91823073f6a6a8dda43e73003eccf1a66783860b7683f6bee29e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "biceps-femoris-long-head-muscle",
+          "label": "Biceps femoris long head muscle",
+          "section_sha256": "585784afa0d8304cbd3521554240e7c8d7c5035abbc9738f544183faad254335",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "biceps-femoris-short-head-muscle",
+          "label": "Biceps femoris short head muscle",
+          "section_sha256": "88efa2f7031441808b0e4592a435908abc3606513d3caa1b44d0c1b920cfc1e2",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "proximal-semimembranosus-tendon",
+          "label": "Proximal semimembranosus tendon",
+          "section_sha256": "a3dffa4396b9855fdbc2d8f7c9d48e1005f984c973dba9768acf297e21d2258a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "proximal-conjoint-hamstring-tendon",
+          "label": "Proximal conjoint hamstring tendon",
+          "section_sha256": "2d74241383484c7b0a094b4991ef708bd030737ae0a88a47245c5edd3785df3b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-semimembranosus-tendon",
+          "label": "Distal semimembranosus tendon",
+          "section_sha256": "80a08ec54afa00b166087f4604ba9eb62857bbe7756b4031dda3d1ae31ab1afd",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-semitendinosus-tendon",
+          "label": "Distal semitendinosus tendon",
+          "section_sha256": "6c01d988f31fed5e4e6457a417830016050fa69c4c5bc5d43b48584a8fa9226b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-biceps-femoris-tendon",
+          "label": "Distal biceps femoris tendon",
+          "section_sha256": "c5162d1ee2e4eea6aaa21ac5c137db2fc1ec9d632b0f63d304459716fc8e109e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "ischial-origin",
+          "label": "Ischial tuberosity and apophysis",
+          "section_sha256": "fac75506d551da736d996ef88216f2bd7ec10e5b9439d07cf76b120ba52bd435",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "sacrotuberous-ligament-attachment",
+          "label": "Sacrotuberous ligament attachment",
+          "section_sha256": "0a2c3d374f7d95c6a952414b2725e42c88dc9d5280c8421e1ca0adf7c5915185",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "sciatic-nerve",
+          "label": "Sciatic nerve",
+          "section_sha256": "b68643a703d85232895562dd711534d8aa85219f0fa66db25a9f9ec8a47115d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "haematoma",
+          "label": "Haematoma and fascial fluid",
+          "section_sha256": "a667e9515005500278c79d7cbc71c72a48be0041a17679c50d11ce5fcef505ec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "femur",
+          "label": "Femur",
+          "section_sha256": "df273879173b58cdd5b4c87391464a16a7c1dcea6481958fd238160935fd484b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "quadriceps",
+          "label": "Quadriceps",
+          "section_sha256": "789dfc90e7b9401fe481a54f523a05ccbaa4a93135a7b99d8fc018b675198c84",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "adductors",
+          "label": "Adductors",
+          "section_sha256": "f3a338b54a6e74eefeb6e4a8605b2ae7084e30fe5be8707e47698c9a73b13d0b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "soft-tissues",
+          "label": "Soft tissues",
+          "section_sha256": "742e18a232841b73d10a1902a49a7b0ced8a20e2efaa9c92b4221b970ff745ce",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -72947,6 +75649,57 @@
       ]
     },
     {
+      "investigation_id": "us.guided-drainage",
+      "guide_id": "rad.5.ir-basics",
+      "title": "Ultrasound-guided drainage",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "7a30ec75a531ea8e867147cb1ea2af5eade7d49128859efcb7982e98dd1b59b3",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.ultrasound-joint-injection"
+      ],
+      "existing_additional_scope_evidence": [],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "technique",
+          "label": "Examination performed",
+          "section_sha256": "4336137a743c189c369d53954401608f8386c3ae5c4b63e0a6a85201df0f23f3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "consent",
+          "label": "Consent and time-out",
+          "section_sha256": "92d7b411fda43052d67830bc3afe6f14bed5cafbddfd509bdfc2d373d5dab27c",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "drain",
+          "label": "Drain",
+          "section_sha256": "1875a3540b7ec0e26b4fed9c899df93da4b968baa9b06efae96b392dfb17ca9f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "complications",
+          "label": "Complications",
+          "section_sha256": "e6198668b577f8d077bb188c98aa6a05410ba804bb6fadf775361bb8724d42eb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
       "investigation_id": "us.lower-limb-veins-bilateral",
       "guide_id": "rad.5.pe-pulm-htn",
       "title": "Venous duplex ultrasound, both lower limbs",
@@ -78391,6 +81144,196 @@
       ]
     },
     {
+      "investigation_id": "xr.pelvis-hips",
+      "guide_id": "rad.5.hip",
+      "title": "Pelvis and hip radiographs",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "1da53d5ff8c87a383f4c164c3b2b4e9cda2c192d39ef01a6832d30df876bea2f",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.hip-arthroplasty",
+        "ra.hip-fai"
+      ],
+      "existing_additional_scope_evidence": [
+        {
+          "index": 4,
+          "entry": {
+            "module_id": "rad.5.hip",
+            "title": "Hip: Impingement, Arthroplasty and the Painful Hip",
+            "classification": "msk_curriculum_umbrella",
+            "covered_by_investigation_ids": [
+              "ra.hip-arthroplasty",
+              "ra.hip-fai"
+            ],
+            "status": "requires_umbrella_reconciliation",
+            "reason": "The curriculum module remains a distinct surface; the investigation union applies only after explicit modality and clinical-question selection.",
+            "unresolved_requirements": [
+              "Verify the complete union against the actual module reporting guide; do not infer module completeness from one linked investigation."
+            ]
+          }
+        }
+      ],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "side",
+          "label": "Examined side",
+          "section_sha256": "08386f589d5d9d3e8304bfbd9c10d37ad89f0849e7f2c0c8cdb97b36060cec47",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "views",
+          "label": "Acquired projections",
+          "section_sha256": "63f6166faafc8db71ca5dd2150f910ed818b3fce75433dbd81674576d8afc4af",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "weight-bearing",
+          "label": "Weight bearing",
+          "section_sha256": "1cd1c384f7ccc23d42b21c9713b78218bd69c7e2e5407cfa1a4a97a5cee82bfd",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-iliac-wing",
+          "label": "Right iliac wing",
+          "section_sha256": "62b132c2607e66d3ddc0c810925fd18b37f9774e08e7e9d51f87420303e7beea",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-iliac-wing",
+          "label": "Left iliac wing",
+          "section_sha256": "72ee4ee3b2b549001216f4432a34302978ecede83ecc0738885b3cf900fa6e2b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-acetabulum",
+          "label": "Right acetabulum",
+          "section_sha256": "3301a912b6f964ffe60f366ed837c526dd51bbdc9190f6dff95b5aca4f1e56d1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-acetabulum",
+          "label": "Left acetabulum",
+          "section_sha256": "45c0a23483d3b9a09978abb4a59de794a3a58739cf2ec35cbc17b98f77541be8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-superior-pubic-ramus",
+          "label": "Right superior pubic ramus",
+          "section_sha256": "d1797f0b1e4000e9947e2538b98a45e6a9eab2750ca8d891c5533dd7d74b4ea8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-superior-pubic-ramus",
+          "label": "Left superior pubic ramus",
+          "section_sha256": "1ec2d8577f2cd5f125eff59f44682723865e8f66850cab63a2e8f02f2dbe144f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-inferior-pubic-ramus",
+          "label": "Right inferior pubic ramus",
+          "section_sha256": "c878c4c407de78c073df43bd4df700f8152d5cd33df828db5b5e6461ce15c888",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-inferior-pubic-ramus",
+          "label": "Left inferior pubic ramus",
+          "section_sha256": "cf43ae76177fedc8333a4c723ab9c22a50ea9c6c95fdabaccfc83ac0726b9cec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "sacrum",
+          "label": "Sacrum",
+          "section_sha256": "faddcd2c10cf6d2e5e0e24f9e64ba4b1d0e8e3413ac4c7348eb4e424775c4832",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-hip-joint",
+          "label": "Right hip joint",
+          "section_sha256": "fb086308facfdea1c3f1beb373a9f6151c6c595b2dfbf3a3586bbf89d9080e40",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-hip-joint",
+          "label": "Left hip joint",
+          "section_sha256": "b887871fe046e42cc660395e7733561bcc8c316034859fa4fe714067c7ebdf16",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "right-sacroiliac-joint",
+          "label": "Right sacroiliac joint",
+          "section_sha256": "39cb93b041ea31a80261df71e4ece9586d954c09dd69e32592ecdf1656888730",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "left-sacroiliac-joint",
+          "label": "Left sacroiliac joint",
+          "section_sha256": "61ef852ba63a73767b6d36a63d2e31cb702f5c8cc01b919ea12d72d224ab4e03",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "pubic-symphysis",
+          "label": "Pubic symphysis",
+          "section_sha256": "93bbcc55ce697f25a44a8cbfce9bbd08be0ef099b2060da7c32c0b757d2039e4",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "soft-tissues",
+          "label": "Regional soft tissues",
+          "section_sha256": "0832c742a3a0027f6b9c75e5be54b41898013cbe98451239910b268221f734ec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "hardware",
+          "label": "Fixation / arthroplasty components",
+          "section_sha256": "1190ea0ff2566b4c2d88799b6e38efdc99c6739c908598d11afcadb1617fc3f0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
       "investigation_id": "xr.ribs",
       "guide_id": "rad.3.chest-xray",
       "title": "Ribs radiographs",
@@ -78683,6 +81626,204 @@
           "section_id": "hardware",
           "label": "Fixation / arthroplasty components",
           "section_sha256": "e49ac972ffbad95ef41534c1fabee13a4bcc689b8ff18b0e948ed3703388b7cc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        }
+      ]
+    },
+    {
+      "investigation_id": "xr.scaphoid",
+      "guide_id": "rad.5.wrist-hand",
+      "title": "Scaphoid radiographs",
+      "report_source_file": "data/radiology/anatomic-additions-20261130.json",
+      "report_investigation_sha256": "6ea848d2846860ad7cb1349250fbca467a6bccedca3305c3a6ff9753d5e51d10",
+      "relationship": "unexpanded_distinct_investigation",
+      "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
+      "related_expanded_investigation_ids": [],
+      "related_inventory_evidence": [],
+      "same_module_ids_not_accepted_as_equivalent": [
+        "ra.wrist-instability",
+        "ra.wrist-fractures"
+      ],
+      "existing_additional_scope_evidence": [
+        {
+          "index": 9,
+          "entry": {
+            "module_id": "rad.5.wrist-hand",
+            "title": "Wrist and Hand: Carpal Instability and Fractures",
+            "classification": "msk_curriculum_umbrella",
+            "covered_by_investigation_ids": [
+              "ra.wrist-instability",
+              "ra.wrist-fractures"
+            ],
+            "status": "requires_umbrella_reconciliation",
+            "reason": "The curriculum module remains a distinct surface; the investigation union applies only after explicit modality and clinical-question selection.",
+            "unresolved_requirements": [
+              "Verify the complete union against the actual module reporting guide; do not infer module completeness from one linked investigation."
+            ]
+          }
+        }
+      ],
+      "has_dedicated_requirement_inventory": false,
+      "clinical_representation_complete": false,
+      "report_rows": [
+        {
+          "section_id": "side",
+          "label": "Examined side",
+          "section_sha256": "08386f589d5d9d3e8304bfbd9c10d37ad89f0849e7f2c0c8cdb97b36060cec47",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "views",
+          "label": "Acquired projections",
+          "section_sha256": "e095f3759cbcf9a064e447de3010467ad72ef1868e5ab4edc46cf4afe32d7759",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-radius",
+          "label": "Distal radius",
+          "section_sha256": "e410e9810f7f4e550cb6f3c8af6a1847fceba495adca960e270986bc95a6069d",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-ulna",
+          "label": "Distal ulna",
+          "section_sha256": "97609b582638ea31aebd3e0fe8a1034938df7d56b8fb79057fc887533fffb4a1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "scaphoid",
+          "label": "Scaphoid",
+          "section_sha256": "679736596beb40ca8ab18522987d3550e2b796ff23db67b6cbd42d215a9fabf8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "lunate",
+          "label": "Lunate",
+          "section_sha256": "7cf4d7f9c28a9174da659a266f191a4996ddb9505d8981e96e05ee929a4aa0ae",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "triquetrum",
+          "label": "Triquetrum",
+          "section_sha256": "1d22089b5ea7be30bd8692a6b9edac91d897116c73bd5e5b6ea36af39a616c49",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "pisiform",
+          "label": "Pisiform",
+          "section_sha256": "18a9163a9186ae1838064ca2c630244575859b5ee04d7ff4a01cbf27d0653ed1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "trapezium",
+          "label": "Trapezium",
+          "section_sha256": "c78509d5d278976fdd4924bcf4407ae3cb527ed3a901b320e85686e721f27085",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "trapezoid",
+          "label": "Trapezoid",
+          "section_sha256": "da4980862e09e892c0c20ddb3d42a1c59157f81d31e7106707d8aa5c26dd646f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "capitate",
+          "label": "Capitate",
+          "section_sha256": "3e2d69d76e0f8cbbc409e851bf78a9afbcefddcba346acab616f60d53fc1afe1",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "hamate",
+          "label": "Hamate",
+          "section_sha256": "11e0fb7b26c79c263578b8cde53c08d61b6c8dd1cbe39d4e540a601872f1f4e0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "radiocarpal-joint",
+          "label": "Radiocarpal joint",
+          "section_sha256": "d902be2763ddd8391d22aed89f87b0d9a8ce8b8e26f1f12ba32b14e9f695d6b5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "midcarpal-joint",
+          "label": "Midcarpal joint",
+          "section_sha256": "fc5c8bc575a3f49bd03363d1e7cb5510816f3dcff019b959b3f3e776f6f93af3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "scapholunate-interval",
+          "label": "Scapholunate interval",
+          "section_sha256": "1d965d19105939d279c42844620d27ea0718145465234a43def840045e51f387",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "lunotriquetral-interval",
+          "label": "Lunotriquetral interval",
+          "section_sha256": "cef45f4d417479fb9910456eac5fb16671ca3933497015fd4e0dc683662f8bf8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "distal-radioulnar-joint",
+          "label": "Distal radioulnar joint",
+          "section_sha256": "8c89dc7de8f731491560364abb0d0ec0c3ae9cbb5a5733355b4cdeda10eea2ff",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "soft-tissues",
+          "label": "Regional soft tissues",
+          "section_sha256": "0832c742a3a0027f6b9c75e5be54b41898013cbe98451239910b268221f734ec",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "hardware",
+          "label": "Fixation / arthroplasty components",
+          "section_sha256": "1190ea0ff2566b4c2d88799b6e38efdc99c6739c908598d11afcadb1617fc3f0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "scaphoid-views",
+          "label": "Scaphoid",
+          "section_sha256": "f70d6cbbbfae2bc386442a28e87551a0291858c398f544f6d784e725f0bd4f92",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
