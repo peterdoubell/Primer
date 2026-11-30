@@ -37,7 +37,7 @@ from primer import report_templates as rt  # noqa: E402
 
 DATA = ROOT / 'data' / 'radiology'
 MULTI_REGION = {'ct.trauma-panscan', 'ct.oncology-staging', 'xr.acute-abdomen-series', 'ra.recist',
-                'oncology.recist-follow-up', 'ra.ct-peritoneal-carcinomatosis'}
+                'oncology.recist-follow-up', 'ra.ct-peritoneal-carcinomatosis', 'mg.mammogram-ultrasound'}
 # Normal lines that say nothing without their heading.
 BARE = {'Normal.', 'None.', 'Clear.', 'Intact.', 'Patent.', 'Preserved.', 'Not involved.'}
 # One region, so one radiograph or several by the views Prism's title gives.
@@ -174,7 +174,9 @@ def export(*, dictation=False):
         lines += findings(item, identifier in MULTI_REGION)
         lines += ['', '**__Conclusion:__**', *impression]
         text = dictation_text(item, acquisition, title) if dictation else '\n'.join(lines)
-        out.append({'id': identifier, 'name': name, 'names': prism['titles'][identifier], 'text': text})
+        # A title the practice files under several studies is carried by each of them.
+        shared = [shared_title for shared_title, owners in prism.get('shared_titles', {}).items() if identifier in owners]
+        out.append({'id': identifier, 'name': name, 'names': [*prism['titles'][identifier], *shared], 'text': text})
     return out
 
 

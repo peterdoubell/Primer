@@ -107,7 +107,12 @@ def served_ids(curriculum):
 
 def test_every_served_examination_has_exactly_one_template(served_ids):
     assert len(served_ids) == len(set(served_ids)) == 335
-    assert set(served_ids) == set(rt.library())
+    # Eleven practice studies have a fast template and no examination page yet (tools/authoring/practice_studies_20261130.py).
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools' / 'authoring'))
+    import practice_studies_20261130 as practice
+    assert len(practice.IDENTIFIERS) == 11 and not set(practice.IDENTIFIERS) & set(served_ids)
+    assert set(served_ids) | set(practice.IDENTIFIERS) == set(rt.library())
 
 
 def test_chest_radiograph_matches_the_paste_layout_exactly():

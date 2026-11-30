@@ -275,8 +275,6 @@ CT_MRI_MEASURES = {
     'Normal Böhler angle.': 'Böhler angle = [] degrees.',
     'Normal uterine size and zonal anatomy.': 'Normal zonal anatomy. Uterus = [] x [] x [] mm.',
     'Normal endometrial thickness and signal.': 'Normal endometrial signal. Endometrial thickness = [] mm.',
-    'Normal right renal size and signal.': 'Normal right renal signal. Length = [] mm.',
-    'Normal left renal size and signal.': 'Normal left renal signal. Length = [] mm.',
     'Normal pituitary size, signal and enhancement.': 'Normal pituitary signal and enhancement. Height = [] mm.',
     'Normal left ventricular size, wall thickness and systolic function.':
         'Normal left ventricular size, wall thickness and systolic function. Ejection fraction = [] %.',
@@ -305,7 +303,7 @@ XR_MEASURES = {
     'Normal atlantodental interval in flexion.': 'Atlantodental interval in flexion = [] mm.',
     'Normal medial clear space and tibiofibular overlap.': 'Medial clear space = [] mm. Tibiofibular overlap = [] mm.',
     'Normal Böhler angle.': 'Böhler angle = [] degrees.',
-    'Neutral mechanical alignment.': 'Hip-knee-ankle angle = [] degrees.',
+    'Neutral mechanical alignment.': 'Hip-knee-ankle angle = [] degrees on the right, [] degrees on the left.',
     'Equal leg lengths.': 'Leg length discrepancy = [] mm.',
     'Normal mechanical lateral distal femoral and medial proximal tibial angles.':
         'Mechanical lateral distal femoral angle = [] degrees. Medial proximal tibial angle = [] degrees.',
@@ -385,6 +383,125 @@ PROCEDURE_MEASURES = {
 # own draft gives way to the one format; its volume, PSA density and PI-RADS category are blanks.
 SPINE['ra.mri-prostate'] = [('Normal prostate size.', ['Prostate volume = [] mL. PSA density = [] ng/mL².']),
                             ('Normal bladder and rectum.', ['Normal bladder and rectum.', 'PI-RADS = [].'])]
+SPINE['mri.spine-lumbar-contrast'] = SPINE['ra.mri-lumbar-disc']  # the same levels, with its enhancement line
+
+# Review of every template (Peter, 2026-11-30: "review and refine all templates"). Each rapid text was read as
+# RadProof shows it, and beside the practice's own normal report where the practice performs the study. A line
+# is changed here when, without its heading, it no longer names its subject ("No invasion."), says something
+# twice, states as normal what the report must give (breast density, skeletal maturity, a RECIST response), or
+# leaves out what the practice's own report records for the study (a biopsy's target, a drain's size). None
+# drops a line; a list writes several in its place.
+REFINE = {
+    'ra.mri-rectal-cancer': [('Normal bladder and reproductive organs.', 'Normal bladder and reproductive organs, without invasion.'),
+                             ('No invasion.', None), ('No tumour deposits.', 'No tumour deposit.')],
+    'mri.kidneys': [('Normal right renal size and signal.', 'Right kidney: normal signal, no mass or hydronephrosis. Length = [] mm.'),
+                    ('Right kidney: no renal mass or hydronephrosis.', None),
+                    ('Normal left renal size and signal.', 'Left kidney: normal signal, no mass or hydronephrosis. Length = [] mm.'),
+                    ('Left kidney: no renal mass or hydronephrosis.', None),
+                    ('No dilatation or filling defect.', 'Normal collecting systems and ureters.')],
+    'ra.tinnitus': [('Normal flow voids.', 'Normal carotid and jugular flow voids.'),
+                    ('Patent, without stenosis.', 'Patent dural venous sinuses, without stenosis.')],
+    'ra.intracranial-hypotension': [('Normal brain position.', None), ('No sagging.', 'No brain sagging.')],
+    'ra.paediatric-hip': [('No slip.', 'No slipped capital femoral epiphysis.')],
+    'ra.wrist-fractures': [('No displacement.', None), ('No cast or fixation.', None)],
+    'msk.ultrasound-nerves-upper-limb': [('No subluxation.', 'No ulnar nerve subluxation.')],
+    'ra.mri-elbow': [('Intact tendons.', 'Intact common extensor, common flexor, distal biceps and triceps tendons.')],
+    'ra.mri-hamstring': [('Normal muscles.', 'Normal hamstring muscles.')],
+    'msk.ultrasound-foot': [('Normal tendons.', 'Normal flexor and extensor tendons.')],
+    'mri.whole-body': [('Bone marrow: no focal or diffuse marrow lesion.', 'No focal or diffuse marrow lesion.')],
+    'ct.calcium-score': [('Coronary calcium: no calcification.', 'No coronary artery calcification.')],
+    'ra.thoracic-ultrasound': [('A-line pattern.', 'Normal A-line pattern.')],
+    'ra.ct-tavi': [('Annulus and LVOT suitable for transcatheter valve sizing.', 'Aortic annulus area = [] mm². Annulus perimeter = [] mm.'),
+                   ('Right iliofemoral arteries: suitable for transfemoral access.',
+                    'Right iliofemoral arteries: suitable for transfemoral access. Minimum diameter = [] mm.'),
+                   ('Left iliofemoral arteries: suitable for transfemoral access.',
+                    'Left iliofemoral arteries: suitable for transfemoral access. Minimum diameter = [] mm.')],
+    'ra.mri-dementia': [('No microhaemorrhages or superficial siderosis.', 'No microhaemorrhage or superficial siderosis.'),
+                        ('No mass, hydrocephalus or subdural collection.', 'No mass or hydrocephalus.')],
+    'mri.brain-haemorrhage': [('Patent intracranial arteries without stenosis or aneurysm.', 'Patent intracranial arteries without stenosis.')],
+    'xr.bone-lesion': [('No other bone lesion.', None)],
+    'ra.bone-tumours': [('No other bone lesion.', None)],
+    'xr.scapula': [('No fracture or focal bone lesion.', 'No clavicle, humeral or rib fracture.')],
+    'ra.cervical-spine-injury': [('No fracture.', ['No fracture.', 'Normal vertebral heights and disc spaces.'])],
+    'ct.kub': [('No right renal or ureteric calculus.', 'No right renal or ureteric calculus or hydronephrosis.'),
+               ('Right kidney and ureter: no hydronephrosis.', None),
+               ('No left renal or ureteric calculus.', 'No left renal or ureteric calculus or hydronephrosis.'),
+               ('Left kidney and ureter: no hydronephrosis.', None)],
+    'ra.ultrasound-acute-abdomen': [('No right hydronephrosis, calculus or renal mass.', 'No hydronephrosis, calculus or renal mass.'),
+                                    ('No left hydronephrosis, calculus or renal mass.', None)],
+    'ct.colonography': [('No polyp or mass of 6 mm or more in the rectum.', 'No polyp or mass of 6 mm or more in any segment of the colon.'),
+                        ('No polyp or mass of 6 mm or more in the sigmoid colon.', None),
+                        ('No polyp or mass of 6 mm or more in the descending colon.', None),
+                        ('No polyp or mass of 6 mm or more in the transverse colon.', None),
+                        ('No polyp or mass of 6 mm or more in the ascending colon.', None),
+                        ('No polyp or mass of 6 mm or more in the caecum.', None)],
+    'ra.ultrasound-ibd': [('Normal wall thickness of the caecum and ascending colon.', 'Normal wall thickness of the caecum and colon.'),
+                          ('Normal wall thickness of the transverse colon.', None),
+                          ('Normal wall thickness of the descending colon.', None),
+                          ('Normal wall thickness of the sigmoid colon.', None)],
+    # Breast density is reported, not assumed; the comparison has its own heading above.
+    'ra.mammography': [('Category B: scattered areas of fibroglandular density.', 'Breast density category = [].'),
+                       ('No prior mammograms available.', None)],
+    'template:breast-calcifications-report': [('Category B: scattered areas of fibroglandular density.', 'Breast density category = [].')],
+    'xr.scoliosis': [('Skeletally mature.', 'Risser grade = [].')],
+    # A follow-up is its numbers: the sums and the response are filled in, not preset to a complete response.
+    'oncology.recist-follow-up': [('All target lesions resolved.', 'Sum of diameters = [] mm. Baseline = [] mm. Nadir = [] mm.'),
+                                  ('Pathological nodes under 10 mm short axis.', 'Change from baseline = [] %. Change from nadir = [] %.'),
+                                  ('All non-target lesions resolved.', 'No unequivocal progression.'),
+                                  ('None.', 'No new lesion.'),
+                                  ('Complete response (RECIST 1.1).', 'Overall response = [] (RECIST 1.1).')],
+    'ra.recist': [('No measurable target lesion.', 'Sum of target lesion diameters = [] mm.'), ('None.', 'No non-target lesion.'),
+                  ('None.', 'No non-measurable or incidental finding.')],
+    'fl.contrast-enema': [('Normal colonic calibre and mucosa.', ['Normal colonic calibre and mucosa.', 'No stricture, mass or polyp.'])],
+    # The practice's skeletal survey is also its myeloma survey.
+    'ra.child-abuse-imaging': [('No fracture.', ['No fracture.', 'No lytic or sclerotic bone lesion.'])],
+    'ra.arthritis': [('No erosions.', 'No erosion.')],
+    'ra.tuberculosis': [('No consolidation, cavitation or nodules.', 'No consolidation, cavitation or nodule.')],
+    'xr.sacroiliac': [('No syndesmophytes.', 'No syndesmophyte.')],
+    'ra.ct-peritoneal-carcinomatosis': [('No peritoneal nodules or ascites.', 'No peritoneal nodule or ascites.')],
+    'us.adnexal-orads': [('No classic benign lesion.', None), ('No ascites or peritoneal nodules.', 'No ascites or peritoneal nodule.')],
+    'ra.hip-arthroplasty': [('Concentric femoral head.', 'Femoral head concentric within the cup.')],
+    'xr.finger': [('No fracture.', 'No fracture or dislocation.'), ('No dislocation.', None)],
+    # Procedures: what the practice's own notes record, as blanks.
+    'ct.guided-biopsy': [('Target lesion identified with a safe access route.', 'Target = []. Safe access route identified.')],
+    'template:biopsy-safety-report': [('Target identified with a safe access route.', 'Target = []. Safe access route identified.')],
+    'fl.lumbar-puncture': [('Fluoroscopy-guided lumbar puncture.', 'Fluoroscopy-guided lumbar puncture. Level = []. Needle gauge = [].'),
+                           ('Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O.',
+                            'Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O. Volume = [] mL.')],
+    'fl.hip-arthrogram': [('Intra-articular contrast confirmed.', 'Intra-articular contrast confirmed. Volume injected = [] mL.')],
+    'fl.shoulder-arthrogram': [('Intra-articular contrast confirmed.', 'Intra-articular contrast confirmed. Volume injected = [] mL.')],
+    'mg.stereotactic-biopsy': [('Stereotactic vacuum-assisted biopsy of the target.',
+                                'Stereotactic vacuum-assisted biopsy of the target. Target = []. Needle gauge = []. Number of specimens = [].')],
+    'mg.stereotactic-localisation': [('Stereotactic localisation of the target.', 'Stereotactic localisation of the target. Target = [].')],
+    'ra.ultrasound-joint-injection': [('Target joint identified.', 'Joint = [].'),
+                                      ('Needle tip confirmed within the joint; injectate distributed freely.',
+                                       'Needle tip confirmed within the joint; injectate distributed freely. Injectate = [].')],
+    'us.guided-drainage': [('Collection identified with a safe access route.', 'Collection = []. Safe access route identified.'),
+                           ('Ultrasound-guided drain placement in the collection.',
+                            'Ultrasound-guided drain placement in the collection. Drain size = [] Fr.'),
+                           ('Fluid aspirated and sent for microscopy and culture.',
+                            'Fluid aspirated and sent for microscopy and culture. Volume aspirated = [] mL.')],
+}
+# A study whose report always ends in a category has a blank for it, as the breast ultrasound and the prostate have.
+CATEGORY = {
+    'ra.mammography': 'BI-RADS = [].', 'template:breast-calcifications-report': 'BI-RADS = [].', 'ra.mri-breast': 'BI-RADS = [].',
+    'ra.male-breast': 'BI-RADS = [].', 'us.male-breast': 'BI-RADS = [].', 'chest.ct-lung-screening': 'Lung-RADS = [].',
+    'ct.colonography': 'C-RADS = [].', 'us.adnexal-orads': 'O-RADS = [].',
+}
+# Mammogram and breast ultrasound: the practice performs and reports the two together, each under its own name.
+TEXT['mg.mammogram-ultrasound'] = [
+    'Mammogram',
+    'Breast density category = [].',
+    'No suspicious mass.',
+    'No suspicious calcifications.',
+    'No asymmetry or architectural distortion.',
+    'Normal skin and nipples.',
+    'Ultrasound',
+    *TEXT['ra.ultrasound-breast'][:4],
+    'BI-RADS = [].',
+    '[]',
+]
+IDENTIFIERS.append('mg.mammogram-ultrasound')
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -410,7 +527,9 @@ def lines(identifier, item):
     normal = [PROCEDURE_MEASURES.get(line, line) for line in normal]
     for old, new in SPINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = new
-    return uniform(normal)
+    for old, new in REFINE.get(identifier, []):
+        normal[normal.index(old):normal.index(old) + 1] = [] if new is None else [new] if isinstance(new, str) else new
+    return uniform([*normal, *([CATEGORY[identifier]] if identifier in CATEGORY else [])])
 
 
 def draft(identifier, item):
