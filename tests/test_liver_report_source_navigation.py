@@ -39,7 +39,8 @@ def test_only_the_reviewed_report_rows_open_sources(published):
             assert item['links'] and item['note']
             for link in item['links']:
                 url = urlsplit(link['href'])
-                assert url.path.startswith('/app/anatomy/') and not url.netloc and not url.scheme
+                assert not url.netloc and not url.scheme
+                assert url.path.startswith('/app/anatomy/') or url.path == '/app/radiology/gallbladder-panels/index.html'
                 assert (ROOT/'web'/url.path.removeprefix('/app/')).is_file()
                 if url.query:
                     key = 'exam' if '/medseg-liver-001/' in url.path else 'from'

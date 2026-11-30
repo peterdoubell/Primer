@@ -1,0 +1,11 @@
+# GW150914 detector study
+
+The relativity and experiment lessons share an interactive study of the two original detector measurements. The six unaltered GWOSC Figure 1 text tables and two source photographs are distributed through the existing static lesson-source route. File hashes, source URLs, sample counts, endpoints and numerical detector coordinates are recorded in [source metadata](../../web/physics/gw150914-detectors/source.json). Each downloaded asset is checked before display.
+
+Waveform time origins differ slightly between detectors and between the observed strain and numerical-relativity model. The comparison interpolates Hanford samples onto the Livingston grid at the selected delay. The app uses the complete published residual arrays. The reported 6.9 ms delay is distinguished from the highest classroom correlation, which depends on the window, trace and polarity.
+
+Each short-time spectrum uses a symmetric Hann window, a 64-sample hop, the original 16,384 Hz grid and frequencies from 40 to 352 Hz. The 3-D timing circle solves the plane-wave difference in travel time for the actual LAL detector vertices. Its displayed directions are Earth-fixed at the event; a direction posterior needs additional data and a likelihood.
+
+The quantitative tests independently reproduce all 3,618 lag/correlation/RMS comparisons, all time–frequency cells across 18 window/trace combinations, and the predicted propagation delay for each sampled direction on the timing sphere. Run `python -m pytest -q tests/test_gw150914_detectors.py` in the repository's source-check environment.
+
+The LIGO Scientific Collaboration and Virgo Collaboration released the Figure 1 data through the Gravitational Wave Open Science Center under CC BY 4.0. [Event release](https://gwosc.org/events/GW150914/) · [Data DOI](https://doi.org/10.7935/K5MW2F23) · [Discovery paper](https://doi.org/10.1103/PhysRevLett.116.061102) · [LALSuite detector constants](https://lscsoft.docs.ligo.org/lalsuite/7.26/lal/_l_a_l_detectors_8h_source.html). Aerial photographs courtesy of Caltech/MIT/LIGO Laboratory. [Hanford](https://www.ligo.caltech.edu/image/ligo20150731d) · [Livingston](https://www.ligo.caltech.edu/image/ligo20150731b) · [Image-use terms](https://www.ligo.caltech.edu/page/image-use-policy).

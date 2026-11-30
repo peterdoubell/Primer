@@ -51,9 +51,13 @@ def test_published_frozen_catalogue_preserves_every_original_investigation():
  assert sum(len(f['investigations']) for f in old['forms'].values())==156
  before_format=json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/2c97a03290803ef7ce536452c0a1852351514aec9d1deae6c24dda900c154185.json.gz').read_bytes()))
  before_knee=next(i for f in before_format['forms'].values() for i in f['investigations'] if i['id']=='ra.mri-knee')
+ # The next release deliberately revised stone and sludge descriptions in nine
+ # static reports. Its regression compares every exam against this archive.
+ before_static=json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44.json.gz').read_bytes()))
+ archived={i['id']:i for f in before_static['forms'].values() for i in f['investigations']}
  for form in old['forms'].values():
   for inv in form['investigations']:
-   current=before_knee if inv['id']=='ra.mri-knee' else EXAMS[inv['id']][1]
+   current=before_knee if inv['id']=='ra.mri-knee' else archived[inv['id']]
    assert clinical_observations(current)==clinical_observations(inv),'Existing examination observations must not be rewritten'
 
 

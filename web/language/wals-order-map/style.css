@@ -1,0 +1,272 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #192e33;
+  background: #f5f3e9;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.1rem clamp(0.8rem, 2.8vw, 2.7rem) 3rem;
+}
+a {
+  color: #105762;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  margin-bottom: 0.35rem;
+}
+h2 {
+  font-size: 1.55rem;
+  margin: 0 0 0.8rem;
+}
+h3 {
+  margin: 1rem 0 0.3rem;
+}
+p {
+  line-height: 1.45;
+}
+header p {
+  max-width: 60rem;
+}
+fieldset,
+.map-tools,
+.actions,
+#tiles {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+fieldset {
+  border: 1px solid #a7b6a7;
+  border-radius: 0.5rem;
+  background: #e9eee2;
+  padding: 0.75rem 1rem;
+}
+legend {
+  font-weight: 650;
+}
+label {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 550;
+  font-size: 0.93rem;
+}
+select,
+input,
+button {
+  font: inherit;
+  max-width: 100%;
+}
+button,
+select,
+input[type='search'] {
+  border: 1px solid #869e96;
+  border-radius: 0.32rem;
+  padding: 0.42rem 0.6rem;
+  background: #fffdf5;
+  color: inherit;
+  min-height: 2.4rem;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button:hover:enabled {
+  background: #e4ede6;
+}
+[aria-pressed='true'] {
+  outline: 2px solid #14656b;
+  outline-offset: -2px;
+}
+:focus-visible {
+  outline: 3px solid #a34507;
+  outline-offset: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.map-card,
+.detail,
+.exercise {
+  background: #fffef7;
+  border: 1px solid #afbbac;
+  border-radius: 0.55rem;
+  padding: clamp(0.65rem, 1.5vw, 1.1rem);
+}
+section {
+  margin: 1.2rem 0;
+}
+.layout section {
+  margin: 0;
+}
+.map-tools {
+  gap: 0.45rem;
+  align-items: end;
+}
+.map-tools button,
+.map-tools select {
+  font-size: 0.87rem;
+}
+#map {
+  display: block;
+  background: #0b1a20;
+  margin-top: 0.7rem;
+  width: 100%;
+  aspect-ratio: 2/1;
+  touch-action: none;
+  cursor: grab;
+}
+#map:active {
+  cursor: grabbing;
+}
+.detail label {
+  margin: 0.6rem 0;
+}
+.detail select {
+  width: 100%;
+}
+#camera,
+#matches {
+  font-size: 0.86rem;
+  margin: 0.45rem 0;
+}
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+#legend button {
+  font-size: 0.83rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-color: transparent;
+  min-height: 2rem;
+}
+i.swatch {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid #344747;
+  border-radius: 50%;
+}
+#detail dl {
+  margin: 0.4rem 0;
+}
+#detail dt {
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-top: 0.75rem;
+}
+#detail dd {
+  margin: 0.2rem 0;
+}
+.diagram {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.35rem 0;
+}
+.chip {
+  display: inline-block;
+  border: 1px solid #9ab4a2;
+  padding: 0.24rem 0.45rem;
+  border-radius: 0.3rem;
+  background: #e8f1e5;
+  font-weight: 600;
+}
+.src {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+#pair-note {
+  font-weight: 600;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 62rem;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  border-bottom: 1px solid #bbc6b6;
+  text-align: center;
+  padding: 0.3rem 0.4rem;
+}
+th[scope='row'] {
+  text-align: left;
+}
+td button {
+  min-width: 3rem;
+  min-height: 2rem;
+}
+caption {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.table-scroll {
+  overflow: auto;
+}
+.exercise {
+  max-width: 62rem;
+}
+#answer {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.actions {
+  gap: 0.4rem;
+}
+details {
+  margin-top: 1.2rem;
+  max-width: 65rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .map-tools label {
+    flex: 1 1 6rem;
+  }
+  #map {
+    aspect-ratio: 1.55/1;
+  }
+  fieldset label {
+    flex: 1 1 8rem;
+  }
+  #family,
+  #record {
+    max-width: 100%;
+  }
+  th,
+  td {
+    padding: 0.25rem;
+    font-size: 0.86rem;
+  }
+}

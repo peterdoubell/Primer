@@ -97,8 +97,14 @@ def live_coverage():
     neck = validate(json.loads((root / OUTPUT).read_text()), root)
     neck_links = validate_links(json.loads((root / LINKS).read_text()), root)['links']
     torso = cap.validate(json.loads((root / cap.OUTPUT).read_text()), root)
+    from tools.anatomy_sources import build_ct_liver_inventories as liver
+    liver_rows = []
+    for exam in liver.EXAMS:
+        item = json.loads((root / liver.OUTPUTS[exam]).read_text())
+        liver_rows.append((item, liver.OUTPUTS[exam], liver.references(item, root)))
     typed_sources = {}
-    for typed, path, links in [(neck, OUTPUT, neck_links), (torso, cap.OUTPUT, cap.references(torso, root))]:
+    typed_contexts = {}
+    for typed, path, links in [(neck, OUTPUT, neck_links), (torso, cap.OUTPUT, cap.references(torso, root)), *liver_rows]:
         identifier = typed['investigation_id']
         if identifier in inventories or identifier not in current:
             raise ValueError('Descriptor inventory must name one new exact current reporting identity')
@@ -106,6 +112,7 @@ def live_coverage():
         matching = [asset for asset in assets if identifier in asset.get('investigation_ids', [])]
         typed_audit = audit(adapted, {'assets': matching}, root=root)
         typed_sources[identifier] = links
+        typed_contexts[identifier] = [entry for entry in typed.get('source_contexts', []) if 'href' in entry]
         obligations[identifier] = apply_partial_sources(typed_audit['requirements'], links)
         inventories[identifier] = dict(kind='typed_descriptor_inventory', path=path,
             sha256=digest(typed), report_section_ids=typed['source_report']['source_section_ids'],
@@ -124,7 +131,7 @@ def live_coverage():
             report_sections=len(report_rows[identifier]),
             inventory_status='dedicated_inventory_present' if known else 'no_dedicated_inventory',
             inventory=inventories.get(identifier), legacy_literal_binding_counts=literal.get(identifier),
-            source_links=typed_sources.get(identifier, []),
+            source_links=typed_sources.get(identifier, []), source_context_links=typed_contexts.get(identifier, []),
             representations=reps, anatomical_representation_complete=known and all(row['complete_set'] for row in reps.values()),
             clinical_completion_claim=False))
     all_obligations = [row for group in obligations.values() for row in group]
@@ -145,7 +152,7 @@ def live_coverage():
             "The legacy literal counter still counts parent/part ID attachments; representation denominators use the established fidelity auditor's leaves.",
             'No requirements or complete-set denominator are invented for studies without dedicated inventories.',
             'An unknown inventory does not mean that all source artwork is absent.',
-            'The typed neck and torso records distinguish patient findings, measurements and clinical classifications from anatomical learning targets.'],
+            'The typed neck, torso and exact liver-study records distinguish patient findings, measurements and clinical classifications from anatomical learning targets.'],
         rows=rows)
 
 

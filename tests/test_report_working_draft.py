@@ -70,8 +70,9 @@ process.stdout.write(JSON.stringify(rows.map(([text,title])=>{
 
 
 def test_exact_editor_inverse_preserves_the_reviewed_base_and_foreign_edits():
+    from tools.report_working_draft_compatibility import before_gallbladder_panel_links
     for path, record in json.loads(PROOF.read_text()).items():
-        raw = (ROOT / path).read_bytes()
+        raw = before_gallbladder_panel_links(path, (ROOT / path).read_bytes())
         assert hashlib.sha256(raw).hexdigest() == record['after']
         before = before_working_draft_bytes(path, raw)
         assert hashlib.sha256(before).hexdigest() == record['before']

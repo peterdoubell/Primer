@@ -393,7 +393,7 @@ function updateOrbit() {
     orbit.yaw.value +
     '° · tilt ' +
     orbit.pitch.value +
-    '°. At 0° the view is anterior, with superior up.';
+    '°. At rotation 0° and tilt 0°, the view is anterior, with superior up.';
   scene?.draw();
 }
 for (const input of Object.values(orbit)) input.oninput = updateOrbit;

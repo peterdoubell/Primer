@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from tools.build_descriptor_reporting import compile_statement
+from tools.authoring.static_gallbladder import STATIC_GALLBLADDER
 ASSIGN=[{'guide_id': 'rad.3.acute-abdomen',
   'investigation_id': 'ra.acute-abdomen',
   'title': 'Acute abdomen imaging',
@@ -903,6 +904,16 @@ for key in ['ra.neonatal-acute-abdomen','ra.necrotising-enterocolitis']:
   if row['id'] in ['stomach','rectum']:row['findings']=[x for x in row['findings'] if x['id']!='persistent']
 
 # Peer review: avoid occult-stone exclusion and incompatible category/depth choices.
+# These acquisitions describe static cross-sectional appearances. Positional
+# stone and sludge observations are retained in the ultrasound worksheets.
+for key in ('ra.liver-masses', 'ra.liver-lirads', 'ra.pancreatic-cysts',
+            'ra.ct-pancreatitis', 'ra.ct-pancreatic-cancer'):
+    for section in OUT['investigations'][key]['sections']:
+        if section['id'] == 'gallbladder-lumen':
+            for descriptor in section['findings']:
+                if descriptor['id'] in STATIC_GALLBLADDER:
+                    descriptor['text'] = STATIC_GALLBLADDER[descriptor['id']]
+
 for inv in OUT['investigations'].values():
  if inv['modality']!='Ultrasound':
   for row in inv['sections']:

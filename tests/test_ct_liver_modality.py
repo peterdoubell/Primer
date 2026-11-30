@@ -17,11 +17,12 @@ def observation(investigation):
     return next(s for s in investigation['sections'] if s['anatomy_id'] == 'hepatic-observation')
 
 
-def test_current_catalog_changes_only_the_two_ct_signal_intensity_choices():
+def test_archived_ct_modality_revision_changes_only_the_two_ct_signal_intensity_choices():
     old = json.loads(gzip.decompress((BASE/'descriptor-history'/(PRIOR+'.json.gz')).read_bytes()))
-    packed = gzip.decompress((BASE/'descriptor-reporting.json.gz').read_bytes())
-    assert packed == (BASE/'descriptor-reporting.json').read_bytes()
-    current = json.loads(packed)
+    # Reproduce this particular release from its own archived catalogue.
+    after = 'c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44'
+    current = json.loads(gzip.decompress((BASE/'descriptor-history'/(after+'.json.gz')).read_bytes()))
+    assert current['schema_hash'] == after
     assert old['schema_hash'] == PRIOR and current['schema_hash'] != PRIOR
     assert old['summary']['investigations'] == current['summary']['investigations'] == 335
     assert old['summary']['descriptors'] - current['summary']['descriptors'] == 2
