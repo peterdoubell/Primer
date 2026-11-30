@@ -23,8 +23,8 @@ import radproof_export  # noqa: E402
 LIBRARY = ROOT / 'data' / 'radiology' / 'report-templates'
 TEXT = {
     'us.abdomen': [
-        'No focal liver lesions or contour irregularity.',
-        'No intra or extrahepatic biliary dilatation. CBD = [] mm. [] gallbladder.',
+        'No focal liver lesion or contour irregularity.',
+        'No intra or extrahepatic biliary dilatation. CBD = [] mm. Normal gallbladder.',
         'Patent portal vein with hepatopetal flow. Portal vein diameter = [] mm.',
         'The visualised pancreas and spleen are normal.',
         'The right kidney measures [] mm, the left [] mm in bipolar length.',
@@ -36,7 +36,7 @@ TEXT = {
     ],
     'ra.ultrasound-thyroid': [
         'Homogeneous echotexture.',
-        'No focal lesions. Normal vascularity.',
+        'No focal lesion. Normal vascularity.',
         'The right lobe measures [] x [] x [] mm.',
         'The left lobe measures [] x [] x [] mm.',
         'The isthmus measures [] mm.',
@@ -47,11 +47,11 @@ TEXT = {
 # so the sentences are authored here in the style of his other two. One template serves right, left or both.
 TEXT['ra.ultrasound-breast'] = [
     'Normal fibroglandular tissue.',
-    'No focal lesions.',
+    'No focal lesion.',
     'No duct dilatation or skin thickening.',
     'No suspicious axillary lymph nodes.',
     '[]',
-    'BI-RADS [].',
+    'BI-RADS = [].',
 ]
 # Kidneys and bladder (Peter, 2026-11-30: "add rapid text for ultrasound kidneys and bladder"): his own kidney
 # and bladder sentences from the abdomen, with its free line.
@@ -66,7 +66,7 @@ assert set(TEXT['us.renal-bladder']) < set(TEXT['us.abdomen'])
 # the bladder, which he asked for; their wording is authored here in his style, not taken from a template of his.
 PELVIS = {
     'us.abdomen-pelvis-female': ['Normal uterus. Endometrial thickness = [] mm.', 'Normal ovaries.'],
-    'us.abdomen-pelvis-male': ['Normal prostate. Prostate volume = [] ml.'],
+    'us.abdomen-pelvis-male': ['Normal prostate. Prostate volume = [] mL.'],
 }
 # Pelvis (Peter, 2026-11-30: "add rapid text for ultrasound pelvis"): he showed no template of his own for it,
 # so it is authored here: the uterus and ovaries sentences of the abdomen and pelvis text, then the adnexa.
@@ -80,7 +80,7 @@ TEXT['ra.ultrasound-acute-gynaecology'] = [
 # so it is authored here in the style of his thyroid text.
 TEXT['us.scrotum-adult'] = [
     'The right testis measures [] x [] x [] mm, the left [] x [] x [] mm.',
-    'Homogeneous echotexture. No focal lesions. Normal vascularity.',
+    'Homogeneous echotexture. No focal lesion. Normal vascularity.',
     'Normal epididymides.',
     'No hydrocele or varicocele.',
     '[]',
@@ -88,7 +88,7 @@ TEXT['us.scrotum-adult'] = [
 # Soft tissue neck (Peter, 2026-11-30: "add rapid text for ultrasound soft tissue neck"): he showed no template
 # of his own for it, so it is authored here from the template's own normal lines.
 TEXT['us.soft-tissue-neck'] = [
-    'Area of concern: []',
+    'Area of concern = [].',
     'Normal parotid and submandibular glands.',
     'Normal thyroid gland.',
     'No cervical lymphadenopathy.',
@@ -155,8 +155,8 @@ TEXT['ra.carotid-obstruction'] = [
 # Infant hips (Peter, 2026-11-30: "add measurement blanks to infant hips"): authored here, a blank for each Graf
 # measurement.
 TEXT['ra.ultrasound-ddh'] = [
-    'Right hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type [].',
-    'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type [].',
+    'Right hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type = [].',
+    'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type = [].',
     'No effusion.',
     'Normal proximal femora.',
     '[]',
@@ -165,7 +165,7 @@ TEXT['ra.ultrasound-ddh'] = [
 # blank for each mean flow velocity.
 TEXT['us.transcranial-doppler'] = [
     'Adequate temporal and suboccipital windows.',
-    'Middle cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left. Pulsatility index = [] and [].',
+    'Middle cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left. Pulsatility index = [] on the right, [] on the left.',
     'Anterior cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
     'Terminal internal carotid arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
     'Posterior cerebral arteries: mean flow velocity = [] cm/s on the right, [] cm/s on the left.',
@@ -347,8 +347,35 @@ SPINE['ct.angiogram-carotids'] = [
     ('Right carotid: no plaque or stenosis.', ['Right carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).']),
     ('Left carotid: no plaque or stenosis.', ['Left carotid: no plaque or stenosis. Internal carotid stenosis = [] % (NASCET).'])]
 SPINE['mri.angiogram-carotids'] = SPINE['ct.angiogram-carotids']  # Peter, the same day: the MR angiograms too
-SPINE['ra.ct-coronary'] = [('Coronary arteries: no plaque or stenosis.', ['Coronary arteries: no plaque or stenosis. CAD-RADS [].'])]
+SPINE['ra.ct-coronary'] = [('Coronary arteries: no plaque or stenosis.', ['Coronary arteries: no plaque or stenosis. CAD-RADS = [].'])]
 SPINE['ra.pulmonary-hypertension'] = [('Normal right heart size.', ['Normal right heart size. RV/LV ratio = [].'])]
+# Fluoroscopy and the remaining studies (Peter, 2026-11-30: "add measurement blanks to the fluoroscopy templates
+# and all others"): the same rule for a study that is neither a radiograph nor a CT or an MRI.
+OTHER_MEASURES = {
+    'Normal anorectal angle at rest and squeeze.': 'Anorectal angle = [] degrees at rest, [] degrees on squeeze.',
+    'Normal pelvic floor descent.': 'Pelvic floor descent = [] mm.',
+    'No penetration or aspiration (PAS 1).': 'No penetration or aspiration. Penetration-aspiration scale = [].',
+    'Normal bladder filling and outline.': 'Normal bladder filling and outline. Bladder capacity = [] mL.',
+    'Normal bladder outline.': 'Normal bladder outline. Bladder capacity = [] mL.',
+    'Complete bladder emptying.': 'Complete bladder emptying. Post-void residual = [] mL.',
+    'Normal small bowel transit.': 'Normal small bowel transit. Transit time to the caecum = [] min.',
+    'Quantitative values within normal limits.': 'Quantitative value = [].',
+}
+
+# One format for every rapid text (Peter, the same day: "bring uniformity in standard and format to all
+# templates"), which tests/test_report_structures.py holds every study to:
+#   - sentences, one to a line, each ending in a full stop;
+#   - a measurement reads "<what> = [] <unit>." (his kidney and lobe sentences, "measures [] mm", are the one other form);
+#   - negatives in the singular ("No focal lesion"), millilitres as mL;
+#   - a whole-body study names each region on a line of its own, ending in a colon;
+#   - one free line, a lone [], and it is the last line.
+
+
+def uniform(text):
+    """The lines with the free line last; a region of a whole-body study, which is not a sentence, ends in a colon."""
+    return [line if line.endswith('.') else line + ':' for line in text if line != '[]'] + ['[]']
+
+
 OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -363,7 +390,7 @@ def rapid(identifier, item):
 def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
     if identifier in TEXT:
-        return TEXT[identifier]
+        return uniform(TEXT[identifier])
     normal = radproof_export.findings(item, identifier in radproof_export.MULTI_REGION)
     for old, new in MEASURES.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [new] if new else []  # a missing line is an error
@@ -371,9 +398,11 @@ def lines(identifier, item):
         normal = [CT_MRI_MEASURES.get(line, line) for line in normal]
     if item['radiograph']:
         normal = [XR_MEASURES.get(line, line) for line in normal]
+    elif not rt.acquisition_heading(identifier, item):
+        normal = [OTHER_MEASURES.get(line, line) for line in normal]
     for old, new in SPINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = new
-    return [*normal, '[]']
+    return uniform(normal)
 
 
 def draft(identifier, item):

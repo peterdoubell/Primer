@@ -261,7 +261,7 @@ def test_the_soft_tissue_neck_ultrasound_surveys_the_whole_neck():
     neck = dictation['us.soft-tissue-neck']
     assert neck['name'] == 'Ultrasound soft tissue neck'
     # Its dictation text is rapid text since 2026-11-30: the area of concern, then the normal neck already written.
-    assert '**__Ultrasound soft tissue neck:__**\nArea of concern: []\nNormal parotid and submandibular glands.\n' in neck['text']
+    assert '**__Ultrasound soft tissue neck:__**\nArea of concern = [].\nNormal parotid and submandibular glands.\n' in neck['text']
     # The click builder has the same structures, every finding enumerated.
     from primer.reporting_bridge import descriptor_forms
     investigation = next(i for form in descriptor_forms()['forms'].values() for i in form['investigations']
@@ -489,11 +489,37 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
             'Normal urinary bladder.\n[]\n' in exported['ra.ultrasound-acute-gynaecology'])
     assert ('**__Ultrasound kidneys and bladder:__**\nThe right kidney measures [] mm, the left [] mm in bipolar length.\n'
             in exported['us.renal-bladder'])
-    assert '**__Ultrasound breast:__**\nNormal fibroglandular tissue.\nNo focal lesions.\n' in exported['ra.ultrasound-breast']
+    assert '**__Ultrasound breast:__**\nNormal fibroglandular tissue.\nNo focal lesion.\n' in exported['ra.ultrasound-breast']
     # Abdomen and pelvis, female and male, take the abdomen's text with the pelvic organs after the bladder.
     for identifier, lines in rapid.PELVIS.items():
         assert [line for line in rapid.TEXT[identifier] if line not in lines] == rapid.TEXT['us.abdomen']
-    assert ('Normal urinary bladder.\nNormal uterus. Endometrial thickness = [] mm.\nNormal ovaries.\n[]\n'
+    assert ('Normal urinary bladder.\nNormal uterus. Endometrial thickness = [] mm.\nNormal ovaries.\nNo abdominopelvic'
             in exported['us.abdomen-pelvis-female'])
-    assert 'Normal urinary bladder.\nNormal prostate. Prostate volume = [] ml.\n[]\n' in exported['us.abdomen-pelvis-male']
-    assert '**__Ultrasound abdomen and pelvis, female:__**\nNo focal liver lesions or contour irregularity.\n' in exported['us.abdomen-pelvis-female']
+    assert 'Normal urinary bladder.\nNormal prostate. Prostate volume = [] mL.\nNo abdominopelvic' in exported['us.abdomen-pelvis-male']
+    assert '**__Ultrasound abdomen and pelvis, female:__**\nNo focal liver lesion or contour irregularity.\n' in exported['us.abdomen-pelvis-female']
+
+
+def test_every_rapid_text_has_one_format():
+    """Peter, 2026-11-30: "bring uniformity in standard and format to all templates". One format for the dictation
+    lines of every performed study (tools/authoring/rapid_dictation_20261130.py)."""
+    import rapid_dictation_20261130 as rapid
+    library = rt.library()
+    blank = re.compile(r'= \[\]|measures \[\]|the left \[\]|\[\] x \[\]|x \[\] mm|at \[\]|weeks \[\] days|, \[\] (?:cm/s|mm|degrees) on|, \[\] on the left')
+    studies = [identifier for identifier, item in library.items() if rapid.rapid(identifier, item)]
+    assert len(studies) >= 300
+    for identifier in studies:
+        lines = rapid.lines(identifier, library[identifier])
+        assert lines[-1] == '[]' and lines.count('[]') == 1, identifier  # one free line, last
+        for line in lines[:-1]:
+            where = (identifier, line)
+            region = identifier in radproof_export.MULTI_REGION and line.endswith(':') and '[]' not in line
+            assert line.endswith('.') or region, where  # a sentence, or a region of a whole-body study
+            assert not re.search(r'\bml\b', line) and not re.search(r'\bNo\b[^.]*\b(?:lesions|fractures)\b', line), where
+            rest = line
+            while blank.search(rest):
+                rest = blank.sub('', rest)
+            assert '[]' not in rest, where  # a measurement reads "<what> = [] <unit>"
+    # The performed studies without rapid text are the procedures and the two with lines of their own.
+    others = {identifier for identifier in _performed() if identifier not in studies}
+    assert others == rapid.OWN_TEXT | {identifier for identifier in _performed()
+                                       if 'Procedure' in _headings(identifier)}
