@@ -446,11 +446,12 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert 'The right kidney measures [] mm, the left [] mm in bipolar length.' in exported['us.abdomen']
     assert 'The right lobe measures [] x [] x [] mm.' in exported['ra.ultrasound-thyroid']
     # The remaining ultrasound studies take their own normal report and a free line; only the two procedures list headings.
-    assert len(rapid.REMAINING) == 35 and not set(rapid.REMAINING) & set(rapid.TEXT)
+    assert len(rapid.REMAINING) == 34 and not set(rapid.REMAINING) & set(rapid.TEXT)
     # Studies that report measurements have a blank for each.
     assert 'Crown-rump length = [] mm. Heart rate = [] bpm.' in exported['us.early-pregnancy']
     assert 'Right renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].' in exported['us.renal-doppler']
     assert 'Right ICA/CCA ratio = [].' in exported['ra.carotid-obstruction']
+    assert 'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees.' in exported['ra.ultrasound-ddh']
     listed = {identifier for identifier, item in _performed().items()
               if re.search(r'ltrasound|Doppler|duplex', item['title']) and 'dictation' not in item}
     assert listed == {'us.paracentesis', 'ra.ultrasound-joint-injection'}

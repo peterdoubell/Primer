@@ -152,6 +152,15 @@ TEXT['ra.carotid-obstruction'] = [
     'Normal triphasic subclavian waveforms.',
     '[]',
 ]
+# Infant hips (Peter, 2026-11-30: "add measurement blanks to infant hips"): authored here, a blank for each Graf
+# measurement.
+TEXT['ra.ultrasound-ddh'] = [
+    'Right hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type [].',
+    'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees. Femoral head coverage = [] %. Graf type [].',
+    'No effusion.',
+    'Normal proximal femora.',
+    '[]',
+]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
@@ -167,7 +176,7 @@ REMAINING = '''
     ra.thoracic-ultrasound ra.ultrasound-paediatric-scrotum ra.ovarian-cysts us.adnexal-orads msk.ultrasound-ankle
     msk.ultrasound-foot msk.ultrasound-hip msk.ultrasound-nerves-lower-limb msk.ultrasound-elbow msk.ultrasound-wrist
     msk.ultrasound-hand msk.ultrasound-nerves-upper-limb msk.ultrasound-soft-tissue-mass ra.cervical-lymph-nodes
-    ra.ultrasound-ddh ra.ultrasound-neonatal-brain ra.paediatric-neck-masses ra.paediatric-cystic-abdominal-masses
+    ra.ultrasound-neonatal-brain ra.paediatric-neck-masses ra.paediatric-cystic-abdominal-masses
     ra.paediatric-solid-abdominal-masses ra.ultrasound-neonatal-spine'''.split()
 IDENTIFIERS = [*TEXT, *REMAINING]
 
