@@ -295,8 +295,8 @@ def test_mri_cervical_spine_keeps_its_protocol_in_the_uniform_layout():
                      'Normal cord calibre and signal.\nNormal CSF signal.', 'Normal visualised posterior fossa structures.',
                      'Clear lung apices.', 'Cervical discs: no disc herniation, canal stenosis or foraminal stenosis.'):
         assert sentence in normal, sentence
-    # Every MRI acquisition is headed Protocol, the prostate department's draft included.
-    assert '\n**__Protocol:__**\nDepartmental 1.5 T' in dictation['ra.mri-prostate']
+    # Every MRI acquisition is headed Protocol.
+    assert '\n**__Protocol:__**\nT2 in three planes' in dictation['ra.mri-prostate']
     assert not [identifier for identifier, text in dictation.items()
                 if re.search(r'\bMRI?\b|\bMRCP\b', rt.library()[identifier]['title']) and '**__Technique:__**' in text]
 
@@ -391,9 +391,8 @@ def test_densitometry_keeps_peters_line_for_each_site():
     assert densitometry.rewrite(text) == text
     assert item['dictation'] == densitometry.draft(item)
     assert item['technique']['normal'] == item['dictation']['technique'] == densitometry.TECHNIQUE
-    lines = ('Spine: BMD = [], T-score = [] ([]).\nLeft hip: BMD = [], T-score = [] ([]).\n'
-             'Left neck of femur: BMD = [], T-score = [] ([]).\nRight hip: BMD = [], T-score = [] ([]).\n'
-             'Right neck of femur: BMD = [], T-score = [] ([]).\n[] forearm: BMD = [], T-score = [] ([]).')
+    value = 'BMD = []. T-score = []. Classification = [].'
+    lines = '\n'.join([*(f'{site}: {value}' for site in _headings(identifier)[:-1]), f'Forearm: side = []. {value}', '[]'])
     # The uniform layout around his lines: history, comparison, study name, then impression and recommendation.
     assert rt.quick_report(identifier)['dictation']['text'] == (
         'Clinical history:\n[]\n\nComparison:\n[]\n\nBone densitometry (DXA)\n' + lines
@@ -519,8 +518,10 @@ def test_every_rapid_text_has_one_format():
             while blank.search(rest):
                 rest = blank.sub('', rest)
             assert '[]' not in rest, where  # a measurement reads "<what> = [] <unit>"
-    # The only performed studies without rapid text are the two with lines of their own; procedures are included.
-    assert {identifier for identifier in _performed() if identifier not in studies} == rapid.OWN_TEXT
+    # The only performed study outside this script is densitometry, whose own script writes the same format.
+    assert {identifier for identifier in _performed() if identifier not in studies} == rapid.OWN_TEXT == {'dxa.bone-densitometry'}
+    dxa = '\n'.join(library['dxa.bone-densitometry']['dictation']['findings']).split('\n')
+    assert dxa[-1] == '[]' and all(line.endswith('.') and '[]' not in blank.sub('', line) for line in dxa[:-1])
     exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
     assert ('Informed consent obtained.\nTime-out completed.\nUltrasound-guided paracentesis at the marked site.\n'
             'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.\nNo immediate complication.\n[]\n'

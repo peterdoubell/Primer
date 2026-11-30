@@ -235,8 +235,7 @@ IDENTIFIERS = [*TEXT, *REMAINING]
 # Radiographs and every other modality (Peter, 2026-11-30: "add rapid text for the radiograph templates and all
 # other modalities"): each performed study takes its own normal report and a free line, as the remaining
 # ultrasound studies do; a CT or an MRI keeps its Technique or Protocol and Findings above it. Not included: the
-# two studies that already carry text of their own (the prostate department's draft, his densitometry lines)
-# and the worksheets that are not performed studies.
+# densitometry lines, which their own script writes, and the worksheets that are not performed studies.
 # CT and MRI (Peter, 2026-11-30: "add measurement blanks to CT and MRI templates"): a normal line about something
 # a CT or an MRI report routinely measures gains a blank, in whichever study it stands. Liver and heart size
 # are judged, not measured, and stay as they are.
@@ -382,7 +381,11 @@ PROCEDURE_MEASURES = {
     'Straw-coloured ascites drained and sent for analysis.': 'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.',
     'Clear CSF obtained and sent for analysis.': 'Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O.',
 }
-OWN_TEXT = {'ra.mri-prostate', 'dxa.bone-densitometry'}
+# MRI prostate (Peter, 2026-11-30: "bring uniformity to mri prostate and bone densitometry too"): the department's
+# own draft gives way to the one format; its volume, PSA density and PI-RADS category are blanks.
+SPINE['ra.mri-prostate'] = [('Normal prostate size.', ['Prostate volume = [] mL. PSA density = [] ng/mL².']),
+                            ('Normal bladder and rectum.', ['Normal bladder and rectum.', 'PI-RADS = [].'])]
+OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
 
