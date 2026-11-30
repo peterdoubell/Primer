@@ -1,4 +1,4 @@
-"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, thyroid and breast in the dictation layout (2026-11-30).
+"""Peter's rapid-reporting text for ultrasound abdomen, abdomen and pelvis, kidneys and bladder, pelvis, thyroid and breast in the dictation layout (2026-11-30).
 
 Peter pointed to his existing (old) templates for these two studies "for rapid reporting": the normal report
 is already written, with a blank only where a measurement or a finding goes, so a normal study needs a few
@@ -67,6 +67,14 @@ PELVIS = {
     'us.abdomen-pelvis-female': ['Normal uterus. Endometrial thickness = [] mm.', 'Normal ovaries.'],
     'us.abdomen-pelvis-male': ['Normal prostate. Prostate volume = [] ml.'],
 }
+# Pelvis (Peter, 2026-11-30: "add rapid text for ultrasound pelvis"): he showed no template of his own for it,
+# so it is authored here: the uterus and ovaries sentences of the abdomen and pelvis text, then the adnexa.
+TEXT['ra.ultrasound-acute-gynaecology'] = [
+    *PELVIS['us.abdomen-pelvis-female'],
+    'No adnexal mass. No free fluid.',
+    'Normal urinary bladder.',
+    '[]',
+]
 BLADDER = TEXT['us.abdomen'].index('Normal urinary bladder.') + 1
 TEXT.update({identifier: [*TEXT['us.abdomen'][:BLADDER], *lines, *TEXT['us.abdomen'][BLADDER:]] for identifier, lines in PELVIS.items()})
 
