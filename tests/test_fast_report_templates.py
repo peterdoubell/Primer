@@ -237,6 +237,7 @@ def test_a_subheading_groups_two_or_more_adjacent_headings():
     assert '\nPleura:\n• No pleural effusion or pneumothorax.' in text and '\n\nPleura:' not in text
     # The headings after the subheading's paragraph stack one under another.
     assert '\n\nHeart and mediastinum:\n' in text and '\n\nHila:' not in text and '\nCentral trachea.' not in text
+    item.pop('dictation', None)  # the library's own study now carries rapid text
     draft = rt.render_dictation(item, None)['text']
     assert '\nChest:\nLungs: []\nPleura: []\n\nHeart and mediastinum: []\nHila: []\nDiaphragm: []\n' in draft
 
@@ -488,15 +489,13 @@ def test_every_dictation_template_uses_inline_italics_without_changing_its_text(
                 assert f'<em>{heading}{value}</em>' not in formatted
 
 
-def test_prostate_dictation_encodes_the_departmental_template():
+def test_prostate_dictation_is_in_the_one_format():
+    """The department's draft gave way to the format of every template (Peter, 2026-11-30)."""
     draft = rt.quick_report('ra.mri-prostate')['dictation']
-    assert draft['title'] == 'mpMRI prostate'
-    assert '\nProtocol:\nDepartmental 1.5 T' in draft['text']  # headed as every MRI acquisition is
-    assert 'PSA density [] ng/mL²' in draft['text']
-    assert 'Location (PI-RADS sector, series and image): []' in draft['text']
-    assert 'T2: []\nDWI: []\nDCE: []' in draft['text']
-    assert 'Lesion PI-RADS category: []' in draft['text']
-    assert 'Extraprostatic extension: []' in draft['text']
+    assert draft['title'] == 'MRI prostate, PI-RADS v2.1'
+    assert '\nProtocol:\nT2 in three planes' in draft['text']  # headed as every MRI acquisition is
+    assert 'Findings:\nProstate volume = [] mL. PSA density = [] ng/mL².\nPeripheral zone: no focal lesion.\n' in draft['text']
+    assert 'Normal bladder and rectum.\nPI-RADS = [].\n[]\n\nImpression:' in draft['text']
 
 
 def test_the_draft_acquisition_heading_has_an_exact_inverse():

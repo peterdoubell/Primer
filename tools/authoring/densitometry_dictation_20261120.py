@@ -26,14 +26,17 @@ from primer import report_templates as rt  # noqa: E402
 PATH = ROOT / 'data' / 'radiology' / 'report-templates' / 'additions-20261112.json'
 IDENTIFIER = 'dxa.bone-densitometry'
 TECHNIQUE = 'DXA of the lumbar spine, both hips and a forearm.'
-LINE = 'BMD = [], T-score = [] ([]).'
-LABEL = {'Forearm': '[] forearm'}  # he fills in the side
+# Since 2026-11-30 ("bring uniformity to mri prostate and bone densitometry too") his line is written in the one
+# format of every template: each value reads "<what> = []." and a free line closes the text. His bracket after the
+# T-score is the classification; the forearm's side is its first value.
+LINE = 'BMD = []. T-score = []. Classification = [].'
+LABEL = {'Forearm': 'Forearm: side = [].'}
 
 
 def draft(item):
     """The dictation lines: every heading of the template with his line to fill."""
     return {'title': item['title'], 'technique': TECHNIQUE,
-            'findings': [f"{LABEL.get(section['heading'], section['heading'])}: {LINE}" for section in item['sections']]}
+            'findings': [*(f"{LABEL.get(section['heading'], section['heading'] + ':')} {LINE}" for section in item['sections']), '[]']}
 
 
 def block(value):
