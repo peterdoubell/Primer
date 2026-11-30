@@ -56,7 +56,7 @@ def test_every_quick_report_variant_uses_the_approved_rich_heading_and_font_form
         report = report_templates.quick_report(identifier)
         reports += [[report['dictation']['text'], report['dictation']['title']],
                     [report['template'], report['title']], [report['normal'], report['title']]]
-    assert len(reports) == 1005
+    assert len(reports) == 1038
     script = """global.window={};require('./web/radiology-structured.js');
 const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(rows.map(([text,title])=>{

@@ -296,7 +296,7 @@ def test_mri_cervical_spine_keeps_its_protocol_in_the_uniform_layout():
                      'Clear lung apices.', 'Cervical discs: no disc herniation, canal stenosis or foraminal stenosis.'):
         assert sentence in normal, sentence
     # Every MRI acquisition is headed Protocol.
-    assert '\n**__Protocol:__**\nT2 in three planes' in dictation['ra.mri-prostate']
+    assert '\n**__Protocol:__**\nT2 in axial, sagittal and coronal planes' in dictation['ra.mri-prostate']
     assert not [identifier for identifier, text in dictation.items()
                 if re.search(r'\bMRI?\b|\bMRCP\b', rt.library()[identifier]['title']) and '**__Technique:__**' in text]
 
@@ -526,3 +526,142 @@ def test_every_rapid_text_has_one_format():
     assert ('Informed consent obtained.\nTime-out completed.\nUltrasound-guided paracentesis at the marked site.\n'
             'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.\nNo immediate complication.\n[]\n'
             in exported['us.paracentesis'])
+
+
+def test_each_practice_study_is_answered_by_a_template_of_that_study():
+    """Review of every template (Peter, 2026-11-30): read beside the practice's own normal reports, thirteen practice
+    studies pulled the text of a narrower study. Each has its own template now (tools/authoring/practice_studies_20261130.py)."""
+    import practice_studies_20261130 as practice
+    import rapid_dictation_20261130 as rapid
+    library = rt.library()
+    assert practice.with_drafts(practice.template_text(practice.examinations())) == practice.OUT.read_text(encoding='utf-8')
+    assert set(practice.IDENTIFIERS) <= set(library)
+    for study, identifier in practice.PRACTICE.items():
+        assert PRISM['practice_studies'][study] == identifier
+    for identifier, names in practice.TITLES.items():
+        assert PRISM['titles'][identifier][:len(names)] == names, identifier  # the U/S twins follow
+    exported = {template['id']: template for template in radproof_export.export(dictation=True)}
+    assert len(exported) == 332
+    owner = {title.lower(): identifier for identifier in exported for title in PRISM['titles'][identifier]}
+    # A plain CT brain is the routine study: no CT angiogram, no perfusion. The stroke protocol is asked for by name.
+    routine = exported['neuro.ct-brain-routine']['text']
+    assert owner['ct brain'] == owner['ct head'] == 'neuro.ct-brain-routine' and owner['ct stroke'] == 'ra.acute-stroke'
+    assert '**__CT brain without contrast:__**' in routine and 'Unenhanced, skull base to vertex' in routine
+    assert not re.search(r'perfusion|ASPECTS|angiogram|vessel occlusion', routine)
+    # With contrast is its own study, with its own technique and an enhancement line.
+    for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', 'No abnormal parenchymal or meningeal enhancement.'),
+                                   ('mri.brain-contrast', 'MRI brain with contrast', 'No abnormal parenchymal, meningeal or ependymal enhancement.'),
+                                   ('mri.spine-lumbar-contrast', 'MRI lumbar spine with contrast', 'No abnormal enhancement.')):
+        text = exported[identifier]['text']
+        assert owner[name.lower()] == identifier and f'**__{name}:__**' in text and line + '\n' in text, identifier
+        assert re.search(r'post-contrast|after gadolinium', text), identifier
+    assert 'with contrast' not in ' '.join(exported['neuro.mri-brain-routine']['names'] + exported['neuro.ct-brain-routine']['names']).replace(
+        'without contrast', '')
+    # A pelvis and hip radiograph is of native hips; the arthroplasty template is named for what it reports.
+    assert owner['pelvis and hip'] == owner['both hips'] == 'xr.pelvis-hips' and owner['hip replacement'] == 'ra.hip-arthroplasty'
+    assert '**__Pelvis and hip radiograph{s}:__**\nIntact pelvic ring.\n' in exported['xr.pelvis-hips']['text']
+    assert 'arthroplasty' not in exported['xr.pelvis-hips']['text']
+    assert '**__{Side} hip arthroplasty radiograph{s}:__**' in exported['ra.hip-arthroplasty']['text']
+    # General studies of a region, not its cancer staging, trauma or hamstring protocol.
+    assert owner['ct neck'] == 'ct.neck' and 'tumour' not in exported['ct.neck']['text']
+    assert owner['ct lumbar spine'] == 'ct.spine-lumbar' and owner['ct thoracic spine'] == 'ct.spine-thoracic'
+    assert '**__CT lumbar spine:__**' in exported['ct.spine-lumbar']['text'] and 'Normal facet joints.' in exported['ct.spine-lumbar']['text']
+    assert '**__CT thoracic spine:__**' in exported['ct.spine-thoracic']['text']
+    assert owner['mri thigh'] == 'mri.thigh' and '**__MRI {side} thigh:__**' in exported['mri.thigh']['text']
+    assert owner['scaphoid'] == 'xr.scaphoid' and '**__{Side} scaphoid radiograph{s}:__**\nNo scaphoid fracture.\n' in exported['xr.scaphoid']['text']
+    assert owner['abscess drainage'] == 'us.guided-drainage' and 'Drain size = [] Fr.' in exported['us.guided-drainage']['text']
+    assert 'drain' not in ' '.join(exported['template:biopsy-safety-report']['names'])
+    # Every mammogram title the practice uses is its combined study: the mammogram, then the ultrasound, one category.
+    combined = exported['mg.mammogram-ultrasound']['text']
+    assert owner['mammogram'] == owner['mammogram and ultrasound'] == owner['unilateral mammogram'] == 'mg.mammogram-ultrasound'
+    assert ('**__Mammogram and breast ultrasound:__**\nMammogram:\nBreast density category = [].\n' in combined
+            and '\nUltrasound:\nNormal fibroglandular tissue.\n' in combined and combined.count('BI-RADS = [].') == 1)
+    assert rapid.TEXT['mg.mammogram-ultrasound'][7:11] == rapid.TEXT['ra.ultrasound-breast'][:4]
+    # The narrower studies keep their own text and are still asked for by name.
+    assert 'No hamstring' not in exported['mri.thigh']['text'] and owner['mri hamstrings'] == 'ra.mri-hamstring'
+    assert owner['ct neck staging'] == 'ra.head-neck-malignancy' and owner['wrist trauma'] == 'ra.wrist-fractures'
+    assert owner['post-operative mri lumbar spine'] == 'msk.mri-spine-lumbar-postoperative'
+    assert owner['ct spine trauma'] == 'ra.thoracolumbar-injury'
+    # A title the practice files under several studies ("MRI PELVIS") is carried by each Primer template of those studies,
+    # so the study no longer opens with the practice's own text, without the house headings.
+    assert PRISM['shared_titles'] == practice.SHARED
+    for title, owners in practice.SHARED.items():
+        assert title.lower() not in owner and len(owners) > 1
+        for identifier in owners:
+            template = exported[identifier]
+            assert title in template['names'], (title, identifier)
+            assert template['text'].startswith('**__Clinical history:__**\n[]\n\n**__Comparison:__**\n[]\n\n**__')
+    female = exported['mri.female-pelvis']['text']
+    assert '**__MRI female pelvis:__**\n**__Protocol:__**\nSagittal T2. Axial and coronal T2, 4 mm,' in female and '\n\n**__Findings:__**\nNormal zonal anatomy.' in female
+    # The lumbar spine with contrast reports every level, as the lumbar spine does.
+    lumbar = [section for section in library['ra.mri-lumbar-disc']['sections']]
+    contrast = [section for section in library['mri.spine-lumbar-contrast']['sections'] if section['heading'] != 'Enhancement']
+    assert contrast == lumbar
+
+
+def test_the_review_leaves_every_line_with_its_subject_and_said_once():
+    """Review of every template (Peter, 2026-11-30): no line that lost its subject with its heading, nothing said twice,
+    nothing a modality cannot show, and a blank where the report must give a value."""
+    import rapid_dictation_20261130 as rapid
+    library = rt.library()
+    orphans = {'No invasion.', 'No slip.', 'No sagging.', 'No subluxation.', 'No displacement.', 'Patent, without stenosis.',
+               'Normal flow voids.', 'Intact tendons.', 'Normal tendons.', 'No dilatation or filling defect.', 'A-line pattern.',
+               'No other bone lesion.'}
+    for identifier, item in library.items():
+        if not rapid.rapid(identifier, item):
+            continue
+        lines = rapid.lines(identifier, item)
+        where = (identifier, lines)
+        assert not orphans & set(lines), where
+        assert not re.search(r'^[A-Z][A-Za-z ]+: (?:no calcification|no focal or diffuse marrow lesion)\.$', '\n'.join(lines), re.M), where
+        if identifier not in radproof_export.MULTI_REGION:
+            assert len(lines) == len(set(lines)), where
+        text = '\n'.join(lines)
+        if re.search(r'\bCT\b', item['title']):
+            assert 'cord signal' not in text and 'marrow signal' not in text, where
+        if item['radiograph']:
+            assert 'oedema' not in text, where
+        # Nothing the report must state is preset: breast density, skeletal maturity, a RECIST response.
+        assert not re.search(r'Category [A-D]:|Skeletally mature|Complete response|No prior mammograms', text), where
+    for identifier, changes in rapid.REFINE.items():
+        lines = rapid.lines(identifier, library[identifier])
+        for old, new in changes:
+            assert old not in lines or old in [new, *(new if isinstance(new, list) else [])], (identifier, old)
+    # A study whose report always ends in a category has a blank for it, last before the free line.
+    for identifier, line in rapid.CATEGORY.items():
+        assert rapid.lines(identifier, library[identifier])[-2:] == [line, '[]'], identifier
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    assert 'Sum of diameters = [] mm. Baseline = [] mm. Nadir = [] mm.\n' in exported['oncology.recist-follow-up']
+    assert 'Overall response = [] (RECIST 1.1).' in exported['oncology.recist-follow-up']
+    assert 'Risser grade = [].' in exported['xr.scoliosis'] and 'Breast density category = [].' in exported['ra.mammography']
+    assert 'Right kidney: normal signal, no mass or hydronephrosis. Length = [] mm.' in exported['mri.kidneys']
+    assert 'Hip-knee-ankle angle = [] degrees on the right, [] degrees on the left.' in exported['xr.lower-limb-alignment']
+    assert 'No fracture.\nNo lytic or sclerotic bone lesion.\n' in exported['ra.child-abuse-imaging']  # the practice's myeloma survey too
+    assert 'Normal cord signal' not in exported['ra.cervical-spine-injury'] and 'Normal cord signal.' in exported['mri.cervical-spine-trauma']
+    # Procedures record what the practice's own notes record.
+    assert 'Target = []. Safe access route identified.' in exported['ct.guided-biopsy']
+    assert 'Level = []. Needle gauge = [].' in exported['fl.lumbar-puncture'] and 'Volume injected = [] mL.' in exported['fl.hip-arthrogram']
+
+
+def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
+    """Peter, 2026-11-30: "add protocol and findings subheadings to all MRIs (with international standard protocols
+    detailed)". Every performed MRI prints Protocol and Findings, and its protocol is written out in sentences
+    (tools/authoring/mri_protocols_20261130.py); his own cervical spine protocol stays word for word."""
+    import mri_protocols_20261130 as protocols
+    for path in protocols.LIBRARY.glob('*.json'):
+        text = path.read_text(encoding='utf-8')
+        assert protocols.rewrite(text) == text, path.name
+    library = _performed()
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    mri = [identifier for identifier, item in library.items() if rt.acquisition_heading(identifier, item) == 'Protocol']
+    assert len(mri) == 90 and set(mri) == set(protocols.PROTOCOLS) | protocols.UNCHANGED
+    for identifier in mri:
+        protocol = library[identifier]['technique']['normal']
+        text = exported[identifier]
+        assert f'**__Protocol:__**\n{protocol}\n\n**__Findings:__**\n' in text, identifier
+        if identifier in protocols.UNCHANGED:
+            continue
+        assert protocol == protocols.PROTOCOLS[identifier] and protocol.count('. ') >= 1, identifier  # sentences, not one clause
+        assert re.search(r'axial|coronal|sagittal|plane|axis|cine|station|3D', protocol, re.I), identifier
+    assert library['neuro.mri-spine-cervical']['technique']['normal'] == (
+        'Sagittal T1 and T2 weighted sequences. Axial T2 and T2* sequences. Right and left sagittal oblique T2 sequences.')

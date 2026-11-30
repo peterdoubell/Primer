@@ -107,7 +107,12 @@ def served_ids(curriculum):
 
 def test_every_served_examination_has_exactly_one_template(served_ids):
     assert len(served_ids) == len(set(served_ids)) == 335
-    assert set(served_ids) == set(rt.library())
+    # Eleven practice studies have a fast template and no examination page yet (tools/authoring/practice_studies_20261130.py).
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools' / 'authoring'))
+    import practice_studies_20261130 as practice
+    assert len(practice.IDENTIFIERS) == 11 and not set(practice.IDENTIFIERS) & set(served_ids)
+    assert set(served_ids) | set(practice.IDENTIFIERS) == set(rt.library())
 
 
 def test_chest_radiograph_matches_the_paste_layout_exactly():
@@ -493,7 +498,7 @@ def test_prostate_dictation_is_in_the_one_format():
     """The department's draft gave way to the format of every template (Peter, 2026-11-30)."""
     draft = rt.quick_report('ra.mri-prostate')['dictation']
     assert draft['title'] == 'MRI prostate, PI-RADS v2.1'
-    assert '\nProtocol:\nT2 in three planes' in draft['text']  # headed as every MRI acquisition is
+    assert '\nProtocol:\nT2 in axial, sagittal and coronal planes' in draft['text']  # headed as every MRI acquisition is
     assert 'Findings:\nProstate volume = [] mL. PSA density = [] ng/mL².\nPeripheral zone: no focal lesion.\n' in draft['text']
     assert 'Normal bladder and rectum.\nPI-RADS = [].\n[]\n\nImpression:' in draft['text']
 

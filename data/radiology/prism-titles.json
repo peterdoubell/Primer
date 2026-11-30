@@ -24,8 +24,8 @@
   "CT angiogram of the upper limb": "ct.angiogram-upper-limb",
   "CT ankle and foot": "ct.ankle-foot",
   "CT aortogram": "ra.ct-acute-aortic-syndrome",
-  "CT brain": "ra.acute-stroke",
-  "CT brain with contrast": "neuro.ct-brain-routine",
+  "CT brain": "neuro.ct-brain-routine",
+  "CT brain with contrast": "ct.brain-contrast",
   "CT calcium score": "ct.calcium-score",
   "CT cervical spine": "ra.cervical-spine-injury",
   "CT chest": "ra.ct-mediastinum",
@@ -39,8 +39,8 @@
   "CT hip": "ct.hip",
   "CT knee": "ct.knee",
   "CT KUB": "ct.kub",
-  "CT lumbar spine": "ra.thoracolumbar-injury",
-  "CT neck": "ra.head-neck-malignancy",
+  "CT lumbar spine": "ct.spine-lumbar",
+  "CT neck": "ct.neck",
   "CT orbits": "ra.ct-mri-eye",
   "CT pelvis": "ct.pelvis",
   "CT pelvis and hips": "ct.pelvis-hips",
@@ -50,7 +50,7 @@
   "CT skull base to pubic symphysis": "ct.oncology-staging",
   "CT temporal bones": "ra.ct-temporal-bone",
   "CT temporomandibular joints": "ct.tmj",
-  "CT thoracic spine": "ra.thoracolumbar-injury",
+  "CT thoracic spine": "ct.spine-thoracic",
   "CT trauma (pan-scan)": "ct.trauma-panscan",
   "CT wrist and hand": "ct.wrist-hand",
   "CT-guided biopsy": "ct.guided-biopsy",
@@ -74,7 +74,7 @@
   "Lower limb alignment radiograph": "xr.lower-limb-alignment",
   "Lumbar spine flexion and extension radiographs": "xr.lumbar-spine-flexion-extension",
   "Lumbar spine radiograph": "xr.spine-lumbar",
-  "Mammogram and breast ultrasound": "ra.mammography",
+  "Mammogram and breast ultrasound": "mg.mammogram-ultrasound",
   "Mandible radiograph": "xr.mandible",
   "Micturating cystourethrogram": "fl.mcug",
   "Mobile chest radiograph": "ra.chest-radiography",
@@ -85,7 +85,7 @@
   "MRI bony pelvis": "mri.bony-pelvis",
   "MRI both hips": "mri.both-hips",
   "MRI brain": "neuro.mri-brain-routine",
-  "MRI brain with contrast": "neuro.mri-brain-routine",
+  "MRI brain with contrast": "mri.brain-contrast",
   "MRI cervical spine": "neuro.mri-spine-cervical",
   "MRI elbow": "ra.mri-elbow",
   "MRI female pelvis": "mri.female-pelvis",
@@ -98,7 +98,7 @@
   "MRI liver and pancreas": "ra.liver-masses",
   "MRI lower leg": "mri.lower-leg",
   "MRI lumbar spine": "ra.mri-lumbar-disc",
-  "MRI lumbar spine with contrast": "msk.mri-spine-lumbar-postoperative",
+  "MRI lumbar spine with contrast": "mri.spine-lumbar-contrast",
   "MRI neck": "ra.mri-neck-spaces",
   "MRI orbits": "mri.orbits",
   "MRI perianal fistula": "ra.mri-perianal-fistula",
@@ -107,20 +107,20 @@
   "MRI rectum": "ra.mri-rectal-cancer",
   "MRI sacroiliac joints": "msk.mri-sacroiliac",
   "MRI shoulder": "ra.mri-shoulder",
-  "MRI thigh": "ra.mri-hamstring",
+  "MRI thigh": "mri.thigh",
   "MRI thoracic spine": "neuro.mri-spine-thoracic",
   "MRI whole body": "mri.whole-body",
   "MRI wrist": "msk.mri-wrist",
   "Nasal bones radiograph": "xr.nasal-bones",
   "Orbits radiograph": "xr.orbits",
-  "Pelvis and hip radiograph": "ra.hip-arthroplasty",
+  "Pelvis and hip radiograph": "xr.pelvis-hips",
   "Pelvis radiograph": "xr.pelvis",
   "Retrograde pyelogram in theatre": "fl.retrograde-pyelogram",
   "Retrograde urethrogram": "fl.urethrogram",
   "Rib radiograph": "xr.ribs",
   "Sacroiliac joint radiograph": "xr.sacroiliac",
   "Sacrum and coccyx radiograph": "xr.sacrum-coccyx",
-  "Scaphoid radiograph": "ra.wrist-fractures",
+  "Scaphoid radiograph": "xr.scaphoid",
   "Scapula radiograph": "xr.scapula",
   "Scoliosis radiograph": "xr.scoliosis",
   "Sesamoid radiograph": "xr.sesamoid",
@@ -171,9 +171,9 @@
   "Ultrasound upper limb soft tissues": "msk.ultrasound-soft-tissue-mass",
   "Ultrasound wrist": "msk.ultrasound-wrist",
   "Ultrasound-guided biopsy": "template:biopsy-safety-report",
-  "Ultrasound-guided drainage": "template:biopsy-safety-report",
+  "Ultrasound-guided drainage": "us.guided-drainage",
   "Ultrasound-guided paracentesis": "us.paracentesis",
-  "Unilateral mammogram and breast ultrasound": "ra.mammography",
+  "Unilateral mammogram and breast ultrasound": "mg.mammogram-ultrasound",
   "Water-soluble contrast enema": "fl.water-soluble-enema",
   "Water-soluble contrast swallow": "fl.contrast-swallow-leak",
   "Wrist radiograph": "xr.wrist"
@@ -310,6 +310,14 @@
    "CT angiogram thoracic and abdominal aorta"
   ],
   "ra.acute-stroke": [
+   "CT brain stroke protocol",
+   "CT stroke",
+   "CT brain stroke",
+   "stroke CT",
+   "CT brain perfusion",
+   "CT brain and CT angiogram stroke"
+  ],
+  "neuro.ct-brain-routine": [
    "CT brain",
    "CT head",
    "brain CT",
@@ -317,13 +325,6 @@
    "CT of the brain",
    "CT brain without contrast",
    "non-contrast CT brain"
-  ],
-  "neuro.ct-brain-routine": [
-   "CT brain with contrast",
-   "contrasted CT brain",
-   "CT brain pre and post contrast",
-   "CT head with contrast",
-   "post-contrast CT brain"
   ],
   "ct.calcium-score": [
    "CT calcium score",
@@ -403,18 +404,14 @@
    "CT urinary tract"
   ],
   "ra.thoracolumbar-injury": [
-   "CT lumbar spine",
-   "CT l-spine",
-   "CT lumbosacral spine",
-   "CT thoracic spine",
-   "CT t-spine",
-   "CT dorsal spine"
+   "CT thoracic and lumbar spine",
+   "CT spine trauma",
+   "CT thoracolumbar spine trauma"
   ],
   "ra.head-neck-malignancy": [
-   "CT neck",
-   "CT soft tissue neck",
-   "neck CT",
-   "CT neck with contrast"
+   "CT neck cancer staging",
+   "CT neck staging",
+   "CT neck tumour"
   ],
   "ra.ct-mri-eye": [
    "CT orbits",
@@ -606,18 +603,9 @@
    "lower back"
   ],
   "ra.mammography": [
-   "mammogram",
-   "mammography",
-   "bilateral mammogram",
-   "mammogram and ultrasound",
-   "mammogram with ultrasound",
-   "screening mammogram",
-   "diagnostic mammogram",
-   "unilateral mammogram",
-   "mammogram and breast ultrasound",
-   "single breast mammogram",
-   "unilateral mammogram and ultrasound",
-   "one breast mammogram"
+   "mammogram only",
+   "mammography only",
+   "mammogram without ultrasound"
   ],
   "xr.mandible": [
    "mandible",
@@ -663,12 +651,7 @@
    "brain MRI",
    "MRI brain with diffusion",
    "MRI brain limited",
-   "MRI brain without contrast",
-   "MRI brain with contrast",
-   "MRI brain pre and post contrast",
-   "contrasted MRI brain",
-   "MR brain with gadolinium",
-   "MRI brain with gadolinium"
+   "MRI brain without contrast"
   ],
   "neuro.mri-spine-cervical": [
    "MRI cervical spine",
@@ -749,10 +732,9 @@
    "MRI lower back"
   ],
   "msk.mri-spine-lumbar-postoperative": [
-   "MRI lumbar spine with contrast",
-   "MRI lumbar spine pre and post contrast",
    "post-operative MRI lumbar spine",
-   "MRI l-spine with contrast"
+   "MRI lumbar spine postoperative",
+   "MRI lumbar spine post-op"
   ],
   "ra.mri-neck-spaces": [
    "MRI neck",
@@ -801,10 +783,10 @@
    "MR shoulder"
   ],
   "ra.mri-hamstring": [
-   "MRI thigh",
-   "MRI upper leg",
-   "MRI femur",
-   "thigh MRI"
+   "MRI hamstrings",
+   "MRI hamstring",
+   "MRI hamstring injury",
+   "MRI thigh hamstrings"
   ],
   "neuro.mri-spine-thoracic": [
    "MRI thoracic spine",
@@ -836,10 +818,11 @@
    "pre-MRI orbits"
   ],
   "ra.hip-arthroplasty": [
-   "pelvis and hip",
-   "hips",
-   "hips and pelvis",
-   "both hips"
+   "hip replacement",
+   "hip arthroplasty",
+   "total hip replacement",
+   "THR",
+   "pelvis and hip arthroplasty"
   ],
   "xr.pelvis": [
    "pelvis"
@@ -876,9 +859,8 @@
    "tailbone"
   ],
   "ra.wrist-fractures": [
-   "scaphoid",
-   "scaphoid views",
-   "wrist scaphoid views"
+   "wrist trauma",
+   "wrist fracture"
   ],
   "xr.scapula": [
    "scapula",
@@ -1248,13 +1230,7 @@
    "U/S guidance",
    "core biopsy",
    "ultrasound guided core biopsy",
-   "U/S guided core biopsy",
-   "ultrasound guided drainage",
-   "U/S guided drainage",
-   "abscess drainage",
-   "cyst drainage",
-   "percutaneous drainage",
-   "drain insertion"
+   "U/S guided core biopsy"
   ],
   "us.paracentesis": [
    "paracentesis",
@@ -2036,6 +2012,87 @@
    "CT CAP",
    "CT thorax abdomen and pelvis",
    "CT of the chest abdomen and pelvis"
+  ],
+  "ct.brain-contrast": [
+   "CT brain with contrast",
+   "contrasted CT brain",
+   "CT brain pre and post contrast",
+   "CT head with contrast",
+   "post-contrast CT brain"
+  ],
+  "mri.brain-contrast": [
+   "MRI brain with contrast",
+   "MRI brain pre and post contrast",
+   "contrasted MRI brain",
+   "MR brain with gadolinium",
+   "MRI brain with gadolinium"
+  ],
+  "xr.pelvis-hips": [
+   "pelvis and hip",
+   "hips",
+   "hips and pelvis",
+   "both hips"
+  ],
+  "ct.neck": [
+   "CT neck",
+   "CT soft tissue neck",
+   "neck CT",
+   "CT neck with contrast"
+  ],
+  "ct.spine-lumbar": [
+   "CT lumbar spine",
+   "CT l-spine",
+   "CT lumbosacral spine"
+  ],
+  "ct.spine-thoracic": [
+   "CT thoracic spine",
+   "CT t-spine",
+   "CT dorsal spine"
+  ],
+  "mri.thigh": [
+   "MRI thigh",
+   "MRI upper leg",
+   "MRI femur",
+   "thigh MRI"
+  ],
+  "mri.spine-lumbar-contrast": [
+   "MRI lumbar spine with contrast",
+   "MRI lumbar spine pre and post contrast",
+   "MRI l-spine with contrast"
+  ],
+  "xr.scaphoid": [
+   "scaphoid",
+   "scaphoid views",
+   "wrist scaphoid views"
+  ],
+  "us.guided-drainage": [
+   "ultrasound guided drainage",
+   "U/S guided drainage",
+   "abscess drainage",
+   "cyst drainage",
+   "percutaneous drainage",
+   "drain insertion"
+  ],
+  "mg.mammogram-ultrasound": [
+   "mammogram",
+   "mammography",
+   "bilateral mammogram",
+   "mammogram and ultrasound",
+   "mammogram with ultrasound",
+   "screening mammogram",
+   "diagnostic mammogram",
+   "unilateral mammogram",
+   "mammogram and breast ultrasound",
+   "single breast mammogram",
+   "unilateral mammogram and ultrasound",
+   "one breast mammogram",
+   "mammogram and U/S",
+   "mammogram with U/S",
+   "mammogram and U/S breast",
+   "mammogram and U/S breasts",
+   "mammogram and U/S breast/s",
+   "mammogram and breast U/S",
+   "unilateral mammogram and U/S"
   ]
  },
  "shared_left_to_practice": [
@@ -2061,5 +2118,29 @@
   "template:msk-mri-report",
   "template:fracture-description-report",
   "us.uterus-3d"
- ]
+ ],
+ "shared_titles": {
+  "MRI pelvis": [
+   "mri.female-pelvis",
+   "ra.mri-prostate",
+   "ra.mri-rectal-cancer",
+   "ra.mri-perianal-fistula"
+  ],
+  "ultrasound abdomen and pelvis": [
+   "us.abdomen-pelvis-female",
+   "us.abdomen-pelvis-male"
+  ],
+  "U/S abdomen and pelvis": [
+   "us.abdomen-pelvis-female",
+   "us.abdomen-pelvis-male"
+  ],
+  "abdominal and pelvic ultrasound": [
+   "us.abdomen-pelvis-female",
+   "us.abdomen-pelvis-male"
+  ],
+  "sonar abdomen and pelvis": [
+   "us.abdomen-pelvis-female",
+   "us.abdomen-pelvis-male"
+  ]
+ }
 }

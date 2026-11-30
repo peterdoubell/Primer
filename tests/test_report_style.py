@@ -78,7 +78,8 @@ def test_every_mri_and_ct_has_its_own_acquisition_and_nothing_else_does():
         protocol = item['technique']['normal']
         # States what was acquired: planes and weightings, or phases, not just the study name again.
         assert re.search(r'T1|T2|STIR|FLAIR|DWI|PD|cine|angiogram|phase|Unenhanced|unenhanced|contrast|CT|PET', protocol), (identifier, protocol)
-        assert len(protocol) <= 165, (identifier, len(protocol))
+        # A CT technique is one line; an MRI protocol is set out sequence by sequence (tools/authoring/mri_protocols_20261130.py).
+        assert len(protocol) <= (480 if heading == 'Protocol' else 165), (identifier, len(protocol))
         assert 'prescribed' not in protocol and 'the named' not in protocol and 'requested' not in protocol, (identifier, protocol)
         if re.search(r'with contrast', item['title']) and heading == 'Protocol':
             assert 'gadolinium' in ' '.join([protocol, *item['technique'].get('options', [])]), (identifier, protocol)
