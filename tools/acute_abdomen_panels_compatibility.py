@@ -18,6 +18,10 @@ def before_liver_row_sources(path, raw):
 
 
 def before_acute_panel_bytes(path, raw):
+    if str(path) == 'data/radiology/radiology-asset-evidence.json':
+        # Newest link for the evidence file: the duct part bindings in the liver investigations (2026-11-30).
+        from tools.anatomy_sources.bind_liver_duct_parts import before_liver_duct_part_bindings
+        raw = before_liver_duct_part_bindings(raw)
     raw = before_liver_row_sources(path, raw)
     if str(path) not in PATHS:
         return raw

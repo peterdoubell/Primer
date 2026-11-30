@@ -51,3 +51,8 @@ Both are decisions for the project owner and an anatomical reviewer, not for thi
 - `data/radiology/radiology-asset-evidence.json`: one record added.
 - `tools/anatomy_sources/bind_body_reader_models.py`: its history link peels this newer link first.
 - `docs/body-reader-model-bindings-20261119/review.json`: a second amendment.
+
+## Later
+
+On 2026-11-30 the project owner had the biliary reader linked from the liver investigations. Both parts are bound there
+(`docs/liver-duct-part-bindings-20261130`). This record describes the state of 2026-11-24.

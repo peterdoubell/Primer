@@ -3061,10 +3061,10 @@ function renderUterineSourceStudies(nodeId) {
 }
 
 function renderBiliaryAtlasStudy(nodeId) {
-  if (!['rad.5.biliary', 'ra.biliary-duct-pathology', 'ra.ultrasound-gallbladder'].includes(nodeId)) return null;
+  if (!['rad.5.biliary', 'ra.biliary-duct-pathology', 'ra.ultrasound-gallbladder', 'ra.liver-masses', 'ra.liver-lirads'].includes(nodeId)) return null;
   return el('section', {class:'card', 'aria-label':'Biliary source atlas'},
     el('h2', {}, 'Biliary ducts and gallbladder in 3D'),
-    el('p', {}, 'Inspect original BodyParts3D objects for the gallbladder, hepatic ducts and selected tributaries.'),
+    el('p', {}, 'Inspect original BodyParts3D objects for the gallbladder, the hepatic, common hepatic and common bile ducts and selected tributaries.'),
     el('a', {href:'/app/anatomy/bp3d-biliary-4.3/index.html?from=' + encodeURIComponent(nodeId)}, 'Explore the biliary source atlas'));
 }
 
