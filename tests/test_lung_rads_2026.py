@@ -33,7 +33,7 @@ def state(form, category, measurements=None, context=None, management=None):
     rows = {r['anatomy_id']: r for r in exam(form)['sections']}
     chosen = {'lung-rads-category': {'slot-1': category}}
     if context: chosen['lung-rads-zero-reason'] = {'slot-1': context}
-    if management: chosen['screen-management'] = {'slot-1': management}
+    if management: chosen['screen-management-' + ('12' if category in ('1','2') else '4B' if category=='4X' else category)] = {'slot-1': management}
     if measurements: chosen['screen-measurement'] = {'slot-1': 'Nodule', 'slot-2': measurements[0], 'slot-3': measurements[1]}
     return {'investigation_id': lr.EXAM, 'selections': {rows[k]['id']: {'findings': {rows[k]['findings'][0]['id']: v}} for k, v in chosen.items()}}
 
@@ -210,3 +210,12 @@ def test_reviewed_special_morphology_cases_survive_serialization(review,kind,axe
     result=render_descriptors(review,json.loads(json.dumps(case)))
     assert result['valid'] and f'v2026 category is {category}.' in result['text']
     if feature: assert value in result['text']
+
+
+def test_category_4a_cannot_select_4b_pet_management(review):
+    rows={r['anatomy_id']:r for r in exam(review)['sections']}
+    assert 'PET' not in rows['screen-management-4A']['findings'][0]['text']
+    case=state(review,'4B',management='diagnostic evaluation with PET/CT if solid nodule or component is at least 8 mm and/or tissue sampling and/or referral')
+    assert render_descriptors(review,case)['valid']
+    case['selections'][rows['lung-rads-category']['id']]['findings'][rows['lung-rads-category']['findings'][0]['id']]['slot-1']='4A'
+    assert not render_descriptors(review,case)['valid']

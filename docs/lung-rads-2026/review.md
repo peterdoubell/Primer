@@ -10,7 +10,7 @@ Review page: `/app/lung-rads-review.html`. The usual screening examination also 
 
 ## What changes
 
-The review exam title, selectable category, fast dictation, normal preset and RadProof export all identify v2026. Category 0 is available. Fast dictation and an empty builder contain no selected category. A normal preset is an explicit user action and states category 1. Categories, S, and management remain clinician-selected; no finding automatically assigns a category or management plan.
+The review exam title, selectable category, fast dictation, normal preset and RadProof export all identify v2026. Category 0 is available. Fast dictation and an empty builder contain no selected category. A normal preset is an explicit user action and states category 1. Management controls are scoped to the selected category, so 4A cannot offer the 4B PET/CT option. Categories, S, and management remain clinician-selected; no finding automatically assigns a category or management plan.
 
 The builder rounds each supplied nodule/component axis to whole mm, then rounds their mean to whole mm. It retains the originally entered values in saved state. Prior axes and solid-component axes use the same rule. Hand-edited dictation text is preserved verbatim; its measurement prompts require the rounded axes and mean. Free dictation is not parsed or automatically recategorized.
 
@@ -20,7 +20,7 @@ Historical builder reopening resolves the saved screening schema before editing.
 
 ## Verification
 
-Python 3.11 result: **466 passed, 2 deselected**, 6.61 s. The only warning is the installed FastAPI/Starlette test client deprecation notice. Focused Lung-RADS cases are included in that count. `git diff --check` and JavaScript syntax checks pass.
+Python 3.11 result: **467 passed, 2 deselected**, 6.76 s. The only warning is the installed FastAPI/Starlette test client deprecation notice. Focused Lung-RADS cases are included in that count. `git diff --check` and JavaScript syntax checks pass.
 
 Run focused synthetic cases:
 

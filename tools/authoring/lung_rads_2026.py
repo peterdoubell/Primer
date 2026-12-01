@@ -72,8 +72,21 @@ def review_exam(old):
             'Category 0 context: [awaiting prior CT comparison / lungs incompletely evaluable / segmental or lobar consolidation suspected infectious or inflammatory / solid nodule at least 8 mm highly likely infectious or inflammatory with low malignancy likelihood].')]),
         row('lung-rads-s', 'S modifier', [finding('lung-rads-s:assessment', 'Reviewed S modifier',
             'Clinician-reviewed S modifier is [present for significant non-lung-cancer finding / absent].')]),
-        row('screen-management', 'Clinician-selected management', [finding('screen-management:assessment', 'Management',
-            'Clinician-selected management: [comparison with prior CT then reassignment / additional screening CT to complete evaluation / LDCT in 1–3 months then reassignment / screening CT in 12 months / LDCT in 6 months / LDCT in 3 months and/or referral for clinical evaluation / further clinical evaluation for airway nodule / diagnostic evaluation with PET/CT if solid nodule or component is at least 8 mm and/or tissue sampling and/or referral / multidisciplinary discussion / screening CT in 12 months and referral for suspected chronic nodular disease].')])]
+    ]
+    # Offer only the selected category's management choices, without choosing one.
+    plans = [
+        ('0', ['0'], ['comparison with prior CT then reassignment', 'additional screening CT to complete evaluation', 'LDCT in 1–3 months then reassignment']),
+        ('12', ['1', '2'], ['screening CT in 12 months', 'screening CT in 12 months and referral for suspected chronic nodular disease']),
+        ('3', ['3'], ['LDCT in 6 months']),
+        ('4A', ['4A'], ['LDCT in 3 months', 'referral for clinical evaluation', 'LDCT in 3 months and referral for clinical evaluation']),
+        ('4B', ['4B', '4X'], ['further clinical evaluation for airway nodule', 'diagnostic evaluation with PET/CT if solid nodule or component is at least 8 mm and/or tissue sampling and/or referral', 'multidisciplinary discussion'])
+    ]
+    for suffix, categories, choices in plans:
+        key = 'screen-management-' + suffix
+        plan = row(key, 'Clinician-selected management (' + '/'.join(categories) + ')', [finding(key + ':assessment', 'Management',
+            'Clinician-selected management: [' + ' / '.join(choices) + '].' if len(choices) > 1 else 'Clinician-selected management: ' + choices[0] + '.')])
+        plan['requires_scope'] = {'section_id': 'anatomy-lung-rads-category', 'finding_id': EXAM + ':lung-rads-category:assessment', 'slot_id': 'slot-1', 'values': categories}
+        exam['sections'].append(plan)
     exam['sources'] = [SOURCE]
     exam['screening_guidance'] = json.loads((ROOT / 'data/radiology/lung-rads/v2026-guidance.json').read_text())
     return exam
