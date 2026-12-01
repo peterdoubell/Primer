@@ -20,7 +20,7 @@ Historical builder reopening resolves the saved screening schema before editing.
 
 ## Verification
 
-Python 3.11 result: **467 passed, 2 deselected**, 6.76 s. The only warning is the installed FastAPI/Starlette test client deprecation notice. Focused Lung-RADS cases are included in that count. `git diff --check` and JavaScript syntax checks pass.
+Python 3.11 result: **467 passed, 2 deselected**, 6.76 s. A separate preservation suite adds 33 passing checks (500 Python checks across both runs). Existing reporting JavaScript unit suites add 48 passing checks. The only Python warning is the installed FastAPI/Starlette test client deprecation notice. Focused Lung-RADS cases are included in that count. `git diff --check` and JavaScript syntax checks pass.
 
 Run focused synthetic cases:
 
@@ -45,7 +45,7 @@ Browser review exercised category 4A → save → clear → reopen, historical v
 - Confirm practice adoption and effective date. Release requires a separate production implementation/adoption decision; the hard production veto is deliberate.
 - Confirm measurement tie handling: ACR specifies nearest whole mm but does not state a tie convention; this implementation uses halves upward. Review serial measurement examples and free-dictation prompts.
 - Review the full clinical reference against ACR, especially the narrowed infectious 0 pathway, slow-growth discretion, airway exceptions and cyst/stepped-management pathways. Confirm local referral/MDT arrangements, 4B PET-negative handling and patient-choice workflow.
-- In an authorized non-production RadProof/Prism environment, import only the review screening export and confirm actual order matching (including diagnostic intent overriding a screening-looking title), edit → save → reopen → native copy/paste, and a saved historical v2022 report. No accessible RadProof/Prism test session was available; the workstation was locked. This acceptance step is not claimed complete.
+- In an authorized non-production RadProof/Prism environment, import only the review screening export and confirm actual order matching (including diagnostic intent overriding a screening-looking title), edit → save → reopen → native copy/paste, and a saved historical v2022 report. The workstation was initially locked. After the user unlocked it, the existing RadProof practice site was located in Safari, but Peter’s session requires the M3GAN PIN and no Prism test window is running. An authenticated non-production test session is still required; the live practice library was not modified. This acceptance step is not claimed complete.
 - Do not sync these review exports over the production practice library. External reporting-service deployment and a durable historical-schema distribution plan must be reviewed as part of eventual adoption; this preview uses a pinned local screening renderer and leaves all other report rendering on the existing service.
 
 ## Reproduction
