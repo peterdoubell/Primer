@@ -176,7 +176,7 @@ def test_review_inverse_restores_every_changed_shared_file():
 def test_clipboard_formats_keep_exact_category_and_version(review):
     text=render_descriptors(review,state(review,'4B',(15,15)))['text']
     script="""global.window={};let captured;
-    global.navigator={clipboard:{write:async items=>{captured=items}}};
+    Object.defineProperty(global,'navigator',{value:{clipboard:{write:async items=>{captured=items}}},configurable:true});
     global.ClipboardItem=class{constructor(values){this.values=values}};
     require('./web/radiology-structured.js');
     const text=JSON.parse(require('fs').readFileSync(0,'utf8'));
@@ -185,3 +185,28 @@ def test_clipboard_formats_keep_exact_category_and_version(review):
     values=json.loads(subprocess.check_output(['node','-e',script],cwd=ROOT,input=json.dumps(text).encode()))
     assert values['plain']==text
     assert 'Lung-RADS v2026 category is 4B.' in values['html']
+
+
+@pytest.mark.parametrize('kind,axes,feature,value,category', [
+    ('ground-glass',(5,5),None,None,'1'),('ground-glass',(6,6),None,None,'2'),
+    ('ground-glass',(29,29),None,None,'2'),('ground-glass',(30,30),None,None,'3'),
+    ('ground-glass',(30,30),'growth','increased','4B'),
+    ('solid',(9,9),'juxtapleural','visceral-pleural contact with smooth oval lentiform or triangular solid morphology and no tenting or tethering','1'),
+    ('solid',(10,10),'juxtapleural','visceral-pleural contact with smooth oval lentiform or triangular solid morphology and no tenting or tethering','4A'),
+    ('solid',(6,6),'airway-change','baseline or new','4A'),
+    ('solid',(6,6),'airway-change','segmental or proximal persisting at 3 months','4B'),
+    ('solid',(6,6),'airway-change','stable subsegmental','2'),
+    ('solid',(6,6),'airway-change','growing subsegmental','4B'),
+    ('cyst-associated',(12,12),'cyst-type','multilocular without solid tissue','3'),
+    ('cyst-associated',(12,12),'cyst-type','multilocular with solid tissue','4B'),
+    ('cyst-associated',(12,12),'cyst-type','thick wall at least 2 mm','4A')])
+def test_reviewed_special_morphology_cases_survive_serialization(review,kind,axes,feature,value,category):
+    case=state(review,category)
+    row=next(r for r in exam(review)['sections'] if r['anatomy_id']=='pulmonary-lesion')
+    selected={lr.EXAM+':pulmonary-lesion:present':{'slot-1':kind},
+              lr.EXAM+':pulmonary-lesion:size':{'slot-1':axes[0],'slot-2':axes[1]}}
+    if feature: selected[lr.EXAM+':pulmonary-lesion:'+feature]={'slot-1':value}
+    case['selections'][row['id']]={'instances':[{'findings':selected}]}
+    result=render_descriptors(review,json.loads(json.dumps(case)))
+    assert result['valid'] and f'v2026 category is {category}.' in result['text']
+    if feature: assert value in result['text']

@@ -20,6 +20,8 @@ Historical builder reopening resolves the saved screening schema before editing.
 
 ## Verification
 
+Python 3.11 result: **466 passed, 2 deselected**, 6.61 s. The only warning is the installed FastAPI/Starlette test client deprecation notice. Focused Lung-RADS cases are included in that count. `git diff --check` and JavaScript syntax checks pass.
+
 Run focused synthetic cases:
 
 ```sh
