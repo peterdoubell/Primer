@@ -243,6 +243,13 @@ def render_descriptors(form, state):
                 problem('unsupported_descriptor_slot', slot_id=key, **location)
         if len(issues) != count:
             return None
+        if descriptor.get('measurement_policy') == 'lung-rads-2026-axes':
+            from .lung_rads import rounded_measurement
+            keys = [key for key, slot in slots.items() if slot['kind'] == 'number']
+            a, b, mean = rounded_measurement(*(values[key] for key in keys))
+            rendered.update(zip(keys, (str(a), str(b))))
+            text = ''.join(part.get('text', '') if 'text' in part else rendered[part['slot']] for part in descriptor['segments'])
+            return text.rstrip('.') + f'; mean diameter {mean} mm.'
         return ''.join(part.get('text', '') if 'text' in part else rendered[part['slot']] for part in descriptor['segments'])
 
     compact = investigation.get('report_format') in (2, 3)

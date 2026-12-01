@@ -153,6 +153,8 @@ CONFIRMED_GROUP_PREVIOUS = b'      return exam?.report_format === 3 && !exam.rep
 def before_draft_acquisition_heading_bytes(path, raw):
     """Undo the uniform acquisition heading of primer/report_templates.py (2026-11-19): a department draft's
     acquisition is headed Protocol for an MRI like every other template, where it was always Technique."""
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     if str(path) != 'primer/report_templates.py':
         return raw
     from tools.colonvessels_compatibility import _restore
@@ -161,12 +163,16 @@ def before_draft_acquisition_heading_bytes(path, raw):
 
 
 def before_stacked_headings_bytes(path, raw):
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     """Undo the stacked-heading layout of primer/report_templates.py (2026-11-19): finding headings follow one
     another without a blank line, and the dictation study name runs into its first heading."""
     from tools.report_working_draft_compatibility import before_working_draft_bytes
     raw = before_working_draft_bytes(path, raw)
     from tools.acute_abdomen_panels_compatibility import before_liver_row_sources
     raw = before_liver_row_sources(path, raw)
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     if str(path) != 'primer/report_templates.py':
         return raw
     raw = before_draft_acquisition_heading_bytes(path, raw)

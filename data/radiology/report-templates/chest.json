@@ -688,4 +688,127 @@
       "impression": "No cardiovascular abnormality on CT chest."
     }
   }
+,
+  "review_templates": {
+  "lung-rads-2026": {
+    "chest.ct-lung-screening": {
+      "dictation": {
+        "title": "Low-dose CT chest, lung cancer screening — Lung-RADS v2026",
+        "technique": "Unenhanced low-dose volumetric thin-section (1 mm) in full inspiration; lung reconstructions with MIP.",
+        "findings": [
+          "No lung nodule.\nNo emphysema, consolidation or interstitial abnormality.\nPatent trachea and central bronchi.\nNo pleural effusion or thickening.\nNo mediastinal or hilar mass.\nNo mediastinal, hilar or axillary lymphadenopathy.\nNo coronary artery calcification.\nNormal heart size.\nNo pericardial effusion.\nNormal calibre thoracic aorta and pulmonary arteries. Ascending aorta = [] mm. Main pulmonary artery = [] mm.\nNormal oesophagus and thyroid.\nNormal chest wall and axillae.\nNormal visualised liver, spleen, adrenal glands and kidneys.\nNo destructive bone lesion.\nLung-RADS v2026 category = [].\n[]"
+        ]
+      },
+      "title": "Low-dose CT chest, lung cancer screening — Lung-RADS v2026",
+      "radiograph": false,
+      "technique": {
+        "normal": "Unenhanced low-dose volumetric thin-section (1 mm) in full inspiration; lung reconstructions with MIP.",
+        "options": []
+      },
+      "sections": [
+        {
+          "heading": "Nodules",
+          "normal": "No lung nodule.",
+          "options": [
+            "[Solid / Part-solid / Ground-glass] nodule in the [ ] lobe; rounded axes [ ] x [ ] mm; rounded mean [ ] mm.",
+            "Solid component rounded axes [ ] x [ ] mm; rounded mean [ ] mm."
+          ]
+        },
+        {
+          "heading": "Lungs",
+          "normal": "No emphysema, consolidation or interstitial abnormality.",
+          "options": [
+            "[Emphysema / Interstitial lung abnormality / Bronchiectasis] [ ]."
+          ]
+        },
+        {
+          "heading": "Airways",
+          "normal": "Patent trachea and central bronchi.",
+          "options": [
+            "[Bronchial wall thickening / Mucus plugging / Endobronchial lesion] [ ]."
+          ]
+        },
+        {
+          "heading": "Pleura",
+          "normal": "No pleural effusion or thickening.",
+          "options": [
+            "[Pleural effusion / Pleural thickening / Pleural plaques] [ ]."
+          ]
+        },
+        {
+          "heading": "Mediastinum and hila",
+          "normal": "No mediastinal or hilar mass.",
+          "options": [
+            "[Prevascular / Visceral / Paravertebral] mediastinal mass, [ ] mm."
+          ]
+        },
+        {
+          "heading": "Lymph nodes",
+          "normal": "No mediastinal, hilar or axillary lymphadenopathy.",
+          "options": [
+            "Enlarged [ ] lymph node, [ ] mm short axis."
+          ]
+        },
+        {
+          "heading": "Coronary arteries",
+          "normal": "No coronary artery calcification.",
+          "options": [
+            "[Mild / Moderate / Severe] coronary artery calcification."
+          ]
+        },
+        {
+          "heading": "Heart and pericardium",
+          "normal": "Normal heart size. No pericardial effusion.",
+          "options": [
+            "[Cardiomegaly / Pericardial effusion / Coronary artery calcification / Valve calcification] [ ]."
+          ]
+        },
+        {
+          "heading": "Aorta and pulmonary arteries",
+          "normal": "Normal calibre thoracic aorta and pulmonary arteries.",
+          "options": [
+            "[Aortic aneurysm / Aortic atherosclerosis / Enlarged pulmonary trunk] [ ] mm."
+          ]
+        },
+        {
+          "heading": "Oesophagus and thyroid",
+          "normal": "Normal.",
+          "options": [
+            "[Hiatus hernia / Oesophageal wall thickening / Thyroid nodule / Goitre] [ ]."
+          ]
+        },
+        {
+          "heading": "Chest wall",
+          "normal": "Normal chest wall and axillae.",
+          "options": [
+            "[Chest wall mass / Breast lesion / Gynaecomastia / Subcutaneous emphysema] [ ]."
+          ]
+        },
+        {
+          "heading": "Upper abdomen",
+          "normal": "Normal visualised liver, spleen, adrenal glands and kidneys.",
+          "options": [
+            "[Adrenal nodule / Liver lesion / Gallstones / Renal lesion] [ ]."
+          ]
+        },
+        {
+          "heading": "Bones",
+          "normal": "No destructive bone lesion.",
+          "options": [
+            "[Fracture / Lytic lesion / Sclerotic lesion / Degenerative change] [ ]."
+          ]
+        },
+        {
+          "heading": "Lung-RADS",
+          "normal": "Lung-RADS v2026 category 1: negative.",
+          "options": [
+            "Clinician-reviewed Lung-RADS v2026 category [0 / 1 / 2 / 3 / 4A / 4B / 4X]."
+          ]
+        }
+      ],
+      "impression": "Lung-RADS v2026 category 1: negative.",
+      "recommendation": "Continue annual screening with low-dose CT in 12 months."
+    }
+  }
+}
 }

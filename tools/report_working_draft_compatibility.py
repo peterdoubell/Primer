@@ -7,6 +7,8 @@ PIN = '25373a93bae4478439941d17774930c145e94c4a6cf02dc77907d203d3a85cf6'
 
 
 def before_gallbladder_panel_links(path, raw):
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     if str(path) != 'web/radiology-structured.js':
         return raw
     proof = PROOF.parent.parent / 'gallbladder-report-panels/runtime-inverse.json'
@@ -14,6 +16,8 @@ def before_gallbladder_panel_links(path, raw):
 
 
 def before_working_draft_bytes(path, raw):
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     from tools.liver_biliary_link_compatibility import before_liver_biliary_link_bytes
     raw = before_liver_biliary_link_bytes(path, raw)  # the newer link is peeled first
     raw = before_gallbladder_panel_links(path, raw)

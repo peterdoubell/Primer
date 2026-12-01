@@ -188,6 +188,8 @@ def export(*, dictation=False):
             lines.append(SECTION['Findings:'])
         lines += findings(item, identifier in MULTI_REGION)
         lines += ['', '**__Conclusion:__**', *impression]
+        if identifier == 'chest.ct-lung-screening' and 'v2026' in item['title'] and item.get('recommendation'):
+            lines += ['', '**__Recommendation:__**', item['recommendation']]
         text = dictation_text(item, acquisition, title) if dictation else '\n'.join(lines)
         # A title the practice files under several studies is carried by each of them.
         shared = [shared_title for shared_title, owners in prism.get('shared_titles', {}).items() if identifier in owners]
@@ -198,6 +200,13 @@ def export(*, dictation=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dictation', action='store_true', help='Export the editable dictation templates.')
-    result = export(dictation=parser.parse_args().dictation)
+    parser.add_argument('--lung-rads-review', action='store_true', help='Export v2026 screening for review only; never sync to production.')
+    args = parser.parse_args()
+    if args.lung_rads_review:
+        import os
+        if os.getenv('VERCEL_ENV') == 'production':
+            parser.error('v2026 review export is disabled in production')
+        os.environ['PRIMER_LUNG_RADS_REVIEW'] = '2026'
+    result = export(dictation=args.dictation)
     sys.stdout.write(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
     print(len(result), 'templates;', sum(len(t['names']) for t in result), 'Prism titles', file=sys.stderr)
