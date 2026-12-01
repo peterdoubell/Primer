@@ -313,6 +313,8 @@ for key,mod,title in [('mri','MRI','MRI brain — routine examination'),('ct','C
  exam('neuro.'+key+'-brain-routine',title,mod,'rad.5.brain-anatomy','ra.brain-anatomy',rows)
 
 # Dedicated lung screening, CT colonography and post-treatment neck surveillance.
+# Preserve this v2022 baseline. tools/authoring/lung_rads_2026.py authors the
+# explicitly enabled review overlay; do not regenerate old reports with new rules.
 rows=cloned('ra.ct-pulmonary-nodules')
 rows += [choice('screen-context','Screening examination','This is a',['baseline screening LDCT','annual screening LDCT','short-interval screening follow-up'],'Screening',('lung-rads',)),choice('lung-rads-category','Reviewed Lung-RADS category','Clinician-reviewed Lung-RADS v2022 category is',['0','1','2','3','4A','4B','4X'],'Assessment',('lung-rads',)),choice('lung-rads-s','S modifier','Clinician-reviewed S modifier is',['present for significant non-lung-cancer finding','absent'],'Assessment',('lung-rads',))]
 exam('chest.ct-lung-screening','Low-dose CT lung screening — Lung-RADS v2022','CT','rad.4.pulmonary-nodule','ra.ct-pulmonary-nodules',rows)

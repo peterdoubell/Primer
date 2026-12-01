@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lung-RADS v2026 — clinical review</title>
+<link rel="stylesheet" href="/app/radiology-structured.css">
+<style>body{font:16px system-ui,sans-serif;max-width:1400px;margin:2rem auto;padding:0 1rem;color:#172b36}button,select,input,textarea{font:inherit}button{margin:.25rem;padding:.5rem}textarea{box-sizing:border-box;width:100%;min-height:12rem}header{background:#edf4f6;padding:1rem;border-radius:.5rem}#status{min-height:1.5em}details{margin:1rem 0}p{max-width:90ch}</style>
+<header><h1>Lung-RADS v2026 clinical review</h1><p>Preview only. Production remains on v2022 pending practice adoption. Use synthetic data only in this review workspace.</p>
+<p>The category is chosen by the radiologist. The reference guidance does not assign a category.</p></header>
+<p id="status" role="status">Loading review content…</p>
+<section aria-label="Order intent"><h2>Prism order intent</h2><label>Order title <input id="order" value="lung cancer screening CT"></label>
+<label>Exam intent <select id="intent"><option value="">Unspecified</option><option value="screening">Screening</option><option value="diagnostic">Diagnostic</option></select></label>
+<button id="route">Check route</button><output id="route-result"></output></section>
+<section><h2>Click builder</h2><button id="save">Save synthetic draft</button><button id="reopen">Reopen saved draft</button><button id="historical">Open historical v2022 example</button><div id="builder"></div></section>
+<details><summary>Fast dictation and explicit normal preset</summary>
+<button id="fast">Load fast dictation (category blank)</button><button id="normal">Load normal preset (category 1)</button>
+<label>Editable exported report<textarea id="exported"></textarea></label>
+<button id="save-text">Save exported text</button><button id="reopen-text">Reopen exported text</button><button id="copy-text">Copy exported report</button></details>
+<label>Paste copied report here to verify category and version<textarea id="paste"></textarea></label>
+<script src="/app/radiology-structured.js"></script><script src="/app/lung-rads-review.js"></script>
+</html>

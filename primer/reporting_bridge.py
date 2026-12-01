@@ -43,7 +43,8 @@ def descriptor_forms():
     path = Path(__file__).resolve().parents[1] / 'data/radiology/descriptor-reporting.json'
     packed = path.with_suffix('.json.gz')
     from .report_templates import align_builder_protocols
-    return align_builder_protocols(json.loads(gzip.decompress(packed.read_bytes()) if packed.exists() else path.read_text()))
+    from .lung_rads import apply_review
+    return align_builder_protocols(apply_review(json.loads(gzip.decompress(packed.read_bytes()) if packed.exists() else path.read_text())))
 
 
 def descriptor_variant(identifier):
@@ -178,4 +179,29 @@ async def calculate(calculator_id:str,payload:dict=Body(...)):
 
 @router.post('/reports/structured')
 async def render_descriptor_report(payload:dict=Body(...)):
+    from .lung_rads import render_review_payload
+    review = render_review_payload(payload)
+    if review is not None:
+        return JSONResponse(review, headers={'Cache-Control': 'no-store'})
     return await forward('reports/structured',payload)
+
+
+@router.get('/lung-rads-review')
+async def lung_rads_review():
+    from .lung_rads import review_enabled, EXAM, GUIDE
+    if not review_enabled():
+        return JSONResponse({'error': 'review_not_enabled'}, status_code=404)
+    from .report_templates import quick_report
+    form = copy.deepcopy(descriptor_forms()['forms'][GUIDE])
+    return JSONResponse({'descriptor_form': form, 'descriptor_version': form['schema_hash'],
+                         'quick_report': quick_report(EXAM), 'investigation_id': EXAM},
+                        headers={'Cache-Control': 'no-store'})
+
+
+@router.get('/lung-rads-review/route')
+async def lung_rads_review_route(title: str, intent: str = ''):
+    from .lung_rads import review_enabled
+    if not review_enabled():
+        return JSONResponse({'error': 'review_not_enabled'}, status_code=404)
+    from .prism_routing import route_title
+    return {'investigation_id': route_title(title, intent or None)}

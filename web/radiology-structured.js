@@ -89,7 +89,14 @@ window.PrimerStructuredReporting = (() => {
       } else resolved[slot.id] = slot.kind === 'context' ? value.trim() : value;
     }
     if (missing.length) return {text: '', missing};
-    const text = (descriptor.segments || [{text: descriptor.text || ''}]).map(segment => own(segment, 'slot') ? (resolved[segment.slot] ?? '') : segment.text || '').join('');
+    let mean;
+    if (descriptor.measurement_policy === 'lung-rads-2026-axes') {
+      const keys = descriptor.slots.filter(slot => slot.kind === 'number').map(slot => slot.id);
+      for (const key of keys) resolved[key] = Math.round(resolved[key]);
+      mean = Math.round((resolved[keys[0]] + resolved[keys[1]]) / 2);
+    }
+    let text = (descriptor.segments || [{text: descriptor.text || ''}]).map(segment => own(segment, 'slot') ? (resolved[segment.slot] ?? '') : segment.text || '').join('');
+    if (mean !== undefined) text = text.replace(/\.$/, '') + '; mean diameter ' + mean + ' mm.';
     return {text: text.trim(), missing};
   }
   const absentLabel = /(?:fracture|complications?|fistula|effusion|mass|lesion|collection|haematoma|haemorrhage|thrombosis|stenosis|foreign bod(?:y|ies)|hernia|aneurysm|tumour|spread|invasion|ossification|osteolysis|coalition|gas|air|blood|loose bodies|injury|mass effect|herniation)$|\b(?:fistula|fracture|foreign bod(?:y|ies))\b/i;
@@ -419,7 +426,15 @@ window.PrimerStructuredReporting = (() => {
     return payload;
   }
   function render(form, options = {}) {
-    const schema = descriptorForm(form), root = element('section', undefined, 'rad-structured rad-descriptor-sheet');
+    let schema = descriptorForm(form);
+    const savedVersion = options.initialState?.descriptor_version;
+    if ((options.investigationId || options.initialState?.investigation_id || options.initialState?.descriptor_state?.investigation_id) === 'chest.ct-lung-screening' && savedVersion && savedVersion !== schema.schema_hash && savedVersion !== schema.version) {
+      const historical = schema.historical_versions?.[savedVersion];
+      if (!historical) throw Error('This saved report needs its original schema. Reopening with a different version is blocked.');
+      schema = historical;
+    }
+    const selectedVersion = savedVersion === schema.schema_hash ? savedVersion : form.descriptor_version || schema.version || schema.schema_hash;
+    const root = element('section', undefined, 'rad-structured rad-descriptor-sheet');
     let context = clone(options.contextValues || {}), state = clone(options.initialState || {}), copying = false;
     if (state.descriptor_state) state = {...state, ...state.descriptor_state};
     if (!state.calculator_inputs && Array.isArray(state.calculations)) state.calculator_inputs = Object.fromEntries(state.calculations.map(item => [item.calculator_id, item.inputs]));
@@ -513,6 +528,21 @@ window.PrimerStructuredReporting = (() => {
       edit(reportOpening, 'clinical_history');
       edit(reportOpening, 'comparison');
       reportOpening.append(element('h4', exam.title, 'rad-report-study'));
+      if (exam.screening_guidance) {
+        const guide = exam.screening_guidance, reference = element('details');
+        reference.append(element('summary', 'Lung-RADS v2026 measurement and management guidance'));
+        reference.append(element('p', guide.review_status), element('p', guide.measurement), element('p', guide.growth));
+        for (const row of guide.categories) {
+          reference.append(element('h5', 'Category ' + row.category));
+          for (const criterion of row.criteria) reference.append(element('p', criterion));
+          reference.append(element('p', 'Management: ' + row.management));
+        }
+        for (const note of guide.notes) reference.append(element('p', note));
+        const source = element('a', 'ACR assessment table and notes');
+        source.href = guide.source_url; source.target = '_blank'; source.rel = 'noopener noreferrer';
+        reference.append(source); reportOpening.append(reference);
+      }
+
       const protocol = exam.report_protocol;
       if (protocol) {
         edit(reportOpening, 'protocol', protocol.confirmed_only ? 'Acquisition details (if performed)' : protocolHeading(exam));
@@ -881,7 +911,7 @@ window.PrimerStructuredReporting = (() => {
     }
     root.getState = () => {
       const snapshot = materializedState();
-      return {...snapshot, descriptor_version: form.descriptor_version || schema.version || schema.schema_hash, descriptor_state: {investigation_id: snapshot.investigation_id, selections: snapshot.selections, ...(investigation()?.report_format === 3 ? {report_fields: snapshot.report_fields} : {})}, calculations: Object.entries(snapshot.calculator_inputs).filter(([, inputs]) => Object.values(inputs).some(present)).map(([calculator_id, inputs]) => ({calculator_id, inputs}))};
+      return {...snapshot, descriptor_version: selectedVersion, descriptor_state: {investigation_id: snapshot.investigation_id, selections: snapshot.selections, ...(investigation()?.report_format === 3 ? {report_fields: snapshot.report_fields} : {})}, calculations: Object.entries(snapshot.calculator_inputs).filter(([, inputs]) => Object.values(inputs).some(present)).map(([calculator_id, inputs]) => ({calculator_id, inputs}))};
     };
     root.getReport = () => reportResult().text;
     root.getReportResult = () => clone(reportResult());

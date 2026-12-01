@@ -504,6 +504,8 @@ def test_the_draft_acquisition_heading_has_an_exact_inverse():
     path = 'primer/report_templates.py'
     row = json.loads((ROOT / 'docs/report-format-parity/draft-acquisition-heading-inverse.json').read_text())[path]
     raw = (ROOT / path).read_bytes()
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     assert sha256(raw).hexdigest() == row['after']
     restored = before_draft_acquisition_heading_bytes(path, raw)
     assert sha256(restored).hexdigest() == row['before']

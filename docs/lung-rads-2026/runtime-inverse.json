@@ -1,0 +1,146 @@
+{
+  "web/radiology-structured.js": {
+    "before": "bc3d3e0a9aeccad5d786ea7680bf0e932a56d2b24c69461ab03c4159d467ddf9",
+    "after": "d5b798e06cb023ff3904093600538e53177fff6707f669d5fb4656c1f11f446a",
+    "changes": [
+      {
+        "start": 91,
+        "end": 99,
+        "before": "    const text = (descriptor.segments || [{text: descriptor.text || ''}]).map(segment => own(segment, 'slot') ? (resolved[segment.slot] ?? '') : segment.text || '').join('');\n",
+        "after": "    let mean;\n    if (descriptor.measurement_policy === 'lung-rads-2026-axes') {\n      const keys = descriptor.slots.filter(slot => slot.kind === 'number').map(slot => slot.id);\n      for (const key of keys) resolved[key] = Math.round(resolved[key]);\n      mean = Math.round((resolved[keys[0]] + resolved[keys[1]]) / 2);\n    }\n    let text = (descriptor.segments || [{text: descriptor.text || ''}]).map(segment => own(segment, 'slot') ? (resolved[segment.slot] ?? '') : segment.text || '').join('');\n    if (mean !== undefined) text = text.replace(/\\.$/, '') + '; mean diameter ' + mean + ' mm.';\n"
+      },
+      {
+        "start": 428,
+        "end": 437,
+        "before": "    const schema = descriptorForm(form), root = element('section', undefined, 'rad-structured rad-descriptor-sheet');\n",
+        "after": "    let schema = descriptorForm(form);\n    const savedVersion = options.initialState?.descriptor_version;\n    if ((options.investigationId || options.initialState?.investigation_id || options.initialState?.descriptor_state?.investigation_id) === 'chest.ct-lung-screening' && savedVersion && savedVersion !== schema.schema_hash && savedVersion !== schema.version) {\n      const historical = schema.historical_versions?.[savedVersion];\n      if (!historical) throw Error('This saved report needs its original schema. Reopening with a different version is blocked.');\n      schema = historical;\n    }\n    const selectedVersion = savedVersion === schema.schema_hash ? savedVersion : form.descriptor_version || schema.version || schema.schema_hash;\n    const root = element('section', undefined, 'rad-structured rad-descriptor-sheet');\n"
+      },
+      {
+        "start": 530,
+        "end": 545,
+        "before": "",
+        "after": "      if (exam.screening_guidance) {\n        const guide = exam.screening_guidance, reference = element('details');\n        reference.append(element('summary', 'Lung-RADS v2026 measurement and management guidance'));\n        reference.append(element('p', guide.review_status), element('p', guide.measurement), element('p', guide.growth));\n        for (const row of guide.categories) {\n          reference.append(element('h5', 'Category ' + row.category));\n          for (const criterion of row.criteria) reference.append(element('p', criterion));\n          reference.append(element('p', 'Management: ' + row.management));\n        }\n        for (const note of guide.notes) reference.append(element('p', note));\n        const source = element('a', 'ACR assessment table and notes');\n        source.href = guide.source_url; source.target = '_blank'; source.rel = 'noopener noreferrer';\n        reference.append(source); reportOpening.append(reference);\n      }\n\n"
+      },
+      {
+        "start": 913,
+        "end": 914,
+        "before": "      return {...snapshot, descriptor_version: form.descriptor_version || schema.version || schema.schema_hash, descriptor_state: {investigation_id: snapshot.investigation_id, selections: snapshot.selections, ...(investigation()?.report_format === 3 ? {report_fields: snapshot.report_fields} : {})}, calculations: Object.entries(snapshot.calculator_inputs).filter(([, inputs]) => Object.values(inputs).some(present)).map(([calculator_id, inputs]) => ({calculator_id, inputs}))};\n",
+        "after": "      return {...snapshot, descriptor_version: selectedVersion, descriptor_state: {investigation_id: snapshot.investigation_id, selections: snapshot.selections, ...(investigation()?.report_format === 3 ? {report_fields: snapshot.report_fields} : {})}, calculations: Object.entries(snapshot.calculator_inputs).filter(([, inputs]) => Object.values(inputs).some(present)).map(([calculator_id, inputs]) => ({calculator_id, inputs}))};\n"
+      }
+    ]
+  },
+  "primer/descriptor_reporting.py": {
+    "before": "ea6cdfd48eee770a1da73760c2d7362a635329435bd5b028f250024e823c4b00",
+    "after": "465d70cf95e4f48d4d4d9e94011782cb63c346921b06ed26d18bdd205cd189ac",
+    "changes": [
+      {
+        "start": 245,
+        "end": 252,
+        "before": "",
+        "after": "        if descriptor.get('measurement_policy') == 'lung-rads-2026-axes':\n            from .lung_rads import rounded_measurement\n            keys = [key for key, slot in slots.items() if slot['kind'] == 'number']\n            a, b, mean = rounded_measurement(*(values[key] for key in keys))\n            rendered.update(zip(keys, (str(a), str(b))))\n            text = ''.join(part.get('text', '') if 'text' in part else rendered[part['slot']] for part in descriptor['segments'])\n            return text.rstrip('.') + f'; mean diameter {mean} mm.'\n"
+      }
+    ]
+  },
+  "primer/reporting_bridge.py": {
+    "before": "84c3f68761dac79e23b837467906d2e8cde6e0ccaff744656b9307913bf7e2da",
+    "after": "4e3be89c41684e10818ab11ba64c4ecdafefbb29d6ee91885f476dbbc87e1bde",
+    "changes": [
+      {
+        "start": 45,
+        "end": 47,
+        "before": "    return align_builder_protocols(json.loads(gzip.decompress(packed.read_bytes()) if packed.exists() else path.read_text()))\n",
+        "after": "    from .lung_rads import apply_review\n    return align_builder_protocols(apply_review(json.loads(gzip.decompress(packed.read_bytes()) if packed.exists() else path.read_text())))\n"
+      },
+      {
+        "start": 181,
+        "end": 185,
+        "before": "",
+        "after": "    from .lung_rads import render_review_payload\n    review = render_review_payload(payload)\n    if review is not None:\n        return JSONResponse(review, headers={'Cache-Control': 'no-store'})\n"
+      },
+      {
+        "start": 186,
+        "end": 207,
+        "before": "",
+        "after": "\n\n@router.get('/lung-rads-review')\nasync def lung_rads_review():\n    from .lung_rads import review_enabled, EXAM, GUIDE\n    if not review_enabled():\n        return JSONResponse({'error': 'review_not_enabled'}, status_code=404)\n    from .report_templates import quick_report\n    form = copy.deepcopy(descriptor_forms()['forms'][GUIDE])\n    return JSONResponse({'descriptor_form': form, 'descriptor_version': form['schema_hash'],\n                         'quick_report': quick_report(EXAM), 'investigation_id': EXAM},\n                        headers={'Cache-Control': 'no-store'})\n\n\n@router.get('/lung-rads-review/route')\nasync def lung_rads_review_route(title: str, intent: str = ''):\n    from .lung_rads import review_enabled\n    if not review_enabled():\n        return JSONResponse({'error': 'review_not_enabled'}, status_code=404)\n    from .prism_routing import route_title\n    return {'investigation_id': route_title(title, intent or None)}\n"
+      }
+    ]
+  },
+  "primer/report_templates.py": {
+    "before": "9dea795363cafcdb0a879b9c0b0e0030c5adce2a464da820381f792baf76174d",
+    "after": "da2d60b13931b3e00d568b1393742a051c696a6647606242c83f300717a7e89f",
+    "changes": [
+      {
+        "start": 322,
+        "end": 327,
+        "before": "        for identifier, item in data['templates'].items():\n",
+        "after": "        from .lung_rads import review_enabled\n        authored = dict(data['templates'])\n        if review_enabled():\n            authored.update(data.get('review_templates', {}).get('lung-rads-2026', {}))\n        for identifier, item in authored.items():\n"
+      }
+    ]
+  },
+  "data/radiology/prism-titles.json": {
+    "before": "fa6d677022f8f385c81f79e0f3bc41945e7c25953122ce2899b8a2b26d8389dd",
+    "after": "179720b955376e6d228aec058b566cbeb0f1064dcf3c406756850d9e138be161",
+    "changes": [
+      {
+        "start": 1655,
+        "end": 1655,
+        "before": "   \"low-dose CT chest\",\n",
+        "after": ""
+      },
+      {
+        "start": 1656,
+        "end": 1658,
+        "before": "   \"LDCT chest\"\n",
+        "after": "   \"low-dose CT chest lung cancer screening\",\n   \"LDCT chest screening\"\n"
+      }
+    ]
+  },
+  "data/radiology/report-templates/chest.json": {
+    "before": "4df70ccf2ec6aba884d58104e448f620b1886b2869152a6493c823f17a9d31a7",
+    "after": "bf3f6b194a8ac505aafb46930902c086fa1f5f2834cd44416630860ecfe98d38",
+    "changes": [
+      {
+        "start": 690,
+        "end": 812,
+        "before": "",
+        "after": ",\n  \"review_templates\": {\n  \"lung-rads-2026\": {\n    \"chest.ct-lung-screening\": {\n      \"dictation\": {\n        \"title\": \"Low-dose CT chest, lung cancer screening \u2014 Lung-RADS v2026\",\n        \"technique\": \"Unenhanced low-dose volumetric thin-section (1 mm) in full inspiration; lung reconstructions with MIP.\",\n        \"findings\": [\n          \"No lung nodule.\\nNo emphysema, consolidation or interstitial abnormality.\\nPatent trachea and central bronchi.\\nNo pleural effusion or thickening.\\nNo mediastinal or hilar mass.\\nNo mediastinal, hilar or axillary lymphadenopathy.\\nNo coronary artery calcification.\\nNormal heart size.\\nNo pericardial effusion.\\nNormal calibre thoracic aorta and pulmonary arteries. Ascending aorta = [] mm. Main pulmonary artery = [] mm.\\nNormal oesophagus and thyroid.\\nNormal chest wall and axillae.\\nNormal visualised liver, spleen, adrenal glands and kidneys.\\nNo destructive bone lesion.\\nLung-RADS v2026 category = [].\\n[]\"\n        ]\n      },\n      \"title\": \"Low-dose CT chest, lung cancer screening \u2014 Lung-RADS v2026\",\n      \"radiograph\": false,\n      \"technique\": {\n        \"normal\": \"Unenhanced low-dose volumetric thin-section (1 mm) in full inspiration; lung reconstructions with MIP.\",\n        \"options\": []\n      },\n      \"sections\": [\n        {\n          \"heading\": \"Nodules\",\n          \"normal\": \"No lung nodule.\",\n          \"options\": [\n            \"[Solid / Part-solid / Ground-glass] nodule in the [ ] lobe; rounded axes [ ] x [ ] mm; rounded mean [ ] mm.\",\n            \"Solid component rounded axes [ ] x [ ] mm; rounded mean [ ] mm.\"\n          ]\n        },\n        {\n          \"heading\": \"Lungs\",\n          \"normal\": \"No emphysema, consolidation or interstitial abnormality.\",\n          \"options\": [\n            \"[Emphysema / Interstitial lung abnormality / Bronchiectasis] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Airways\",\n          \"normal\": \"Patent trachea and central bronchi.\",\n          \"options\": [\n            \"[Bronchial wall thickening / Mucus plugging / Endobronchial lesion] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Pleura\",\n          \"normal\": \"No pleural effusion or thickening.\",\n          \"options\": [\n            \"[Pleural effusion / Pleural thickening / Pleural plaques] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Mediastinum and hila\",\n          \"normal\": \"No mediastinal or hilar mass.\",\n          \"options\": [\n            \"[Prevascular / Visceral / Paravertebral] mediastinal mass, [ ] mm.\"\n          ]\n        },\n        {\n          \"heading\": \"Lymph nodes\",\n          \"normal\": \"No mediastinal, hilar or axillary lymphadenopathy.\",\n          \"options\": [\n            \"Enlarged [ ] lymph node, [ ] mm short axis.\"\n          ]\n        },\n        {\n          \"heading\": \"Coronary arteries\",\n          \"normal\": \"No coronary artery calcification.\",\n          \"options\": [\n            \"[Mild / Moderate / Severe] coronary artery calcification.\"\n          ]\n        },\n        {\n          \"heading\": \"Heart and pericardium\",\n          \"normal\": \"Normal heart size. No pericardial effusion.\",\n          \"options\": [\n            \"[Cardiomegaly / Pericardial effusion / Coronary artery calcification / Valve calcification] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Aorta and pulmonary arteries\",\n          \"normal\": \"Normal calibre thoracic aorta and pulmonary arteries.\",\n          \"options\": [\n            \"[Aortic aneurysm / Aortic atherosclerosis / Enlarged pulmonary trunk] [ ] mm.\"\n          ]\n        },\n        {\n          \"heading\": \"Oesophagus and thyroid\",\n          \"normal\": \"Normal.\",\n          \"options\": [\n            \"[Hiatus hernia / Oesophageal wall thickening / Thyroid nodule / Goitre] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Chest wall\",\n          \"normal\": \"Normal chest wall and axillae.\",\n          \"options\": [\n            \"[Chest wall mass / Breast lesion / Gynaecomastia / Subcutaneous emphysema] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Upper abdomen\",\n          \"normal\": \"Normal visualised liver, spleen, adrenal glands and kidneys.\",\n          \"options\": [\n            \"[Adrenal nodule / Liver lesion / Gallstones / Renal lesion] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Bones\",\n          \"normal\": \"No destructive bone lesion.\",\n          \"options\": [\n            \"[Fracture / Lytic lesion / Sclerotic lesion / Degenerative change] [ ].\"\n          ]\n        },\n        {\n          \"heading\": \"Lung-RADS\",\n          \"normal\": \"Lung-RADS v2026 category 1: negative.\",\n          \"options\": [\n            \"Clinician-reviewed Lung-RADS v2026 category [0 / 1 / 2 / 3 / 4A / 4B / 4X].\"\n          ]\n        }\n      ],\n      \"impression\": \"Lung-RADS v2026 category 1: negative.\",\n      \"recommendation\": \"Continue annual screening with low-dose CT in 12 months.\"\n    }\n  }\n"
+      },
+      {
+        "start": 813,
+        "end": 814,
+        "before": "",
+        "after": "}\n"
+      }
+    ]
+  },
+  "tools/authoring/radproof_export.py": {
+    "before": "fe0710ee078881a338fb71a0151d9e04dc27be7c840e999b0a862304561cca8c",
+    "after": "86ebfb68589ab8f87a7a8d3698f98a0fa13a2a987cdc60db961c447e64fd803c",
+    "changes": [
+      {
+        "start": 190,
+        "end": 192,
+        "before": "",
+        "after": "        if identifier == 'chest.ct-lung-screening' and 'v2026' in item['title'] and item.get('recommendation'):\n            lines += ['', '**__Recommendation:__**', item['recommendation']]\n"
+      },
+      {
+        "start": 202,
+        "end": 210,
+        "before": "    result = export(dictation=parser.parse_args().dictation)\n",
+        "after": "    parser.add_argument('--lung-rads-review', action='store_true', help='Export v2026 screening for review only; never sync to production.')\n    args = parser.parse_args()\n    if args.lung_rads_review:\n        import os\n        if os.getenv('VERCEL_ENV') == 'production':\n            parser.error('v2026 review export is disabled in production')\n        os.environ['PRIMER_LUNG_RADS_REVIEW'] = '2026'\n    result = export(dictation=args.dictation)\n"
+      }
+    ]
+  },
+  "tools/authoring/report_additions_20261026.py": {
+    "before": "854bfeae9812ac3830394aba2b64ab0db4bdc10d5190826ed038fa21261326da",
+    "after": "25d37a56bb9db5bdd5d0cbd74e04c5f10aa0c4da7b31a564a87b56c0481f58dc",
+    "changes": [
+      {
+        "start": 315,
+        "end": 317,
+        "before": "",
+        "after": "# Preserve this v2022 baseline. tools/authoring/lung_rads_2026.py authors the\n# explicitly enabled review overlay; do not regenerate old reports with new rules.\n"
+      }
+    ]
+  }
+}

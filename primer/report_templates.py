@@ -320,7 +320,11 @@ def library():
         data = json.loads(path.read_text(encoding='utf-8'))
         if data.get('schema') != SCHEMA or not isinstance(data.get('templates'), dict):
             raise ValueError(f'{path.name}: not a {SCHEMA} file')
-        for identifier, item in data['templates'].items():
+        from .lung_rads import review_enabled
+        authored = dict(data['templates'])
+        if review_enabled():
+            authored.update(data.get('review_templates', {}).get('lung-rads-2026', {}))
+        for identifier, item in authored.items():
             if identifier in templates:
                 raise ValueError(f'{identifier}: defined twice')
             templates[identifier] = validate(identifier, item)

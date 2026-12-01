@@ -14,6 +14,8 @@ def before_gallbladder_panel_links(path, raw):
 
 
 def before_working_draft_bytes(path, raw):
+    from tools.lung_rads_review_compatibility import before_lung_rads_review_bytes
+    raw = before_lung_rads_review_bytes(path, raw)
     from tools.liver_biliary_link_compatibility import before_liver_biliary_link_bytes
     raw = before_liver_biliary_link_bytes(path, raw)  # the newer link is peeled first
     raw = before_gallbladder_panel_links(path, raw)
