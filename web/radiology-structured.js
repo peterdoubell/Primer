@@ -35,7 +35,14 @@ window.PrimerStructuredReporting = (() => {
       return row;
     }
     const source = exam.id === 'ra.acute-abdomen' && ACUTE_SOURCE_ROWS[section.id];
-    if (!source) return null;
+    if (!source) {
+      const extra = element('p', undefined, 'rad-source-panel-row');
+      extra.hidden = true;
+      import('./radiology/report-row-sources.mjs').then(module => {
+        module.renderAdditionalRow(extra, exam.id, section.anatomy_id);
+      }).catch(() => extra.remove());
+      return extra;
+    }
     const row = element('p', undefined, 'rad-source-panel-row'), link = element('a', source.label);
     link.href = '/app/radiology/acute-abdomen-panels/index.html?target=' + encodeURIComponent(source.target)
       + '&report=' + encodeURIComponent(section.id);
