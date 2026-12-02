@@ -1,0 +1,252 @@
+:root {
+  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  color: #183634;
+  background: #f7f4e9;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 67rem;
+  margin: auto;
+  padding: 1rem clamp(0.8rem, 3vw, 2rem) 3rem;
+}
+a {
+  color: #155768;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.13;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  margin: 0.6em 0 0.15em;
+}
+header p {
+  font-size: 1.1rem;
+}
+p {
+  line-height: 1.5;
+}
+section {
+  border: 1px solid #b7c6b8;
+  border-radius: 0.8rem;
+  background: #fffefa;
+  padding: clamp(0.7rem, 2vw, 1.3rem);
+  margin: 1rem 0;
+}
+h2 {
+  margin: 0 0 0.8rem;
+}
+button,
+select {
+  font: inherit;
+  min-height: 2.7rem;
+  border: 1px solid #79958a;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  color: inherit;
+  background: #fffefa;
+  cursor: pointer;
+}
+button:enabled:hover {
+  background: #e0eee5;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+[aria-pressed='true'] {
+  color: #fff;
+  background: #23594f !important;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #a4450c;
+  outline-offset: 2px;
+}
+.buttons,
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+.fields {
+  margin: 1rem 0;
+}
+.fields label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.pictures,
+.picture-choices {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.picture-tile {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  background: #f3f1e6;
+  padding: 0.3rem;
+}
+.photo-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8/5;
+  background: #e5e8dd;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.photo-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.picture-tile strong {
+  font-size: 1.15rem;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.word-card {
+  border: 1px solid #c0c9ba;
+  border-radius: 0.6rem;
+  padding: 0.9rem;
+  min-width: 0;
+}
+.word-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 2.1rem;
+}
+.word-card canvas {
+  width: 100%;
+  height: 2.4rem;
+  display: block;
+  margin: 0.45rem 0;
+}
+.sounds {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0.6rem 0;
+}
+.tile {
+  display: inline-grid;
+  min-width: 2.4rem;
+  text-align: center;
+  background: #e8efe8;
+  border: 2px solid #b4c6b8;
+  border-radius: 0.3rem;
+  padding: 0.3rem;
+  font-weight: 650;
+  font-size: 1.45rem;
+}
+.tile.changed {
+  background: #fce8aa;
+  border-color: #a96119;
+}
+.tile small {
+  font:
+    normal 0.8rem system-ui,
+    sans-serif;
+}
+.finding {
+  font-weight: 650;
+}
+.fields label,
+.fields select {
+  max-width: 100%;
+}
+details {
+  margin: 1rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 38rem;
+}
+th,
+td {
+  padding: 0.45rem 0.25rem;
+  text-align: left;
+  border-bottom: 1px solid #bac9c0;
+}
+.credit {
+  font-size: 0.85rem;
+  margin: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+#path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+#path li {
+  font-size: 1.25rem;
+  font-weight: 650;
+  background: #e6efe3;
+  border-radius: 0.35rem;
+  padding: 0.25rem 0.55rem;
+}
+#path li + li::before {
+  content: '→ ';
+  color: #66796a;
+}
+#choices {
+  margin: 1rem 0;
+}
+#audio-status:empty,
+#load:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .comparison {
+    gap: 0.4rem;
+  }
+  .word-card {
+    padding: 0.5rem;
+  }
+  .word-card h3 {
+    font-size: 1.7rem;
+  }
+  .tile {
+    min-width: 1.65rem;
+    padding: 0.14rem;
+  }
+  .pictures,
+  .picture-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo-frame {
+    aspect-ratio: 2/1;
+  }
+  .fields label {
+    flex: 1;
+  }
+  .fields select {
+    width: 100%;
+  }
+  .buttons button {
+    font-size: 0.95rem;
+  }
+}

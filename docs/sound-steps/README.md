@@ -1,0 +1,11 @@
+# Change one sound
+
+Twenty-five recordings of US-English monosyllables anchor four listening games and a sound-substitution trail. The phonics, rhyme and spelling readers all open the activity. The four photographic cues depict a cat, a cup, fish and a ship.
+
+Each word uses the first pronunciation in CMUdict revision `74790861f652b15e4ac49015a90074ad62a27690`. Each has three phonemes and a stressed vowel in the second position. The word *can* uses its strong citation form. The letter groups `sh` and `ch` each represent one sound in the selected words. The IPA key is a broad transcription of the dictionary entries. The individual speaker recordings and dictionary entries have independent provenance.
+
+Two entries are adjacent when just one of the three dictionary sounds changes. The graph contains 19 initial, 11 medial and nine final substitutions, for 39 undirected edges. Breadth-first traversal finds a shortest trail within this bank. For these monosyllables, rhyme compares the vowel and all following sounds. Counting a grapheme or a sound does not use the length of its spelling. The waveform shows 64 successive peak envelopes over the original recording. Letter and phoneme tiles are symbolic.
+
+The original speaker recordings are retained in `original-audio/`. PCM WAV delivery preserves their FFmpeg-decoded signed 16-bit samples at the source rate and channel count. Photographs are the unmodified, original JPEG files. Wikimedia Commons file revision, author, individual licence, retrieval URL and original SHA are identified in `sources.json` and in the learner-facing credit list. The source-page metadata snapshots retain the uploader, descriptive artist field, listed licence and file-specific grant evidence. Audio derivatives retain their source terms. The dictionary is compressed losslessly and its original licence is preserved here and linked in the activity.
+
+Run `python3 tools/language_sources/build_sound_steps.py --check-decode` from the repository root to verify each original decoding, waveform bin, photograph digest and dictionary mapping. The `--write` option regenerates the owned word manifest. Images and recordings are delivered through the existing lesson-source static directory. Each listening game scores the first attempt locally and allows another try after feedback.
