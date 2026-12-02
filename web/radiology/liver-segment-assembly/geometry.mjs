@@ -17,14 +17,17 @@ export function patientPosition(affine, ijk) {
     .map((row) => row[3] + ijk.reduce((sum, value, axis) => sum + value * row[axis], 0));
 }
 
-export function sectionData(frame, bounds, labels, spacing, visible, display) {
+export function sectionData(frame, bounds, labels, spacing, visible, display, window = [-125, 225]) {
   const { horizontal: h, vertical: v } = frame.axes;
   const width = bounds[1][h] - bounds[0][h] + 1,
     height = bounds[1][v] - bounds[0][v] + 1;
   const raster = new Uint8ClampedArray(width * height * 4);
   const texture = new Uint8Array(raster.length),
-    counts = new Uint32Array(10);
-  const colors = [null, ...labels.map((row) => row.color)];
+    counts = new Uint32Array(1 + Math.max(...labels.map(row => row.code)));
+  const colors = [];
+  for (const row of labels) colors[row.code] = row.color;
+  const [black, white] = window;
+  if (!(white > black)) throw RangeError('Invalid display window.');
   for (let y = 0; y < height; y++) {
     const srcV = bounds[0][v] + y;
     for (let x = 0; x < width; x++) {
@@ -36,7 +39,7 @@ export function sectionData(frame, bounds, labels, spacing, visible, display) {
       // Positive vertical and horizontal axes are reversed for the radiological screen view.
       const pixel = 4 * ((height - 1 - y) * width + width - 1 - x);
       const texel = 4 * (y * width + x);
-      const grey = Math.max(0, Math.min(255, Math.round(((frame.image[index] + 125) * 255) / 350)));
+      const grey = Math.max(0, Math.min(255, Math.round(((frame.image[index] - black) * 255) / (white - black))));
       const edge =
         on &&
         (srcH === 0 ||

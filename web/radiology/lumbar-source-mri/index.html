@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lumbar discs, vertebrae and spinal canal on T2 MRI · Primer</title>
+    <link rel="stylesheet" href="../liver-segment-assembly/style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="return" href="/app/#/node/rad.4.spine-imaging">Return to spine imaging</a></nav>
+      <h1>Lumbar anatomy on T2 MRI</h1>
+      <p>
+        Follow a labelled disc, vertebra or the spinal canal through three planes of the same MRI. Select a
+        point to locate it on the other two views.
+      </p>
+      <p>
+        <strong>Numbering:</strong> SPIDER counts cranially from the lowest labelled lumbar vertebra. Disc 1
+        is directly below vertebra 1. Assigning a clinical level such as L5–S1 requires independent
+        numbering.
+      </p>
+      <p id="status" role="status">Loading source geometry…</p>
+      <button id="retry" hidden>Retry study</button>
+      <fieldset id="controls" disabled>
+        <legend>Source selection</legend>
+        <label for="object">Anatomical structure<select id="object"></select></label>
+        <label for="display"
+          >Display<select id="display">
+            <option value="outline">MRI with source outlines</option>
+            <option value="raw">Unmarked MRI</option>
+            <option value="map">Section label map</option>
+          </select></label
+        >
+        <label for="field"
+          >Field of view<select id="field">
+            <option value="spine">Labelled spine and margin</option>
+            <option value="full">Full acquisition</option>
+          </select></label
+        >
+        <label for="black"
+          >Black point<input id="black" type="number" value="-1000" min="-32768" max="32767" /></label
+        ><label for="white"
+          >White point<input id="white" type="number" value="3096" min="-32768" max="32767"
+        /></label>
+        <button id="focus">Focus selected structure</button>
+      </fieldset>
+      <p id="selected-meta"></p>
+      <p id="voxel" aria-live="polite"></p>
+      <div id="planes"></div>
+      <section class="assembly">
+        <h2>Surfaces from this MRI</h2>
+        <div class="scene-grid">
+          <div>
+            <div class="model-frame">
+              <canvas
+                id="model"
+                width="720"
+                height="540"
+                role="img"
+                tabindex="0"
+                aria-label="Source lumbar structures in 3D. Drag or use arrow keys to rotate."
+              ></canvas
+              ><svg id="model-reference" aria-label="RAS orientation and physical scale"></svg>
+            </div>
+            <p id="model-status" role="status">Load the surfaces to inspect their spatial relationships.</p>
+            <button id="load-model">Load 3D surfaces</button>
+          </div>
+          <div id="settings">
+            <label for="visible"
+              >Show in 3D<select id="visible">
+                <option value="all">All 17 structures</option>
+                <option value="selected">Selected structure only</option>
+                <option value="disc">All discs</option>
+                <option value="vertebra">All vertebrae</option>
+                <option value="canal">Spinal canal</option>
+              </select></label
+            >
+            <label for="section"
+              >Section plane<select id="section">
+                <option value="jk">Sagittal</option>
+                <option value="ik">Coronal</option>
+                <option value="ij">Axial</option>
+              </select></label
+            >
+            <label for="cut"
+              >Cutaway<select id="cut">
+                <option value="0">Intact</option>
+                <option value="1">Keep lower indices</option>
+                <option value="-1">Keep higher indices</option>
+              </select></label
+            >
+            <label for="yaw">Rotation<input id="yaw" type="range" min="-180" max="180" value="63" /></label
+            ><label for="pitch">Tilt<input id="pitch" type="range" min="-89" max="89" value="8" /></label
+            ><label for="zoom"
+              >Zoom<input id="zoom" type="range" min=".5" max="4" step=".05" value="1" /></label
+            ><button id="reset">Reset view</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Published disc-level assessments</h2>
+        <p>
+          These are the authors’ readings for study 11. Select a disc to inspect the corresponding region.
+          The whole-disc labels do not delineate a herniation, individual endplates or the nucleus and
+          annulus separately.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Disc</th>
+                <th scope="col">Pfirrmann grade</th>
+                <th scope="col">Modic type</th>
+                <th scope="col">Superior / inferior endplate change</th>
+                <th scope="col">Spondylolisthesis</th>
+                <th scope="col">Herniation</th>
+                <th scope="col">Narrowing</th>
+                <th scope="col">Bulge</th>
+              </tr>
+            </thead>
+            <tbody id="grades"></tbody>
+          </table>
+        </div>
+      </section>
+      <details>
+        <summary>Acquisition, source and scope</summary>
+        <p id="source-meta"></p>
+        <p>
+          The measurements use the released MetaImage grid. The source distinguishes the whole vertebrae,
+          whole discs and canal. Root compression, foraminal boundaries, individual root identity and
+          grading in a current patient require their own evidence. This T2 sequence illustrates anatomy in
+          one person.
+        </p>
+        <p>
+          Jasper Willem van der Graaf and colleagues, SPIDER lumbar spine dataset, v4. Primer re-indexed two
+          axes without interpolation and derived section maps and 0.5-label-boundary surfaces.
+          <a href="https://zenodo.org/records/10159290">Dataset</a> ·
+          <a href="https://doi.org/10.1038/s41597-024-03090-w">Methods and numbering</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1730 @@
+{
+  "schemaVersion": 1,
+  "case": "11_t2_SPACE",
+  "reader": "SimpleITK; DICOMOrient RAS without interpolation",
+  "source": {
+    "images-11_t2_SPACE.mha": {
+      "memberSHA256": "a03af03bcbc61ee8569dd1a6a188d1b1a49f187f9f9b8baff1914848e313a22c",
+      "originalIJKInt16SHA256": "6df856b655427230bda6d530c161af26d28a2ef71ba7e18f924eaa42dbcb6856"
+    },
+    "masks-11_t2_SPACE.mha": {
+      "memberSHA256": "599ebcce06ff373c01ee5836db21a95d4febde080f7f25ef386f806573579102",
+      "originalIJKInt16SHA256": "d481f9336b4eb1902275f0732a3a29a18eaed21c8756fb84a9a0387c14e26dab"
+    }
+  },
+  "shape": [
+    126,
+    512,
+    675
+  ],
+  "spacingMm": [
+    0.9104030443881967,
+    0.46875000000230216,
+    0.4482107257268524
+  ],
+  "originalLPSOriginMm": [
+    -72.10940992770163,
+    -121.08433532714845,
+    -53.33417892828584
+  ],
+  "originalLPSIndexDirection": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "rasIndexToRASmm": [
+    [
+      0.9104030443881967,
+      0.0,
+      0.0,
+      -41.69097062082297
+    ],
+    [
+      0.0,
+      0.46875000000230216,
+      0.0,
+      -118.44691467402795
+    ],
+    [
+      0.0,
+      0.0,
+      0.4482107257268524,
+      -53.33417892828584
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "geometry": "All eight image and mask corners and all 17 focus points matched original ITK LPS physical coordinates after LPS-to-RAS conversion (tolerance 1e-9 mm). Mesh positions are native axis mm relative to the reindexed grid origin.",
+  "transport": {
+    "bricks": 176,
+    "cellsCompared": 43545600,
+    "allMRIValuesMatchSource": true,
+    "allLabelCodesMatchSource": true,
+    "emptyReservedMembership": true
+  },
+  "labels": [
+    {
+      "code": 1,
+      "voxelCount": 268016,
+      "focus": [
+        70,
+        282,
+        192
+      ],
+      "sourceIndex": [
+        55,
+        229,
+        192
+      ],
+      "sourceRASmm": [
+        22.037242486,
+        13.740585327,
+        32.722280411
+      ],
+      "sourceStoredMRI": 529,
+      "sourceCode": 1,
+      "boundsRASIndex": [
+        [
+          16,
+          131,
+          145
+        ],
+        [
+          119,
+          324,
+          261
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 1,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 51264.644,
+      "mesh": {
+        "file": "mesh-1.gz",
+        "vertices": 62282,
+        "triangles": 124572,
+        "sha256": "a9064c8f7db6bbc8ed9a895f22ecaf71ffa3cd96ff2dd636201952a0dc2615d0",
+        "nativeEdgeCrossings": 62280,
+        "mixedCellCentreVertices": 2,
+        "verifiedMixedSourceCells": 62270,
+        "oppositeTwoFaceEdges": 186858,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 6,
+        "outwardSignedMeshVolumeMm3": 51210.722,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            14.111247,
+            61.171875,
+            64.766449
+          ],
+          [
+            108.793167,
+            152.109375,
+            117.207108
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 192,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "b71fc46e2392e9643faec2671f23c68c268cecacd5d85e26295712ea2c62cef5",
+          "allCodesUint8SHA256": "886ac21e74e3148e9d41c92e542da2827ad6f608444462104b76b84c7a752d3f",
+          "binaryMaskUint8SHA256": "d4ff3c73dba2b83a9ae00f00052f28cc64a21116eff2bebbf64d35f0e35eb998",
+          "selectedCells": 3348,
+          "selectedAreaMm2": 1428.763778
+        },
+        {
+          "plane": "ik",
+          "fixed": 282,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "a86129ec64a100bc8a0349b9224d814e5ae499798a5ff811aa60f4c1cf6ad1c0",
+          "allCodesUint8SHA256": "ca8355057cbb059c669057ed932ac10fb97379c53ab1ca9f6c4801246f569590",
+          "binaryMaskUint8SHA256": "79d60a6898f0d49770cfec172be047c5340cd8b9f03c86f65bb107a714e286b3",
+          "selectedCells": 3403,
+          "selectedAreaMm2": 1388.602349
+        },
+        {
+          "plane": "jk",
+          "fixed": 70,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "9a7e7bbc485b1e54c515545fcc7b093ded0708099fbd824e88c5fc126ca4ef8c",
+          "allCodesUint8SHA256": "f9e08edee21ce13c29e85b0c41d8dacb308c9ba6d3ea8d42de89729515e8018a",
+          "binaryMaskUint8SHA256": "b8b212c0246c4d8cfb029f5a56446a1a9c7bea332af9005358ba8e87de1e7b24",
+          "selectedCells": 6802,
+          "selectedAreaMm2": 1429.091886
+        }
+      ]
+    },
+    {
+      "code": 2,
+      "voxelCount": 247336,
+      "focus": [
+        71,
+        303,
+        275
+      ],
+      "sourceIndex": [
+        54,
+        208,
+        275
+      ],
+      "sourceRASmm": [
+        22.947645531,
+        23.584335327,
+        69.923770647
+      ],
+      "sourceStoredMRI": 1202,
+      "sourceCode": 2,
+      "boundsRASIndex": [
+        [
+          25,
+          141,
+          230
+        ],
+        [
+          110,
+          340,
+          332
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 2,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 47309.086,
+      "mesh": {
+        "file": "mesh-2.gz",
+        "vertices": 57806,
+        "triangles": 115624,
+        "sha256": "e0d3f86f83bd15fa4304f9291d58b7323711ca45e4cca2f5ab61d9c8a03c3204",
+        "nativeEdgeCrossings": 57804,
+        "mixedCellCentreVertices": 2,
+        "verifiedMixedSourceCells": 57796,
+        "oppositeTwoFaceEdges": 173436,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 6,
+        "outwardSignedMeshVolumeMm3": 47256.021,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            22.304874,
+            65.859375,
+            102.864365
+          ],
+          [
+            100.599533,
+            159.609375,
+            149.03006
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 275,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "3ec5c6837c405e0de4b5b5c2d88a7536a5dd8137b9ac7c3071c81c83ee4076fc",
+          "allCodesUint8SHA256": "c2deedbbce1bc4710a8076b20aa19728dfa793be560502278471c168edb40389",
+          "binaryMaskUint8SHA256": "1e724820693131046e7028a2a1a1efc50dccbeb6f9ef096cb4fb2742378c1bb0",
+          "selectedCells": 3398,
+          "selectedAreaMm2": 1450.101349
+        },
+        {
+          "plane": "ik",
+          "fixed": 303,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "06fc0fde60227b5a99ec5292390f3bf4ce0e79605b64967503b1393d0e064a9b",
+          "allCodesUint8SHA256": "0b6d36fa5810b1adfc08e66a1013c8d24f151119eb6db3a98cc3af44b3dfd874",
+          "binaryMaskUint8SHA256": "42a016150a2315960c2f820bd8736fde9dd61d185d9f859ca6ee464d2ebc0a45",
+          "selectedCells": 2921,
+          "selectedAreaMm2": 1191.921087
+        },
+        {
+          "plane": "jk",
+          "fixed": 71,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "8ec9efb4fa29aad442a0028c2effa6695625ff060754a00f21ffacd451677eba",
+          "allCodesUint8SHA256": "c4e1653f45a71fe6b946837686a03db15ff6309e15d8676586add187d52bd7af",
+          "binaryMaskUint8SHA256": "590ca197a67891f1adf6b8b063c79d4d3fe893bed64a08e7597d8f92f100533f",
+          "selectedCells": 5114,
+          "selectedAreaMm2": 1074.445149
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "voxelCount": 244352,
+      "focus": [
+        63,
+        299,
+        357
+      ],
+      "sourceIndex": [
+        62,
+        212,
+        357
+      ],
+      "sourceRASmm": [
+        15.664421176,
+        21.709335327,
+        106.677050156
+      ],
+      "sourceStoredMRI": 347,
+      "sourceCode": 3,
+      "boundsRASIndex": [
+        [
+          25,
+          136,
+          287
+        ],
+        [
+          106,
+          336,
+          399
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 3,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 46738.323,
+      "mesh": {
+        "file": "mesh-3.gz",
+        "vertices": 57939,
+        "triangles": 115878,
+        "sha256": "c7068fd57b34f3a45f18e9719b6ac012a0a3bef7d8763507480fe103a2679469",
+        "nativeEdgeCrossings": 57938,
+        "mixedCellCentreVertices": 1,
+        "verifiedMixedSourceCells": 57934,
+        "oppositeTwoFaceEdges": 173817,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 3,
+        "outwardSignedMeshVolumeMm3": 46686.857,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            22.304874,
+            63.515625,
+            128.412369
+          ],
+          [
+            96.957924,
+            157.734375,
+            179.060181
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 357,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "46135bb2daa23152a7133226ee16f07b80c31d5a90fc04daf133983b22b14454",
+          "allCodesUint8SHA256": "48072d0daf9fa77033cf2d3f829497db0ea336651469066cb8d7cb8b855f0da5",
+          "binaryMaskUint8SHA256": "d3b75575a8cdba5fee12c015f454c2ade80b9a5ba65412aa2680970a175f35b6",
+          "selectedCells": 3481,
+          "selectedAreaMm2": 1485.521718
+        },
+        {
+          "plane": "ik",
+          "fixed": 299,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "ab9b6a4a7423bf878bc9b5f3e9ed986c6b7d62a1353def6d1f2934169c0b7eaf",
+          "allCodesUint8SHA256": "2dbd776a21c23d8e360208fe0323ab3be39395d60fbc208b251e3f19cd6ba5a4",
+          "binaryMaskUint8SHA256": "b0bca78df8e447564e4e23b1e578d98ee80528c6c470ea9d395d73b3df51f0bb",
+          "selectedCells": 2716,
+          "selectedAreaMm2": 1108.270343
+        },
+        {
+          "plane": "jk",
+          "fixed": 63,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "ff2ca74d173fd4e7be44872916dd11a0fee3f34c1d6e3540b3ecde6262c033e4",
+          "allCodesUint8SHA256": "71381e2449f0ed0bf7cae547f691d0be6c6cef6ae34ebb861344cdb87001d905",
+          "binaryMaskUint8SHA256": "1a5081f99c0cbe61d76b45dd3e0402b30ee5ae88ab6a8ed5245d56776e3a0c30",
+          "selectedCells": 6856,
+          "selectedAreaMm2": 1440.43722
+        }
+      ]
+    },
+    {
+      "code": 4,
+      "voxelCount": 235227,
+      "focus": [
+        59,
+        272,
+        432
+      ],
+      "sourceIndex": [
+        66,
+        239,
+        432
+      ],
+      "sourceRASmm": [
+        12.022808998,
+        9.053085327,
+        140.292854586
+      ],
+      "sourceStoredMRI": 456,
+      "sourceCode": 4,
+      "boundsRASIndex": [
+        [
+          30,
+          122,
+          341
+        ],
+        [
+          101,
+          315,
+          475
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 4,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 44992.943,
+      "mesh": {
+        "file": "mesh-4.gz",
+        "vertices": 58306,
+        "triangles": 116612,
+        "sha256": "cbe5992b25457d7a552058544dec52f65d6cce49f663e7c2d6694dd3f676c225",
+        "nativeEdgeCrossings": 58306,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 58295,
+        "oppositeTwoFaceEdges": 174918,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 44942.836,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            26.85689,
+            56.953125,
+            152.615753
+          ],
+          [
+            92.405907,
+            147.890625,
+            213.124207
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 432,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "5f5fc871548179717e0fcb7a1257d8fe3d3ba3f6acea067939e83011eaf67029",
+          "allCodesUint8SHA256": "85970af93dcb57f73060d8e7255d974789ee8cad58067e0fb6dddb84ba7fe04b",
+          "binaryMaskUint8SHA256": "b19093de572ff76fd32d74581e6365142e297a35d0cbda08b4cc17b104959c2f",
+          "selectedCells": 4018,
+          "selectedAreaMm2": 1714.687234
+        },
+        {
+          "plane": "ik",
+          "fixed": 272,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "39a1eaeeb7c9b09484199a9ea214721871b69048291efd9b3b09a782f37befcd",
+          "allCodesUint8SHA256": "5bb1eb39898ea60cb53fb87fc2e9910752c5d9d50d65c98fa874c03da256604e",
+          "binaryMaskUint8SHA256": "71065912cb310479a5faa21ad7c339b836ef95dcbebec47928735e03cb21b0e3",
+          "selectedCells": 2721,
+          "selectedAreaMm2": 1110.310606
+        },
+        {
+          "plane": "jk",
+          "fixed": 59,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "6a0cd4cd0de8835d664669fae995a05d0c7af1e6f99e9f58b8b3ec383346231b",
+          "allCodesUint8SHA256": "9b2f61bfe2f364b76de29bbe234fb412120b1f1e9df0447546a601ca21c8eb17",
+          "binaryMaskUint8SHA256": "46dc96ce3114ba99e1305025dccd4c97f0ae4f724b0a51cef20c54fe0c943751",
+          "selectedCells": 5267,
+          "selectedAreaMm2": 1106.590262
+        }
+      ]
+    },
+    {
+      "code": 5,
+      "voxelCount": 239393,
+      "focus": [
+        64,
+        241,
+        502
+      ],
+      "sourceIndex": [
+        61,
+        270,
+        502
+      ],
+      "sourceRASmm": [
+        16.57482422,
+        -5.478164673,
+        171.667605387
+      ],
+      "sourceStoredMRI": 820,
+      "sourceCode": 5,
+      "boundsRASIndex": [
+        [
+          18,
+          112,
+          396
+        ],
+        [
+          101,
+          286,
+          549
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 5,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 45789.792,
+      "mesh": {
+        "file": "mesh-5.gz",
+        "vertices": 57864,
+        "triangles": 115728,
+        "sha256": "5dffbd5f183cc167b06d7c58d171ad359c978f13262b0692c805102118245552",
+        "nativeEdgeCrossings": 57864,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 57852,
+        "oppositeTwoFaceEdges": 173592,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 45737.757,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            15.932054,
+            52.265625,
+            177.267349
+          ],
+          [
+            92.405907,
+            134.296875,
+            246.291794
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 502,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "36afb59b3c964eb3c90b0a5f9b27b5cd2a8bc9ba4edaae81a0cbfbfa6bd7b690",
+          "allCodesUint8SHA256": "7502b0f5d56c3014986ea08434a0c01b3fb5f6e0d386ef8b91306e8f457f351d",
+          "binaryMaskUint8SHA256": "ee33fc3f85c4474978a827472d7da94b70cd19e98542d5fa80e4ee31b15e76c9",
+          "selectedCells": 3455,
+          "selectedAreaMm2": 1474.42618
+        },
+        {
+          "plane": "ik",
+          "fixed": 241,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "bec5a72f0ca4f1e4d3e60e15b9238e8eeeb78080cdc3e25cd16a4f76a4a61527",
+          "allCodesUint8SHA256": "a89e8fe59e4b9cb8af9e8719cc399d1816ea456d1d7107c52a749e3c1d366754",
+          "binaryMaskUint8SHA256": "df8113781eb366ecb413da54a4f777d03fb2aa9afe6478cb283df632e6d3559f",
+          "selectedCells": 2847,
+          "selectedAreaMm2": 1161.725209
+        },
+        {
+          "plane": "jk",
+          "fixed": 64,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "d01e1ffa01bf7d8c507999c36ec255fd14c3e1c9ad357794cdf842bf6c36dd02",
+          "allCodesUint8SHA256": "47950692758ff07479b96cd38b4fb5168b0570c80436f2e049ef9cfcb1c3ea8e",
+          "binaryMaskUint8SHA256": "ba89529cf79ec154844a46b707329bfbc7d342e930e304ff7e6be2c6b57b7d7b",
+          "selectedCells": 6557,
+          "selectedAreaMm2": 1377.617685
+        }
+      ]
+    },
+    {
+      "code": 6,
+      "voxelCount": 222534,
+      "focus": [
+        53,
+        200,
+        558
+      ],
+      "sourceIndex": [
+        72,
+        311,
+        558
+      ],
+      "sourceRASmm": [
+        6.560390732,
+        -24.696914674,
+        196.767406027
+      ],
+      "sourceStoredMRI": 1748,
+      "sourceCode": 6,
+      "boundsRASIndex": [
+        [
+          31,
+          91,
+          470
+        ],
+        [
+          90,
+          265,
+          598
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 6,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 42565.094,
+      "mesh": {
+        "file": "mesh-6.gz",
+        "vertices": 48004,
+        "triangles": 96008,
+        "sha256": "3e72854b9661d3329fccd3b2f800d80e07c1f66f4fc7c73a8b5f1c09634ba7a1",
+        "nativeEdgeCrossings": 48004,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 47998,
+        "oppositeTwoFaceEdges": 144012,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 42526.569,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            27.767292,
+            42.421875,
+            210.434937
+          ],
+          [
+            82.391472,
+            124.453125,
+            268.25412
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 558,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "bcfdcf4505b59d8cc558a919f62c0f4bfd042dd940e410090b25a99a55e1a149",
+          "allCodesUint8SHA256": "c175ef54bf73d802e75b93eb0e2e1e401540459340535f1e75192b949a318009",
+          "binaryMaskUint8SHA256": "96aabc8202b978ca48f65c0c30862a9bf63dc3eaa983b10a8bd7c3887420e0ba",
+          "selectedCells": 4221,
+          "selectedAreaMm2": 1801.317774
+        },
+        {
+          "plane": "ik",
+          "fixed": 200,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "38693104da590a5c68603722ebc00c7ed7436fb287f2dfa3037f83d407471dd6",
+          "allCodesUint8SHA256": "8455ae305f1b7c33cb8c95e246fb656a797113308b7c3cb124772f8463510d82",
+          "binaryMaskUint8SHA256": "0eb8747a6b8a37b0a3f4cfb2264adc28d6206bec3acfb60631909b45ecab3730",
+          "selectedCells": 2822,
+          "selectedAreaMm2": 1151.523899
+        },
+        {
+          "plane": "jk",
+          "fixed": 53,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "16c959ef079db858d8bd066f1ef688afca178aa9c891eae2f20c91e08e78b488",
+          "allCodesUint8SHA256": "3d67a5629d1cfc2e22821b3ca389fddde11ecd0485aa53d89eeca7a22d6385ad",
+          "binaryMaskUint8SHA256": "9cd7839cfe5496ef003007f1249b0ac64cdff4efedab724fd59add7ebf04e337",
+          "selectedCells": 4090,
+          "selectedAreaMm2": 859.304001
+        }
+      ]
+    },
+    {
+      "code": 7,
+      "voxelCount": 192360,
+      "focus": [
+        63,
+        172,
+        621
+      ],
+      "sourceIndex": [
+        62,
+        339,
+        621
+      ],
+      "sourceRASmm": [
+        15.664421176,
+        -37.821914674,
+        225.004681748
+      ],
+      "sourceStoredMRI": 55,
+      "sourceCode": 7,
+      "boundsRASIndex": [
+        [
+          29,
+          74,
+          530
+        ],
+        [
+          86,
+          230,
+          657
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 7,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 36793.576,
+      "mesh": {
+        "file": "mesh-7.gz",
+        "vertices": 43329,
+        "triangles": 86662,
+        "sha256": "53babc40fe34646df8dc8d9988525cc60c34ce32a8aeab3944d3b07fc97e5014",
+        "nativeEdgeCrossings": 43328,
+        "mixedCellCentreVertices": 1,
+        "verifiedMixedSourceCells": 43319,
+        "oppositeTwoFaceEdges": 129993,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 3,
+        "outwardSignedMeshVolumeMm3": 36758.157,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            25.946487,
+            34.453125,
+            237.327576
+          ],
+          [
+            78.749863,
+            108.046875,
+            294.698547
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 621,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "c56def6e380d65e9fe65b0ea02095cdbef8c3e12bdd498b1716c2e3e0154d246",
+          "allCodesUint8SHA256": "a68d721581f19a6b0ea1511558207d235ba7851cdaad5192f3acea0e6674f4aa",
+          "binaryMaskUint8SHA256": "02767711f4d4f8f27d29006b1ea8b520d97b98133723c7869279c6c1a1a30e42",
+          "selectedCells": 3794,
+          "selectedAreaMm2": 1619.094914
+        },
+        {
+          "plane": "ik",
+          "fixed": 172,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "82705015d2eaa529ad9e441d26734044432d1b1d4d387f5b33a8f104a0c746e5",
+          "allCodesUint8SHA256": "de7435559ec8e24f430c15c9ff69527b7e31634bdea1eacb87dbf21c20a82955",
+          "binaryMaskUint8SHA256": "15333d6240c1b5dd8580c69c3d70e032bc52c223106b31ec7f55327a891ef9fa",
+          "selectedCells": 2329,
+          "selectedAreaMm2": 950.354061
+        },
+        {
+          "plane": "jk",
+          "fixed": 63,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "ff2ca74d173fd4e7be44872916dd11a0fee3f34c1d6e3540b3ecde6262c033e4",
+          "allCodesUint8SHA256": "71381e2449f0ed0bf7cae547f691d0be6c6cef6ae34ebb861344cdb87001d905",
+          "binaryMaskUint8SHA256": "bdb66c659aaefaf45dbf9bf7f4c90acab680eeaf75045fa3843e783f26b7c626",
+          "selectedCells": 4071,
+          "selectedAreaMm2": 855.312124
+        }
+      ]
+    },
+    {
+      "code": 8,
+      "voxelCount": 40418,
+      "focus": [
+        68,
+        134,
+        662
+      ],
+      "sourceIndex": [
+        57,
+        377,
+        662
+      ],
+      "sourceRASmm": [
+        20.216436398,
+        -55.634414674,
+        243.381321503
+      ],
+      "sourceStoredMRI": 583,
+      "sourceCode": 8,
+      "boundsRASIndex": [
+        [
+          36,
+          57,
+          595
+        ],
+        [
+          77,
+          194,
+          673
+        ]
+      ],
+      "tissue": "vertebra",
+      "sourceOrdinal": 8,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 7730.935,
+      "mesh": {
+        "file": "mesh-8.gz",
+        "vertices": 16758,
+        "triangles": 33516,
+        "sha256": "79ac7b949c4cde91805bf8a3c2bc1d9789a9fd9100c3ee8be2b769f7f04e0bc1",
+        "nativeEdgeCrossings": 16756,
+        "mixedCellCentreVertices": 2,
+        "verifiedMixedSourceCells": 16757,
+        "oppositeTwoFaceEdges": 50274,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 6,
+        "outwardSignedMeshVolumeMm3": 7705.424,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            32.319309,
+            26.484375,
+            266.461273
+          ],
+          [
+            70.556236,
+            91.171875,
+            301.869934
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 662,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "55c4ddf135c6dfb9de19ddc0e469af0cdf547f1b9744deef8d713d4a81be6221",
+          "allCodesUint8SHA256": "c27b62fa7caf0059b7260ef315b4d05627cf8d343514f51c846752820dc10d37",
+          "binaryMaskUint8SHA256": "5db4d7e3488d3fdb260ca49cff63a00fe4e90ad9de6fab92aae050d9c85a5f0a",
+          "selectedCells": 1945,
+          "selectedAreaMm2": 830.031526
+        },
+        {
+          "plane": "ik",
+          "fixed": 134,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "87b947866952ae9a37560c0d38da89b47aaeeac8b680598657c0b70522135029",
+          "allCodesUint8SHA256": "19afd412c3c5803cd5702b264170bc8f6ed7ca33ea95dd084258284e7b0320be",
+          "binaryMaskUint8SHA256": "2b6330999c2855a321f4fe370e44c7b4f5d2a8600d9fef3033e7b2ad052c34c5",
+          "selectedCells": 674,
+          "selectedAreaMm2": 275.027324
+        },
+        {
+          "plane": "jk",
+          "fixed": 68,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "e0b4fe6548ab79460914587b5fc78798cc07e15f1a518f3de69ee9acca8b1ed8",
+          "allCodesUint8SHA256": "ced1e809fa4d1273f3ec426758383d231ed7c5743f8cdb64619716b05f0efa20",
+          "binaryMaskUint8SHA256": "4a65577745eb3162f6cbb5a9b5ecdc97d21069d65bdb858e2750f6fb9df10617",
+          "selectedCells": 1082,
+          "selectedAreaMm2": 227.326877
+        }
+      ]
+    },
+    {
+      "code": 100,
+      "voxelCount": 307967,
+      "focus": [
+        62,
+        194,
+        472
+      ],
+      "sourceIndex": [
+        63,
+        317,
+        472
+      ],
+      "sourceRASmm": [
+        14.754018131,
+        -27.509414674,
+        158.221283615
+      ],
+      "sourceStoredMRI": 1038,
+      "sourceCode": 100,
+      "boundsRASIndex": [
+        [
+          45,
+          97,
+          112
+        ],
+        [
+          81,
+          267,
+          672
+        ]
+      ],
+      "tissue": "canal",
+      "sourceOrdinal": null,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 58906.255,
+      "mesh": {
+        "file": "mesh-100.gz",
+        "vertices": 74734,
+        "triangles": 149464,
+        "sha256": "52e2d40ae1ee581765ffc55660736b1129bf53d355cd2352cf3041190073de6e",
+        "nativeEdgeCrossings": 74734,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 74728,
+        "oppositeTwoFaceEdges": 224196,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 58841.686,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            40.512936,
+            45.234375,
+            49.975494
+          ],
+          [
+            74.197845,
+            125.390625,
+            301.421722
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 472,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "cd37b06f4cb6d7994e07a618a9e118082ee556cc4532133549ae4643fe7527ca",
+          "allCodesUint8SHA256": "b4464f7bfcbd3acc7604156e57f9ec9cd722c409649756726bbbb23cdd0b1991",
+          "binaryMaskUint8SHA256": "a05c9bcc70451a8f9ed15cd5d78e1818581e1b91fbc015365e5f2144e2bbf845",
+          "selectedCells": 740,
+          "selectedAreaMm2": 315.796056
+        },
+        {
+          "plane": "ik",
+          "fixed": 194,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "473297f05888605a4119a0a8f39d1f4f1aa626593129683b5d066c52f228ffc0",
+          "allCodesUint8SHA256": "2c9aeedb51a62d5bb2ec293dd280ef7f2c8677f7aa024d4192fa198974403dd2",
+          "binaryMaskUint8SHA256": "f8008dae921b294cdd7d2e891ab08feebbfa043a469705f2d1ca37efd4089acc",
+          "selectedCells": 2085,
+          "selectedAreaMm2": 850.789273
+        },
+        {
+          "plane": "jk",
+          "fixed": 62,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "9b50e0e60782821c35a8b1f57e81be1e1aa197424d5c849f963c6733ec243ba0",
+          "allCodesUint8SHA256": "08cb1b7f284dbec54e7bc93965e3447c0006f7b949a607478b442cb9d3dfd851",
+          "binaryMaskUint8SHA256": "de4e10269bf84e65b6f158f8c2ba5ea4bd969e15bd02b355b84ae657eae433e3",
+          "selectedCells": 15840,
+          "selectedAreaMm2": 3327.964639
+        }
+      ]
+    },
+    {
+      "code": 201,
+      "voxelCount": 17051,
+      "focus": [
+        43,
+        281,
+        159
+      ],
+      "sourceIndex": [
+        82,
+        230,
+        159
+      ],
+      "sourceRASmm": [
+        -2.543639712,
+        13.271835327,
+        17.931326462
+      ],
+      "sourceStoredMRI": 802,
+      "sourceCode": 201,
+      "boundsRASIndex": [
+        [
+          38,
+          235,
+          137
+        ],
+        [
+          99,
+          303,
+          178
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 1,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 3261.423,
+      "mesh": {
+        "file": "mesh-201.gz",
+        "vertices": 12717,
+        "triangles": 25458,
+        "sha256": "9abfe2f82e554efda3b1592a64582552411da96320b59a6be8e5ecadc3f3b20c",
+        "nativeEdgeCrossings": 12714,
+        "mixedCellCentreVertices": 3,
+        "verifiedMixedSourceCells": 12702,
+        "oppositeTwoFaceEdges": 38187,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 9,
+        "outwardSignedMeshVolumeMm3": 3244.782,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            34.140114,
+            109.921875,
+            61.180763
+          ],
+          [
+            90.585106,
+            142.265625,
+            80.005615
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 159,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "a164c2dd6d905804d42be790d2c0c706216d9429bc62a8aa0bd35c160d7e6e4c",
+          "allCodesUint8SHA256": "0a810a244a1d5c9403814b116ea533a38111720609cb4b22f2d1ecd9a1ea06c7",
+          "binaryMaskUint8SHA256": "b601ea0bf9d130796fa4c460913b7378581947d3c65ccf39bd858af6ecda3019",
+          "selectedCells": 431,
+          "selectedAreaMm2": 183.929865
+        },
+        {
+          "plane": "ik",
+          "fixed": 281,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "5fe1be9a45bf40846980bc79c04deddd225768df61e35dd58f44c85f7e455621",
+          "allCodesUint8SHA256": "bc94b2437fe2b95a20db9289b3fa795978d8c6a26fd8db0753cc94dc0663229d",
+          "binaryMaskUint8SHA256": "e8fc6347ae7ebcbbc1c5f568bc51fa702877bc5e2bc64a45913cbb1f1b1e08b7",
+          "selectedCells": 240,
+          "selectedAreaMm2": 97.932578
+        },
+        {
+          "plane": "jk",
+          "fixed": 43,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "0a505065315348fa945883788d1591aefc3ccf6427e486d2f76ca4fba3a750a4",
+          "allCodesUint8SHA256": "295d248c6655f51ae2a44d17bbe961a8bfa9ada8a87d5b37b2dcecee0918211f",
+          "binaryMaskUint8SHA256": "aadabd70e0a1123f0dbad2dca1c8d843f18c4cc962106fc0fd6e178ad9783114",
+          "selectedCells": 377,
+          "selectedAreaMm2": 79.207239
+        }
+      ]
+    },
+    {
+      "code": 202,
+      "voxelCount": 65914,
+      "focus": [
+        66,
+        316,
+        228
+      ],
+      "sourceIndex": [
+        59,
+        195,
+        228
+      ],
+      "sourceRASmm": [
+        18.395630309,
+        29.678085327,
+        48.857866537
+      ],
+      "sourceStoredMRI": -308,
+      "sourceCode": 202,
+      "boundsRASIndex": [
+        [
+          38,
+          257,
+          214
+        ],
+        [
+          99,
+          335,
+          248
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 2,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 12607.672,
+      "mesh": {
+        "file": "mesh-202.gz",
+        "vertices": 14692,
+        "triangles": 29380,
+        "sha256": "72128d68dcf7eb582065f12df9e9291c09c994433e72d933a20c2748d0e6e15c",
+        "nativeEdgeCrossings": 14692,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 14693,
+        "oppositeTwoFaceEdges": 44070,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 12594.531,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            34.140114,
+            120.234375,
+            95.692993
+          ],
+          [
+            90.585106,
+            157.265625,
+            111.380363
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 228,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "d4f57bc2bf6d54facd8bc7a6568934b7729f0e88709d22c2e04fdcb90f8baff4",
+          "allCodesUint8SHA256": "9d86f98a8757ed71f87f9c362d0f7a04af98c485af235645fc7c88961925056b",
+          "binaryMaskUint8SHA256": "1bb12329f2e0767cb1cbdd6a53f84fafdaaa957da0bb690bd145d5ccd410cd05",
+          "selectedCells": 2794,
+          "selectedAreaMm2": 1192.343487
+        },
+        {
+          "plane": "ik",
+          "fixed": 316,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "13c54ee095763b1385c46e00f0326e5c7421d926c82f1b076ab7a30fd003a1c1",
+          "allCodesUint8SHA256": "e913e6d1eda47b68fc05e6730991e80e9647b2da48c5dc06ccf32648cdcd6f9c",
+          "binaryMaskUint8SHA256": "ff6c6f4d18685fb0133dbf5f508f09ee39e5ec279061d94c80d85a0ab08cdd22",
+          "selectedCells": 973,
+          "selectedAreaMm2": 397.034994
+        },
+        {
+          "plane": "jk",
+          "fixed": 66,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "c068f34053ab23f0f590df7a0885d6bf37be19a7bc2ba35ea06805fbf82e13d3",
+          "allCodesUint8SHA256": "1053aee663cbd06fab0f1abbe919deea1df97a5c4b97c641eb745d9b9bfdb38f",
+          "binaryMaskUint8SHA256": "ab83da710158996eaeaebf242e536b36fb18e915d5385e520d68022e1329aeb8",
+          "selectedCells": 1460,
+          "selectedAreaMm2": 306.744215
+        }
+      ]
+    },
+    {
+      "code": 203,
+      "voxelCount": 63382,
+      "focus": [
+        60,
+        303,
+        316
+      ],
+      "sourceIndex": [
+        65,
+        208,
+        316
+      ],
+      "sourceRASmm": [
+        12.933212042,
+        23.584335327,
+        88.300410401
+      ],
+      "sourceStoredMRI": -599,
+      "sourceCode": 203,
+      "boundsRASIndex": [
+        [
+          40,
+          258,
+          304
+        ],
+        [
+          97,
+          340,
+          329
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 3,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 12123.365,
+      "mesh": {
+        "file": "mesh-203.gz",
+        "vertices": 14536,
+        "triangles": 29068,
+        "sha256": "a43b0460ff94ebdd64c3cf6688b6bcfc85474716e7f0c899053f7147e182be71",
+        "nativeEdgeCrossings": 14536,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 14537,
+        "oppositeTwoFaceEdges": 43602,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 12110.35,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            35.960918,
+            120.703125,
+            136.031952
+          ],
+          [
+            88.764297,
+            159.609375,
+            147.68544
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 316,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "5a5e92aa4fb72ec8ca4f910b2226168d047e83343487dd26f69b4b5addd77133",
+          "allCodesUint8SHA256": "63d580b4c50fe57811c7ab3ee85df07abc28d26cfc88b7af8f5f97632fa28c08",
+          "binaryMaskUint8SHA256": "c833719dae5473ab4653a05b361728b6de1643105d37e6ad42eceb1b6e6e26de",
+          "selectedCells": 3884,
+          "selectedAreaMm2": 1657.502543
+        },
+        {
+          "plane": "ik",
+          "fixed": 303,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "06fc0fde60227b5a99ec5292390f3bf4ce0e79605b64967503b1393d0e064a9b",
+          "allCodesUint8SHA256": "0b6d36fa5810b1adfc08e66a1013c8d24f151119eb6db3a98cc3af44b3dfd874",
+          "binaryMaskUint8SHA256": "5ae2af474bf909ed2bccb9356f31a2c827b04e9ebeeebb63013fa0bd78e471ae",
+          "selectedCells": 1085,
+          "selectedAreaMm2": 442.736864
+        },
+        {
+          "plane": "jk",
+          "fixed": 60,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "72e95e3715393bb307d525592446c95b830cfa39eb2091b6d3387044e904d577",
+          "allCodesUint8SHA256": "d7b9befffc8733705676206c9b3cda9f9032ea0988fc8827bbf4993d4884efc8",
+          "binaryMaskUint8SHA256": "7e75add8b14caadb9421a3210fb333f3a08b0c3dd0e86dc904603a8bb7f2c256",
+          "selectedCells": 1354,
+          "selectedAreaMm2": 284.473745
+        }
+      ]
+    },
+    {
+      "code": 204,
+      "voxelCount": 56039,
+      "focus": [
+        84,
+        298,
+        401
+      ],
+      "sourceIndex": [
+        41,
+        213,
+        401
+      ],
+      "sourceRASmm": [
+        34.782885108,
+        21.240585327,
+        126.398322088
+      ],
+      "sourceStoredMRI": -453,
+      "sourceCode": 204,
+      "boundsRASIndex": [
+        [
+          36,
+          242,
+          376
+        ],
+        [
+          92,
+          324,
+          413
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 4,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 10718.835,
+      "mesh": {
+        "file": "mesh-204.gz",
+        "vertices": 15598,
+        "triangles": 31192,
+        "sha256": "08640d2f2c2466306fc877e29a83447f8ba25fdccd227b3d50ad963fe02db339",
+        "nativeEdgeCrossings": 15598,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 15592,
+        "oppositeTwoFaceEdges": 46788,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 10706.651,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            32.319309,
+            113.203125,
+            168.303131
+          ],
+          [
+            84.21228,
+            152.109375,
+            185.335129
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 401,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "27e4c5833899d3e5a2aa5bb77caab23d5acb391697b510c6d0ffe3a9b95218da",
+          "allCodesUint8SHA256": "de750f68fd0b29b0ed3ba9df0621c51a82c2820fc34c277ba85c9cde846efa77",
+          "binaryMaskUint8SHA256": "c9bdaee1759373d5f1985afbd8b742c12bfccefef51c095931ddfe2eafcebe6c",
+          "selectedCells": 2216,
+          "selectedAreaMm2": 945.681162
+        },
+        {
+          "plane": "ik",
+          "fixed": 298,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "969e54bb2b047d52e7697d31821bb98842c0b6e11371c94dea8ff7844c3df67e",
+          "allCodesUint8SHA256": "cf8ca134834210bc22004e4664ac0b87e4afb18d7ba98fb0efce84f13e59affa",
+          "binaryMaskUint8SHA256": "7f2a794a81201f1d4c3e6d3366ed66f706747440dbd3a4687fef836ed09fb722",
+          "selectedCells": 967,
+          "selectedAreaMm2": 394.58668
+        },
+        {
+          "plane": "jk",
+          "fixed": 84,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "dc03b637c3aa8d8ce04cf1b6bd031f3b9766510e27fb71d2df61785fd006c1ef",
+          "allCodesUint8SHA256": "2cc5004d005dab91ccd3e7104bbd1fbb187e0f6764a342bad000da34cf0ba76e",
+          "binaryMaskUint8SHA256": "5b58cc2cf970b72d56acc9d90527899163d26d1070608fce27b96457ac8c38a0",
+          "selectedCells": 1199,
+          "selectedAreaMm2": 251.908434
+        }
+      ]
+    },
+    {
+      "code": 205,
+      "voxelCount": 42001,
+      "focus": [
+        81,
+        271,
+        476
+      ],
+      "sourceIndex": [
+        44,
+        240,
+        476
+      ],
+      "sourceRASmm": [
+        32.051675975,
+        8.584335327,
+        160.014126518
+      ],
+      "sourceStoredMRI": -799,
+      "sourceCode": 205,
+      "boundsRASIndex": [
+        [
+          36,
+          216,
+          441
+        ],
+        [
+          88,
+          295,
+          492
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 5,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 8033.723,
+      "mesh": {
+        "file": "mesh-205.gz",
+        "vertices": 15327,
+        "triangles": 30662,
+        "sha256": "48b651aee41edef465bddbf86c615a52f79837c0d31ddaeca1b6f978735ca9e9",
+        "nativeEdgeCrossings": 15326,
+        "mixedCellCentreVertices": 1,
+        "verifiedMixedSourceCells": 15318,
+        "oppositeTwoFaceEdges": 45993,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 3,
+        "outwardSignedMeshVolumeMm3": 8019.688,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            32.319309,
+            101.015625,
+            197.436829
+          ],
+          [
+            80.570671,
+            138.515625,
+            220.74379
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 476,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "3d43e61018dcbe0eea1738963b5cee6a4cb434d36c688a00b45a4512e1327cb7",
+          "allCodesUint8SHA256": "98e6f42d295f1dacce5d16364696a2d2165be8b6e05892639699288b4ab91b4c",
+          "binaryMaskUint8SHA256": "cae15d9471b5ee120772bf5fdea3aacab2c4e0716f301516e7d7a7fad6639279",
+          "selectedCells": 1170,
+          "selectedAreaMm2": 499.29917
+        },
+        {
+          "plane": "ik",
+          "fixed": 271,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "8370cf46556fbcebc2e60aa5ffde095975f42459860eb74cd8ec69a8118d6001",
+          "allCodesUint8SHA256": "e4e500d021b385ee0d3678ecc0fa02e170226267be6de992f9160f0060f1bf9a",
+          "binaryMaskUint8SHA256": "a97f295a1d745c9fce380ee936a8126cc10ac507ec32071b3f0a18285f44c223",
+          "selectedCells": 758,
+          "selectedAreaMm2": 309.303726
+        },
+        {
+          "plane": "jk",
+          "fixed": 81,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "c4acc30f5f3da9a70526c599c05271dd7ce5f40e5ab1bd50fc236143d5f94c34",
+          "allCodesUint8SHA256": "9f8cf2d1ba62db1628e5cdba1db9f6b7e5bfea94bcab498560f8a6e5856b6240",
+          "binaryMaskUint8SHA256": "316ca19fbe3a4944959ca2b728854783e0a5f0badcc492a64adcd9c0ecb57bc8",
+          "selectedCells": 951,
+          "selectedAreaMm2": 199.803938
+        }
+      ]
+    },
+    {
+      "code": 206,
+      "voxelCount": 39826,
+      "focus": [
+        68,
+        262,
+        549
+      ],
+      "sourceIndex": [
+        57,
+        249,
+        549
+      ],
+      "sourceRASmm": [
+        20.216436398,
+        4.365585327,
+        192.733509496
+      ],
+      "sourceStoredMRI": -799,
+      "sourceCode": 206,
+      "boundsRASIndex": [
+        [
+          32,
+          183,
+          509
+        ],
+        [
+          90,
+          277,
+          558
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 6,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 7617.701,
+      "mesh": {
+        "file": "mesh-206.gz",
+        "vertices": 16444,
+        "triangles": 32884,
+        "sha256": "b84040f022242c433f381fc24f266094a1dc93e0e382ce632407c1e8393e1ca4",
+        "nativeEdgeCrossings": 16444,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 16443,
+        "oppositeTwoFaceEdges": 49326,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 7603.921,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            28.677696,
+            85.546875,
+            227.915161
+          ],
+          [
+            82.391472,
+            130.078125,
+            250.325684
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 549,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "23eff3c1d3f49cbba5ddea170ed60d0f0a167bffc149809eda6652219b8eb619",
+          "allCodesUint8SHA256": "ef4fbf08d906d847fac9f75d5efe474a5f70c74f659735dae9bf065deb847c5d",
+          "binaryMaskUint8SHA256": "2bf31b5bb271f6202f04cd838687a58d9d5b2583b763c8495edaeba2e2c880a0",
+          "selectedCells": 740,
+          "selectedAreaMm2": 315.796056
+        },
+        {
+          "plane": "ik",
+          "fixed": 262,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "03c7b60393d83eec2b9d82452727d4eb98d0123a32ed8d10319eb17de99d611b",
+          "allCodesUint8SHA256": "a5d4c9d7b2e873409985b5e4903da7e2a3f504e7cfe1ad4a83278e5a54f5cff1",
+          "binaryMaskUint8SHA256": "154f262c1ee01af08c7334b75c1ae040928baee6154cf5a7edfc5d947bb36d06",
+          "selectedCells": 298,
+          "selectedAreaMm2": 121.599618
+        },
+        {
+          "plane": "jk",
+          "fixed": 68,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "e0b4fe6548ab79460914587b5fc78798cc07e15f1a518f3de69ee9acca8b1ed8",
+          "allCodesUint8SHA256": "ced1e809fa4d1273f3ec426758383d231ed7c5743f8cdb64619716b05f0efa20",
+          "binaryMaskUint8SHA256": "53dcb683641de3f654af270a9b4626d1a33e1c1984e53c45578ce8655c38cffa",
+          "selectedCells": 795,
+          "selectedAreaMm2": 167.028528
+        }
+      ]
+    },
+    {
+      "code": 207,
+      "voxelCount": 31955,
+      "focus": [
+        75,
+        220,
+        602
+      ],
+      "sourceIndex": [
+        50,
+        291,
+        602
+      ],
+      "sourceRASmm": [
+        26.589257708,
+        -15.321914674,
+        216.488677959
+      ],
+      "sourceStoredMRI": -854,
+      "sourceCode": 207,
+      "boundsRASIndex": [
+        [
+          33,
+          156,
+          577
+        ],
+        [
+          86,
+          233,
+          614
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 7,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 6112.179,
+      "mesh": {
+        "file": "mesh-207.gz",
+        "vertices": 12458,
+        "triangles": 24912,
+        "sha256": "24a93623903ab279c6b1e189864125a2c7e6c7d4f362479491c515bcd5b34ae9",
+        "nativeEdgeCrossings": 12458,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 12457,
+        "oppositeTwoFaceEdges": 37368,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 6100.232,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            29.588099,
+            72.890625,
+            258.393494
+          ],
+          [
+            78.749863,
+            109.453125,
+            275.425476
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 602,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "104682375d5b956f983c393950d6cd11cdfcaaaab77eae3842d0553699f90f99",
+          "allCodesUint8SHA256": "e74944cf56187cf47cbec92ff836c2b823e7903f3d51de811b721420051bae66",
+          "binaryMaskUint8SHA256": "c8562097a805100d0cb927ceec258de77026e04c432c1808ea067ee1130fd26a",
+          "selectedCells": 1081,
+          "selectedAreaMm2": 461.318293
+        },
+        {
+          "plane": "ik",
+          "fixed": 220,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "6fa8fd2bde319442735900dc68634758940f40b4d908d4e4527894689aa7f94a",
+          "allCodesUint8SHA256": "a08aef263fd4aa4cbe338576d67ecb60f2ae22e9a93452446d304a40bca9eedc",
+          "binaryMaskUint8SHA256": "846d751c64e190df9937a29a040ab3d0dda70023bbb144915f0de45d7027a85c",
+          "selectedCells": 451,
+          "selectedAreaMm2": 184.031637
+        },
+        {
+          "plane": "jk",
+          "fixed": 75,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "21dd6e21fdbc4384061eda7aee780260fb305d980504e6394399a14454eb871f",
+          "allCodesUint8SHA256": "4b25791211a7b3eccb100da735ad64496f41d5cc17b5bf134a2ebba112e521d5",
+          "binaryMaskUint8SHA256": "63dbfa86bee00a709c0b342e69b3a3bd9725bdff4c77b813e5de7d6f8e6b2b05",
+          "selectedCells": 905,
+          "selectedAreaMm2": 190.139394
+        }
+      ]
+    },
+    {
+      "code": 208,
+      "voxelCount": 17211,
+      "focus": [
+        71,
+        164,
+        653
+      ],
+      "sourceIndex": [
+        54,
+        347,
+        653
+      ],
+      "sourceRASmm": [
+        22.947645531,
+        -41.571914674,
+        239.347424971
+      ],
+      "sourceStoredMRI": -781,
+      "sourceCode": 208,
+      "boundsRASIndex": [
+        [
+          36,
+          134,
+          644
+        ],
+        [
+          77,
+          203,
+          669
+        ]
+      ],
+      "tissue": "disc",
+      "sourceOrdinal": 8,
+      "touchesAcquisitionEdge": false,
+      "sourceMaskVolumeMm3": 3292.027,
+      "mesh": {
+        "file": "mesh-208.gz",
+        "vertices": 7826,
+        "triangles": 15648,
+        "sha256": "1b0ada6d0042824dcd2b8ca538fcac7ed2fb8b3ac974af7737a263f5982937e4",
+        "nativeEdgeCrossings": 7826,
+        "mixedCellCentreVertices": 0,
+        "verifiedMixedSourceCells": 7827,
+        "oppositeTwoFaceEdges": 23472,
+        "ordinaryCellWindingFollowsOutwardSourceGradient": true,
+        "ambiguousCellTrianglesWithNonnegativeGradientDot": 0,
+        "outwardSignedMeshVolumeMm3": 3281.539,
+        "boundsRASAxisMmFromGridOrigin": [
+          [
+            32.319309,
+            62.578125,
+            288.423615
+          ],
+          [
+            70.556236,
+            95.390625,
+            300.077087
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "plane": "ij",
+          "fixed": 653,
+          "width": 126,
+          "height": 512,
+          "storedMRIInt16SHA256": "a11869e47239975681201831c8957203a815d544ff257c11051a039faf2c0f55",
+          "allCodesUint8SHA256": "581e7dbb2e24c5b037cd677406dbd9437d276e5b18a8920baa4a6436597e9b70",
+          "binaryMaskUint8SHA256": "b63e1b1b6e280d645bafb3dcb388102e89c72aa17ba974886e31b0c67eaf0bab",
+          "selectedCells": 1226,
+          "selectedAreaMm2": 523.19725
+        },
+        {
+          "plane": "ik",
+          "fixed": 164,
+          "width": 126,
+          "height": 675,
+          "storedMRIInt16SHA256": "47866752dd388d3b625ccbe1cd33b98f7a3aac5622f02dfcc4931aaef9245989",
+          "allCodesUint8SHA256": "50c65b5cb672bf718116fcb85c14d1fca423c974749efbcaae7f2574289ff925",
+          "binaryMaskUint8SHA256": "e9c31f2c1c301d059d403d8d4091a1e4061541b539f3e598c531e1491c6c5e50",
+          "selectedCells": 346,
+          "selectedAreaMm2": 141.186134
+        },
+        {
+          "plane": "jk",
+          "fixed": 71,
+          "width": 512,
+          "height": 675,
+          "storedMRIInt16SHA256": "8ec9efb4fa29aad442a0028c2effa6695625ff060754a00f21ffacd451677eba",
+          "allCodesUint8SHA256": "c4e1653f45a71fe6b946837686a03db15ff6309e15d8676586add187d52bd7af",
+          "binaryMaskUint8SHA256": "442a3114edf0e0857d41909d98dc68a60aef319d29ea4ef41fc1fc410d5bc0de",
+          "selectedCells": 454,
+          "selectedAreaMm2": 95.384845
+        }
+      ]
+    }
+  ],
+  "gradeCSV_SHA256": "9b6045750dacb8a7f5313de5e5711c027a5a7a12cd7da14bb1d5e1c84ed39f10",
+  "seriesCSV_SHA256": "bba75159d5c6ad773e561f4736a52fb5fdb0c16fdcad4f6881ad301fa0cf78a3",
+  "gradeRows": 8,
+  "clinicalApproval": false
+}

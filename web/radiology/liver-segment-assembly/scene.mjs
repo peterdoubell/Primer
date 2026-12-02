@@ -100,11 +100,11 @@ function drawReference(svg, width, height, mmPerPixel, yaw, pitch) {
   );
 }
 
-export function surfaceScene(canvas, status, orbit, bounds, spacing) {
+export function surfaceScene(canvas, status, orbit, bounds, spacing, modality = 'CT') {
   const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
   if (!gl) {
     status.textContent =
-      'WebGL 2 is required for the 3D view. The CT and measurements remain available.';
+      `WebGL 2 is required for the 3D view. The ${modality} and measurements remain available.`;
     return null;
   }
   const center = spacing.map((s, k) => ((bounds[0][k] + bounds[1][k]) * s) / 2);
@@ -179,7 +179,7 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing) {
     if (!section) return;
     const { data, axes, fixed } = section;
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, sectionQuad(axes, bounds, spacing, fixed), gl.DYNAMIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, sectionQuad(axes, section.bounds, spacing, fixed), gl.DYNAMIC_DRAW);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(
       gl.TEXTURE_2D,
@@ -251,9 +251,9 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing) {
         triangles.toLocaleString('en-US') +
         ' source triangles' +
         (cut && section
-          ? ' · cut at the CT section.'
+          ? ` · cut at the ${modality} section.`
           : cut
-            ? ' · intact while the CT section is unavailable.'
+            ? ` · intact while the ${modality} section is unavailable.`
             : '.');
   }
   init();
@@ -277,10 +277,10 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing) {
         draw();
       }
     },
-    update(data, axes, fixed, selected, cutDirection) {
+    update(data, axes, fixed, selected, cutDirection, sectionBounds = bounds) {
       visible = new Set(selected);
       cut = cutDirection;
-      section = data ? { data, axes, fixed } : null;
+      section = data ? { data, axes, fixed, bounds: sectionBounds } : null;
       if (!gl.isContextLost()) {
         uploadSection();
         draw();
