@@ -1,8 +1,9 @@
 import { renalSourcesFor } from './renal-report-sources.mjs';
+import { sourcesFor as spineSourcesFor } from './spine-report-sources.mjs';
 
 // Render only reviewed report/section matches. The report editor works independently of teaching links.
 export function renderAdditionalRow(container, exam, section) {
-  const entry = renalSourcesFor(exam, section);
+  const entry = renalSourcesFor(exam, section) || spineSourcesFor(exam, section);
   if (!entry) {
     container.remove();
     return;
