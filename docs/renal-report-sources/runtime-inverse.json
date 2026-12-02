@@ -1,0 +1,14 @@
+{
+  "web/radiology-structured.js": {
+    "before": "bc3d3e0a9aeccad5d786ea7680bf0e932a56d2b24c69461ab03c4159d467ddf9",
+    "after": "b722f3c9b39fa3bbe48ddde074d687985f90299fab8dbbe9c5ac6a1a8384ea8f",
+    "changes": [
+      {
+        "start": 37,
+        "end": 45,
+        "before": "    if (!source) return null;\n",
+        "after": "    if (!source) {\n      const extra = element('p', undefined, 'rad-source-panel-row');\n      extra.hidden = true;\n      import('./radiology/report-row-sources.mjs').then(module => {\n        module.renderAdditionalRow(extra, exam.id, section.anatomy_id);\n      }).catch(() => extra.remove());\n      return extra;\n    }\n"
+      }
+    ]
+  }
+}

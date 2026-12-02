@@ -6,7 +6,15 @@ PROOF = Path(__file__).resolve().parents[1] / 'docs/report-working-draft/runtime
 PIN = '25373a93bae4478439941d17774930c145e94c4a6cf02dc77907d203d3a85cf6'
 
 
+def before_additional_report_row_sources(path, raw):
+    if str(path) != 'web/radiology-structured.js':
+        return raw
+    proof = PROOF.parent.parent / 'renal-report-sources/runtime-inverse.json'
+    return _restore(path, raw, proof, 'ee4ead8a59e30f00763b97f57ca85886cca3d332ab3cfd650972bddddb1a0c1c')
+
+
 def before_gallbladder_panel_links(path, raw):
+    raw = before_additional_report_row_sources(path, raw)
     if str(path) != 'web/radiology-structured.js':
         return raw
     proof = PROOF.parent.parent / 'gallbladder-report-panels/runtime-inverse.json'

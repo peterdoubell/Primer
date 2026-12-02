@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  background: #11202a;
+  color: #edf5f7;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 84rem;
+  padding: 1rem clamp(0.8rem, 2vw, 2rem) 2rem;
+  margin: auto;
+}
+a {
+  color: #ace3ef;
+}
+h1 {
+  margin: 0.8em 0 0.3em;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+h2 {
+  font-size: 1.15rem;
+}
+.controls,
+.views {
+  display: grid;
+  gap: 0.7rem;
+}
+.controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  padding: 0.8rem;
+  background: #19313e;
+  border-radius: 0.5rem;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: #233d49;
+  border: 1px solid #74909d;
+  border-radius: 0.3rem;
+  padding: 0.4rem;
+  max-width: 100%;
+}
+.views {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.viewport {
+  overflow: auto;
+  background: #101718;
+}
+.native canvas {
+  width: auto;
+  max-width: none;
+}
+figcaption {
+  padding: 0.5rem 0;
+}
+details {
+  margin: 1rem 0;
+}
+summary {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid #ffcd77;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .views {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.controls label {
+  min-width: 0;
+}
+.controls select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 650px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

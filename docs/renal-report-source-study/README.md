@@ -1,0 +1,9 @@
+# Renal report sources
+
+Figures 2, 3 and 4 are the original JPEG streams in PDF image objects 67, 68 and 102, respectively. Retained files and SHA-256 values identify the original release, whole image and each selected native rectangle. The article grants CC BY 4.0, carries no separate credit for these figures, and is not marked retracted in PMC's versioned metadata. The CT/MRI/histology panel boundaries follow the original gutters. All four renal reporting forms link to the same three source cases. No source MRI volume, calibrated measurements, registration to the CPTAC patient or independent Bosniak categorisation is inferred.
+
+Li et al. (2022). _Bosniak classification of cystic renal masses, version 2019: Is it helpful to incorporate the diffusion weighted imaging characteristic of lesions into the guideline?_ [Original article](https://doi.org/10.3389/fonc.2022.1004690) · [PMC release](https://pmc.ncbi.nlm.nih.gov/articles/PMC9623058/) · [Licence](https://creativecommons.org/licenses/by/4.0/).
+
+CPTAC C3N-03018 uses one original CT acquisition with 75 closed planar contours and 5,341 original points. Orthogonal reformats retain each native CT sample. Nonaxial overlay marks intersect the original axial polygon edges, including coincident line segments. The area is computed in the original planar LPS coordinates. Source slice positions and the original volume discrepancy remain visible in the reader.
+
+The s0028 CT offers named native kidney, adrenal, bladder and caval objects; the left cyst label has 53 voxels. BodyParts3D supplies separate same-sided kidney, ureter and renal vein groups. The HRA female right kidney supplies 10 minor calyces, three major calyces and one renal pelvis. Each atlas opens separately; these sourced points and surfaces carry no clinical approval.
