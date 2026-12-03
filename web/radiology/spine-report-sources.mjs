@@ -6,6 +6,13 @@ const labels = {
   canal: 'Explore the spinal canal on MRI and in 3D'
 };
 
+export function numberingCaseLink(exam) {
+  return {
+    label: 'Compare four published whole-spine numbering cases',
+    href: '/app/radiology/vertebral-numbering/index.html?' + new URLSearchParams({ from: exam })
+  };
+}
+
 export function sourcesFor(exam, key) {
   const plexusRoot = exam === 'msk.mri-brachial-plexus' && /^(?:right|left)-(c[5-8]|t1)-root$/.exec(key);
   const cervicalCord = exam === 'neuro.mri-spine-cervical' && key === 'neural';
@@ -45,7 +52,8 @@ export function sourcesFor(exam, key) {
     note,
     links: [
       { label: labels[group], href: link },
-      { label: 'Rotate the corresponding source surfaces', href: link + '&view=model#model' }
+      { label: 'Rotate the corresponding source surfaces', href: link + '&view=model#model' },
+      ...(primary.has(exam) && key === 'numbering' ? [numberingCaseLink(exam)] : [])
     ]
   };
 }

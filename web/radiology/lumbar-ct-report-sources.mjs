@@ -1,4 +1,5 @@
 import { nativeCT } from './torso-report-link.mjs';
+import { numberingCaseLink } from './spine-report-sources.mjs';
 
 const report = 'ct.spine-lumbar';
 const casePage = '/app/radiology/lumbar-pars-ct/index.html';
@@ -10,6 +11,12 @@ const boneViews = [
 
 export function lumbarCTSources(exam, key) {
   if (exam !== report) return null;
+  if (key === 'numbering') {
+    return {
+      note: 'These separate teaching cases show how whole-spine MRI and radiographs establish the published numbering convention. Confirm the reference on the patient study.',
+      links: [numberingCaseLink(exam)]
+    };
+  }
   const body = /^(l[1-5]|s1)-body$/.exec(key);
   if (body || key === 'sacrum-and-sacroiliac-joints') {
     const lumbar = body && body[1] !== 's1';
