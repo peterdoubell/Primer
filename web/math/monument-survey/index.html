@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Survey the Washington Monument in 3D · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/app/#/node/math.3.trig">Trigonometry</a></nav>
+      <header>
+        <div>
+          <h1>Survey the Washington Monument</h1>
+          <p>
+            In 2013–2014, surveyors measured the peak from marks around the National Mall. Set up at one
+            of their marks, aim at the reflector above the peak and use a right triangle to estimate the
+            height.
+          </p>
+        </div>
+        <figure>
+          <a
+            href="/source-media/reference-media/lesson-sources/monument-survey/ngs-figure-14.jpg"
+            aria-label="Open the original NOAA survey photograph"
+            ><img
+              src="/source-media/reference-media/lesson-sources/monument-survey/ngs-figure-14.jpg"
+              alt="Kendall Fancher sights through a total station mounted above the monument’s peak."
+              width="266"
+              height="354"
+          /></a>
+          <figcaption>
+            Kendall Fancher using the total station at the peak.
+            <a href="https://www.ngs.noaa.gov/PUBS_LIB/NOAA_TR_NOS_NGS_51_2015_02_16.pdf#page=42"
+              >NOAA National Geodetic Survey, fig. 14</a
+            >
+          </figcaption>
+        </figure>
+      </header>
+      <p role="status" id="status">Opening NOAA survey measurements…</p>
+      <button id="retry" hidden>Retry measurements</button>
+      <div id="study" hidden>
+        <section aria-labelledby="setup">
+          <h2 id="setup">Choose a survey mark</h2>
+          <div class="controls">
+            <label for="station">Instrument location<select id="station"></select></label>
+            <label for="view"
+              >View<select id="view">
+                <option value="sight">Selected sightline</option>
+                <option value="network">All five survey marks</option>
+              </select></label
+            >
+            <button id="reset" type="button">Reset view</button>
+          </div>
+          <canvas
+            id="scene"
+            role="img"
+            tabindex="0"
+            aria-label="Three-dimensional survey geometry. Drag or use the arrow keys to rotate."
+          ></canvas>
+          <div class="key">
+            <span class="ray">Aimed sightline</span><span class="run">Horizontal run</span
+            ><span class="target">Reflector</span><span>Drag or use arrow keys to rotate</span>
+          </div>
+          <p id="station-note"></p>
+        </section>
+        <section aria-labelledby="angle-title">
+          <h2 id="angle-title">Sight the reflector</h2>
+          <p>
+            Adjust the angle above horizontal until the ray meets the reflector. The section through the
+            two points shows the right triangle face on.
+          </p>
+          <div class="work">
+            <div>
+              <canvas
+                id="section"
+                role="img"
+                aria-label="Vertical section showing the horizontal distance, elevation angle, sightline and reflector."
+              ></canvas>
+            </div>
+            <div class="aim">
+              <label for="angle">Elevation angle <output id="angle-value" for="angle"></output></label>
+              <input id="angle" type="range" min="0" max="80" step="0.01" value="25" />
+              <div class="controls">
+                <button type="button" id="down">−0.01°</button
+                ><button type="button" id="up">+0.01°</button
+                ><button type="button" id="align">Aim exactly</button>
+              </div>
+              <p id="miss" role="status"></p>
+              <table>
+                <caption>
+                  Modelled sightline
+                </caption>
+                <tbody>
+                  <tr>
+                    <th>Horizontal run <i>d</i></th>
+                    <td id="run"></td>
+                  </tr>
+                  <tr>
+                    <th>Vertical rise <i>d</i> tan <i>θ</i></th>
+                    <td id="rise"></td>
+                  </tr>
+                  <tr>
+                    <th>Sloping distance <i>d</i> / cos <i>θ</i></th>
+                    <td id="slope"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <h3>Measure from the floor</h3>
+          <p>
+            The rise starts at the instrument and ends at the reflector. Add the height of the instrument
+            axis relative to the monument floor. Subtract the reflector’s height above the peak.
+          </p>
+          <div class="estimate">
+            <span>Estimated peak height</span><strong id="estimate"></strong
+            ><span id="calculation"></span>
+          </div>
+          <p id="agreement"></p>
+        </section>
+        <details>
+          <summary>Survey marks, reference level and precision</summary>
+          <p>
+            NOAA’s W M FLOOR 3 mark defines zero height here. The 2014 architectural height was 169.046 m
+            with a reported standard deviation of 0.001 m. W M West, the USFS Commemorative Mark, Meridian
+            Stone and Zero Milestone took part in reciprocal peak observations. Jefferson Pier was a
+            ground control mark.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption>
+                NOAA measurements used in the model, metres
+              </caption>
+              <thead>
+                <tr>
+                  <th>Mark</th>
+                  <th>Height above floor zero</th>
+                  <th>Instrument above mark</th>
+                </tr>
+              </thead>
+              <tbody id="marks"></tbody>
+            </table>
+          </div>
+          <p>
+            Map positions use NAD 83(2011) coordinates projected onto a local east–north plane on the GRS
+            80 ellipsoid. Angles and sight lengths are calculated from these positions and the published
+            heights. NOAA’s field work included reciprocal measurements, atmospheric corrections and
+            least-squares adjustment. The flat classroom model omits those corrections.
+          </p>
+          <p>
+            The monument outline uses nominal shaft dimensions and a simplified square cap. Instrument
+            locations are displayed as points. The ground grid is a reference plane at floor height.
+          </p>
+          <p>
+            <a href="https://www.ngs.noaa.gov/PUBS_LIB/NOAA_TR_NOS_NGS_51_2015_02_16.pdf"
+              >NOAA report, tables 2, 4, 11, 14 and 15</a
+            >
+            ·
+            <a href="https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf#page=37"
+              >National Park Service shaft dimensions</a
+            >
+            · <a href="survey.json" download>Source measurements</a>
+          </p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
