@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The evidence paragraph · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/app/#/node/lang.3.essays">The Essay</a></nav>
+      <header>
+        <h1>The evidence paragraph</h1>
+        <p>
+          A Seattle research team studied what changed after two high schools moved their morning bell.
+          Edit a newspaper paragraph and decide exactly how far the evidence takes you.
+        </p>
+      </header>
+      <p id="loading" role="status">Opening the source notes…</p>
+      <button id="retry" hidden>Retry source notes</button>
+      <div id="work" hidden>
+        <label class="assignment" for="case"
+          >Assignment
+          <select id="case">
+            <option value="sleep">Later starts and sleep</option>
+            <option value="attendance">First-period tardies</option>
+          </select></label
+        >
+        <p id="brief"></p>
+        <div class="spread">
+          <section class="source" aria-labelledby="source-title">
+            <h2 id="source-title">Reporter’s notebook</h2>
+            <p id="method"></p>
+            <table>
+              <caption id="caption"></caption>
+              <thead id="head"></thead>
+              <tbody id="numbers"></tbody>
+            </table>
+            <div id="chart" aria-hidden="true"></div>
+            <p id="scope"></p>
+            <details>
+              <summary>Source and methods</summary>
+              <p>
+                Gideon P. Dunster and colleagues published the study in 2018. Median sleep duration here
+                comes from the participants’ individual average school-day sleep durations, rounded to the
+                nearest minute after taking the median. Attendance rates come from the authors’ analysis
+                of first-period records for each whole school.
+              </p>
+              <p>
+                <a href="https://doi.org/10.1126/sciadv.aau6200">Research article</a> ·
+                <a
+                  href="https://github.com/delaiglesialab/Dunster-et-al.-2018-/tree/7ee5a684fd686fe60026a1de7a6ec2c8f96cb4a9"
+                  >Authors’ data and analysis</a
+                >
+              </p>
+            </details>
+          </section>
+          <section class="editor" aria-labelledby="draft-title">
+            <h2 id="draft-title">Your paragraph</h2>
+            <p class="instruction">
+              Choose a sentence to edit. Check the whole paragraph when the argument is ready.
+            </p>
+            <div id="draft" aria-label="Editable paragraph"></div>
+            <fieldset id="options">
+              <legend id="role-title">Sentence alternatives</legend>
+              <div id="sentences"></div>
+            </fieldset>
+            <div class="actions">
+              <button id="check" type="button">Check paragraph</button
+              ><button id="reset" type="button">Restore this draft</button>
+            </div>
+            <p id="verdict" role="status"></p>
+            <ul id="notes"></ul>
+            <button id="transfer" hidden type="button">Edit the attendance paragraph</button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

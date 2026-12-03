@@ -7,7 +7,7 @@ Every module opens with a short interactive sequence that follows one loop: intr
 ## Summary
 
 - Modules with a learning sequence: **558 of 558**
-- Sequences: **567**, checked steps: **2418**
+- Sequences: **568**, checked steps: **2421**
 - Authoring problems: **0**
 
 | Domain | Modules | With a sequence |
@@ -34,12 +34,12 @@ Every module opens with a short interactive sequence that follows one loop: intr
 
 | Interaction type | Steps |
 |---|---:|
-| prediction | 1099 |
+| prediction | 1101 |
 | matching | 313 |
 | classification | 273 |
 | ordering | 253 |
 | missing value | 227 |
-| structural comparison | 75 |
+| structural comparison | 76 |
 | parameter exploration | 68 |
 | minimum information | 32 |
 | constrained edit | 27 |
@@ -48,16 +48,16 @@ Every module opens with a short interactive sequence that follows one loop: intr
 
 | Review status | Sequences |
 |---|---:|
-| authored, awaiting subject review | 471 |
+| authored, awaiting subject review | 472 |
 | derived from reviewed reference | 83 |
 | awaiting radiologist review | 13 |
 
 ## Remaining content and review gaps
 
-1. **No authored sequence has had subject review.** All 471 authored sequences were written for Primer and validated mechanically (every step solvable, distractors tagged, hints and explanations present, explore targets reachable, no step repeating a quiz question). Each still needs a reviewer in its field before it is marked reviewed.
+1. **No authored sequence has had subject review.** All 472 authored sequences were written for Primer and validated mechanically (every step solvable, distractors tagged, hints and explanations present, explore targets reachable, no step repeating a quiz question). Each still needs a reviewer in its field before it is marked reviewed.
 2. **13 clinical radiology sequences await a radiologist.** They were written from each module's own goal and question bank, without a reviewed reporting reference, and say so to the reader: `rad.4.paediatric`, `rad.5.anal-cancer`, `rad.5.breast-implants-male`, `rad.5.craniosynostosis`, `rad.5.elbow-mri`, `rad.5.esophagus-swallowing`, `rad.5.gi-tumours-foreign-bodies`, `rad.5.gi-ultrasound`, `rad.5.neonatal-spine`, `rad.5.pelvic-floor`, `rad.5.sella`, `rad.5.tinnitus`, `rad.5.trigeminal`.
 3. **83 radiology sequences are derived** from each module's reviewed reporting reference. Their statements come from the reference; the question framing and distractors were generated and are not separately reviewed.
-4. **36 authored sequences use only two interaction types.** They meet the minimum; a reviewer may want a third kind of step.
+4. **37 authored sequences use only two interaction types.** They meet the minimum; a reviewer may want a third kind of step.
 5. **Language Arcade is not on main.** It exists only as uncommitted work in a separate checkout, so it is not linked from any sequence. The language sequences here stand on their own.
 6. **Explore models are deliberately simple.** Parameter explorers use stated, idealised formulas (for example a fixed sound speed or a single-energy attenuation law); each step's explanation names the simplification.
 
@@ -161,7 +161,8 @@ Columns: the learning objective, the interaction types in order of first use, ho
 | `lang.2.poetry` Poetry | 2 | Recognise simile, metaphor and personification, and hear the rhythm and rhyme of a verse. | classification, missing value, prediction | 5 anticipated errors (5 kinds); 4 hints; Why on every step | "The old house groaned and settled its tired bones." Which device is this? | A metrical foot is a pattern, not a syllable count; Bound book · 3D study; Hear the metre of a famous line | authored, awaiting subject review |
 | `lang.2.research` Finding Things Out | 2 | Plan an enquiry, judge how far to trust a source, and resolve a disagreement between sources. | classification, ordering, prediction | 4 anticipated errors (4 kinds); 4 hints; Why on every step | Two of your sources give different dates for the same event. What should you do? | Three agreeing pages may repeat just one source; Bound book · 3D study; Primary, secondary and tertiary sources | authored, awaiting subject review |
 | `lang.2.speaking` Public Speaking | 2 | Plan a short talk and deliver it so that an audience can follow. | classification, ordering, prediction | 4 anticipated errors (3 kinds); 4 hints; Why on every step | You are explaining chess to someone who has never played. What should you do first? | Help listeners follow the steps in your explanation; Speaking and performance space · 3D study; Plan and pace a talk | authored, awaiting subject review |
-| `lang.3.essays` The Essay | 3 | Build an argumentative essay: a thesis that could be disputed, reasons with evidence, an opposing view fairly stated, and a conclusion that follows. | prediction, ordering, structural comparison | 7 anticipated errors (7 kinds); 4 hints; Why on every step | A draft's thesis reads: "Social media has good and bad sides." What is the most useful revision? | Bound book · 3D study; The parts of an argument | authored, awaiting subject review |
+| `lang.3.essays` The Essay: The Essay | 3 | Build an argumentative essay: a thesis that could be disputed, reasons with evidence, an opposing view fairly stated, and a conclusion that follows. | prediction, ordering, structural comparison | 7 anticipated errors (7 kinds); 4 hints; Why on every step | A draft's thesis reads: "Social media has good and bad sides." What is the most useful revision? | Bound book · 3D study; The parts of an argument; Edit an evidence-based paragraph | authored, awaiting subject review |
+| `lang.3.essays` The Essay: Edit a claim about a study | 3 | Match a claim to the outcome and population measured, and answer a specific objection to the evidence. | structural comparison, prediction | 6 anticipated errors (6 kinds); 3 hints; Why on every step | First-period tardies per student fell from 6.2 to 4.3 at Franklin and from 3.5 to 3.4 at Roosevelt. Which sentence would you publish? | Bound book · 3D study; The parts of an argument; Edit an evidence-based paragraph | authored, awaiting subject review |
 | `lang.3.linguistics-intro` How Language Works | 3 | Take language apart into its layers: sounds (phonemes), meaningful parts (morphemes) and sentence structure (syntax). | missing value, classification, prediction, construction | 8 anticipated errors (6 kinds); 5 hints; Why on every step | A small child says, "I goed to the park." What does the error reveal? | Speaking and performance space · 3D study; Map attested word orders and reconstruct a clause; Predict English plural sounds; Compare two meanings of the same s… | authored, awaiting subject review |
 | `lang.3.literature` Literature | 3 | Read a passage closely: separate what it says from how it says it, and support an interpretation with evidence from the text. | matching, prediction, structural comparison | 7 anticipated errors (5 kinds); 4 hints; Why on every step | "He folded the letter along its old creases and put it back in the drawer with the others." Which reading does the wording best support? | Bound book · 3D study; Literary devices in famous lines | authored, awaiting subject review |
 | `lang.3.media` Media Literacy | 3 | Separate report from opinion, notice how framing and word choice steer a reader, and check a claim against its source. | structural comparison, classification, minimum information, prediction | 5 anticipated errors (5 kinds); 4 hints; Why on every step | A headline reads "Study shows chocolate improves memory". The study tested twelve people for one day and was paid for by a chocolate maker. What is the best response? | Printing press · 3D study; Edit a headline using counts and rates | authored, awaiting subject review |

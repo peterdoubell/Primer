@@ -1,0 +1,272 @@
+:root {
+  color-scheme: light;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  color: #282b28;
+  background: #f6f3ec;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1220px;
+  margin: auto;
+  padding: 1.2rem clamp(0.85rem, 4vw, 3.25rem) 3rem;
+}
+nav {
+  font-size: 0.92rem;
+}
+a {
+  color: #155d4d;
+  text-underline-offset: 0.18em;
+}
+header {
+  max-width: 69rem;
+  padding: 1.75rem 0 0.85rem;
+  border-bottom: 2px solid #253c34;
+}
+h1,
+h2,
+h3,
+p,
+table {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(2.3rem, 5.5vw, 4.75rem);
+}
+h2 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+p {
+  line-height: 1.5;
+  margin: 0.65rem 0;
+  max-width: 78ch;
+}
+header p {
+  font-size: 1.06rem;
+}
+.assignment {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 650;
+  margin: 1rem 0 0.5rem;
+}
+.assignment select,
+button {
+  font: inherit;
+  min-height: 39px;
+  border: 1px solid #a4afa1;
+  border-radius: 4px;
+  padding: 0.43rem 0.65rem;
+  color: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d17b18;
+  outline-offset: 2px;
+}
+#brief {
+  font-size: 1rem;
+  margin: 0.5rem 0 1rem;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.83fr) minmax(0, 1.45fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+section {
+  padding: clamp(0.85rem, 2vw, 1.6rem);
+  min-width: 0;
+  border: 1px solid #cdd1c4;
+  border-radius: 6px;
+}
+.source {
+  background: #eaf0e6;
+}
+.editor {
+  background: #fffdf8;
+}
+.source p,
+.instruction {
+  font-size: 0.93rem;
+}
+.source table {
+  border-collapse: collapse;
+  width: 100%;
+  font:
+    0.89rem system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 0.44rem 0.2rem;
+  text-align: right;
+  border-bottom: 1px solid #bccab9;
+}
+th:first-child {
+  text-align: left;
+}
+caption {
+  text-align: left;
+  font-weight: 650;
+  margin: 0.65rem 0 0.3rem;
+}
+#chart {
+  margin: 1rem 0;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(78px, auto) 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0;
+  font-size: 0.78rem;
+}
+.track {
+  height: 0.58rem;
+  background: #d0ddcd;
+  border-radius: 1px;
+}
+.bar {
+  height: 100%;
+  background: #38765d;
+  border-radius: 1px;
+}
+.bar.later {
+  background: #99663b;
+}
+.scale {
+  font-size: 0.76rem;
+  color: #455a4b;
+}
+summary {
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+details {
+  padding-top: 0.6rem;
+  border-top: 1px solid #b9c6b4;
+  margin-top: 1rem;
+}
+#draft {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid #c7a96f;
+  background: #f6f3e9;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+.sentence {
+  display: inline;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  font: inherit;
+  padding: 0 0.08em;
+  min-height: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.sentence[aria-pressed='true'] {
+  color: #184c3c;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+  background: #e1eadb;
+}
+.sentence.needs-edit {
+  box-shadow: inset 0 -2px #a34e39;
+}
+.sentence:hover {
+  background: #e8eddf;
+}
+fieldset {
+  border: 1px solid #c1c7b8;
+  border-radius: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0.8rem;
+}
+legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+.option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.4rem 0.35rem;
+  cursor: pointer;
+  line-height: 1.42;
+}
+.option:has(input:checked) {
+  background: #ecf1e7;
+}
+.option input {
+  accent-color: #22664d;
+  flex-shrink: 0;
+  margin: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+#check,
+#transfer {
+  background: #1d604a;
+  color: white;
+  border-color: #1d604a;
+  font-weight: 650;
+}
+#verdict {
+  font-weight: 650;
+}
+#notes {
+  padding-left: 1.25rem;
+  margin: 0.3rem 0;
+}
+#notes li {
+  line-height: 1.42;
+  margin: 0.4rem 0;
+  font-size: 0.92rem;
+}
+@media (max-width: 760px) {
+  .spread {
+    grid-template-columns: 1fr;
+  }
+  .source,
+  .editor {
+    padding: 1rem;
+  }
+  .assignment {
+    flex-wrap: wrap;
+  }
+  header {
+    padding-top: 1.25rem;
+  }
+  #draft {
+    padding: 0.7rem;
+    font-size: 1.03rem;
+  }
+}
