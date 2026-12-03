@@ -741,6 +741,11 @@ def contexts():
                     limitation=limit,
                 )
             )
+    rows.append(dict(source_id='PMC4805617.1', source_section_id='numbering',
+                     href='/app/radiology/vertebral-numbering/index.html?from=ct.spine-lumbar',
+                     proof='docs/vertebral-numbering/source-comparison.json',
+                     representation='published_case_comparison', representation_credit=False, clinical_approval=False,
+                     limitation='These four separately imaged patients illustrate enumeration. Establish the level on the current examination independently.'))
     return rows
 
 

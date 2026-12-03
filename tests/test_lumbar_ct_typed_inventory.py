@@ -129,6 +129,7 @@ console.log(JSON.stringify(rows));
     assert {k: set(v) for k, v in router.items()} == {
         k: set(v) for k, v in inventory['report_source_links'].items()
     }
+    assert router.pop('numbering') == ['/app/radiology/vertebral-numbering/index.html?from=ct.spine-lumbar']
     assert len(router) == 10 and sum(map(len, router.values())) == 31
     links = inventory['partial_source_links']
     assert all(
