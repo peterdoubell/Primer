@@ -12,8 +12,8 @@
   "author_path": "data/radiology/anatomic-additions-20261130.json",
   "compiled_path": "data/radiology/descriptor-reporting.json",
   "fast_report_path": "data/radiology/report-templates/practice-studies-20261130.json",
-  "author_investigation_sha256": "51e21d9257f871641e2296534c1b14a835027f6c0ae80f2e622186c5ef1b560d",
-  "compiled_investigation_sha256": "e1c57d05a3b25c09df6283f37064182ec7fa2ad83e8ff89c36504574c30d0134",
+  "author_investigation_sha256": "d46ef9e78dcfe35758e634411324d5b808db5f3eb2c14faf59c124a3a2a3a4a8",
+  "compiled_investigation_sha256": "2ec6ac5592923137cee4f37dbe1392e7dbe9a481cfea21dcd898052c88ea602a",
   "fast_report_sha256": "3a0cd9a681181ffe691c691b56a0ee00067b30679829ed3bb33246dad45cb459",
   "source_section_ids": [
    "examination",
@@ -123,7 +123,7 @@
  "report_guidance_gaps": [
   {
    "source_field": "examination:method",
-   "gap": "The structured form permits a noncontrast examination. The report title and default quick technique cannot establish contrast administration; document enhancement only when evaluable."
+   "gap": "The structured enhancement section requires a confirmed diagnostic precontrast/postcontrast acquisition. The quick report still requires the reader to check the performed technique."
   },
   {
    "source_field": "numbering:convention",
@@ -160,7 +160,7 @@
   {
    "id": "examination",
    "label": "Examination performed",
-   "section_sha256": "f109a121c38a231cefb0c8fd0c33a65e87a0f04fcd3b1b514fc9c0b28b17db84",
+   "section_sha256": "356f0bdd83a52f49753a4858e46acb2f05b7dd4a55f92ed2181554af390e4c1c",
    "exclude_from_bulk_normal": true,
    "anatomical_requirement_ids": [],
    "typed_record_ids": [
@@ -211,15 +211,14 @@
   {
    "id": "cauda",
    "label": "Cauda equina",
-   "section_sha256": "4e5483e5d717c6a3e740bfcaa03181b334dbddd05b7bc5ef4d22d6e17f2ecc75",
+   "section_sha256": "1e8bf63da7e51767eb88a3baf0d722a8fe5d976276edfe0029604b141e997ab5",
    "exclude_from_bulk_normal": false,
    "anatomical_requirement_ids": [
     "mri.spine-lumbar-contrast.anatomy.cauda"
    ],
    "typed_record_ids": [
     "mri.spine-lumbar-contrast.evidence.cauda.normal",
-    "mri.spine-lumbar-contrast.evidence.cauda.clumping",
-    "mri.spine-lumbar-contrast.evidence.cauda.enhancement"
+    "mri.spine-lumbar-contrast.evidence.cauda.clumping"
    ]
   },
   {
@@ -1010,9 +1009,9 @@
   },
   {
    "id": "enhancement",
-   "label": "Enhancement",
-   "section_sha256": "5fc153d36c5178641f5ab55944462268186b435b05b7634c49ad9b63e5f235bc",
-   "exclude_from_bulk_normal": false,
+   "label": "Abnormal lumbar enhancement",
+   "section_sha256": "8132f4f41c853152e37307f85c7f346837bb137a826ac79afa87c2c3566bfffb",
+   "exclude_from_bulk_normal": true,
    "anatomical_requirement_ids": [
     "mri.spine-lumbar-contrast.anatomy.epidural-space",
     "mri.spine-lumbar-contrast.anatomy.leptomeninges"
@@ -1021,7 +1020,8 @@
     "mri.spine-lumbar-contrast.evidence.enhancement.normal",
     "mri.spine-lumbar-contrast.evidence.enhancement.lesion",
     "mri.spine-lumbar-contrast.evidence.enhancement.size",
-    "mri.spine-lumbar-contrast.evidence.enhancement.pattern"
+    "mri.spine-lumbar-contrast.evidence.enhancement.pattern",
+    "mri.spine-lumbar-contrast.evidence.enhancement.cauda-enhancement"
    ]
   }
  ],
@@ -4848,7 +4848,7 @@
     {
      "path": "data/radiology/anatomic-additions-20261130.json",
      "section_id": "cauda",
-     "section_sha256": "4e5483e5d717c6a3e740bfcaa03181b334dbddd05b7bc5ef4d22d6e17f2ecc75"
+     "section_sha256": "1e8bf63da7e51767eb88a3baf0d722a8fe5d976276edfe0029604b141e997ab5"
     },
     {
      "path": "data/radiology/report-templates/practice-studies-20261130.json",
@@ -5098,7 +5098,7 @@
     {
      "path": "data/radiology/anatomic-additions-20261130.json",
      "section_id": "enhancement",
-     "section_sha256": "5fc153d36c5178641f5ab55944462268186b435b05b7634c49ad9b63e5f235bc"
+     "section_sha256": "8132f4f41c853152e37307f85c7f346837bb137a826ac79afa87c2c3566bfffb"
     },
     {
      "path": "data/radiology/report-templates/practice-studies-20261130.json",
@@ -5126,7 +5126,7 @@
     {
      "path": "data/radiology/anatomic-additions-20261130.json",
      "section_id": "enhancement",
-     "section_sha256": "5fc153d36c5178641f5ab55944462268186b435b05b7634c49ad9b63e5f235bc"
+     "section_sha256": "8132f4f41c853152e37307f85c7f346837bb137a826ac79afa87c2c3566bfffb"
     },
     {
      "path": "data/radiology/report-templates/practice-studies-20261130.json",
@@ -5232,8 +5232,8 @@
     "section_id": "examination",
     "field_id": "method",
     "compiled_field_id": "mri.spine-lumbar-contrast:examination:method",
-    "compiled_field_sha256": "71b4892054ddd16c2cb85dfba43642e8d5058d54d7604b58cc2f0eaecfd6cae5",
-    "statement": "The examination was performed using [non-contrast lumbar MRI / lumbar MRI with intravenous contrast]."
+    "compiled_field_sha256": "988b875eb5b2fba0c3072b8c4835e83953bf068ac2c4512009a0a0389f131f3a",
+    "statement": "The examination included [unenhanced lumbar MRI only / matched precontrast and diagnostic postcontrast T1-weighted lumbar images / IV contrast administration with nondiagnostic postcontrast lumbar images]."
    },
    "source_section_id": "examination",
    "source_field_id": "method",
@@ -5246,15 +5246,19 @@
      "kind": "choice",
      "options": [
       {
-       "value": "non-contrast lumbar MRI",
-       "label": "non-contrast lumbar MRI"
+       "value": "unenhanced lumbar MRI only",
+       "label": "unenhanced lumbar MRI only"
       },
       {
-       "value": "lumbar MRI with intravenous contrast",
-       "label": "lumbar MRI with intravenous contrast"
+       "value": "matched precontrast and diagnostic postcontrast T1-weighted lumbar images",
+       "label": "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+      },
+      {
+       "value": "IV contrast administration with nondiagnostic postcontrast lumbar images",
+       "label": "IV contrast administration with nondiagnostic postcontrast lumbar images"
       }
      ],
-     "source_token": "[non-contrast lumbar MRI / lumbar MRI with intravenous contrast]"
+     "source_token": "[unenhanced lumbar MRI only / matched precontrast and diagnostic postcontrast T1-weighted lumbar images / IV contrast administration with nondiagnostic postcontrast lumbar images]"
     }
    ]
   },
@@ -5276,7 +5280,7 @@
     "section_id": "examination",
     "field_id": "quality",
     "compiled_field_id": "mri.spine-lumbar-contrast:examination:quality",
-    "compiled_field_sha256": "4a209b6a34f56ab5dbb6d157be8ca1c125842eb75a752b902bc50d3f30877286",
+    "compiled_field_sha256": "33f0a03cff9fa2ad38a8743e1f0ec93175f8e27db1b430c415965208f58a685c",
     "statement": "Assessment is limited by [motion / metal artefact / incomplete coverage / low signal]."
    },
    "source_section_id": "examination",
@@ -5328,7 +5332,7 @@
     "section_id": "numbering",
     "field_id": "convention",
     "compiled_field_id": "mri.spine-lumbar-contrast:numbering:convention",
-    "compiled_field_sha256": "2a0bc287da4337a807dc469b19dc14483362393a3163d4129a074bd2ed5ebc97",
+    "compiled_field_sha256": "b6cf37448376eeed4187906bdd3cc7f15e8020e898bd55beb26139d47277ea9a",
     "statement": "The lowest fully formed disc is designated [L5–S1 / L6–S1] based on [whole-spine localiser counting / the available regional images]."
    },
    "source_section_id": "numbering",
@@ -5387,7 +5391,7 @@
     "section_id": "numbering",
     "field_id": "transition",
     "compiled_field_id": "mri.spine-lumbar-contrast:numbering:transition",
-    "compiled_field_sha256": "95ea7556ac46ef692346ca5741fe339992516008f894bf3c6daa11b434eb5113",
+    "compiled_field_sha256": "1d8276759ab0c50e30debc3ce74cd6c715e2d82ec4917e48fb324aeb7fb224e0",
     "statement": "There is [sacralisation of L5 / lumbarisation of S1]."
    },
    "source_section_id": "numbering",
@@ -5431,7 +5435,7 @@
     "section_id": "alignment",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:alignment:normal",
-    "compiled_field_sha256": "2bef958740ba3e871481850805ca66bc9d1515bd8746860f4e45952cb135a20d",
+    "compiled_field_sha256": "4d9ec02e9178cfde5d4e4edb5933f917bc574aa3dbb1c338758c2c3ffe237968",
     "statement": "Lumbar sagittal alignment is maintained."
    },
    "source_section_id": "alignment",
@@ -5459,7 +5463,7 @@
     "section_id": "alignment",
     "field_id": "listhesis",
     "compiled_field_id": "mri.spine-lumbar-contrast:alignment:listhesis",
-    "compiled_field_sha256": "83750e8fcce492ed4f5ed98eb12cfd8f68ddbe5816a5cea930bbc75133816311",
+    "compiled_field_sha256": "d548fb5a97cf6f7d79f0ba7f9dfcccc1de3cff6ba67e02f3caacc92ff11ceef4",
     "statement": "There is [anterolisthesis / retrolisthesis] at [L1–L2 / L2–L3 / L3–L4 / L4–L5 / L5–S1] measuring __ mm."
    },
    "source_section_id": "alignment",
@@ -5541,7 +5545,7 @@
     "section_id": "alignment",
     "field_id": "curve",
     "compiled_field_id": "mri.spine-lumbar-contrast:alignment:curve",
-    "compiled_field_sha256": "7e07a7cd8a2c4388037dfa3b068397f8b742bcfda91cbe9b6ee10112ab0e0e1a",
+    "compiled_field_sha256": "2ad4c5aa440bae5a486a906428d957385b4a3609119871b3993001bf1ae6cd88",
     "statement": "There is a [right-convex / left-convex] lumbar curvature."
    },
    "source_section_id": "alignment",
@@ -5587,7 +5591,7 @@
     "section_id": "conus",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:conus:normal",
-    "compiled_field_sha256": "32bfa82ff94b1dfc6515cae584ea1f0309259a9b3756a707aaff91066d12ba82",
+    "compiled_field_sha256": "be5426f2da7fdb179f946209e70638bf122c073a3b9b66625977797e5116d063",
     "statement": "The visualised conus has normal calibre and signal."
    },
    "source_section_id": "conus",
@@ -5615,7 +5619,7 @@
     "section_id": "conus",
     "field_id": "level",
     "compiled_field_id": "mri.spine-lumbar-contrast:conus:level",
-    "compiled_field_sha256": "5284cbf95fc107225f09f945eab9ee9f5a2d93691bb0d311d59b276cc9fcc6b7",
+    "compiled_field_sha256": "1d343b2c4ad03cac69ae4c554f04a849e3b5c6c25f0199c139217e444fcaae05",
     "statement": "The conus terminates at [T12 / T12–L1 / L1 / L1–L2 / L2 / L2–L3 / L3 / below L3]."
    },
    "source_section_id": "conus",
@@ -5683,7 +5687,7 @@
     "section_id": "conus",
     "field_id": "signal",
     "compiled_field_id": "mri.spine-lumbar-contrast:conus:signal",
-    "compiled_field_sha256": "90a62b79c797bc194c8450fbc5c1cd33021d4f4f7e1903f690488ca8e8dd5329",
+    "compiled_field_sha256": "0ef65f09bb066f547d01747a04ad31059a12aa03dd32b0c54f84ddd93cd18e49",
     "statement": "There is [focal / diffuse] T2 hyperintensity in the conus."
    },
    "source_section_id": "conus",
@@ -5727,7 +5731,7 @@
     "section_id": "conus",
     "field_id": "mass",
     "compiled_field_id": "mri.spine-lumbar-contrast:conus:mass",
-    "compiled_field_sha256": "19c234912ddc0e169713d7a102cb31dfd42acd824330ceee3feca08d4d03464d",
+    "compiled_field_sha256": "87036d6338b992b3ae2db1043cb69385f5fd168a2ff362de417d362bc7d3f2db",
     "statement": "There is an expansile conus lesion."
    },
    "source_section_id": "conus",
@@ -5755,7 +5759,7 @@
     "section_id": "cauda",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:cauda:normal",
-    "compiled_field_sha256": "d8d37cbd60907cc51c1298e3e4ea1a8cf80c68f51f56fe5db0206f84e46a1a0c",
+    "compiled_field_sha256": "df54c8c5103718296e1f4cf2e67e7a41c4c9a60091c73929ec8929ef9b199544",
     "statement": "The cauda equina roots are normally distributed."
    },
    "source_section_id": "cauda",
@@ -5783,7 +5787,7 @@
     "section_id": "cauda",
     "field_id": "clumping",
     "compiled_field_id": "mri.spine-lumbar-contrast:cauda:clumping",
-    "compiled_field_sha256": "c42db40866ddd2d139c359301752b4ab56dae0c2884cd62f67eac429d8d576fb",
+    "compiled_field_sha256": "4efd7f011cf2a78bc6db1fc007d76aee8a566b72713db08e34b642dbadeed152",
     "statement": "The cauda equina roots are [centrally clumped / peripherally adherent / distorted by a focal mass]."
    },
    "source_section_id": "cauda",
@@ -5814,51 +5818,6 @@
    ]
   },
   {
-   "id": "mri.spine-lumbar-contrast.evidence.cauda.enhancement",
-   "requirement_type": "enhancement",
-   "evidence_types": [
-    "enhancement"
-   ],
-   "required_evidence": [
-    "enhancement"
-   ],
-   "required_representations": [],
-   "clinical_approval": false,
-   "requires_current_patient_evidence": true,
-   "report_provenance": {
-    "format": "descriptor",
-    "path": "data/radiology/anatomic-additions-20261130.json",
-    "section_id": "cauda",
-    "field_id": "enhancement",
-    "compiled_field_id": "mri.spine-lumbar-contrast:cauda:enhancement",
-    "compiled_field_sha256": "024341f74ff9ed5db9e8da98603745a322977a51ea7a123f8f9c6b645ced1696",
-    "statement": "On post-contrast imaging there is [smooth / nodular] cauda equina enhancement."
-   },
-   "source_section_id": "cauda",
-   "source_field_id": "enhancement",
-   "requires_any": [],
-   "exclusive_group": null,
-   "requires_context": false,
-   "slots": [
-    {
-     "id": "slot-1",
-     "kind": "choice",
-     "options": [
-      {
-       "value": "smooth",
-       "label": "smooth"
-      },
-      {
-       "value": "nodular",
-       "label": "nodular"
-      }
-     ],
-     "source_token": "[smooth / nodular]"
-    }
-   ],
-   "requires_contrast_assessment": true
-  },
-  {
    "id": "mri.spine-lumbar-contrast.evidence.l1-body.normal",
    "requirement_type": "morphology",
    "evidence_types": [
@@ -5878,7 +5837,7 @@
     "section_id": "l1-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-body:normal",
-    "compiled_field_sha256": "faf160268388876d7534982d6e86ae842be39ce4827e683fc2d2f50952d9f7fb",
+    "compiled_field_sha256": "862b74514b82fd64fb865b183f97097c416e47d7d230dfbd8f502b1733471037",
     "statement": "The L1 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "l1-body",
@@ -5907,7 +5866,7 @@
     "section_id": "l1-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-body:collapse",
-    "compiled_field_sha256": "a0b4aacf43b70b9501e5738a590e8796eb8642b2b094be901ad140b756ab979e",
+    "compiled_field_sha256": "87c12d592b27640d154c6a64b83a69f2156fce15f2fd878a6587e9259264b040",
     "statement": "The L1 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "l1-body",
@@ -5971,7 +5930,7 @@
     "section_id": "l1-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-body:lesion",
-    "compiled_field_sha256": "7955332bacbe31f369288ef9f2eed4d76bb8fe7435d84f612384465b20697df1",
+    "compiled_field_sha256": "5aa757d60ade5c2175ca11d7ffe4c7c5caf0c8c57503acaef23652c178266ff5",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in L1."
    },
    "source_section_id": "l1-body",
@@ -6020,7 +5979,7 @@
     "section_id": "l1-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-body:pars",
-    "compiled_field_sha256": "5756ccbc3e0ff6055aa70babccbcebd9c278741b79675dc8b1f6837970b42142",
+    "compiled_field_sha256": "fb0d3ff08fd37f67e805eb21d75b23f6c74fc6422d8be9869c8fad7f7957acca",
     "statement": "There is a [right / left / bilateral] pars defect at L1."
    },
    "source_section_id": "l1-body",
@@ -6071,7 +6030,7 @@
     "section_id": "l2-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-body:normal",
-    "compiled_field_sha256": "9352cb9c10619e70ee3687e56e599d16cee11ba83097c70d42c55f802ef35c47",
+    "compiled_field_sha256": "d7a61df33e30d64138bea0200d9cd6431ebc303f8ceba96fb67aed10b42779a3",
     "statement": "The L2 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "l2-body",
@@ -6100,7 +6059,7 @@
     "section_id": "l2-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-body:collapse",
-    "compiled_field_sha256": "688d5db388a8192d61cbe01a40ab755da9e0e04ab3158a38a322e9f3f21a52a3",
+    "compiled_field_sha256": "c3d59733a31170d2383431862f8c4f534c4cec1ca97bd63ec5c7ed95a33f0649",
     "statement": "The L2 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "l2-body",
@@ -6164,7 +6123,7 @@
     "section_id": "l2-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-body:lesion",
-    "compiled_field_sha256": "c709a99d42edc07b6b5779b69d8b5106119dcbb98385e034722522441ad82af7",
+    "compiled_field_sha256": "d382affcec35bf0e4e5e4d8d83553b0fe24f622ca5874b4f214f42b374876dc2",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in L2."
    },
    "source_section_id": "l2-body",
@@ -6213,7 +6172,7 @@
     "section_id": "l2-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-body:pars",
-    "compiled_field_sha256": "f1116fdc0fadd1fbea0f1fc9c31983cd7d2fa96ae4f51d4611204d7677509cf6",
+    "compiled_field_sha256": "ec5934a08a3735d28b87fe37e01e6061245816923d41b1a327566fd5b1a4ec0d",
     "statement": "There is a [right / left / bilateral] pars defect at L2."
    },
    "source_section_id": "l2-body",
@@ -6264,7 +6223,7 @@
     "section_id": "l3-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-body:normal",
-    "compiled_field_sha256": "a61e6d6f8b3afadd61eac8a139bebc1f20fac2c893aa9b31840f8ff832c1f09e",
+    "compiled_field_sha256": "7d1ee7a7fbdbd0fb38e354ce1e19b8096b0c1adf5f899055d7a97ca58add64d7",
     "statement": "The L3 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "l3-body",
@@ -6293,7 +6252,7 @@
     "section_id": "l3-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-body:collapse",
-    "compiled_field_sha256": "4b2ff2abe0e5078777f882735ebe70891b0233a5bcaa3157ae7fb6c448d50e09",
+    "compiled_field_sha256": "f3e7ac020f898484e86fdca1cb59c7ce3f72f06b826bb9378b43af3ed394d281",
     "statement": "The L3 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "l3-body",
@@ -6357,7 +6316,7 @@
     "section_id": "l3-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-body:lesion",
-    "compiled_field_sha256": "9b03ebd787264507b6c01a8ccccc40274d2d41586263ba15be7befcc15005a5b",
+    "compiled_field_sha256": "45b1afb69c11dde76cb2c65162c5f75550bb428f9703cda923719259b31229e6",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in L3."
    },
    "source_section_id": "l3-body",
@@ -6406,7 +6365,7 @@
     "section_id": "l3-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-body:pars",
-    "compiled_field_sha256": "4eaeae5f7fa35784c88ff455803e5f8f0821340ff6c6b04d40b7f900e1482228",
+    "compiled_field_sha256": "102a1f086aa287b680073d33196a71452881a8a04893ea117aefb81dc5b81252",
     "statement": "There is a [right / left / bilateral] pars defect at L3."
    },
    "source_section_id": "l3-body",
@@ -6457,7 +6416,7 @@
     "section_id": "l4-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-body:normal",
-    "compiled_field_sha256": "a404d9487755bec28bdb136b293b74c886dfa35d47f4643530e28af1350c1225",
+    "compiled_field_sha256": "6ac980afd9847f096c1ef949dd60afd02aa6258ef0bf815e09b66a29ec7806d6",
     "statement": "The L4 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "l4-body",
@@ -6486,7 +6445,7 @@
     "section_id": "l4-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-body:collapse",
-    "compiled_field_sha256": "6fc78afff7d8d8c171054c37c56cfd5bf5679709d806ffe8d22ecd13d319b2b7",
+    "compiled_field_sha256": "7baf33b0ed9d9c58a513d35e2b5cb443faf15c80f91a4b95b2fb0162b945f087",
     "statement": "The L4 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "l4-body",
@@ -6550,7 +6509,7 @@
     "section_id": "l4-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-body:lesion",
-    "compiled_field_sha256": "5db61fdd9025ad19ee32f0f9fbb910fbc137fbf9956a10a860e2a8a6d6c8a2ac",
+    "compiled_field_sha256": "971ce02c966a3ab7082d54f213bbfea8994bdfb30590c66eb476e15a0f3c421c",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in L4."
    },
    "source_section_id": "l4-body",
@@ -6599,7 +6558,7 @@
     "section_id": "l4-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-body:pars",
-    "compiled_field_sha256": "215c4d98fdc0d7c0c7d05ea3053d2dc472721cf550f5022dedfbb88d320473fa",
+    "compiled_field_sha256": "31e479fcb74dd94b416cbf930ef9f7b72961a548cbe055849f7e1e9b1d8166a6",
     "statement": "There is a [right / left / bilateral] pars defect at L4."
    },
    "source_section_id": "l4-body",
@@ -6650,7 +6609,7 @@
     "section_id": "l5-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-body:normal",
-    "compiled_field_sha256": "031cb02dc0e8df5a9298d8e6dd6f69b9f94dffffa0bcf2c553894265ed912b09",
+    "compiled_field_sha256": "8fcd93068a5c6cab6f50bacc5885cb92877b499d8c057de2832f3c73b319a09b",
     "statement": "The L5 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "l5-body",
@@ -6679,7 +6638,7 @@
     "section_id": "l5-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-body:collapse",
-    "compiled_field_sha256": "a15164d8ae64f058af7e9b456a9a24675088921bc1ec4acd34c874709f95863e",
+    "compiled_field_sha256": "d8c76590b4798bce2fd49b4f70e86e09eb1a941cdfce29907b2146ae4faa8c3e",
     "statement": "The L5 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "l5-body",
@@ -6743,7 +6702,7 @@
     "section_id": "l5-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-body:lesion",
-    "compiled_field_sha256": "940b60c7d8a9ab0e4230c1d4f304108572198e2fad69818f9355e6a4e8bf3007",
+    "compiled_field_sha256": "520388f5fd89c7e2db60b7aea91fe2673afc239a0fa544d4ff4a275bf62887e3",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in L5."
    },
    "source_section_id": "l5-body",
@@ -6792,7 +6751,7 @@
     "section_id": "l5-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-body:pars",
-    "compiled_field_sha256": "0a1058e6452ffbe35dd71c08c9c0648b51d6864bfbbe5b803b8faf900dbe6b6f",
+    "compiled_field_sha256": "b854345c37dc78a51ce069120628edf3c9e5b5cdec9342ff8757bf2351fede2c",
     "statement": "There is a [right / left / bilateral] pars defect at L5."
    },
    "source_section_id": "l5-body",
@@ -6843,7 +6802,7 @@
     "section_id": "s1-body",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:s1-body:normal",
-    "compiled_field_sha256": "07a9afca6033fd481465190b7a37a69754161f2a001af29c0927ddca9c6056dc",
+    "compiled_field_sha256": "99213846432083dfeb376e16773886a8beca28eaa254ae82c270996e002913a4",
     "statement": "The S1 vertebral body has preserved height without focal marrow-replacing lesion."
    },
    "source_section_id": "s1-body",
@@ -6872,7 +6831,7 @@
     "section_id": "s1-body",
     "field_id": "collapse",
     "compiled_field_id": "mri.spine-lumbar-contrast:s1-body:collapse",
-    "compiled_field_sha256": "6d2b2ac82c10da42c1482231d62078a7317d083268fb3a89efc224f31d4b57f7",
+    "compiled_field_sha256": "3114e72c2770c14980ec895c5c34291d58cfdfae0f037a0ae4d1dbab35ddc86c",
     "statement": "The S1 vertebral body has [anterior wedge / central / diffuse] height loss with [marrow oedema / no marrow oedema]."
    },
    "source_section_id": "s1-body",
@@ -6936,7 +6895,7 @@
     "section_id": "s1-body",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:s1-body:lesion",
-    "compiled_field_sha256": "45e80ffe83380ae0ae6de523d26b58e12f3844b105a9bda1b54b592e9f013ea8",
+    "compiled_field_sha256": "2ebace956ee8d989677aa052d8fc1f611f4b0d8b41b7f9e9f654c50fae3bce96",
     "statement": "There is a [focal low-T1 / focal fat-containing / diffuse low-T1] marrow abnormality in S1."
    },
    "source_section_id": "s1-body",
@@ -6985,7 +6944,7 @@
     "section_id": "s1-body",
     "field_id": "pars",
     "compiled_field_id": "mri.spine-lumbar-contrast:s1-body:pars",
-    "compiled_field_sha256": "a5134868a7ab864b12365e0d15fce0395df094bb9ce8f3bb56ac98cb91950288",
+    "compiled_field_sha256": "0bc63f46f6b16e6369fa968edba1bd7c12d20e8b98bf6736a80c7615de12056f",
     "statement": "There is a [right / left / bilateral] pars defect at S1."
    },
    "source_section_id": "s1-body",
@@ -7034,7 +6993,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:normal",
-    "compiled_field_sha256": "2b60a3f2cd4abb16467772ab902b3e17ea049e8a2edf35bf00b175bde3c4cc5f",
+    "compiled_field_sha256": "cf5a82273eb0472cb56b9fd960ab5cf7dd375fb6a49a645a194509c1571591b9",
     "statement": "The L1–L2 disc has preserved height and signal without a focal herniation."
    },
    "source_section_id": "l1-l2-disc",
@@ -7063,7 +7022,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "degeneration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:degeneration",
-    "compiled_field_sha256": "917385c89f13e2f92e71bc648c7c049019f5f787d5ecf42ea4544a017faf86e6",
+    "compiled_field_sha256": "a129f89d7bf0b0e3c7b3cf248ab619ec7e8aab0db9ca84688adee4bf10b37f88",
     "statement": "The L1–L2 disc is desiccated with [preserved height / mild height loss / moderate height loss / severe height loss]."
    },
    "source_section_id": "l1-l2-disc",
@@ -7116,7 +7075,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "bulge",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:bulge",
-    "compiled_field_sha256": "ca390ed876f340a4f37b01df60325a2ea33fcd0d2b7b256580ec2dbfcbe8bd6c",
+    "compiled_field_sha256": "6a49bdaab0dfff757de9af0a672564aafc3c1301b673e6a1f8cd14b4b5a198b6",
     "statement": "There is [circumferential / asymmetric right-sided / asymmetric left-sided] bulging of the L1–L2 disc."
    },
    "source_section_id": "l1-l2-disc",
@@ -7165,7 +7124,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "protrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:protrusion",
-    "compiled_field_sha256": "cb2de0c8f2e6af67a56c4e387833bba3aaa03bf041cfdb7dc526bbb0bab4bed0",
+    "compiled_field_sha256": "8a1eaffc3a9ad34d9722a179c4eb871bcf9eed6bbfc307f78ac6d69f9bf3347a",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L1–L2 disc protrusion."
    },
    "source_section_id": "l1-l2-disc",
@@ -7230,7 +7189,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "extrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:extrusion",
-    "compiled_field_sha256": "dcf7efb3013fd348de34c12167c89c592e63541f49952ba38244866d88477437",
+    "compiled_field_sha256": "d366d1725bd5d1c08f1ec4dd57dbc9f880a5bc65a3507ea644e18cb405bcd16b",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L1–L2 disc extrusion."
    },
    "source_section_id": "l1-l2-disc",
@@ -7295,7 +7254,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "sequestration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:sequestration",
-    "compiled_field_sha256": "d4d55e789bb64e02a9612fc598f4653400e78e14822cbadd38ea6f8c19ebd706",
+    "compiled_field_sha256": "339a3ab12a60f0c11b8a7740fa34a162c184f42dabb85f38680c7f03cb238db4",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L1–L2 disc sequestration."
    },
    "source_section_id": "l1-l2-disc",
@@ -7360,7 +7319,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "migration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:migration",
-    "compiled_field_sha256": "7e460c88190de1c65ecc6e063bddb6482f8f8d7b5a46a7da3e56a5b93c357037",
+    "compiled_field_sha256": "4dfafc0ca18626d2c3cf547778c5b271b51035c4c72fe2761afbf3dfed670436",
     "statement": "The L1–L2 extruded or sequestered fragment extends [cranially / caudally] by __ mm."
    },
    "source_section_id": "l1-l2-disc",
@@ -7419,7 +7378,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "fissure",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:fissure",
-    "compiled_field_sha256": "6ea09b0e1b14f0e64586f9d52c9612823551c9debdfdf3d4aacb89a5846f06ba",
+    "compiled_field_sha256": "c6e81da3b3da6546db8d922b105fe8ba66dc25f421994cc0a3856f2ce860ff20",
     "statement": "There is a [posterior central / right posterolateral / left posterolateral] annular fissure at L1–L2."
    },
    "source_section_id": "l1-l2-disc",
@@ -7468,7 +7427,7 @@
     "section_id": "l1-l2-disc",
     "field_id": "endplates",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-disc:endplates",
-    "compiled_field_sha256": "1ae0c2926e217eb2d2df731ca39a55dcf373942844f71512495205fdac0e238a",
+    "compiled_field_sha256": "5df1be3ff75a1c7924bb0f212c0f2c922d04cefc003a1f0134b2d064d11d60b7",
     "statement": "The opposing L1–L2 endplates have [oedematous / fatty / sclerotic] degenerative marrow change."
    },
    "source_section_id": "l1-l2-disc",
@@ -7517,7 +7476,7 @@
     "section_id": "l1-l2-canal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-canal:normal",
-    "compiled_field_sha256": "ce0826e391a5bac354a8a45e62bb5fbd9b6443902b69aa6040aa56b34b6086fc",
+    "compiled_field_sha256": "0d474400545d44290e5993d874dc03ceece48264fbcb23d85afe3494b8b9b772",
     "statement": "There is no central canal stenosis at L1–L2."
    },
    "source_section_id": "l1-l2-canal",
@@ -7546,7 +7505,7 @@
     "section_id": "l1-l2-canal",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-canal:stenosis",
-    "compiled_field_sha256": "6dc806b4c29f4c7bdb62bd9a749cd2e1801937ab35df382940c81e4200d4ec0e",
+    "compiled_field_sha256": "dc7740493778cfbb4343d20e2e995e12f9e37832b48ac34769084936482d6fd1",
     "statement": "There is [mild / moderate / severe] central canal stenosis at L1–L2 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
    },
    "source_section_id": "l1-l2-canal",
@@ -7614,7 +7573,7 @@
     "section_id": "l1-l2-canal",
     "field_id": "cause",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-canal:cause",
-    "compiled_field_sha256": "622f54f09bd863339b27b83bec813a52056150bc9da370c3628e9853bb928299",
+    "compiled_field_sha256": "706df2e35cb2a57f727dfb438618aedd2005be6dd3f8920fcb42ff892e15b8a8",
     "statement": "L1–L2 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst]."
    },
    "source_section_id": "l1-l2-canal",
@@ -7671,7 +7630,7 @@
     "section_id": "l1-l2-right-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-recess:normal",
-    "compiled_field_sha256": "881bb5b8a7ef1b5cb9238162c9fb3ee0df307ef5677f780953bd8baac1b6c968",
+    "compiled_field_sha256": "5b1af3177fde7d2c57474037e92c947ddbc2a8347c0373cdc24db5abf919e7c9",
     "statement": "The right L1–L2 lateral recess and traversing L2 root are unimpeded."
    },
    "source_section_id": "l1-l2-right-recess",
@@ -7701,7 +7660,7 @@
     "section_id": "l1-l2-right-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-recess:stenosis",
-    "compiled_field_sha256": "6a09335fbf082052b03fa576117b41c323fb9414944c574801c610ee24319b7d",
+    "compiled_field_sha256": "37780db60e7904bc0932407afd4a75daf8a82202811c8b60b6eb0461eab16310",
     "statement": "The right L1–L2 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l1-l2-right-recess",
@@ -7751,7 +7710,7 @@
     "section_id": "l1-l2-right-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-recess:root",
-    "compiled_field_sha256": "e07fb97a87684f83187922b4d50c08db3fca4b0677fbcdaf69ee00a787457d1e",
+    "compiled_field_sha256": "a32b4642403573ea3a45a86f4257dc6a0df5209923050d2b8910402f7e930f77",
     "statement": "The right L2 traversing root is [contacted without displacement / displaced / compressed] at L1–L2."
    },
    "source_section_id": "l1-l2-right-recess",
@@ -7804,7 +7763,7 @@
     "section_id": "l1-l2-right-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-foramen:normal",
-    "compiled_field_sha256": "c3646a9d69f32e5c6f60b0ded6bbfc3312e47eb940983f6ac683dfe569fbd914",
+    "compiled_field_sha256": "7fe2083b3cd4f76f7eabf5207f94a5f4ee87499421f740fe799df9d6d64a3604",
     "statement": "The right L1–L2 neural foramen is patent without exiting L1 root compression."
    },
    "source_section_id": "l1-l2-right-foramen",
@@ -7834,7 +7793,7 @@
     "section_id": "l1-l2-right-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-foramen:stenosis",
-    "compiled_field_sha256": "1bed2bedc0833a42c570112a1c43fc90197ded7eaa122c6002d1d3cc223859a7",
+    "compiled_field_sha256": "e3b8419214b4a1a2f6d2f453c60ada4484c2f23912302c9ea158b79036abc4cd",
     "statement": "There is [mild / moderate / severe] right L1–L2 foraminal narrowing."
    },
    "source_section_id": "l1-l2-right-foramen",
@@ -7884,7 +7843,7 @@
     "section_id": "l1-l2-right-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-foramen:root",
-    "compiled_field_sha256": "397d65059222c4899d5b9f37aaf21354b7e0a509a4f9d2c38a2ee030aca8a8e2",
+    "compiled_field_sha256": "2e1ae9c563a3e9323d137fcb15fa3aceb4580dd24b387a3c5977e3ba36229f2d",
     "statement": "The exiting right L1 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l1-l2-right-foramen",
@@ -7950,7 +7909,7 @@
     "section_id": "l1-l2-right-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-facet:normal",
-    "compiled_field_sha256": "6a1807e66879e37147a0ab6329cf27f042812dedd899ab570c5b51e482e45a7c",
+    "compiled_field_sha256": "29e6569db748edfc78e1dce1927f7915c07151793d8e9b9dfe681ec9f502d2b6",
     "statement": "The right L1–L2 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l1-l2-right-facet",
@@ -7980,7 +7939,7 @@
     "section_id": "l1-l2-right-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-facet:arthropathy",
-    "compiled_field_sha256": "c77c3f15c96d0f201b42c3367bc570c24d359f235f7cf84da27ed49ede19833e",
+    "compiled_field_sha256": "7ac655b5495329aa4cad3aa56307ca258b66af8bd40bf017015ac4ab98f78c8d",
     "statement": "There is [mild / moderate / severe] right L1–L2 facet arthropathy."
    },
    "source_section_id": "l1-l2-right-facet",
@@ -8030,7 +7989,7 @@
     "section_id": "l1-l2-right-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-facet:effusion",
-    "compiled_field_sha256": "c0d4cbe0b4db83425a661acdec82bdd55044372899b1185359d5513c8a7a69f9",
+    "compiled_field_sha256": "17ba5b882a82522874592dbad58fce8748900e1aa896c7d074c3b7a0880174b3",
     "statement": "The right L1–L2 facet joint contains an effusion."
    },
    "source_section_id": "l1-l2-right-facet",
@@ -8060,7 +8019,7 @@
     "section_id": "l1-l2-right-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-right-facet:cyst",
-    "compiled_field_sha256": "06476a2aee503148ca9c2fd6faebeeb52c950913955ab4f76653f603e009d7be",
+    "compiled_field_sha256": "f964ceb3b1eeffb520b3b06c0823af0934b9fa481ff3522b0d11625deb99f435",
     "statement": "A right L1–L2 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l1-l2-right-facet",
@@ -8112,7 +8071,7 @@
     "section_id": "l1-l2-left-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-recess:normal",
-    "compiled_field_sha256": "9b9a22c0be66c4622c08c1d05ef864fd46686fd278492b5214392eadefb0c36f",
+    "compiled_field_sha256": "5c0034363bd9db603e1233484a5d08ef25de2c8b3d7d527fe0c795b5d163fa4a",
     "statement": "The left L1–L2 lateral recess and traversing L2 root are unimpeded."
    },
    "source_section_id": "l1-l2-left-recess",
@@ -8142,7 +8101,7 @@
     "section_id": "l1-l2-left-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-recess:stenosis",
-    "compiled_field_sha256": "ecb99970af0f5f33f69fbec52431b9da1675077080679a6047cda6218ef86a33",
+    "compiled_field_sha256": "8fd1d8189fa2d57243a7eb3bf3cfa160d413cd20189cd806f5c7cea626a21769",
     "statement": "The left L1–L2 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l1-l2-left-recess",
@@ -8192,7 +8151,7 @@
     "section_id": "l1-l2-left-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-recess:root",
-    "compiled_field_sha256": "7e2516c4a5c50a6c488d9865a756e67a3bdf118f276229b11781d71c8026bc39",
+    "compiled_field_sha256": "28f6280f81e675a9c41f8da77317cb6a98a12cb0aa15f520409e923c982eecc5",
     "statement": "The left L2 traversing root is [contacted without displacement / displaced / compressed] at L1–L2."
    },
    "source_section_id": "l1-l2-left-recess",
@@ -8245,7 +8204,7 @@
     "section_id": "l1-l2-left-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-foramen:normal",
-    "compiled_field_sha256": "4bb710e638e5c7e1763b60260180e9f5cf91027aaec4bee1c99cde199d5e44df",
+    "compiled_field_sha256": "3f944e0fd9bd1e65a11f06dcd60fee21ae2006c2eb89e740c94355c12fe181a1",
     "statement": "The left L1–L2 neural foramen is patent without exiting L1 root compression."
    },
    "source_section_id": "l1-l2-left-foramen",
@@ -8275,7 +8234,7 @@
     "section_id": "l1-l2-left-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-foramen:stenosis",
-    "compiled_field_sha256": "d0f878c6a5ce7feef98d33ab1703f786dbc58a8afacba1d6f2f53cb9c2cefc59",
+    "compiled_field_sha256": "d9ecc17294a18684a91e7154381064972bc8ab30e31112b466fa2a5303b4efd7",
     "statement": "There is [mild / moderate / severe] left L1–L2 foraminal narrowing."
    },
    "source_section_id": "l1-l2-left-foramen",
@@ -8325,7 +8284,7 @@
     "section_id": "l1-l2-left-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-foramen:root",
-    "compiled_field_sha256": "f92a45a7c3aff61987dc1ff9c7ba256c39e4e47de34c52acddcd3a157b12a7ea",
+    "compiled_field_sha256": "95ff6971538ba2afdfef5e2352cfc6ae8b5764fbebd756b09ac8e4f815ad5727",
     "statement": "The exiting left L1 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l1-l2-left-foramen",
@@ -8391,7 +8350,7 @@
     "section_id": "l1-l2-left-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-facet:normal",
-    "compiled_field_sha256": "0095b2dc9a0820b14b91fb30e0a28cf71b1b713f84ac087b55452c1d32d652c4",
+    "compiled_field_sha256": "8b767692744e9976396bc78d26e1339d1ae0a3ebed5a087d2473fedad450e1f0",
     "statement": "The left L1–L2 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l1-l2-left-facet",
@@ -8421,7 +8380,7 @@
     "section_id": "l1-l2-left-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-facet:arthropathy",
-    "compiled_field_sha256": "87764df4e7116901230bc7f952566e06d67e1d8d099647f344bdb91bdfbb03c8",
+    "compiled_field_sha256": "ebee0ac0c449c0746421de88d87d4bccf2ce01380369db19be5408a527990986",
     "statement": "There is [mild / moderate / severe] left L1–L2 facet arthropathy."
    },
    "source_section_id": "l1-l2-left-facet",
@@ -8471,7 +8430,7 @@
     "section_id": "l1-l2-left-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-facet:effusion",
-    "compiled_field_sha256": "6408432f55a14c0954a91d1a77ab95bdd64c8d4d2cd00fe60ec2dce8d296fd00",
+    "compiled_field_sha256": "1e62c5c8f6d395ee7c27e23715da5b064e3576898072d91246d475ca67ac50df",
     "statement": "The left L1–L2 facet joint contains an effusion."
    },
    "source_section_id": "l1-l2-left-facet",
@@ -8501,7 +8460,7 @@
     "section_id": "l1-l2-left-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l1-l2-left-facet:cyst",
-    "compiled_field_sha256": "3c6409ed016b191e03ade6f8d2c65dac02aa532db2ae94347414deb97e90fd70",
+    "compiled_field_sha256": "0efe428a3d44a80db29a86fc628294b2a414fdf0bc9148a63bcbbc3d70044ed9",
     "statement": "A left L1–L2 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l1-l2-left-facet",
@@ -8551,7 +8510,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:normal",
-    "compiled_field_sha256": "45d96791137cf5907a8c1a3a2b6ea294f27c0be74cbb0eb7dec8521bddf4095b",
+    "compiled_field_sha256": "3127b3898f054fc81d1b4bbe4af53858b64317869a3e4c012555831657a789bd",
     "statement": "The L2–L3 disc has preserved height and signal without a focal herniation."
    },
    "source_section_id": "l2-l3-disc",
@@ -8580,7 +8539,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "degeneration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:degeneration",
-    "compiled_field_sha256": "f600e184b002a8eadce2926803ea69aa957fc792de7ece995dbe759aab6534bc",
+    "compiled_field_sha256": "a8ca5bc0c137779be6d56c6026e8bc87ad15f04eedba069c1493fd605428f657",
     "statement": "The L2–L3 disc is desiccated with [preserved height / mild height loss / moderate height loss / severe height loss]."
    },
    "source_section_id": "l2-l3-disc",
@@ -8633,7 +8592,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "bulge",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:bulge",
-    "compiled_field_sha256": "9b4144ea87ed36cfe6661e56d70b3f6b80ef52b13f35346fbdef0b500d07cbbc",
+    "compiled_field_sha256": "23c0db4f468b8285417ff288a624540a1cf97ce6efb9a281fdc2c30dbd4c8224",
     "statement": "There is [circumferential / asymmetric right-sided / asymmetric left-sided] bulging of the L2–L3 disc."
    },
    "source_section_id": "l2-l3-disc",
@@ -8682,7 +8641,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "protrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:protrusion",
-    "compiled_field_sha256": "785f5a572588b6bbbe79be4b367be08fcc5de7600cfe974b83869f9911f22f64",
+    "compiled_field_sha256": "92cd57f44f9be610ed51eb9bd966c1a737046b46ddb0f21d91bdcfe74957bf45",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L2–L3 disc protrusion."
    },
    "source_section_id": "l2-l3-disc",
@@ -8747,7 +8706,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "extrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:extrusion",
-    "compiled_field_sha256": "6d00d49afeb838652073b8645d25f66b812c2a63b64f04590bc0bfb08a47f55e",
+    "compiled_field_sha256": "179956e3c120d86f573c2c127ab8773572d2338e8b11af7e7ed608e0fd7cb52b",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L2–L3 disc extrusion."
    },
    "source_section_id": "l2-l3-disc",
@@ -8812,7 +8771,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "sequestration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:sequestration",
-    "compiled_field_sha256": "ea6577479c8c36158a124f81f8f3adf2925f90f5fdef45d4400e62ca2d98ec0e",
+    "compiled_field_sha256": "7c9b7e2f9c5bae21b749bfb2060dc3e398839ab9b8cd590b021bb43d0ec1f975",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L2–L3 disc sequestration."
    },
    "source_section_id": "l2-l3-disc",
@@ -8877,7 +8836,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "migration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:migration",
-    "compiled_field_sha256": "8ea99bad19969555cdce97d8c10f185bdf92697d6b795155de39378a7c96c0ba",
+    "compiled_field_sha256": "4ab30c7272cf5ca73ed861562eaf364f6502477c9a0565a56cf0d500a95684f5",
     "statement": "The L2–L3 extruded or sequestered fragment extends [cranially / caudally] by __ mm."
    },
    "source_section_id": "l2-l3-disc",
@@ -8936,7 +8895,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "fissure",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:fissure",
-    "compiled_field_sha256": "be06246801b6d741d8faef1271409606a49ef582d19659b033db4b2880e5dcc3",
+    "compiled_field_sha256": "beeb3a1cb5322c0d68eb66ea5a20e1c51abdffbc5de8ab2e41eb7db11f887e40",
     "statement": "There is a [posterior central / right posterolateral / left posterolateral] annular fissure at L2–L3."
    },
    "source_section_id": "l2-l3-disc",
@@ -8985,7 +8944,7 @@
     "section_id": "l2-l3-disc",
     "field_id": "endplates",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-disc:endplates",
-    "compiled_field_sha256": "37bda84b4295aaac142397d9874cc87451231477e8af02b618840ca5dfff1439",
+    "compiled_field_sha256": "f404e2be4d1547f9e4c0e07f54d7851811b96fe4d0b7d15352ec6ecbca9b8f8a",
     "statement": "The opposing L2–L3 endplates have [oedematous / fatty / sclerotic] degenerative marrow change."
    },
    "source_section_id": "l2-l3-disc",
@@ -9034,7 +8993,7 @@
     "section_id": "l2-l3-canal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-canal:normal",
-    "compiled_field_sha256": "032f8ab811c21a6746635525cccf2e401d46787fd954a5a8c8554e098a1f958c",
+    "compiled_field_sha256": "b50a749ae591b1ad38da712326c5f7b1b05c616b29c7717e6603bb964f6f0314",
     "statement": "There is no central canal stenosis at L2–L3."
    },
    "source_section_id": "l2-l3-canal",
@@ -9063,7 +9022,7 @@
     "section_id": "l2-l3-canal",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-canal:stenosis",
-    "compiled_field_sha256": "a6f16d10e4b181c749f08eb8073fa324dd081466db8f0128db77649716f5db17",
+    "compiled_field_sha256": "216ae288c96921b18b08ed29d8d58b267e77774c5b0f5f8d7394b550eb0d6cda",
     "statement": "There is [mild / moderate / severe] central canal stenosis at L2–L3 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
    },
    "source_section_id": "l2-l3-canal",
@@ -9131,7 +9090,7 @@
     "section_id": "l2-l3-canal",
     "field_id": "cause",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-canal:cause",
-    "compiled_field_sha256": "593d1b0db072f5a7d96cb501432ff43f4740da6c654dfa52dc3815e9216a73b7",
+    "compiled_field_sha256": "0437624594370e0f1f5d51e17a955d02cfc613381ee0580baca0d6da3d01178a",
     "statement": "L2–L3 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst]."
    },
    "source_section_id": "l2-l3-canal",
@@ -9188,7 +9147,7 @@
     "section_id": "l2-l3-right-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-recess:normal",
-    "compiled_field_sha256": "82a38820ebecf54e6a178fbda933bee0c0389dd248622a767a85db38784e5dbb",
+    "compiled_field_sha256": "8b9b4f7cc6176725ab54e40087c9b078b0fa4e03fc2c2f9cd432ae6c914a3872",
     "statement": "The right L2–L3 lateral recess and traversing L3 root are unimpeded."
    },
    "source_section_id": "l2-l3-right-recess",
@@ -9218,7 +9177,7 @@
     "section_id": "l2-l3-right-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-recess:stenosis",
-    "compiled_field_sha256": "abb1af2c15ff43e1358ce19dad26ed88528df3de0a52806902e512e7432c5f85",
+    "compiled_field_sha256": "8738eef714afdbc808d5f43069d12d32214578ab95d8b7723ea95d918f9b8836",
     "statement": "The right L2–L3 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l2-l3-right-recess",
@@ -9268,7 +9227,7 @@
     "section_id": "l2-l3-right-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-recess:root",
-    "compiled_field_sha256": "4a980308bfd1b0b40301049a4ceb612f61e920b19941b44378693a09d641ace1",
+    "compiled_field_sha256": "46a0f78d3de305a3ef18334b17d60ff4d0d6facd1d1bc1e297f8392c7d87b800",
     "statement": "The right L3 traversing root is [contacted without displacement / displaced / compressed] at L2–L3."
    },
    "source_section_id": "l2-l3-right-recess",
@@ -9321,7 +9280,7 @@
     "section_id": "l2-l3-right-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-foramen:normal",
-    "compiled_field_sha256": "293643d3214e6e992cac94b05c448757a1798f072555901e243bfd0006e71876",
+    "compiled_field_sha256": "be6dd626b8dfe32c8bd4bc5375b813ba517076df190590e7a437b30d17418fcd",
     "statement": "The right L2–L3 neural foramen is patent without exiting L2 root compression."
    },
    "source_section_id": "l2-l3-right-foramen",
@@ -9351,7 +9310,7 @@
     "section_id": "l2-l3-right-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-foramen:stenosis",
-    "compiled_field_sha256": "ca863376ef0fc5a0efd9fa33947726835725f020c59f3ace074e8b7a6901d816",
+    "compiled_field_sha256": "42e071644dbd3a1da422ddb6054a38076e6acfb4bd6d1028f3037112b29cfc39",
     "statement": "There is [mild / moderate / severe] right L2–L3 foraminal narrowing."
    },
    "source_section_id": "l2-l3-right-foramen",
@@ -9401,7 +9360,7 @@
     "section_id": "l2-l3-right-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-foramen:root",
-    "compiled_field_sha256": "780ad478f1f855c7d8f94779cca50dd61dfbb78ced7bad5aa8ddd3ffb5844dd0",
+    "compiled_field_sha256": "3f3dad521681f246f36d36a563134fd0993d2b5d6261e07a248af5a2597801a4",
     "statement": "The exiting right L2 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l2-l3-right-foramen",
@@ -9467,7 +9426,7 @@
     "section_id": "l2-l3-right-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-facet:normal",
-    "compiled_field_sha256": "c858733b4f14d781898e365f494e7a333c7b6c0189dac80174db922178ba969b",
+    "compiled_field_sha256": "74cc5ce5b76dffc4889f79a69821b4277604b5e04a54e141069e6759ae0f3476",
     "statement": "The right L2–L3 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l2-l3-right-facet",
@@ -9497,7 +9456,7 @@
     "section_id": "l2-l3-right-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-facet:arthropathy",
-    "compiled_field_sha256": "184c4d6e10a9b3c47172f4bf0fc09083f8b8a24b7d324034f1020668e6517472",
+    "compiled_field_sha256": "e7fc79a630fe572b0c9ba846d22041985bb0f733a26487b041ffeb6876cec361",
     "statement": "There is [mild / moderate / severe] right L2–L3 facet arthropathy."
    },
    "source_section_id": "l2-l3-right-facet",
@@ -9547,7 +9506,7 @@
     "section_id": "l2-l3-right-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-facet:effusion",
-    "compiled_field_sha256": "1c0def498f580af2c0fbc435351fe5b6212d81a2b2bb6e395661cc2b0738545c",
+    "compiled_field_sha256": "ee8db20431e467e1c0e53a19b25eecff4971396153c87761b03632480f35ea59",
     "statement": "The right L2–L3 facet joint contains an effusion."
    },
    "source_section_id": "l2-l3-right-facet",
@@ -9577,7 +9536,7 @@
     "section_id": "l2-l3-right-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-right-facet:cyst",
-    "compiled_field_sha256": "b6b3930bdc160e9ea784fe0c3d86fe8bb639a5286b7441a12ea39bc08fb97608",
+    "compiled_field_sha256": "0fe6a3acc4bdc14b2876b0ba5fb8c03dbce005bf7fa77974f594da2005d17ae4",
     "statement": "A right L2–L3 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l2-l3-right-facet",
@@ -9629,7 +9588,7 @@
     "section_id": "l2-l3-left-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-recess:normal",
-    "compiled_field_sha256": "054a394f3f2f085d2e1169dcd1c62ea7c03d749b110a305da074f62068a99e3e",
+    "compiled_field_sha256": "16c95991a1865c894f73830bf23f1f1865c0bb3fe9c9d903b2d9d261681fc0d6",
     "statement": "The left L2–L3 lateral recess and traversing L3 root are unimpeded."
    },
    "source_section_id": "l2-l3-left-recess",
@@ -9659,7 +9618,7 @@
     "section_id": "l2-l3-left-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-recess:stenosis",
-    "compiled_field_sha256": "139f696380cac89e66191f6f199f314a63b12d95c5097cd468ebcbe508bd25ef",
+    "compiled_field_sha256": "cbd205740154f8514800d514cbf4a988179155a838271024f2737b5f6376c76e",
     "statement": "The left L2–L3 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l2-l3-left-recess",
@@ -9709,7 +9668,7 @@
     "section_id": "l2-l3-left-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-recess:root",
-    "compiled_field_sha256": "9d2fb18dc33b75a1e75f76726cf3365f6d3f4901ee857add62c98dc21466887c",
+    "compiled_field_sha256": "7633547c9d50e315f3680f42557a3de92e2a8c798a7d465800052d8264f2c0ca",
     "statement": "The left L3 traversing root is [contacted without displacement / displaced / compressed] at L2–L3."
    },
    "source_section_id": "l2-l3-left-recess",
@@ -9762,7 +9721,7 @@
     "section_id": "l2-l3-left-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-foramen:normal",
-    "compiled_field_sha256": "08732e4f12cd7a343e80d400b9ad7b508e16a8d3927d84d61034abf9a621f0e3",
+    "compiled_field_sha256": "de3bb1b6c24a04f04e062db968f1c9985613c76833d2f2f59d7be9ab046bcd9f",
     "statement": "The left L2–L3 neural foramen is patent without exiting L2 root compression."
    },
    "source_section_id": "l2-l3-left-foramen",
@@ -9792,7 +9751,7 @@
     "section_id": "l2-l3-left-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-foramen:stenosis",
-    "compiled_field_sha256": "1fb575433a0fc6982e1b9c128d0b9016626905842ebaac7d62e6034c2f7bfbc4",
+    "compiled_field_sha256": "72501472ab9a88ef16b0cba7b8ed553d721e47f24bb0809815dc2c31ede2665b",
     "statement": "There is [mild / moderate / severe] left L2–L3 foraminal narrowing."
    },
    "source_section_id": "l2-l3-left-foramen",
@@ -9842,7 +9801,7 @@
     "section_id": "l2-l3-left-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-foramen:root",
-    "compiled_field_sha256": "3d784a51464c3b6b4cc99f9f2f3a712d5f72bef9f1d91a2a5bbfdd2026d57107",
+    "compiled_field_sha256": "b5ad1b746e3ecf861bfabe6d2f9cf71d7f9f212cd65d81434b1b7cc0b741c7aa",
     "statement": "The exiting left L2 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l2-l3-left-foramen",
@@ -9908,7 +9867,7 @@
     "section_id": "l2-l3-left-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-facet:normal",
-    "compiled_field_sha256": "a7e41f4defb77478438e6146a681759324672d79d6832b4bf595b31532a758cf",
+    "compiled_field_sha256": "fed273eb2a4dc115b6fb9c169b448462539c0074c2e573d5130c0f2a7925de7f",
     "statement": "The left L2–L3 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l2-l3-left-facet",
@@ -9938,7 +9897,7 @@
     "section_id": "l2-l3-left-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-facet:arthropathy",
-    "compiled_field_sha256": "e150696a619d6756d6ee94db5b9e8b043c5230595acb1faa7bb9f5722a1668df",
+    "compiled_field_sha256": "d850565c279e911b9ea9cf180558a25bd23457dbc53f95b0b55960684d3f79e7",
     "statement": "There is [mild / moderate / severe] left L2–L3 facet arthropathy."
    },
    "source_section_id": "l2-l3-left-facet",
@@ -9988,7 +9947,7 @@
     "section_id": "l2-l3-left-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-facet:effusion",
-    "compiled_field_sha256": "119a6317e21a94041d811a218894a78dd0ed6c8dab9997e40fbdafd508137894",
+    "compiled_field_sha256": "d23d009d5a90222466ded768f842b8d44212da49cd7076089a1c83a37ab7bc5e",
     "statement": "The left L2–L3 facet joint contains an effusion."
    },
    "source_section_id": "l2-l3-left-facet",
@@ -10018,7 +9977,7 @@
     "section_id": "l2-l3-left-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l2-l3-left-facet:cyst",
-    "compiled_field_sha256": "ad731f69a1470efd9ae3a4e99ad666fdabc3d91586855b968705e179a740e6ff",
+    "compiled_field_sha256": "ff672fc66edf5a7ccf77f8a08abd18921bc9937d9709071708fb6b44c111f3c5",
     "statement": "A left L2–L3 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l2-l3-left-facet",
@@ -10068,7 +10027,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:normal",
-    "compiled_field_sha256": "b914ccc09e7ee2afb1b53a836e248be6cafb61810f8726c979ff195aac87e25f",
+    "compiled_field_sha256": "4d7583624fb99b580330625b28ade916b056fb6e7f673370369cfc261706a7c2",
     "statement": "The L3–L4 disc has preserved height and signal without a focal herniation."
    },
    "source_section_id": "l3-l4-disc",
@@ -10097,7 +10056,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "degeneration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:degeneration",
-    "compiled_field_sha256": "ee111b2fd3722118912d2848bff558917288e423b5134a5042b38f9a70430438",
+    "compiled_field_sha256": "b5131504bd896cfa26e49a51fd010c93c0a6bbce56657bdb499a005c39b85c5f",
     "statement": "The L3–L4 disc is desiccated with [preserved height / mild height loss / moderate height loss / severe height loss]."
    },
    "source_section_id": "l3-l4-disc",
@@ -10150,7 +10109,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "bulge",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:bulge",
-    "compiled_field_sha256": "8f72756eb3f2d22d9e7a9503b7f8d97e458ed1d2f54e11551a404359a991cd9b",
+    "compiled_field_sha256": "15aa96469ee162a39f9dbc5d61696841da9dba04c60105da695777bb1dd0c877",
     "statement": "There is [circumferential / asymmetric right-sided / asymmetric left-sided] bulging of the L3–L4 disc."
    },
    "source_section_id": "l3-l4-disc",
@@ -10199,7 +10158,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "protrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:protrusion",
-    "compiled_field_sha256": "11e9af468ddda35461f8360b0d4e470aa60776e2a3aba323fa019157bbcb29ab",
+    "compiled_field_sha256": "f182c10f662089afa0e09d869ad2d50276d9591bfa8a49bdb007471a9c2b72cc",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L3–L4 disc protrusion."
    },
    "source_section_id": "l3-l4-disc",
@@ -10264,7 +10223,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "extrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:extrusion",
-    "compiled_field_sha256": "3135853d2d14582735cae74373858f6e8237a2bd8deeb4c01f2968ebd50968be",
+    "compiled_field_sha256": "44d89e4e98de31dad094b12680b258923bf244cfb5d413783f98fe1d3bcecf67",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L3–L4 disc extrusion."
    },
    "source_section_id": "l3-l4-disc",
@@ -10329,7 +10288,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "sequestration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:sequestration",
-    "compiled_field_sha256": "31439dd47768c6216e307ec7535713a9c2a517fd7e020b3667ab765169610424",
+    "compiled_field_sha256": "8eb2dc5be60aa4654aedf2cc534ae0d36012580b98520f37bd5f3884421e367e",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L3–L4 disc sequestration."
    },
    "source_section_id": "l3-l4-disc",
@@ -10394,7 +10353,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "migration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:migration",
-    "compiled_field_sha256": "d2b09dfa16ce72cd6362f13d0079e49ebce186444684edec8160686c34aa963e",
+    "compiled_field_sha256": "5d2ef6fc4fead00ae66a0072f2a92c589201df2a8c73f5064f1ee2e374c099d5",
     "statement": "The L3–L4 extruded or sequestered fragment extends [cranially / caudally] by __ mm."
    },
    "source_section_id": "l3-l4-disc",
@@ -10453,7 +10412,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "fissure",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:fissure",
-    "compiled_field_sha256": "fbc7a2eb68201535f33b9042b1d6c1170f08433a2d1adb4d6c162b047348266c",
+    "compiled_field_sha256": "93fe004ed323ec4797a79fb6a59b1b76dff71a748b503d5c71a5f5b4b7ef745d",
     "statement": "There is a [posterior central / right posterolateral / left posterolateral] annular fissure at L3–L4."
    },
    "source_section_id": "l3-l4-disc",
@@ -10502,7 +10461,7 @@
     "section_id": "l3-l4-disc",
     "field_id": "endplates",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-disc:endplates",
-    "compiled_field_sha256": "7808e5d4353603665ec8125d8a4b4d557cd9ca56cfdb35f461cf9d716b2c38ad",
+    "compiled_field_sha256": "896a7ab7ef1f794953fa03bca6b0936f84e9e5be0712a606a0b7033ef28625b5",
     "statement": "The opposing L3–L4 endplates have [oedematous / fatty / sclerotic] degenerative marrow change."
    },
    "source_section_id": "l3-l4-disc",
@@ -10551,7 +10510,7 @@
     "section_id": "l3-l4-canal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-canal:normal",
-    "compiled_field_sha256": "8987fb67789e6d029f771b42b0743d639c9937fdc817cd4b8347e92f109fd1d1",
+    "compiled_field_sha256": "023df776c2c455fc69d7bf8dc06d9cf58dd0bbebfb74e2893ddd82f75fe77d91",
     "statement": "There is no central canal stenosis at L3–L4."
    },
    "source_section_id": "l3-l4-canal",
@@ -10580,7 +10539,7 @@
     "section_id": "l3-l4-canal",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-canal:stenosis",
-    "compiled_field_sha256": "7a9f9f28191eca3d8d22316ea225cc0153169b8eb8579795f205bebbc6884cdb",
+    "compiled_field_sha256": "d4512651be06c60463cc450cf146ced55d5465417db2ed2ae7fd3ddc7cdad7f3",
     "statement": "There is [mild / moderate / severe] central canal stenosis at L3–L4 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
    },
    "source_section_id": "l3-l4-canal",
@@ -10648,7 +10607,7 @@
     "section_id": "l3-l4-canal",
     "field_id": "cause",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-canal:cause",
-    "compiled_field_sha256": "9170410ce4a3c1d3f10485369581502f279c10dfcde56237c442eb72736e901e",
+    "compiled_field_sha256": "d0b4cdfd0db358c72107eaeb11530752bc585ec197deb509ba5cf40e5dd4ae99",
     "statement": "L3–L4 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst]."
    },
    "source_section_id": "l3-l4-canal",
@@ -10705,7 +10664,7 @@
     "section_id": "l3-l4-right-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-recess:normal",
-    "compiled_field_sha256": "413816e2b979d80a4634453eb4bec5c9a3b8d65359f129b4cd4709d1dfaa0dd9",
+    "compiled_field_sha256": "a5b3a59b621724d2de7a35fe42b153a28cdc0026f58cdec4f683c426b5355cfa",
     "statement": "The right L3–L4 lateral recess and traversing L4 root are unimpeded."
    },
    "source_section_id": "l3-l4-right-recess",
@@ -10735,7 +10694,7 @@
     "section_id": "l3-l4-right-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-recess:stenosis",
-    "compiled_field_sha256": "1d158c2cb93f43c385b560060767f951f301c47736109b4d8196b2ce92d19b10",
+    "compiled_field_sha256": "f5d4fdca1ed8cbcb4bb7ae5ef7573f7540623805a8169fdd3aa989c025e83630",
     "statement": "The right L3–L4 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l3-l4-right-recess",
@@ -10785,7 +10744,7 @@
     "section_id": "l3-l4-right-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-recess:root",
-    "compiled_field_sha256": "bde2b5c7a35b9d0aa721bf108d15bd792762cbd5b467605f0e3927a201bb3c6c",
+    "compiled_field_sha256": "db9467ab71534931199c7bbffe3e3f8b1d2984a2d3e2462eb99d77e331d8faf7",
     "statement": "The right L4 traversing root is [contacted without displacement / displaced / compressed] at L3–L4."
    },
    "source_section_id": "l3-l4-right-recess",
@@ -10838,7 +10797,7 @@
     "section_id": "l3-l4-right-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-foramen:normal",
-    "compiled_field_sha256": "c7ea13dc400043823e10a2e2772f58a5bffc64a8c787c1e127c753085e890657",
+    "compiled_field_sha256": "3dc1939ad64db02153ad97142fc950b7361d3c8c8ad402db2b48f3e5e96715d4",
     "statement": "The right L3–L4 neural foramen is patent without exiting L3 root compression."
    },
    "source_section_id": "l3-l4-right-foramen",
@@ -10868,7 +10827,7 @@
     "section_id": "l3-l4-right-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-foramen:stenosis",
-    "compiled_field_sha256": "c79d153942d237488f3fc44c9a25be7752ec445bba43f96a22b119f12bc0337c",
+    "compiled_field_sha256": "9c87a286c580542347419114aaf28d3261912df0333780d5a767b9d2d9636314",
     "statement": "There is [mild / moderate / severe] right L3–L4 foraminal narrowing."
    },
    "source_section_id": "l3-l4-right-foramen",
@@ -10918,7 +10877,7 @@
     "section_id": "l3-l4-right-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-foramen:root",
-    "compiled_field_sha256": "47bc68a4203a85c4d38b2651cbd34d26e941b8df902ff62c027b8863f81f1eb5",
+    "compiled_field_sha256": "aeac110bcd3bf36d698212b20630a6c11291cd87672dbb613023c3481b117710",
     "statement": "The exiting right L3 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l3-l4-right-foramen",
@@ -10984,7 +10943,7 @@
     "section_id": "l3-l4-right-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-facet:normal",
-    "compiled_field_sha256": "b570282f2e5e52890c05a5dd7f8e1a63faf7e3aefce97588578ffc47d78fd1ca",
+    "compiled_field_sha256": "2b2c3b0b07160be584795f960577e46d1608c101ec6646c3aa1321a708736508",
     "statement": "The right L3–L4 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l3-l4-right-facet",
@@ -11014,7 +10973,7 @@
     "section_id": "l3-l4-right-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-facet:arthropathy",
-    "compiled_field_sha256": "64535020b503fc61fca99ddf99ab070a5505ca37e6f8bbb408295d4296384a55",
+    "compiled_field_sha256": "523cb7f7317845f801a95c94803a05076e8fd3f25696f622062a6565beb2094c",
     "statement": "There is [mild / moderate / severe] right L3–L4 facet arthropathy."
    },
    "source_section_id": "l3-l4-right-facet",
@@ -11064,7 +11023,7 @@
     "section_id": "l3-l4-right-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-facet:effusion",
-    "compiled_field_sha256": "8cd30ade611d2b1c77e989a9c2e8f326f6c922d96bbaa3d8e243ada76dc871c5",
+    "compiled_field_sha256": "a6cc54ab56a3e1f21219b6dcab94eba189eba58005a7db20838a2e301081f5fe",
     "statement": "The right L3–L4 facet joint contains an effusion."
    },
    "source_section_id": "l3-l4-right-facet",
@@ -11094,7 +11053,7 @@
     "section_id": "l3-l4-right-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-right-facet:cyst",
-    "compiled_field_sha256": "b6c244888313bf3aea2236656f9eb64b2736ba69a54cd72210f744096477ecee",
+    "compiled_field_sha256": "3ba2609a9e7abd06053e0b66058f1023b18f12b9b2103096d111bf9ccce1a51e",
     "statement": "A right L3–L4 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l3-l4-right-facet",
@@ -11146,7 +11105,7 @@
     "section_id": "l3-l4-left-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-recess:normal",
-    "compiled_field_sha256": "b8b8bf70524185c917a2fc3297bcdd5fa2c737db5dee04dd14d78d4351037a41",
+    "compiled_field_sha256": "53370966fcbaad5b25b8029ebc17048720d25b7c2cfe202ac6533c89f4865ed7",
     "statement": "The left L3–L4 lateral recess and traversing L4 root are unimpeded."
    },
    "source_section_id": "l3-l4-left-recess",
@@ -11176,7 +11135,7 @@
     "section_id": "l3-l4-left-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-recess:stenosis",
-    "compiled_field_sha256": "897951c3309456cdc3e5612173a0d79a951fdca12dcad5a1c1d833155803878e",
+    "compiled_field_sha256": "eae46985148bb8985da184d9bdf43bce0078936d6a76fb205112b88f790e075d",
     "statement": "The left L3–L4 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l3-l4-left-recess",
@@ -11226,7 +11185,7 @@
     "section_id": "l3-l4-left-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-recess:root",
-    "compiled_field_sha256": "6906209b1c6c26389516847dd3c35a0d3d33d7b11053b7f2f2b1ac8e5b0b3df7",
+    "compiled_field_sha256": "a1292c70e68a9208a6737ad6334ab8d47689897d53f2f6adbeff1f9043652522",
     "statement": "The left L4 traversing root is [contacted without displacement / displaced / compressed] at L3–L4."
    },
    "source_section_id": "l3-l4-left-recess",
@@ -11279,7 +11238,7 @@
     "section_id": "l3-l4-left-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-foramen:normal",
-    "compiled_field_sha256": "c9687199a4e9aec1decc3088ca7e7434b479483512fba8db74eb71ee9cc28cef",
+    "compiled_field_sha256": "cafd2f2f247eeec174796b2cdad767ad64cfd0c247660f1df5c14f22af08148f",
     "statement": "The left L3–L4 neural foramen is patent without exiting L3 root compression."
    },
    "source_section_id": "l3-l4-left-foramen",
@@ -11309,7 +11268,7 @@
     "section_id": "l3-l4-left-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-foramen:stenosis",
-    "compiled_field_sha256": "b75f06b91944d104af5a5d912392c7360cde0904690f1ae577ad572e2312cb62",
+    "compiled_field_sha256": "04164714d12e79e0f1f44be70d869c331c958b3e48b34ca5e0d87c98bc89fa0c",
     "statement": "There is [mild / moderate / severe] left L3–L4 foraminal narrowing."
    },
    "source_section_id": "l3-l4-left-foramen",
@@ -11359,7 +11318,7 @@
     "section_id": "l3-l4-left-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-foramen:root",
-    "compiled_field_sha256": "43494ebece214b9a8867727fb4e0c5c3e9b4f9c4e3e3a09fc44979ffcd8fc925",
+    "compiled_field_sha256": "485553a5c673e689627465c4336b7e2398dae7824655e70ebd793a84226f39b2",
     "statement": "The exiting left L3 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l3-l4-left-foramen",
@@ -11425,7 +11384,7 @@
     "section_id": "l3-l4-left-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-facet:normal",
-    "compiled_field_sha256": "f9930a3e5fab2b530b9b3ba6e8c67fd1457f55cc4eade4b8ddcd93c77fe46fb9",
+    "compiled_field_sha256": "65d91d20616f28c757ce71221c1d0ea8a9437d27777ca31f626cd172666c0682",
     "statement": "The left L3–L4 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l3-l4-left-facet",
@@ -11455,7 +11414,7 @@
     "section_id": "l3-l4-left-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-facet:arthropathy",
-    "compiled_field_sha256": "9b609a5fa3a0727c9ae53807bee05a036270d08702ba0c0a514817655b1b7eb6",
+    "compiled_field_sha256": "be774c6d5238ff89f86122b46ef2595d3ffeed4f590792c91c77a57cbfa8597f",
     "statement": "There is [mild / moderate / severe] left L3–L4 facet arthropathy."
    },
    "source_section_id": "l3-l4-left-facet",
@@ -11505,7 +11464,7 @@
     "section_id": "l3-l4-left-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-facet:effusion",
-    "compiled_field_sha256": "45a6351cb7bd07c1c9645d52010873f701346cec6b5356c8a1b34f66d1d7f095",
+    "compiled_field_sha256": "fe4c7466a9c7144b171b89b96999e8a0f403ac769e80283bce5c305845f9db6d",
     "statement": "The left L3–L4 facet joint contains an effusion."
    },
    "source_section_id": "l3-l4-left-facet",
@@ -11535,7 +11494,7 @@
     "section_id": "l3-l4-left-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l3-l4-left-facet:cyst",
-    "compiled_field_sha256": "806986a3c65276a5ba0f97253a680a120bc84fa5e3d1be67a5993ec8e8414ae5",
+    "compiled_field_sha256": "c28039d6d154e1fcf3f0676290f8d73a2fe92593e8de0ede93ad3f11d7d0801f",
     "statement": "A left L3–L4 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l3-l4-left-facet",
@@ -11585,7 +11544,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:normal",
-    "compiled_field_sha256": "2dbfb9f79c88c41d6fea2ea226243bfa161e78ced0ca1ae48b9ad9b3861e2f36",
+    "compiled_field_sha256": "bbe537bf9cacacda808674e86303ad3af70f05930ad96b5a2d29397c1d68931b",
     "statement": "The L4–L5 disc has preserved height and signal without a focal herniation."
    },
    "source_section_id": "l4-l5-disc",
@@ -11614,7 +11573,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "degeneration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:degeneration",
-    "compiled_field_sha256": "dfe365200fa7b5e67c5391002bd7832d60d8f5ce9f1bd1fe65fbbd9318e35e95",
+    "compiled_field_sha256": "9870d5fc4f83c4636e8c747572075050c42dc633a032ddffa5fd7f1666bcb3f8",
     "statement": "The L4–L5 disc is desiccated with [preserved height / mild height loss / moderate height loss / severe height loss]."
    },
    "source_section_id": "l4-l5-disc",
@@ -11667,7 +11626,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "bulge",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:bulge",
-    "compiled_field_sha256": "717252628c3dcb9a6ecf215a2b774cbb8ea6ecfd6d77a36e5d4c735f1f3709da",
+    "compiled_field_sha256": "3ba83609e5941dc7180d1b02f310b125729dec51b3eb2087f74ecc054e44d839",
     "statement": "There is [circumferential / asymmetric right-sided / asymmetric left-sided] bulging of the L4–L5 disc."
    },
    "source_section_id": "l4-l5-disc",
@@ -11716,7 +11675,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "protrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:protrusion",
-    "compiled_field_sha256": "560abfd6a1dd32dcda3ae2f64c723dfee61b3e1ac3337eb6514e5f204454bc32",
+    "compiled_field_sha256": "a6c5a9d9b6d0cae197bb724c281a3918714939253d75e992a1d97d0aa3c400f2",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L4–L5 disc protrusion."
    },
    "source_section_id": "l4-l5-disc",
@@ -11781,7 +11740,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "extrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:extrusion",
-    "compiled_field_sha256": "c33e3ee3389fb41184881b94712ed5a816c7b8007782719dbfb271df688ca8ae",
+    "compiled_field_sha256": "eed4f688b57ca926e06afd73d42dd1121eafbc66e81ffda64b110dbb19b84b6f",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L4–L5 disc extrusion."
    },
    "source_section_id": "l4-l5-disc",
@@ -11846,7 +11805,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "sequestration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:sequestration",
-    "compiled_field_sha256": "548e0e2716514f4475138ce7dc123aaac465dc8708a6472b626141ee85b887fd",
+    "compiled_field_sha256": "5a7ad7bc5e57beffe9be9804626c4bbac6d2d6daa431877f7aa6b1204925db85",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L4–L5 disc sequestration."
    },
    "source_section_id": "l4-l5-disc",
@@ -11911,7 +11870,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "migration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:migration",
-    "compiled_field_sha256": "47c580c031e95bb0797162b899881452db07b390fa93039f0db41a2966fc23b1",
+    "compiled_field_sha256": "f2da021c09c9a18ab914cc5c5cfb45982eec7a31f2d2a9950048215494c99731",
     "statement": "The L4–L5 extruded or sequestered fragment extends [cranially / caudally] by __ mm."
    },
    "source_section_id": "l4-l5-disc",
@@ -11970,7 +11929,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "fissure",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:fissure",
-    "compiled_field_sha256": "55e7094cddce2622a4f6769200c9f70977b275cca3bcf1e349db7d58c5e1f884",
+    "compiled_field_sha256": "793a0793f83a985dae72e0247d9b8ae7702f2fcf5f401c521dafb70b04a6552c",
     "statement": "There is a [posterior central / right posterolateral / left posterolateral] annular fissure at L4–L5."
    },
    "source_section_id": "l4-l5-disc",
@@ -12019,7 +11978,7 @@
     "section_id": "l4-l5-disc",
     "field_id": "endplates",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-disc:endplates",
-    "compiled_field_sha256": "c1a8f7351ab2b15f70bc937a40db9426dec3e028840742a0a02bf1facb0f01da",
+    "compiled_field_sha256": "b41297c252c2b973ab08298440986cbe93ff32b05abf1ce3e363782569c98408",
     "statement": "The opposing L4–L5 endplates have [oedematous / fatty / sclerotic] degenerative marrow change."
    },
    "source_section_id": "l4-l5-disc",
@@ -12068,7 +12027,7 @@
     "section_id": "l4-l5-canal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-canal:normal",
-    "compiled_field_sha256": "1a1955be89349eee88249b0038baffa9d54f9996cef5b7b7865bb2f1fbeccd2f",
+    "compiled_field_sha256": "34b339ccd44367072dbc6c9fb3869419ba502a058464b99d9ea85f97e162f697",
     "statement": "There is no central canal stenosis at L4–L5."
    },
    "source_section_id": "l4-l5-canal",
@@ -12097,7 +12056,7 @@
     "section_id": "l4-l5-canal",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-canal:stenosis",
-    "compiled_field_sha256": "a5cac597bf8df1ba54be98f1707151789b43c220ca4bc2886b68bdade99e6061",
+    "compiled_field_sha256": "f91455fdde62bc124ce44097b09568a0abc740435544744ba0e9d6f699f6cb45",
     "statement": "There is [mild / moderate / severe] central canal stenosis at L4–L5 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
    },
    "source_section_id": "l4-l5-canal",
@@ -12165,7 +12124,7 @@
     "section_id": "l4-l5-canal",
     "field_id": "cause",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-canal:cause",
-    "compiled_field_sha256": "324660e65fb4f1de57089fa81d0a405e366ee87263ea3dc0eeb0fb1b734447b6",
+    "compiled_field_sha256": "0ca491a0707eed2ea53fb3cf05a6f63faf99b0eae5b28545113cdbe8453dd95e",
     "statement": "L4–L5 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst]."
    },
    "source_section_id": "l4-l5-canal",
@@ -12222,7 +12181,7 @@
     "section_id": "l4-l5-right-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-recess:normal",
-    "compiled_field_sha256": "eb152bcc8442d428627fcadffeb675a1ca3117c9a6ec0ee85a989831ba29bfc4",
+    "compiled_field_sha256": "2630c05ad1577460b08fb441a0842d2ef6269225f763d17914df24fdb33fc928",
     "statement": "The right L4–L5 lateral recess and traversing L5 root are unimpeded."
    },
    "source_section_id": "l4-l5-right-recess",
@@ -12252,7 +12211,7 @@
     "section_id": "l4-l5-right-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-recess:stenosis",
-    "compiled_field_sha256": "d42b694e52733c9ca192118d09cf785516797963b6c1b2cd6342e8a9b631db2e",
+    "compiled_field_sha256": "67faab5bc022538573e93025be8557ebb0e49331e8a54ae698c6eefdfba1f933",
     "statement": "The right L4–L5 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l4-l5-right-recess",
@@ -12302,7 +12261,7 @@
     "section_id": "l4-l5-right-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-recess:root",
-    "compiled_field_sha256": "3593c40b3a0dc45b04822dc9ecb5208af0b4bde329d15e70f7e8fc70f161782f",
+    "compiled_field_sha256": "19034c30da18179131821a080c09c44c1cb5cce60b4cd94fb365408c2d48f3b7",
     "statement": "The right L5 traversing root is [contacted without displacement / displaced / compressed] at L4–L5."
    },
    "source_section_id": "l4-l5-right-recess",
@@ -12355,7 +12314,7 @@
     "section_id": "l4-l5-right-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-foramen:normal",
-    "compiled_field_sha256": "1b65f35e17a87428a60290accde3c70aa719ad5c4f806cf79bc92b4ee2e9e689",
+    "compiled_field_sha256": "4c9f4e9d884d9224c9f2b1156c92d70fc5a891ad892bcdbeb7aed22c360b50e1",
     "statement": "The right L4–L5 neural foramen is patent without exiting L4 root compression."
    },
    "source_section_id": "l4-l5-right-foramen",
@@ -12385,7 +12344,7 @@
     "section_id": "l4-l5-right-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-foramen:stenosis",
-    "compiled_field_sha256": "449960ba2d6a16535dc4ac286b8345ebc1a3c96eaaffa68faf6e84c3a5d2be83",
+    "compiled_field_sha256": "ae135740c9aaa7c14352c908dc5bf86a2425206fcb65c5fb0d397b560c88879b",
     "statement": "There is [mild / moderate / severe] right L4–L5 foraminal narrowing."
    },
    "source_section_id": "l4-l5-right-foramen",
@@ -12435,7 +12394,7 @@
     "section_id": "l4-l5-right-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-foramen:root",
-    "compiled_field_sha256": "24507288c3f4c8db6769cbb78ab75f000ea8e00778d2737ac5825daf47d3d40c",
+    "compiled_field_sha256": "51f03a7b4b06a97957fe81552062a0b740e5c2d61950bbc968bc3d0b363391c4",
     "statement": "The exiting right L4 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l4-l5-right-foramen",
@@ -12501,7 +12460,7 @@
     "section_id": "l4-l5-right-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-facet:normal",
-    "compiled_field_sha256": "7863266e89ecc341010b8474cc8587674c5ee2f6d1d7ae7d5279d57fa4d55ec1",
+    "compiled_field_sha256": "0ff3dbd88452b8c56a7161f47a14284ea51fdc1f45a9cb0b7e98af21c451717b",
     "statement": "The right L4–L5 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l4-l5-right-facet",
@@ -12531,7 +12490,7 @@
     "section_id": "l4-l5-right-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-facet:arthropathy",
-    "compiled_field_sha256": "1cc0ec770517fcfa4db04efda3662ab1f9a873aedb922184129c7c22744191ee",
+    "compiled_field_sha256": "a676082604ab799ddfd992c44bb51f40a8e75beaf1ea3907ca5df2bc8dcf90b6",
     "statement": "There is [mild / moderate / severe] right L4–L5 facet arthropathy."
    },
    "source_section_id": "l4-l5-right-facet",
@@ -12581,7 +12540,7 @@
     "section_id": "l4-l5-right-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-facet:effusion",
-    "compiled_field_sha256": "345091860681653330baed67ef3b12e547ba63de986781ea855c2997fd4256ce",
+    "compiled_field_sha256": "53aae37b5dc33d53b37c930c476fd61e3eaed5eed37982e0660e8a9c7c1c96e4",
     "statement": "The right L4–L5 facet joint contains an effusion."
    },
    "source_section_id": "l4-l5-right-facet",
@@ -12611,7 +12570,7 @@
     "section_id": "l4-l5-right-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-right-facet:cyst",
-    "compiled_field_sha256": "bc719df70f21f2b834b43a8ea88107a07971b4b651b7abd0c93fefe60b54268e",
+    "compiled_field_sha256": "8138714595950ae4a85e145891622be6a1fde658a6cda0cdbe45d5f43c190d46",
     "statement": "A right L4–L5 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l4-l5-right-facet",
@@ -12663,7 +12622,7 @@
     "section_id": "l4-l5-left-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-recess:normal",
-    "compiled_field_sha256": "ed7ccfeb316bf971c8d22e290c4d756b19cd39cde5588c1b1a55a54af91b831b",
+    "compiled_field_sha256": "e004702c5bb82d309e50415f237f483916b32580a808751ae9e0aa236e081334",
     "statement": "The left L4–L5 lateral recess and traversing L5 root are unimpeded."
    },
    "source_section_id": "l4-l5-left-recess",
@@ -12693,7 +12652,7 @@
     "section_id": "l4-l5-left-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-recess:stenosis",
-    "compiled_field_sha256": "703db791263a51d4c651f93712c2ac1d365523250a296d8d9fbb3fe42a46a92d",
+    "compiled_field_sha256": "c3bbc563421191c9ff086f6114be94d77c0fa1fcc952b8054d08c4275b2b4fa2",
     "statement": "The left L4–L5 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l4-l5-left-recess",
@@ -12743,7 +12702,7 @@
     "section_id": "l4-l5-left-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-recess:root",
-    "compiled_field_sha256": "6a30ad336f21f6fc77dd38cc7e2a9fbb65593676ddd47feeadaf7ffabfd93f76",
+    "compiled_field_sha256": "8f647c9331300f1de29e8a2701fe9a3a61cda8afe4908fe9495822efe8f7aaeb",
     "statement": "The left L5 traversing root is [contacted without displacement / displaced / compressed] at L4–L5."
    },
    "source_section_id": "l4-l5-left-recess",
@@ -12796,7 +12755,7 @@
     "section_id": "l4-l5-left-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-foramen:normal",
-    "compiled_field_sha256": "249e9a624ac15c075a2dfb2b7aac5af01aa31326b12a4be17747b1354e9ffc1e",
+    "compiled_field_sha256": "1904cb7be9cc280d1b3b8b155638a6854854361699c90a62f228c6f24d612134",
     "statement": "The left L4–L5 neural foramen is patent without exiting L4 root compression."
    },
    "source_section_id": "l4-l5-left-foramen",
@@ -12826,7 +12785,7 @@
     "section_id": "l4-l5-left-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-foramen:stenosis",
-    "compiled_field_sha256": "52eaddc0586ffdbab6eb29e96172fd8c56c678a58acd526f4146929f7deabe58",
+    "compiled_field_sha256": "43e46242980baaff4817e89c92466c673a253e9a9da29e27e686ebc74b3ae459",
     "statement": "There is [mild / moderate / severe] left L4–L5 foraminal narrowing."
    },
    "source_section_id": "l4-l5-left-foramen",
@@ -12876,7 +12835,7 @@
     "section_id": "l4-l5-left-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-foramen:root",
-    "compiled_field_sha256": "0faa2d2bf5ba16cde652e8011ce5520aa0cd5695399d052f41a457a496ece75c",
+    "compiled_field_sha256": "a8d68ff4077f627ec718d8394b13df409d4ffc0495f59b47178849685f856d13",
     "statement": "The exiting left L4 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l4-l5-left-foramen",
@@ -12942,7 +12901,7 @@
     "section_id": "l4-l5-left-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-facet:normal",
-    "compiled_field_sha256": "e6e4e5e80b377a7f624285c8792acad9dcdbb826bf17662377c0888bb8bb19f7",
+    "compiled_field_sha256": "72d86f6da6ec52936fa317785bf986649baac0b81d52fc21b3b69709cc1e5569",
     "statement": "The left L4–L5 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l4-l5-left-facet",
@@ -12972,7 +12931,7 @@
     "section_id": "l4-l5-left-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-facet:arthropathy",
-    "compiled_field_sha256": "1d041d73b849da500eb599913a64a853b93515ce55fe98c9fb090ac8086d11fa",
+    "compiled_field_sha256": "a8b1bff20faa0bdef9dc6b609010e154556eb48fc4e3a39dee3f2c6eedadd0c3",
     "statement": "There is [mild / moderate / severe] left L4–L5 facet arthropathy."
    },
    "source_section_id": "l4-l5-left-facet",
@@ -13022,7 +12981,7 @@
     "section_id": "l4-l5-left-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-facet:effusion",
-    "compiled_field_sha256": "b382a9b66f95f79ffe84f015720fe50ec9c1722df5e50832f87b752087f4197b",
+    "compiled_field_sha256": "01290dfc8e04a0156cae8c4ba050bd80c9b26e0dc63ba5fb6fb063a8b0516c52",
     "statement": "The left L4–L5 facet joint contains an effusion."
    },
    "source_section_id": "l4-l5-left-facet",
@@ -13052,7 +13011,7 @@
     "section_id": "l4-l5-left-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l4-l5-left-facet:cyst",
-    "compiled_field_sha256": "4460ee73a30691d47199b82e6cb47b7cbf071e248f9acd34d8143cf3e2ee1dc2",
+    "compiled_field_sha256": "42ecacf5e27436bd000fa10359f89b8723b802fa184be4eb068c78aa7c6a1922",
     "statement": "A left L4–L5 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l4-l5-left-facet",
@@ -13102,7 +13061,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:normal",
-    "compiled_field_sha256": "fab7b942f97eddf2cc190eeb31403ba445bd8c18c02363a6848613fd0eb13e42",
+    "compiled_field_sha256": "82cce9484e254612add5917a3ba0f2bf0acd66f0981f2d4363f2cc70c44ead75",
     "statement": "The L5–S1 disc has preserved height and signal without a focal herniation."
    },
    "source_section_id": "l5-s1-disc",
@@ -13131,7 +13090,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "degeneration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:degeneration",
-    "compiled_field_sha256": "007d589809973a2fe670ec69864db97e5055da499c23e5076d36ac2ac5c66d74",
+    "compiled_field_sha256": "200422ba0350e23ed8f1fa5037096163ea74cd1dee6852cc825d3de9ddfb8766",
     "statement": "The L5–S1 disc is desiccated with [preserved height / mild height loss / moderate height loss / severe height loss]."
    },
    "source_section_id": "l5-s1-disc",
@@ -13184,7 +13143,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "bulge",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:bulge",
-    "compiled_field_sha256": "8a39f8cc67c2a9c4408248dea373fa74183b138bb8171e22f75b603a6e7646ac",
+    "compiled_field_sha256": "551b821a17264f96de0941f4933a3071b4bb6c89d059f90dcfa2036e47d08634",
     "statement": "There is [circumferential / asymmetric right-sided / asymmetric left-sided] bulging of the L5–S1 disc."
    },
    "source_section_id": "l5-s1-disc",
@@ -13233,7 +13192,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "protrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:protrusion",
-    "compiled_field_sha256": "3484a35652672b4058c9ca17b3c3476a27645d7f3b914539d5848df702a2a809",
+    "compiled_field_sha256": "3585237b370c95aae9b1de2b5f268f2c611f2baf414d41505bc3c96111fe53d5",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L5–S1 disc protrusion."
    },
    "source_section_id": "l5-s1-disc",
@@ -13298,7 +13257,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "extrusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:extrusion",
-    "compiled_field_sha256": "c36bec568e81d352948437be4536c35194063f88b310564a7b03d694e35e6642",
+    "compiled_field_sha256": "30ab500851b645e6c878918feebede038686942e00bb7ab6f305957e1899f579",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L5–S1 disc extrusion."
    },
    "source_section_id": "l5-s1-disc",
@@ -13363,7 +13322,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "sequestration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:sequestration",
-    "compiled_field_sha256": "d53dc8ebc9048f12a42f78293b465f852c97025b45ae93bf449dff2a63242ada",
+    "compiled_field_sha256": "9e854dfedaeee2886e3a767e5a0d223dc3d0a2e8eab44c78d00bc2dee51a4516",
     "statement": "There is a [central / right subarticular / left subarticular / right foraminal / left foraminal / right extraforaminal / left extraforaminal] L5–S1 disc sequestration."
    },
    "source_section_id": "l5-s1-disc",
@@ -13428,7 +13387,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "migration",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:migration",
-    "compiled_field_sha256": "92eb96b60e86790f00cf6380e865550ce25a68bdb016526efc8f20e43332615a",
+    "compiled_field_sha256": "0d79e22df2a94041b3744e029091b2be576134d2d27de802adad6a2beb6e2e04",
     "statement": "The L5–S1 extruded or sequestered fragment extends [cranially / caudally] by __ mm."
    },
    "source_section_id": "l5-s1-disc",
@@ -13487,7 +13446,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "fissure",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:fissure",
-    "compiled_field_sha256": "cd9b8ac368aa44abd1b7e697a0e4c0218143653c51d5866e0a59ca4439c66b56",
+    "compiled_field_sha256": "f2f7b5acdd95eb190539b91c621fef35dc344380012319c54a063da3b72f4152",
     "statement": "There is a [posterior central / right posterolateral / left posterolateral] annular fissure at L5–S1."
    },
    "source_section_id": "l5-s1-disc",
@@ -13536,7 +13495,7 @@
     "section_id": "l5-s1-disc",
     "field_id": "endplates",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-disc:endplates",
-    "compiled_field_sha256": "687ff7442271876fc33f34cce1fc37410df9690cca07b4881951e47e04494cbe",
+    "compiled_field_sha256": "43e35217fba889226ced0b6387bf66d74495633daf249bbf787ede7a43ae8ddf",
     "statement": "The opposing L5–S1 endplates have [oedematous / fatty / sclerotic] degenerative marrow change."
    },
    "source_section_id": "l5-s1-disc",
@@ -13585,7 +13544,7 @@
     "section_id": "l5-s1-canal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-canal:normal",
-    "compiled_field_sha256": "f43b8f131dc8cafb43ff7af2774274c214f3b3fb1576868071d5de5337fecc49",
+    "compiled_field_sha256": "5126ddfee61a8686cae234ddbeb8cf510009abae3d967bb925bd207d0809acd7",
     "statement": "There is no central canal stenosis at L5–S1."
    },
    "source_section_id": "l5-s1-canal",
@@ -13614,7 +13573,7 @@
     "section_id": "l5-s1-canal",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-canal:stenosis",
-    "compiled_field_sha256": "b90578f63e7cf3cabe9e4a4e5fac91041804e0e908ce857539701b2fca6fe133",
+    "compiled_field_sha256": "b64661286dcf209dec64df4f0e20d290405b990a909e73fa7507d28dd4211885",
     "statement": "There is [mild / moderate / severe] central canal stenosis at L5–S1 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
    },
    "source_section_id": "l5-s1-canal",
@@ -13682,7 +13641,7 @@
     "section_id": "l5-s1-canal",
     "field_id": "cause",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-canal:cause",
-    "compiled_field_sha256": "c1b0bc864053b563018a52922cf35a7e3508bd387c7f91be403bc570d802c2e5",
+    "compiled_field_sha256": "067888319e70ed09e27f0e7a7f7849c30770cd5dfdf46f494a0d5e57d511f284",
     "statement": "L5–S1 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst]."
    },
    "source_section_id": "l5-s1-canal",
@@ -13739,7 +13698,7 @@
     "section_id": "l5-s1-right-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-recess:normal",
-    "compiled_field_sha256": "4911293383c35b8953380926c4ae60f32028c789cbbb4017f1a7a43e48e34610",
+    "compiled_field_sha256": "7ad801957bc131b19f9d5688561a8ac8bddd8dbf277221e193a0b9b83b98cee4",
     "statement": "The right L5–S1 lateral recess and traversing S1 root are unimpeded."
    },
    "source_section_id": "l5-s1-right-recess",
@@ -13769,7 +13728,7 @@
     "section_id": "l5-s1-right-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-recess:stenosis",
-    "compiled_field_sha256": "9701b2ee0c80d47700fe4cf1b72ac031da45338b2f308bd81fdffca7d8eea89a",
+    "compiled_field_sha256": "9a3cb8a4b13ad2e4a2c852c46b571c404d129ef8e83b7f31078c749d70724674",
     "statement": "The right L5–S1 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l5-s1-right-recess",
@@ -13819,7 +13778,7 @@
     "section_id": "l5-s1-right-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-recess:root",
-    "compiled_field_sha256": "3838a7b35ef6f3ff922de83c2a8381f2ac9e39766ea0589a8497c5fb7e674324",
+    "compiled_field_sha256": "60cd59418f96b158fbacc5a25b64329012cbd6fdf2be813f1155baffdbb4cec1",
     "statement": "The right S1 traversing root is [contacted without displacement / displaced / compressed] at L5–S1."
    },
    "source_section_id": "l5-s1-right-recess",
@@ -13872,7 +13831,7 @@
     "section_id": "l5-s1-right-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-foramen:normal",
-    "compiled_field_sha256": "cc954ce24a4bf9a50546437032af1882dc4148b0e1583801fd710cbbde1bc223",
+    "compiled_field_sha256": "74462e503b7936475ebdfd9b00612e5bb840b3578100990faef83ac1a2141b4e",
     "statement": "The right L5–S1 neural foramen is patent without exiting L5 root compression."
    },
    "source_section_id": "l5-s1-right-foramen",
@@ -13902,7 +13861,7 @@
     "section_id": "l5-s1-right-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-foramen:stenosis",
-    "compiled_field_sha256": "0afa2411eb00914887485a0055765f60ffe88c7fbbcac06fe01ae66b4bd5782a",
+    "compiled_field_sha256": "6b1eb181a3c797cb0247bb9e8c5ead57397b013711fb9d99216eb9481cdf3631",
     "statement": "There is [mild / moderate / severe] right L5–S1 foraminal narrowing."
    },
    "source_section_id": "l5-s1-right-foramen",
@@ -13952,7 +13911,7 @@
     "section_id": "l5-s1-right-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-foramen:root",
-    "compiled_field_sha256": "fa412ab8c05a36b4067fde8987158ec634229d8c9ccfbb7216c63119bf7ee2f9",
+    "compiled_field_sha256": "8f52a1f2d65821a29ace4b5b6f9f5e25ce37f5e978035af46f4a9b86df9179b0",
     "statement": "The exiting right L5 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l5-s1-right-foramen",
@@ -14018,7 +13977,7 @@
     "section_id": "l5-s1-right-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-facet:normal",
-    "compiled_field_sha256": "2ddacb1305f78dfe5100f9e727d522bbc67ee0367d6230b5fcea8e080a056cbe",
+    "compiled_field_sha256": "5e3ef6db6b15a4bc5dd42a1425938741bc687a050249171e16907689467f02f0",
     "statement": "The right L5–S1 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l5-s1-right-facet",
@@ -14048,7 +14007,7 @@
     "section_id": "l5-s1-right-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-facet:arthropathy",
-    "compiled_field_sha256": "5f74a6b17d1812fba605d1456ce6798612bbb3697e05e06c4803a9999df03790",
+    "compiled_field_sha256": "c263a0f391deb015f682d17ea400e6ad7c3d9ffaa33732c83f98e702131e9ed6",
     "statement": "There is [mild / moderate / severe] right L5–S1 facet arthropathy."
    },
    "source_section_id": "l5-s1-right-facet",
@@ -14098,7 +14057,7 @@
     "section_id": "l5-s1-right-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-facet:effusion",
-    "compiled_field_sha256": "6f05a8f83d2f576ac072a99f7d7b45a7a2b1271d89c5080726c0c0c4d4787982",
+    "compiled_field_sha256": "6e0bdf9c3d8590db5b17e6e2bf927a3bf7f1351eb78712f762d9a524e149910e",
     "statement": "The right L5–S1 facet joint contains an effusion."
    },
    "source_section_id": "l5-s1-right-facet",
@@ -14128,7 +14087,7 @@
     "section_id": "l5-s1-right-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-right-facet:cyst",
-    "compiled_field_sha256": "fa8d6542d9cb3e5ab8fb0408c526e9d3fcd74d0acec9b69be979758dcae45e74",
+    "compiled_field_sha256": "4081ac0b5413ab07098b6d67421bd45346a737fcb7b565c9a8c382acf8ec53bf",
     "statement": "A right L5–S1 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l5-s1-right-facet",
@@ -14180,7 +14139,7 @@
     "section_id": "l5-s1-left-recess",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-recess:normal",
-    "compiled_field_sha256": "cbe051cbe26bd20244eba0efeb1acd124bacb4c38530870f388e6dd3f8eef0b7",
+    "compiled_field_sha256": "327f4dc6ff833546154bf370deb35751c810c49ca14687f54934f2a60313b4d4",
     "statement": "The left L5–S1 lateral recess and traversing S1 root are unimpeded."
    },
    "source_section_id": "l5-s1-left-recess",
@@ -14210,7 +14169,7 @@
     "section_id": "l5-s1-left-recess",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-recess:stenosis",
-    "compiled_field_sha256": "a9221952f96045344d2c7b9e3096339e1771ad22c50bc748cbbb7a7ee30a4ccb",
+    "compiled_field_sha256": "62307a02e9e6d28210442ef622a2914d97e2eb8939aa6adbd2821d9303222bc6",
     "statement": "The left L5–S1 lateral recess is [mildly / moderately / severely] narrowed."
    },
    "source_section_id": "l5-s1-left-recess",
@@ -14260,7 +14219,7 @@
     "section_id": "l5-s1-left-recess",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-recess:root",
-    "compiled_field_sha256": "9c9d419ba2d8eff78297f478fd2f0fc143c571c7ba18b8137dcd51b0dbde8d26",
+    "compiled_field_sha256": "983ff579f2e2d3cd2dc67284843e92d1e2c8f75858bdc96a130c937b5e7cdeae",
     "statement": "The left S1 traversing root is [contacted without displacement / displaced / compressed] at L5–S1."
    },
    "source_section_id": "l5-s1-left-recess",
@@ -14313,7 +14272,7 @@
     "section_id": "l5-s1-left-foramen",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-foramen:normal",
-    "compiled_field_sha256": "a8ea20537fc4eb6cdab4bc0d3e39e707da0f849363630fe2c19ea69bbc502c41",
+    "compiled_field_sha256": "02fc842832d5953078ffbd666086f4101b6d0de3d90ba69681ad98cea6c72d9e",
     "statement": "The left L5–S1 neural foramen is patent without exiting L5 root compression."
    },
    "source_section_id": "l5-s1-left-foramen",
@@ -14343,7 +14302,7 @@
     "section_id": "l5-s1-left-foramen",
     "field_id": "stenosis",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-foramen:stenosis",
-    "compiled_field_sha256": "47b38d69242216d05c0309c85ebb0552dc239f534f16864ac77f2313cf5540e7",
+    "compiled_field_sha256": "fa2589ad0633e92a7672fd1dc69a53be949c9144a4677e96a299ee6fe9b6b6db",
     "statement": "There is [mild / moderate / severe] left L5–S1 foraminal narrowing."
    },
    "source_section_id": "l5-s1-left-foramen",
@@ -14393,7 +14352,7 @@
     "section_id": "l5-s1-left-foramen",
     "field_id": "root",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-foramen:root",
-    "compiled_field_sha256": "91035ff3357676b75c3a513347e25968a296b7750f94d0478c5e467b37861eb5",
+    "compiled_field_sha256": "35a206df6a144754dd2e4c5b97534f07833998085d0d7d8c42ea5ef78038bef4",
     "statement": "The exiting left L5 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
    },
    "source_section_id": "l5-s1-left-foramen",
@@ -14459,7 +14418,7 @@
     "section_id": "l5-s1-left-facet",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-facet:normal",
-    "compiled_field_sha256": "e57ee570affaf7fa4b91b9e122faeb8bcbc1c6009d9270bcaa415f58c70d72f3",
+    "compiled_field_sha256": "56cad9f6c55a5ffa84f06e003208021d3b21bc10fb986636f15419b9ad488e75",
     "statement": "The left L5–S1 facet joint shows no significant arthropathy."
    },
    "source_section_id": "l5-s1-left-facet",
@@ -14489,7 +14448,7 @@
     "section_id": "l5-s1-left-facet",
     "field_id": "arthropathy",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-facet:arthropathy",
-    "compiled_field_sha256": "ae726d247e9c92b8dc288b64dfe68a85716ad29f8dec65af2909b4b0f7bed800",
+    "compiled_field_sha256": "e3a3846a6a1308d6bd92dc62c73e2424a2e9ad8707d84a8961eecb3325c45782",
     "statement": "There is [mild / moderate / severe] left L5–S1 facet arthropathy."
    },
    "source_section_id": "l5-s1-left-facet",
@@ -14539,7 +14498,7 @@
     "section_id": "l5-s1-left-facet",
     "field_id": "effusion",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-facet:effusion",
-    "compiled_field_sha256": "05f11760fc7d9b33c44b91a9a0310e8fcfec60fd57098a3ae894041b10db6d64",
+    "compiled_field_sha256": "10da67b0d410e03d74388983b3f944b53f3d3a3592776f6f1974077415764a94",
     "statement": "The left L5–S1 facet joint contains an effusion."
    },
    "source_section_id": "l5-s1-left-facet",
@@ -14569,7 +14528,7 @@
     "section_id": "l5-s1-left-facet",
     "field_id": "cyst",
     "compiled_field_id": "mri.spine-lumbar-contrast:l5-s1-left-facet:cyst",
-    "compiled_field_sha256": "b48db85459efe558ce99b5046f152e4fd2389dca5bab41a30f03be63bfde9b3b",
+    "compiled_field_sha256": "01cd45a4f08d16bd3f77ef5e78c67b90d2677fd8955a7b11b816749186136af0",
     "statement": "A left L5–S1 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
    },
    "source_section_id": "l5-s1-left-facet",
@@ -14619,7 +14578,7 @@
     "section_id": "paraspinal",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:paraspinal:normal",
-    "compiled_field_sha256": "3ba78720b83b39415db600df418e96ca71d754a021251e2c2290a64877cd39af",
+    "compiled_field_sha256": "f6344de89c03613ff62ef762496acd55a309999adcb1f07c555d65318fb8f184",
     "statement": "No focal collection is seen in the visualised paraspinal tissues."
    },
    "source_section_id": "paraspinal",
@@ -14647,7 +14606,7 @@
     "section_id": "paraspinal",
     "field_id": "atrophy",
     "compiled_field_id": "mri.spine-lumbar-contrast:paraspinal:atrophy",
-    "compiled_field_sha256": "059542c5203cfbdf2b3d01255c94662a5c3b20748d8145ff2f224a77e05dc9d2",
+    "compiled_field_sha256": "ddc34ab1d74d3b44370255af5f5a2f266cc819092daafb5f53d562ab22d55edc",
     "statement": "There is [mild / moderate / severe] fatty atrophy of the paraspinal muscles."
    },
    "source_section_id": "paraspinal",
@@ -14695,7 +14654,7 @@
     "section_id": "paraspinal",
     "field_id": "collection",
     "compiled_field_id": "mri.spine-lumbar-contrast:paraspinal:collection",
-    "compiled_field_sha256": "5329d4a553652d9cd3f1e0b4e9b60ded6442f7967550d001d759f682f4ca09b2",
+    "compiled_field_sha256": "82b6f0fafe529ff60639cbf3947bf5e82e30c13ed8247f92dde2cd1e58cfa8ff",
     "statement": "There is a [right / left / midline] [paraspinal / psoas / posterior subcutaneous] collection."
    },
    "source_section_id": "paraspinal",
@@ -14762,8 +14721,8 @@
     "section_id": "enhancement",
     "field_id": "normal",
     "compiled_field_id": "mri.spine-lumbar-contrast:enhancement:normal",
-    "compiled_field_sha256": "7f7969d9c1c2de85819421a358528999fa5f36f0250fdd3c1c787d190d9e6971",
-    "statement": "There is no abnormal or epidural enhancement."
+    "compiled_field_sha256": "3cd37842bc33f0bde4641778be05304f2e659e7099160eee58029054226fb4e4",
+    "statement": "No abnormal lumbar enhancement is seen on the acquired postcontrast images."
    },
    "source_section_id": "enhancement",
    "source_field_id": "normal",
@@ -14771,7 +14730,15 @@
    "exclusive_group": null,
    "requires_context": false,
    "slots": [],
-   "requires_contrast_assessment": true
+   "requires_contrast_assessment": true,
+   "requires_acquisition": {
+    "section_id": "anatomy-examination",
+    "finding_id": "mri.spine-lumbar-contrast:examination:method",
+    "slot_id": "slot-1",
+    "values": [
+     "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+    ]
+   }
   },
   {
    "id": "mri.spine-lumbar-contrast.evidence.enhancement.lesion",
@@ -14791,8 +14758,8 @@
     "section_id": "enhancement",
     "field_id": "lesion",
     "compiled_field_id": "mri.spine-lumbar-contrast:enhancement:lesion",
-    "compiled_field_sha256": "fe9406d96be0b91d8fc37fd3e6f5ed3d7b0066d26b70d398acc66ec706538aac",
-    "statement": "An enhancing lesion is present, with [ring / solid / nodular / heterogeneous] enhancement."
+    "compiled_field_sha256": "65cba28b5b57619469304c9a529ae2599efb604a8890c060aca0921868ecd070",
+    "statement": "An enhancing [vertebral / discal / epidural / intradural / paraspinal] lesion shows [rim / solid / nodular / heterogeneous] enhancement."
    },
    "source_section_id": "enhancement",
    "source_field_id": "lesion",
@@ -14805,8 +14772,35 @@
      "kind": "choice",
      "options": [
       {
-       "value": "ring",
-       "label": "ring"
+       "value": "vertebral",
+       "label": "vertebral"
+      },
+      {
+       "value": "discal",
+       "label": "discal"
+      },
+      {
+       "value": "epidural",
+       "label": "epidural"
+      },
+      {
+       "value": "intradural",
+       "label": "intradural"
+      },
+      {
+       "value": "paraspinal",
+       "label": "paraspinal"
+      }
+     ],
+     "source_token": "[vertebral / discal / epidural / intradural / paraspinal]"
+    },
+    {
+     "id": "slot-2",
+     "kind": "choice",
+     "options": [
+      {
+       "value": "rim",
+       "label": "rim"
       },
       {
        "value": "solid",
@@ -14821,10 +14815,18 @@
        "label": "heterogeneous"
       }
      ],
-     "source_token": "[ring / solid / nodular / heterogeneous]"
+     "source_token": "[rim / solid / nodular / heterogeneous]"
     }
    ],
-   "requires_contrast_assessment": true
+   "requires_contrast_assessment": true,
+   "requires_acquisition": {
+    "section_id": "anatomy-examination",
+    "finding_id": "mri.spine-lumbar-contrast:examination:method",
+    "slot_id": "slot-1",
+    "values": [
+     "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+    ]
+   }
   },
   {
    "id": "mri.spine-lumbar-contrast.evidence.enhancement.size",
@@ -14844,7 +14846,7 @@
     "section_id": "enhancement",
     "field_id": "size",
     "compiled_field_id": "mri.spine-lumbar-contrast:enhancement:size",
-    "compiled_field_sha256": "fce649e4b7681f313538952040a4997ac58e9857a51dc7c92a6d8af33efe4d6d",
+    "compiled_field_sha256": "a17c4ba280dfb0ee2c1dd2d823e325d135ce3996552654915ff0da715446b09f",
     "statement": "The enhancing lesion measures __ mm."
    },
    "source_section_id": "enhancement",
@@ -14863,6 +14865,14 @@
      "unit": "mm"
     }
    ],
+   "requires_acquisition": {
+    "section_id": "anatomy-examination",
+    "finding_id": "mri.spine-lumbar-contrast:examination:method",
+    "slot_id": "slot-1",
+    "values": [
+     "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+    ]
+   },
    "measurement": {
     "units": "mm",
     "axes": "enhancing lesion dimension"
@@ -14887,8 +14897,8 @@
     "section_id": "enhancement",
     "field_id": "pattern",
     "compiled_field_id": "mri.spine-lumbar-contrast:enhancement:pattern",
-    "compiled_field_sha256": "90611d506c80c6a87b8c8ac9e47202e76c268445b7ef3a3bca697399917dfb15",
-    "statement": "There is [discal / epidural / leptomeningeal / nerve root] enhancement."
+    "compiled_field_sha256": "4686adedd7c55e03447388ba4d7105b92bfd52ad0d50c4075bf45746fe66e535",
+    "statement": "There is abnormal [discal / epidural / leptomeningeal / paraspinal] enhancement."
    },
    "source_section_id": "enhancement",
    "source_field_id": "pattern",
@@ -14913,14 +14923,75 @@
        "label": "leptomeningeal"
       },
       {
-       "value": "nerve root",
-       "label": "nerve root"
+       "value": "paraspinal",
+       "label": "paraspinal"
       }
      ],
-     "source_token": "[discal / epidural / leptomeningeal / nerve root]"
+     "source_token": "[discal / epidural / leptomeningeal / paraspinal]"
     }
    ],
-   "requires_contrast_assessment": true
+   "requires_contrast_assessment": true,
+   "requires_acquisition": {
+    "section_id": "anatomy-examination",
+    "finding_id": "mri.spine-lumbar-contrast:examination:method",
+    "slot_id": "slot-1",
+    "values": [
+     "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+    ]
+   }
+  },
+  {
+   "id": "mri.spine-lumbar-contrast.evidence.enhancement.cauda-enhancement",
+   "requirement_type": "enhancement",
+   "evidence_types": [
+    "enhancement"
+   ],
+   "required_evidence": [
+    "enhancement"
+   ],
+   "required_representations": [],
+   "clinical_approval": false,
+   "requires_current_patient_evidence": true,
+   "report_provenance": {
+    "format": "descriptor",
+    "path": "data/radiology/anatomic-additions-20261130.json",
+    "section_id": "enhancement",
+    "field_id": "cauda-enhancement",
+    "compiled_field_id": "mri.spine-lumbar-contrast:enhancement:cauda-enhancement",
+    "compiled_field_sha256": "772a95c1f40694542cf86091ffa54e4605368c760547e1704628224c88e162b3",
+    "statement": "There is [smooth / nodular] cauda equina enhancement."
+   },
+   "source_section_id": "enhancement",
+   "source_field_id": "cauda-enhancement",
+   "requires_any": [],
+   "exclusive_group": null,
+   "requires_context": false,
+   "slots": [
+    {
+     "id": "slot-1",
+     "kind": "choice",
+     "options": [
+      {
+       "value": "smooth",
+       "label": "smooth"
+      },
+      {
+       "value": "nodular",
+       "label": "nodular"
+      }
+     ],
+     "source_token": "[smooth / nodular]"
+    }
+   ],
+   "requires_contrast_assessment": true,
+   "requires_acquisition": {
+    "section_id": "anatomy-examination",
+    "finding_id": "mri.spine-lumbar-contrast:examination:method",
+    "slot_id": "slot-1",
+    "values": [
+     "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+    ]
+   }
   },
   {
    "id": "mri.spine-lumbar-contrast.evidence.quick.technique",

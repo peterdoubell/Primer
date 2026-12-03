@@ -262,10 +262,11 @@ window.PrimerStructuredReporting = (() => {
       } else findings.push(block(section.label === section.label.toUpperCase() ? section.label.charAt(0) + section.label.slice(1).toLowerCase() : section.label, section.text));
     }
     findings.push(...assessments);
+    const studyTitle = exam.report_title || exam.title;
     const study = includeProtocol
-      ? [exam.title + '\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\n')),
+      ? [studyTitle + '\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\n')),
         block('Findings', findings.join('\n\n'))]
-      : [exam.title, ...examination, ...findings];
+      : [studyTitle, ...examination, ...findings];
     return [block('Clinical history', fields.clinical_history?.trim()), block('Comparison', fields.comparison?.trim()),
       ...study, block('Impression', fields.impression?.trim()), block('Recommendation', fields.recommendation?.trim())].join('\n\n');
   }
@@ -481,7 +482,7 @@ window.PrimerStructuredReporting = (() => {
         await root.flush(); const report = reportResult();
         if (!report.complete) throw Error('Complete the selected findings before copying.');
         if (options.onCopy) await options.onCopy(root.getState(), report.text);
-        else await copyReport(report.text, investigation()?.title);
+        else await copyReport(report.text, investigation()?.report_title || investigation()?.title);
         feedback.textContent = 'Report copied.';
       } catch (error) { feedback.textContent = error.message || 'Copy unavailable. Select the report text to copy it.'; }
       finally { copying = false; copy.disabled = !reportResult().complete; }
@@ -525,7 +526,7 @@ window.PrimerStructuredReporting = (() => {
       };
       edit(reportOpening, 'clinical_history');
       edit(reportOpening, 'comparison');
-      reportOpening.append(element('h4', exam.title, 'rad-report-study'));
+      reportOpening.append(element('h4', exam.report_title || exam.title, 'rad-report-study'));
       const protocol = exam.report_protocol;
       if (protocol) {
         edit(reportOpening, 'protocol', protocol.confirmed_only ? 'Acquisition details (if performed)' : protocolHeading(exam));
@@ -871,7 +872,7 @@ window.PrimerStructuredReporting = (() => {
       preview.textContent = result.text || (acquisitionConflict
         ? 'Resolve the acquisition conflict to preview and copy this report. Your other findings are retained.'
         : 'Select findings to build the report.');
-      if (result.text) renderReportPreview(preview, result.text, exam?.title);
+      if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);
       copy.disabled = copying || !result.complete;
       const remaining = (investigation()?.sections || []).filter(section => { if(!sectionScopeActive(section,state.selections))return false; const value = selected(section); return !value.normal && !value.not_assessed && !Object.keys(value.findings || {}).length && !(value.instances || []).some?.(entry => entry?.not_assessed || Object.keys(entry?.findings || {}).length); }).length;
       feedback.textContent = result.missing.length ? 'Choose remaining details: ' + result.missing.map(item => item.label).join(', ') : remaining ? remaining + ' unselected ' + (remaining === 1 ? 'section' : 'sections') + ' — omitted from report.' : '';

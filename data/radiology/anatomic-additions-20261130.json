@@ -25,6 +25,11 @@
    "id": "ct-pars",
    "title": "Sasaji and colleagues: serial CT of bilateral L5 pars defects",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5168473/"
+  },
+  {
+   "id": "acr-asnr-adult-spine",
+   "title": "ACR–ASNR–SABI–SSR Practice Parameter for MRI of the Adult Spine",
+   "url": "https://www.acr.org/-/media/ACR/Files/Practice-Parameters/MR-Adult-Spine.pdf"
   }
  ],
  "investigations": {
@@ -8990,9 +8995,10 @@
      "findings": [
       {
        "id": "method",
-       "label": "Modality",
-       "text": "The examination was performed using [non-contrast lumbar MRI / lumbar MRI with intravenous contrast].",
-       "exclusive_group": "method"
+       "label": "Performed acquisition",
+       "text": "The examination included [unenhanced lumbar MRI only / matched precontrast and diagnostic postcontrast T1-weighted lumbar images / IV contrast administration with nondiagnostic postcontrast lumbar images].",
+       "exclusive_group": "method",
+       "scope_change_prompt": "Changing the acquisition clears contrast-dependent observations. Continue?"
       },
       {
        "id": "quality",
@@ -9001,7 +9007,8 @@
       }
      ],
      "source_ids": [
-      "acr-parameters"
+      "acr-parameters",
+      "acr-asnr-adult-spine"
      ],
      "exclude_from_bulk_normal": true
     },
@@ -9084,11 +9091,6 @@
        "id": "clumping",
        "label": "Root clumping",
        "text": "The cauda equina roots are [centrally clumped / peripherally adherent / distorted by a focal mass]."
-      },
-      {
-       "id": "enhancement",
-       "label": "Root enhancement after contrast",
-       "text": "On post-contrast imaging there is [smooth / nodular] cauda equina enhancement."
       }
      ],
      "source_ids": [
@@ -10364,17 +10366,26 @@
     },
     {
      "id": "enhancement",
-     "label": "Enhancement",
+     "label": "Abnormal lumbar enhancement",
      "group": "Enhancement",
-     "normal": "There is no abnormal or epidural enhancement.",
+     "normal": "No abnormal lumbar enhancement is seen on the acquired postcontrast images.",
      "source_ids": [
-      "acr-parameters"
+      "acr-asnr-adult-spine"
      ],
+     "exclude_from_bulk_normal": true,
+     "requires_scope": {
+      "section_id": "examination",
+      "finding_id": "method",
+      "slot_id": "slot-1",
+      "values": [
+       "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+      ]
+     },
      "findings": [
       {
        "id": "lesion",
        "label": "Enhancing lesion",
-       "text": "An enhancing lesion is present, with [ring / solid / nodular / heterogeneous] enhancement."
+       "text": "An enhancing [vertebral / discal / epidural / intradural / paraspinal] lesion shows [rim / solid / nodular / heterogeneous] enhancement."
       },
       {
        "id": "size",
@@ -10382,16 +10393,28 @@
        "text": "The enhancing lesion measures __ mm.",
        "requires_any": [
         "lesion"
-       ]
+       ],
+       "slot_overrides": {
+        "slot-1": {
+         "minimum": 0
+        }
+       }
       },
       {
        "id": "pattern",
-       "label": "Pattern of enhancement",
-       "text": "There is [discal / epidural / leptomeningeal / nerve root] enhancement."
+       "label": "Distribution",
+       "text": "There is abnormal [discal / epidural / leptomeningeal / paraspinal] enhancement."
+      },
+      {
+       "id": "cauda-enhancement",
+       "label": "Cauda equina root enhancement",
+       "text": "There is [smooth / nodular] cauda equina enhancement."
       }
      ]
     }
-   ]
+   ],
+   "reviewed_at": "2026-12-03",
+   "report_title": "MRI lumbar spine"
   },
   "xr.scaphoid": {
    "guide_id": "rad.5.wrist-hand",

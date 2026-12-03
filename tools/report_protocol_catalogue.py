@@ -322,3 +322,8 @@ for identifiers, label, options, sources in PROTOCOLS:
         ADDITIONAL_PROTOCOLS[identifier] = {
             'label': label, 'options': options, 'sources': sources, 'study_specific': True,
         }
+
+# Both lumbar forms record the performed acquisition separately. Their quick-report
+# protocol is a prepared example and may include gadolinium that was never given.
+for identifier in ('ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast'):
+    ADDITIONAL_PROTOCOLS[identifier]['confirmed_only'] = True

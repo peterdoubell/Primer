@@ -110,7 +110,7 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
     assert index['count'] == live['investigations'] == 346
     assert {row['id'] for row in index['modules']} == {row['investigation_id'] for row in live['rows']}
     current = json.loads((ROOT / 'data/radiology/descriptor-reporting.json').read_bytes())
-    assert live['report_sections'] == current['summary']['anatomic_structures'] == 7461
+    assert live['report_sections'] == current['summary']['anatomic_structures'] == 7462
     assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (143, 203)
     assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 7)
     cap = next(row for row in live['rows'] if row['investigation_id'] == 'ct.chest-abdomen-pelvis')

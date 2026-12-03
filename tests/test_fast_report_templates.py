@@ -420,7 +420,7 @@ def test_the_click_builder_default_acquisition_is_the_template_protocol_with_an_
             assert {k: v for k, v in acquisition.items() if k != 'standard_text'} == {
                 k: v for k, v in before.items() if k != 'standard_text'}, investigation['id']
             item = library.get(investigation['id'])
-            if item and rt.acquisition_heading(investigation['id'], item):
+            if item and rt.acquisition_heading(investigation['id'], item) and not acquisition.get('confirmed_only'):
                 assert acquisition['standard_text'] == item['technique']['normal'], investigation['id']
                 aligned += 1
             else:

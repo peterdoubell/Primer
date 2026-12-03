@@ -99,6 +99,8 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                              'sections':sections,'presentation':'anatomic_rows','content_revision':definition.get('reviewed_at', authored['version']),
                              'sources':[sources[key] for key in sorted({key for row in definition['sections'] for key in row['source_ids']})],
                              'clinical_approval':False}
+            if definition.get('report_title'):
+                investigation['report_title'] = definition['report_title']
             if definition.get('use_authored_normals'):
                 investigation['use_authored_normals'] = True
             if definition.get('base_investigation_id'):
