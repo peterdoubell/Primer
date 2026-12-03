@@ -299,7 +299,8 @@ NONCONTRAST = {
     'ra.ct-covid': ('lungs', 'Thin-section lung and soft-tissue reconstructions.'),
     'ra.ct-airways': ('tracheobronchial tree', 'Thin-section multiplanar airway reconstructions.', 'Expiratory airway series.'),
     'ct.brain-contrast': ('head from skull base to vertex', 'Brain and bone reconstructions.', 'Repeat acquisition after IV iodinated contrast.'),
-    'ct.spine-lumbar': ('lumbar spine', 'Thin-section bone reconstruction with sagittal and coronal reformats.'),
+    'ct.spine-lumbar': ('lumbar spine', 'Thin-section bone reconstruction with sagittal and coronal reformats.',
+                        'CT of the lumbar spine after IV contrast.', 'Soft-tissue reconstructions.'),
     'ct.spine-thoracic': ('thoracic spine', 'Thin-section bone reconstruction with sagittal and coronal reformats.'),
     'msk.ct-spine-postoperative': ('operated spinal levels', 'Multiplanar bone and soft-tissue reconstructions.', 'Metal artefact reduction reconstructions.'),
 }

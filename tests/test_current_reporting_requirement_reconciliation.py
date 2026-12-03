@@ -78,7 +78,14 @@ def test_all_sixty_two_brain_rows_have_explicit_ids_and_source_limitations():
     # The frozen reconciliation predates the separately verified atlas extension.
     # Restore only its exact input bytes; all semantic rows still compare intact.
     from tools.atlas_schematic_runtime_compatibility import before_atlas_schematic_bytes
-    actual['input_sha256'] = {path: hashlib.sha256(before_atlas_schematic_bytes(path, (ROOT/path).read_bytes(), allow_older=True)).hexdigest() for path in actual['input_sha256']}
+    for path in actual['input_sha256']:
+        raw = before_atlas_schematic_bytes(path, (ROOT/path).read_bytes(), allow_older=True)
+        if path == REPORT_FILE:
+            # The frozen receipt also predates 22 acquisition-limitation edits in this authored file.
+            current = b'Assessment is limited by [motion / metal artefact / incomplete coverage / low signal].'
+            assert raw.count(current) == 22
+            raw = raw.replace(current, current[:-2] + b' / limited acoustic window].')
+        actual['input_sha256'][path] = hashlib.sha256(raw).hexdigest()
     assert actual == read(OUT + "/brain-reporting-requirements.json")
     assert len(actual["all_report_rows"]) == 62
     assert all(r["requirement_ids"] and not r["clinical_representation_complete"] for r in actual["all_report_rows"])
@@ -98,7 +105,7 @@ def test_global_reconciliation_retains_all_report_rows_without_module_alias_shor
     data = json.loads(before_structure_display_names((ROOT / REQUIREMENTS).read_bytes()))
     result = reporting_reconciliation(ROOT, data)
     assert result == read("docs/mullerian-reporting-inventory/reporting-reconciliation.json")
-    assert (result["current_investigations"], result["current_report_rows"]) == (346, 7428)
+    assert (result["current_investigations"], result["current_report_rows"]) == (346, 7461)
     assert (result["expanded_investigation_identities"], result["without_dedicated_inventory"]) == (99, 247)
     rows = {r["investigation_id"]: r for r in result["investigations"]}
     assert rows["ra.thoracolumbar-injury"]["relationship"] == "declared_duplicate_pathway_with_unresolved_instantiation"

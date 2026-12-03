@@ -4,13 +4,16 @@ Run from repository root. References describe the imaging domains; these
 reporting statements are original and have not undergone clinical approval.
 """
 import copy
+import gzip
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSIGNMENT = [{'guide_id': 'rad.4.head-trauma', 'investigation_id': 'template:head-trauma-report', 'title': 'Head Injury: Selecting, Timing and Reading the Trauma CT', 'modality': None}, {'guide_id': 'rad.5.craniosynostosis', 'investigation_id': 'ra.craniosynostosis', 'title': 'Craniosynostosis imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.neonatal-spine', 'investigation_id': 'ra.ultrasound-neonatal-spine', 'title': 'Ultrasound neonatal spine', 'modality': 'Ultrasound'}, {'guide_id': 'rad.5.paeds-masses-neuro', 'investigation_id': 'ra.ultrasound-neonatal-brain', 'title': 'Ultrasound neonatal brain', 'modality': 'Ultrasound'}, {'guide_id': 'rad.4.spine-imaging', 'investigation_id': 'ra.mri-lumbar-disc', 'title': 'MRI lumbar disc disease', 'modality': 'MRI'}, {'guide_id': 'rad.4.spine-imaging', 'investigation_id': 'ra.mri-myelopathy', 'title': 'MRI myelopathy', 'modality': 'MRI'}, {'guide_id': 'rad.4.stroke', 'investigation_id': 'ra.acute-stroke', 'title': 'CT and MRI acute stroke', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.brain-anatomy', 'investigation_id': 'ra.brain-anatomy', 'title': 'Brain anatomy and vascular territories', 'modality': 'Reference'}, {'guide_id': 'rad.5.brain-tumour', 'investigation_id': 'ra.mri-brain-tumours', 'title': 'MRI brain tumours', 'modality': 'MRI'}, {'guide_id': 'rad.5.cns-infection', 'investigation_id': 'ra.mri-cns-enhancement', 'title': 'MRI CNS enhancement patterns', 'modality': 'MRI'}, {'guide_id': 'rad.5.dementia', 'investigation_id': 'ra.mri-dementia', 'title': 'MRI dementia', 'modality': 'MRI'}, {'guide_id': 'rad.5.epilepsy-mri', 'investigation_id': 'ra.mri-epilepsy', 'title': 'MRI epilepsy', 'modality': 'MRI'}, {'guide_id': 'rad.5.intracranial-haemorrhage', 'investigation_id': 'ra.ct-traumatic-haemorrhage', 'title': 'CT traumatic intracranial haemorrhage', 'modality': 'CT'}, {'guide_id': 'rad.5.intracranial-haemorrhage', 'investigation_id': 'ra.intracranial-haemorrhage', 'title': 'Non-traumatic intracranial haemorrhage imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.ms-white-matter', 'investigation_id': 'ra.mri-ms', 'title': 'MRI multiple sclerosis', 'modality': 'MRI'}, {'guide_id': 'rad.5.peripheral-vascular', 'investigation_id': 'ra.carotid-obstruction', 'title': 'Carotid obstruction imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.sella', 'investigation_id': 'ra.mri-sella', 'title': 'MRI sella and parasellar region', 'modality': 'MRI'}, {'guide_id': 'rad.5.venous-csf', 'investigation_id': 'ra.venous-sinus-thrombosis', 'title': 'CT and MR venography — sinus thrombosis', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.venous-csf', 'investigation_id': 'ra.intracranial-hypotension', 'title': 'MRI spontaneous intracranial hypotension', 'modality': 'MRI'}, {'guide_id': 'rad.5.deep-neck-spaces', 'investigation_id': 'ra.mri-neck-spaces', 'title': 'MRI infra- and suprahyoid neck', 'modality': 'MRI'}, {'guide_id': 'rad.5.deep-neck-spaces', 'investigation_id': 'ra.head-neck-malignancy', 'title': 'Head and neck tumour imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.esophagus-swallowing', 'investigation_id': 'ra.swallowing', 'title': 'Fluoroscopic swallowing examination', 'modality': 'Radiography'}, {'guide_id': 'rad.5.neck-nodes', 'investigation_id': 'ra.cervical-lymph-nodes', 'title': 'Cervical lymph node map', 'modality': 'Reference'}, {'guide_id': 'rad.5.orbit', 'investigation_id': 'ra.ct-mri-eye', 'title': 'CT and MRI eye', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.paeds-masses-neuro', 'investigation_id': 'ra.paediatric-neck-masses', 'title': 'Paediatric neck mass imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.sinuses', 'investigation_id': 'ra.mri-sinuses', 'title': 'MRI paranasal sinuses', 'modality': 'MRI'}, {'guide_id': 'rad.5.temporal-bone', 'investigation_id': 'ra.ct-temporal-bone', 'title': 'CT temporal bone', 'modality': 'CT'}, {'guide_id': 'rad.5.thyroid-tirads', 'investigation_id': 'ra.ultrasound-thyroid', 'title': 'Ultrasound thyroid — TI-RADS', 'modality': 'Ultrasound'}, {'guide_id': 'rad.5.tinnitus', 'investigation_id': 'ra.tinnitus', 'title': 'Tinnitus imaging', 'modality': 'Multimodality'}, {'guide_id': 'rad.5.trigeminal', 'investigation_id': 'ra.mri-trigeminal', 'title': 'MRI trigeminal neuralgia', 'modality': 'MRI'}]
-FORMS = json.loads((ROOT / 'data/radiology/descriptor-reporting.json').read_text())['forms']
+# The original source list determines the stable neuro-ref IDs. Re-reading
+# the later combined catalogue would renumber otherwise unchanged references.
+FORMS = json.loads(gzip.decompress((ROOT / 'data/radiology/descriptor-reporting-v1.json.gz').read_bytes()))['forms']
 OUT = {'version': '2026-10-23', 'sources': [], 'investigations': {}, 'coverage': []}
 SOURCE_LOOKUP = {}
 for assignment in ASSIGNMENT:
@@ -53,9 +56,12 @@ def size(parent='lesion', noun='The lesion'):
     return f('dimensions', 'Three dimensions', noun + ' measures __ × __ × __ mm.', parents=[parent])
 
 def protocol(rows, modalities, extra=None):
+    limitations = ['motion', 'metal artefact', 'incomplete coverage', 'low signal']
+    if any('ultrasound' in method.lower().split() for method in modalities):
+        limitations.append('limited acoustic window')
     rows.append(row('examination', 'Examination performed', 'Technique', None, [
         f('method', 'Modality', 'The examination was performed using ' + ('[' + ' / '.join(modalities) + ']' if len(modalities)>1 else modalities[0]) + '.', exclusive='method'),
-        f('quality', 'Technical limitation', 'Assessment is limited by [motion / metal artefact / incomplete coverage / low signal / limited acoustic window].'),
+        f('quality', 'Technical limitation', 'Assessment is limited by [' + ' / '.join(limitations) + '].'),
     ] + (extra or []), skip=True))
 
 def mass_effect(rows):

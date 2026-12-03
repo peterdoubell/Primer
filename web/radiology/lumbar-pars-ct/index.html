@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Lumbar pars on CT · Primer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Return to reporting">
+        <a href="/app/#/radiology/ct.spine-lumbar">← CT lumbar spine report</a>
+      </nav>
+      <header>
+        <h1>Lumbar pars on CT</h1>
+        <p>Trace the L5 pars interarticularis and pedicle on published CT sections.</p>
+      </header>
+      <nav class="cases" aria-label="Published cases">
+        <a href="#bilateral">Bilateral pars defects and union</a>
+        <a href="#pedicle">Left pars and pedicle fractures</a>
+      </nav>
+      <section id="bilateral" aria-labelledby="bilateral-title">
+        <h2 id="bilateral-title">Bilateral L5 pars defects and union</h2>
+        <p class="lead">
+          At presentation, both L5 pars showed fissures. One year later, the authors reported union on both
+          sides. Select a view to compare the two examinations.
+        </p>
+        <fieldset data-controls="bilateral">
+          <legend>CT view at both time points</legend>
+          <label><input type="radio" name="bilateral-plane" value="axial" checked /> Axial</label>
+          <label><input type="radio" name="bilateral-plane" value="right" /> Right parasagittal</label>
+          <label><input type="radio" name="bilateral-plane" value="left" /> Left parasagittal</label>
+          <label><input type="radio" name="bilateral-plane" value="all" /> Whole figures</label>
+        </fieldset>
+        <div class="pair">
+          <figure id="baseline">
+            <figcaption>
+              <h3>Presentation</h3>
+              <span>Figure 1</span>
+            </figcaption>
+            <div class="frame" role="region" aria-label="Presentation CT viewport" tabindex="0">
+              <div class="window"><img alt="" /></div>
+            </div>
+            <p class="caption"></p>
+            <p class="image-state" role="status"></p>
+            <button type="button" class="retry" hidden>Retry presentation image</button>
+          </figure>
+          <figure id="followup">
+            <figcaption>
+              <h3>One-year follow-up</h3>
+              <span>Figure 2</span>
+            </figcaption>
+            <div class="frame" role="region" aria-label="Follow-up CT viewport" tabindex="0">
+              <div class="window"><img alt="" /></div>
+            </div>
+            <p class="caption"></p>
+            <p class="image-state" role="status"></p>
+            <button type="button" class="retry" hidden>Retry follow-up image</button>
+          </figure>
+        </div>
+        <label class="scale"
+          ><input type="checkbox" data-scale="bilateral" /> Inspect at source pixel size</label
+        >
+        <aside>
+          <h3>What to compare</h3>
+          <p>
+            Follow each pars between the superior and inferior articular processes. In Figure 1 the black
+            arrows mark the defects. Inspect the corresponding region in Figure 2 for restored bony
+            continuity. The authors matched the views by anatomical plane. Slice positions and magnification
+            may differ.
+          </p>
+        </aside>
+        <p class="credit">
+          Tatsuro Sasaji and colleagues, <cite>Case Reports in Medicine</cite> (2016). Figures 1 and 2,
+          rendered from the publication PDF with the authors’ labels and arrows.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5168473/">Article and captions</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        </p>
+        <noscript
+          ><a href="/source-media/reference-media/lesson-sources/lumbar-pars-ct/bilateral-baseline.png"
+            >Open presentation figure</a
+          >
+          ·
+          <a href="/source-media/reference-media/lesson-sources/lumbar-pars-ct/bilateral-followup.png"
+            >Open one-year figure</a
+          ></noscript
+        >
+      </section>
+      <section id="pedicle" aria-labelledby="pedicle-title">
+        <h2 id="pedicle-title">Left L5 pars and ipsilateral pedicle fracture</h2>
+        <p class="lead">
+          In a separate patient, sagittal and axial CT showed two fractures on the left at L5. The authors
+          marked the pars defect in red and the pedicle fracture in yellow.
+        </p>
+        <fieldset data-controls="pedicle">
+          <legend>Publication view</legend>
+          <label><input type="radio" name="pedicle-plane" value="axial" checked /> Axial CT</label>
+          <label><input type="radio" name="pedicle-plane" value="sagittal" /> Sagittal CT</label>
+          <label><input type="radio" name="pedicle-plane" value="all" /> Whole figure with radiographs</label>
+        </fieldset>
+        <figure id="fractures">
+          <figcaption>
+            <h3>Preoperative imaging</h3>
+            <span>Figure 1</span>
+          </figcaption>
+          <div class="frame" role="region" aria-label="Pars and pedicle CT viewport" tabindex="0">
+            <div class="window"><img alt="" /></div>
+          </div>
+          <p class="caption"></p>
+          <p class="image-state" role="status"></p>
+          <button type="button" class="retry" hidden>Retry fracture image</button>
+        </figure>
+        <label class="scale"
+          ><input type="checkbox" data-scale="pedicle" /> Inspect at source pixel size</label
+        >
+        <aside>
+          <h3>Locate each fracture</h3>
+          <p>
+            On the axial view, trace the pedicle from the vertebral body toward the posterior arch. The yellow
+            arrow marks its interruption. Farther posteriorly, the red arrow marks the separate pars defect.
+            The whole figure also includes the authors’ frontal and lateral radiographs in panels A and B.
+          </p>
+        </aside>
+        <p class="credit">
+          Ryo Takahashi, Koji Hayashi, Kosuke Misaki and Katsunori Mizuno, <cite>Cureus</cite> (2026). Figure
+          1, copied from the original PDF image stream.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13110099/">Article and captions</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        </p>
+        <noscript
+          ><a href="/source-media/reference-media/lesson-sources/lumbar-pars-ct/left-pars-pedicle.jpg"
+            >Open the original figure</a
+          ></noscript
+        >
+      </section>
+      <footer>
+        These publication figures show selected sections from the reported cases. They provide no DICOM
+        volume, calibrated measurements or assessment of the current patient.
+      </footer>
+    </main>
+  </body>
+</html>

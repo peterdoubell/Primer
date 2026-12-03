@@ -98,13 +98,15 @@ def live_coverage():
     neck_links = validate_links(json.loads((root / LINKS).read_text()), root)['links']
     torso = cap.validate(json.loads((root / cap.OUTPUT).read_text()), root)
     from tools.anatomy_sources import build_ct_liver_inventories as liver
-    liver_rows = []
-    for exam in liver.EXAMS:
-        item = json.loads((root / liver.OUTPUTS[exam]).read_text())
-        liver_rows.append((item, liver.OUTPUTS[exam], liver.references(item, root)))
+    from tools.anatomy_sources import build_lumbar_mri_inventories as lumbar
+    study_rows = []
+    for builder in (liver, lumbar):
+        for path in builder.OUTPUTS.values():
+            item = json.loads((root / path).read_text())
+            study_rows.append((item, path, builder.references(item, root)))
     typed_sources = {}
     typed_contexts = {}
-    for typed, path, links in [(neck, OUTPUT, neck_links), (torso, cap.OUTPUT, cap.references(torso, root)), *liver_rows]:
+    for typed, path, links in [(neck, OUTPUT, neck_links), (torso, cap.OUTPUT, cap.references(torso, root)), *study_rows]:
         identifier = typed['investigation_id']
         if identifier in inventories or identifier not in current:
             raise ValueError('Descriptor inventory must name one new exact current reporting identity')
@@ -152,7 +154,7 @@ def live_coverage():
             "The legacy literal counter still counts parent/part ID attachments; representation denominators use the established fidelity auditor's leaves.",
             'No requirements or complete-set denominator are invented for studies without dedicated inventories.',
             'An unknown inventory does not mean that all source artwork is absent.',
-            'The typed neck, torso and exact liver-study records distinguish patient findings, measurements and clinical classifications from anatomical learning targets.'],
+            'The typed neck, torso, liver and lumbar MRI records distinguish patient findings, measurements and clinical classifications from anatomical learning targets.'],
         rows=rows)
 
 

@@ -226,7 +226,11 @@ def test_unselected_anatomy_and_absent_normals_are_never_filled_in(form, inv):
         result = ENGINE.render_descriptors(form, scoped_state(inv,section,{section['id']: {'normal': True}}))
         if section['normal']:
             assert result['valid'], (section['id'], result['issues'])
-            assert any(re.fullmatch(r'(?:• )?(?:[^\n]+, )?[^\n]+: (?:normal|none)\.', block['text']) for block in result['sections'])
+            if inv.get('use_authored_normals'):
+                block, = [b for b in result['sections'] if b['section_id'] == section['report_section_id']]
+                assert block['text'].removeprefix('• ') == section['normal']['text']
+            else:
+                assert any(re.fullmatch(r'(?:• )?(?:[^\n]+, )?[^\n]+: (?:normal|none)\.', block['text']) for block in result['sections'])
             assert len(result['sections']) == 1 + int(bool(section.get('requires_scope')))
             assert not section['normal']['slots']
         else:

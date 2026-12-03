@@ -1,0 +1,28 @@
+@ math.3.trig
+~ Sight a survey reflector
+from: https://www.ngs.noaa.gov/PUBS_LIB/NOAA_TR_NOS_NGS_51_2015_02_16.pdf
+goal: Reconstruct a height from horizontal distance and elevation angle and account for the instrument and target offsets.
+intro: NOAA’s 2013–2014 survey used ground marks and a reflector mounted above the Washington Monument. In a flat model, a horizontal line from the instrument forms a right angle with the vertical line through the reflector.
+  show: flow Measure horizontal run > Sight at angle θ > Find rise with run × tan θ > Account for the two offsets
+demo: At W M West the mark is 10.099 m below the floor reference and the instrument is 1.6529 m above the mark. This puts the instrument axis at −8.4461 m. The reflector sits 0.3723 m above the peak.
+  show: table Quantity | Value ;; Mark relative to floor | −10.099 m ;; Instrument above mark | 1.6529 m ;; Instrument axis relative to floor | −8.4461 m
+P: You know the horizontal distance d and the angle θ above horizontal. Which expression gives the rise from the instrument to the reflector?
+  + d × tan θ :: The vertical rise is opposite the angle and the horizontal run is adjacent.
+  - d × sin θ :: [used-horizontal-as-hypotenuse] Sine multiplies the sloping distance to give the rise. Here d runs horizontally.
+  - d ÷ tan θ :: [inverted-the-ratio] Tangent is rise divided by horizontal run. Multiply by the run.
+  hint: Sketch the angle at the instrument and identify its opposite and adjacent sides.
+  why: tan θ = rise / run, giving rise = d × tan θ.
+F: The modelled vertical rise at W M West is 177.8644 m. Add the instrument axis height of −8.4461 m. What is the reflector height above the floor, in metres?
+  frame: Reflector height = __ m
+  answer: 169.4183
+  x 177.8644 :: [different-zero] This rise starts at the instrument axis, below the floor. Move the starting level to the floor.
+  x 186.3105 :: [wrong-offset-sign] The instrument is below the floor, so its signed height is negative.
+  hint: Start at −8.4461, then rise 177.8644.
+  why: −8.4461 + 177.8644 = 169.4183 m. This locates the reflector.
+>P: At the USFS mark the instrument axis is 0.4275 m above the floor. The modelled rise is 168.9908 m and the reflector is 0.3723 m above the peak. Which expression gives the peak’s height above the floor?
+  + 0.4275 + 168.9908 − 0.3723 :: Start at the axis, rise to the reflector, then descend to the peak.
+  - 0.4275 + 168.9908 + 0.3723 :: [raised-past-reflector] The peak lies below the reflector. The last move is downward.
+  - 168.9908 − 0.3723 :: [omitted-instrument-axis] The rise starts 0.4275 m above the floor.
+  hint: Follow the vertical path from the floor to the instrument, then to the reflector, then to the peak.
+  why: The result is 169.0460 m in this reconstruction. The observed field survey used multiple measurements and atmospheric corrections.
+done: Open Survey the Washington Monument in 3D and change marks. Compare the angle and slope distance with the architectural height.

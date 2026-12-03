@@ -7,6 +7,9 @@ PIN = '25373a93bae4478439941d17774930c145e94c4a6cf02dc77907d203d3a85cf6'
 
 
 def before_additional_report_row_sources(path, raw):
+    if str(path) in {'web/radiology-structured.js', 'primer/descriptor_reporting.py'}:
+        proof = PROOF.parent.parent / 'lumbar-ct-report/runtime-inverse.json'
+        raw = _restore(path, raw, proof, 'd4d90f230dff010e7cbcd281884d1727e9dd77695b674aa8a02a95b742f020f3')
     if str(path) != 'web/radiology-structured.js':
         return raw
     proof = PROOF.parent.parent / 'renal-report-sources/runtime-inverse.json'

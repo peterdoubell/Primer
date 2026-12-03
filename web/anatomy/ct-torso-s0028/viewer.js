@@ -514,7 +514,7 @@ async function start() {
   byCode = new Map(record.labels.map((row) => [row.code, row]));
   const query = new URLSearchParams(location.search);
   const referrals = query.getAll('from');
-  if (referrals.length === 1 && ['ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated',
+  if (referrals.length === 1 && ['ct.spine-lumbar', 'ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated',
       'ra.solid-renal-masses', 'ra.renal-cysts-bosniak', 'mri.renal-mass', 'mri.renal-cyst'].includes(referrals[0])) {
     get('referring-report').hidden = false;
     const back = get('referring-report').querySelector('a');

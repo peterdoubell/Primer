@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weigh a pair of muons at CMS · Primer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Lessons"><a href="/app/#/node/phys.4.particles">Particle Physics</a><span aria-hidden="true"> / </span><a href="/app/#/node/phys.4.relativity">Relativity</a></nav>
+  <header>
+    <div>
+      <h1>Weigh a pair of muons at CMS</h1>
+      <p>Choose a collision from the Compact Muon Solenoid experiment at CERN. Follow two reconstructed muons into the rest frame of the pair and find out how much mass their combined energy carries.</p>
+    </div>
+    <figure>
+      <img src="/source-media/reference-media/lesson-sources/cms-dimuon-events/CMS_detector_2.jpg" width="2592" height="1944" alt="Inside the open CMS detector, with detector layers around the beam line.">
+      <figcaption>CMS in 2008, before these collisions. <a href="https://commons.wikimedia.org/wiki/File:CMS_detector_(2).jpg">Photograph by zipckr</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+    </figure>
+  </header>
+  <p id="status" role="status">Loading the CMS event file…</p>
+  <button id="retry" hidden>Reload event file</button>
+  <div id="study" hidden>
+    <section aria-labelledby="hist-title">
+      <h2 id="hist-title">Find a collision</h2>
+      <p>Each entry is one pair. Compare opposite charges with like charges near 3.1 GeV/c², where the J/ψ resonance appears in the opposite-charge spectrum. An individual pair can also come from background processes.</p>
+      <div class="controls">
+        <label for="region">Mass interval <select id="region">
+          <option value="low">2–4 GeV/c²</option><option value="middle">8–12 GeV/c²</option>
+          <option value="high">60–110 GeV/c²</option><option value="all">Full 2–110 GeV/c²</option>
+        </select></label>
+        <label for="charge">Muon charges <select id="charge">
+          <option value="opposite">Opposite charges</option><option value="same">Like charges</option><option value="all">All pairs</option>
+        </select></label>
+      </div>
+      <canvas id="spectrum" role="img" aria-label="Histogram of published pair masses. Choose a bar using the mass bin menu below."></canvas>
+      <p id="sample"></p>
+      <div class="controls">
+        <label for="bin">Mass bin <select id="bin"></select></label>
+        <div class="paging"><button id="prev" type="button">Previous event</button><button id="next" type="button">Next event</button></div>
+      </div>
+      <p id="event" role="status"></p>
+    </section>
+    <section id="analysis" aria-labelledby="frame-title">
+      <h2 id="frame-title">Move with the muon pair</h2>
+      <p>The arrows show momentum measured along three spatial axes. The beam line defines <i>z</i>. Rotate the view, then move the observer along the total momentum until the two muons fly in opposite directions with equal momentum.</p>
+      <div class="frame-grid">
+        <div class="diagram">
+          <canvas id="vectors" tabindex="0" role="img" aria-label="Three-dimensional momentum vectors. Drag or use the arrow keys to rotate."></canvas>
+          <div class="legend"><span class="one">Muon 1</span><span class="two">Muon 2</span><span class="sum">Vector sum</span></div>
+          <div class="view"><span>Drag or use arrow keys to rotate</span><button type="button" id="reset">Reset view</button></div>
+        </div>
+        <div class="numbers">
+          <label for="frame">Observer’s frame <output id="frame-label" for="frame"></output></label>
+          <input id="frame" type="range" min="0" max="100" step="1" value="0">
+          <div class="endpoints"><span>CMS lab</span><span>Pair rest frame</span></div>
+          <p id="velocity"></p>
+          <table>
+            <caption>Four-momenta in this frame</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Muon 1</th><th scope="col">Muon 2</th><th scope="col">Pair</th></tr></thead>
+            <tbody id="values"></tbody>
+          </table>
+        </div>
+      </div>
+      <h3>Reconstruct the invariant mass</h3>
+      <p>Use the pair totals in <i>M</i>²<i>c</i>⁴ = <i>E</i>² − |<i>p</i>|²<i>c</i>². In the pair rest frame the total momentum vanishes, so the total energy in GeV equals the mass in GeV/c².</p>
+      <dl><div><dt>From this frame</dt><dd id="computed"></dd></div><div><dt>From CMS lab</dt><dd id="original"></dd></div><div><dt>Published CMS mass</dt><dd id="published"></dd></div></dl>
+      <p id="precision"></p>
+    </section>
+    <details>
+      <summary>Event selection, precision and sources</summary>
+      <p>The first public file contains 10,000 of the 100,000 selected Run2010B events. The selection requires exactly two reconstructed muons, at least one of them a global muon, and a dimuon mass between 2 and 110 GeV/c². Counts describe this selected file. Production rates require detector efficiency, acceptance and luminosity.</p>
+      <p>The spectrum uses the published mass column. The boost uses the printed energy and three momentum components in natural units (<i>c</i> = 1). The slider covers equal steps of rapidity between the lab and the rest frame. The plotted arrows are momentum vectors, with lengths in GeV/c. The CSV contains no detector-hit positions or event image.</p>
+      <p>CMS computed the published mass before rounding the components for CSV output. Recalculating from those components gives a median absolute difference of 0.0000523 GeV/c². The largest difference is 2.292 GeV/c² among these 10,000 pairs. Nearly parallel energetic momenta make the subtraction particularly sensitive to rounding.</p>
+      <p>Thomas McCauley (2014), <cite>Dimuon event information derived from the Run2010B public Mu dataset</cite>. <a href="https://opendata.cern.ch/record/700">CERN Open Data record 700</a> · <a href="https://opendata.cern.ch/record/552">Selection code</a> · <a href="https://opendata.cern.ch/docs/terms-of-use">CC0 terms</a> · <a href="https://pdglive.lbl.gov/Particle.action?node=M070">Particle Data Group J/ψ reference</a> · <a href="/source-media/reference-media/lesson-sources/cms-dimuon-events/MuRun2010B_0.csv" download>Download original event file</a></p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

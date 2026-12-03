@@ -14,6 +14,7 @@ CT = {'ct.liver-mass','ct.liver-lirads','ct.liver-lirads-calculated'}
 STATIC = CT | {'ra.liver-masses','ra.liver-lirads','liver.lirads-calculated','ra.pancreatic-cysts',
                'ra.ct-pancreatitis','ra.ct-pancreatic-cancer'}
 PREVIOUS = 'c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44'
+BEFORE_ACOUSTIC = 'c39062eea9d8f15679663b221c7c0f5d5f0b64d03114f835528117160c1e825a'
 BEFORE_PAGES = '3691a9947b1ec4909b1a5f1d42a532093b0f065b06ad778632211c228470ad3e'
 
 
@@ -21,7 +22,8 @@ def test_only_stone_and_sludge_fields_change_in_the_nine_static_reports():
     old = json.loads(gzip.decompress((RAD/'descriptor-history'/(PREVIOUS+'.json.gz')).read_bytes()))
     packed = gzip.decompress((RAD/'descriptor-reporting.json.gz').read_bytes())
     assert packed == (RAD/'descriptor-reporting.json').read_bytes()
-    current = json.loads(packed)
+    # This historical comparison ends immediately before the acquisition-limitations correction.
+    current = json.loads(gzip.decompress((RAD/'descriptor-history'/(BEFORE_ACOUSTIC+'.json.gz')).read_bytes()))
     changed = []
     # Eleven examination pages were added on 2026-11-30 (anatomic-additions-20261130.json); the catalogue just before them
     # still has this receipt's summary, and the pages themselves are outside it.

@@ -20,6 +20,8 @@ def test_every_structure_has_one_compartment_and_all_clinical_content_is_preserv
     before_static = json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44.json.gz').read_bytes()))
     archived_lumens = {e['id']:s for f in before_static['forms'].values() for e in f['investigations']
                        for s in e['sections'] if s['anatomy_id']=='gallbladder-lumen'}
+    archived_examinations = {e['id']:s for f in before_static['forms'].values() for e in f['investigations']
+                             for s in e['sections'] if s['anatomy_id']=='examination'}
     before_format = json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/2c97a03290803ef7ce536452c0a1852351514aec9d1deae6c24dda900c154185.json.gz').read_bytes()))
     before_knee = next(e for f in before_format['forms'].values() for e in f['investigations'] if e['id'] == 'ra.mri-knee')
     count = new = 0
@@ -45,6 +47,14 @@ def test_every_structure_has_one_compartment_and_all_clinical_content_is_preserv
                 if section['anatomy_id']=='gallbladder-lumen':
                     # Compare the compartment-only revision before the later clinical wording update.
                     archived = archived_lumens[exam['id']]
+                    assert section['compartment'] == archived['compartment']
+                    section = archived
+                if section['anatomy_id']=='examination' and any(
+                    f['text']=='Assessment is limited by [motion / metal artefact / incomplete coverage / low signal].'
+                    for f in section['findings']
+                ):
+                    # The acquisition-limitation regression compares this entire row to its immediate predecessor.
+                    archived = archived_examinations[exam['id']]
                     assert section['compartment'] == archived['compartment']
                     section = archived
                 assert {k:v for k,v in section.items() if k not in ('compartment','report_section_id','report_section_label')} == {k:v for k,v in old[key].items() if k not in ('report_section_id','report_section_label')}

@@ -50,6 +50,24 @@ def enhancement(where, patterns):
         finding('pattern', 'Pattern of enhancement', f'There is {patterns} enhancement.')])
 
 
+# This bone CT has its own protocol and observable findings. The MRI guide supplies lesson context.
+LUMBAR_CT_SOURCES = [
+    {'id': 'acr-low-back', 'title': 'ACR Appropriateness Criteria: Low Back Pain',
+     'url': 'https://acsearch.acr.org/docs/69483/narrative/'},
+    {'id': 'ct-thecal-sac', 'title': 'Peacock and Timpone: CT assessment of thecal sac effacement',
+     'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7963836/'},
+    {'id': 'whole-spine-count', 'title': 'Tins and Balain: whole-spine enumeration and numerical variants',
+     'url': 'https://doi.org/10.1007/s13244-016-0468-7'},
+    {'id': 'ct-pars', 'title': 'Sasaji and colleagues: serial CT of bilateral L5 pars defects',
+     'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5168473/'},
+]
+
+
+def lumbar_ct_rows():
+    from tools.authoring.lumbar_ct import sections
+    return sections(row, finding)
+
+
 # The examination each page takes its rows from, the performed modality, and the rows written here.
 PAGES = {
     'ct.brain-contrast': {'title': 'CT brain with contrast', 'modality': 'CT', 'from': ['neuro.ct-brain-routine'],
@@ -58,12 +76,8 @@ PAGES = {
                            'rows': [enhancement('parenchymal, meningeal or ependymal', '[leptomeningeal / pachymeningeal / ependymal / cranial nerve]')]},
     'xr.pelvis-hips': {'title': 'Pelvis and hip radiographs', 'modality': 'Radiography', 'from': ['xr.pelvis'], 'rows': []},
     'ct.neck': {'title': 'CT neck with contrast', 'modality': 'CT', 'from': ['ra.mri-neck-spaces'], 'rows': []},
-    'ct.spine-lumbar': {'title': 'CT lumbar spine', 'modality': 'CT', 'from': ['ra.mri-lumbar-disc'], 'rows': [
-        row('pars-and-posterior-elements', 'Pars and posterior elements', 'Vertebrae',
-            'The pars interarticularis and posterior elements are intact.', [
-                finding('pars', 'Pars defect', 'There is a [unilateral / bilateral] pars defect at [L1 / L2 / L3 / L4 / L5].'),
-                finding('fracture', 'Posterior element fracture',
-                        'There is a [lamina / pedicle / spinous process / transverse process] fracture at [L1 / L2 / L3 / L4 / L5].')])]},
+    'ct.spine-lumbar': {'title': 'CT lumbar spine', 'modality': 'CT', 'from': [],
+                        'guide': 'rad.4.spine-imaging', 'teaching': 'ra.mri-lumbar-disc', 'rows': lumbar_ct_rows()},
     'ct.spine-thoracic': {'title': 'CT thoracic spine', 'modality': 'CT', 'from': ['ra.thoracolumbar-injury'],
                           # The trauma study's own coverage line, its lumbar and single-level rows and its clinical grading go.
                           'drop': {'Modality and coverage', 'Clinical neurological status', *(f'T{n}' for n in range(1, 13)),
@@ -164,7 +178,7 @@ def build():
                 raise SystemExit(f'{identifier}/{authored["id"]}: a normal statement has slots')
         investigations[identifier] = {'guide_id': guide, 'title': page['title'], 'modality': page['modality'],
                                       'base_investigation_id': teaching, 'sections': rows}
-    return {'version': '2026-11-30', 'sources': SOURCES, 'investigations': investigations,
+    return {'version': '2026-11-30', 'sources': [*SOURCES, *LUMBAR_CT_SOURCES], 'investigations': investigations,
             'coverage': [{'investigation_id': identifier, 'expected_anatomy_ids': [r['id'] for r in item['sections']]}
                          for identifier, item in investigations.items()]}
 
@@ -173,6 +187,16 @@ def main():
     current = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else None
     # Once the catalogue holds these pages, the rows they were cloned from are read back from this file, not rebuilt.
     result = current if current and set(current['investigations']) == set(PAGES) else build()
+    # The other ten historical page snapshots keep their independently edited rows.
+    lumbar = result['investigations']['ct.spine-lumbar']
+    lumbar['sections'] = lumbar_ct_rows()
+    lumbar['reviewed_at'] = '2026-12-03'
+    lumbar['use_authored_normals'] = True
+    coverage = next(entry for entry in result['coverage'] if entry['investigation_id'] == 'ct.spine-lumbar')
+    coverage['expected_anatomy_ids'] = [section['id'] for section in lumbar['sections']]
+    sources = {source['id']: source for source in result['sources']}
+    sources.update((source['id'], source) for source in LUMBAR_CT_SOURCES)
+    result['sources'] = list(sources.values())
     text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'
     if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:
         OUT.write_text(text, encoding='utf-8')
