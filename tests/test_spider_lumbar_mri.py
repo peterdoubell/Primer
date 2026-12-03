@@ -66,8 +66,14 @@ console.log(JSON.stringify(JSON.parse(fs.readFileSync(0)).map(args=>sourcesFor(.
             assert row is None
             continue
         assert 'independent numbering evidence' in row['note']
-        assert len(row['links'])==2
-        for i,link in enumerate(row['links']):
+        if key=='numbering' and exam in {'ra.mri-lumbar-disc','mri.spine-lumbar-contrast'}:
+            assert len(row['links'])==3
+            context=urlsplit(row['links'][2]['href'])
+            assert (context.path,parse_qs(context.query),context.netloc,context.fragment)==(
+                '/app/radiology/vertebral-numbering/index.html',{'from':[exam]},'','')
+        else:
+            assert len(row['links'])==2
+        for i,link in enumerate(row['links'][:2]):
             u=urlsplit(link['href']);p=parse_qs(u.query)
             assert u.path=='/app/radiology/lumbar-source-mri/index.html' and not u.netloc
             assert p==({'from':[exam],'group':[group],'view':['model']} if i else {'from':[exam],'group':[group]})

@@ -2324,17 +2324,25 @@ function renderRadiologyTemplate(template, index, nodeId, open) {
     document.execCommand('insertLineBreak');
   });
   let action = 0;
+  const print = btn({ class: 'btn small rad-print-report', onclick: () => {
+    action++;
+    if (window.PrimerStructuredReporting?.printReport) window.PrimerStructuredReporting.printReport(editor, status);
+    else status.textContent = 'The report printing tools could not load.';
+  } }, 'Print report');
+  print.disabled = !editor.textContent.trim();
   const reset = btn({ class: 'btn ghost small', disabled: '', onclick: () => {
     action++;
     fill();
     editor.scrollTop = 0;
     editor.scrollLeft = 0;
     reset.disabled = true;
+    print.disabled = !editor.textContent.trim();
     status.textContent = 'Original template restored. Changes last until you leave or reload this page.';
   } }, 'Reset edits');
   editor.addEventListener('input', () => {
     action++;
     reset.disabled = editor.innerHTML === initial;
+    print.disabled = !editor.textContent.trim();
     status.textContent = reset.disabled
       ? 'Original template. Changes last until you leave or reload this page.'
       : 'Edited on this page. Copy or download to keep this text.';
@@ -2405,7 +2413,7 @@ function renderRadiologyTemplate(template, index, nodeId, open) {
     }
   } }, 'Download .txt');
   content.append(hint, el('p', { id: uid + '-label', class: 'rad-report-label' }, 'Report text — ' + (template.title || 'template')),
-    toolbar, editor, el('div', { class: 'rad-report-actions' }, copy, download, reset), status);
+    toolbar, editor, el('div', { class: 'rad-report-actions' }, copy, print, download, reset), status);
   if ((template.notes || []).length) content.append(el('div', { class: 'rad-template-notes' },
     el('h4', {}, 'Template notes'), el('ul', {}, ...template.notes.map(note => el('li', {}, note)))));
   if ((template.sources || []).length) content.append(el('div', { class: 'rad-template-sources' },

@@ -99,8 +99,9 @@ def live_coverage():
     torso = cap.validate(json.loads((root / cap.OUTPUT).read_text()), root)
     from tools.anatomy_sources import build_ct_liver_inventories as liver
     from tools.anatomy_sources import build_lumbar_mri_inventories as lumbar
+    from tools.anatomy_sources import build_lumbar_ct_inventory as lumbar_ct
     study_rows = []
-    for builder in (liver, lumbar):
+    for builder in (liver, lumbar, lumbar_ct):
         for path in builder.OUTPUTS.values():
             item = json.loads((root / path).read_text())
             study_rows.append((item, path, builder.references(item, root)))

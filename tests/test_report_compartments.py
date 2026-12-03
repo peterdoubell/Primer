@@ -24,10 +24,15 @@ def test_every_structure_has_one_compartment_and_all_clinical_content_is_preserv
                              for s in e['sections'] if s['anatomy_id']=='examination'}
     before_format = json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/2c97a03290803ef7ce536452c0a1852351514aec9d1deae6c24dda900c154185.json.gz').read_bytes()))
     before_knee = next(e for f in before_format['forms'].values() for e in f['investigations'] if e['id'] == 'ra.mri-knee')
+    prior_contrast_change = json.loads(gzip.decompress((ROOT /
+        'data/radiology/descriptor-history/7a22ad82beb94d8a742e4e3a6122328dc7ffa67e05ae730ad5587a84daa9ae1c.json.gz').read_bytes()))
     count = new = 0
     for guide, form in current['forms'].items():
         old_exams = {e['id']: e for e in previous['forms'][guide]['investigations']}
         for exam in form['investigations']:
+            if exam['id'] == 'ra.mri-lumbar-disc':
+                # This comparison concerns the earlier compartment-only release. Clinical changes are tested separately.
+                exam = next(old for old in prior_contrast_change['forms'][guide]['investigations'] if old['id'] == exam['id'])
             rows = {s['id']: s for s in exam['sections']}
             if exam['id'] not in old_exams:
                 # Examinations added after this archive: one compartment per structure.

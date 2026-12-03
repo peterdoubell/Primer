@@ -101,7 +101,7 @@ def format_study_report(investigation, fields, sections, assessments=()):
         return ''
     def block(label, body):
         return label + ':\n' + (body or '[]')
-    study = [investigation['title']]
+    study = [investigation.get('report_title', investigation['title'])]
     if acquisition:
         heading = acquisition.get('heading') or ('Protocol' if investigation['modality'] == 'MRI' else 'Technique')
         study[0] += '\n' + block(heading, '\n'.join(filter(None, protocol)))

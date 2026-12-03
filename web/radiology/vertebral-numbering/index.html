@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Vertebral numbering on whole-spine MRI · Primer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="back" href="/app/#/node/rad.4.spine-imaging">← Spine Imaging</a></nav>
+      <header>
+        <h1>Vertebral numbering on whole-spine MRI</h1>
+        <p>
+          Tins and Balain counted down from C2, assuming seven cervical and twelve thoracic vertebrae. Trace
+          the count on each whole-spine image, then compare the appearance of the lumbosacral junction.
+        </p>
+      </header>
+      <fieldset id="controls" disabled>
+        <legend>Published cases</legend>
+        <label for="case"
+          >Case<select id="case">
+            <option value="1">1 · Woman, 26 years</option>
+            <option value="2">2 · Boy, 15 years</option>
+            <option value="3">3 · Man, 55 years</option>
+            <option value="4">4 · Woman, 63 years</option>
+          </select></label
+        >
+        <label for="scale"
+          >Image scale<select id="scale">
+            <option value="fit">Fit view</option>
+            <option value="1">Source pixel size</option>
+            <option value="2">Twice source size</option>
+          </select></label
+        >
+      </fieldset>
+      <p id="status" role="status">Loading the figure index…</p>
+      <button type="button" id="retry" hidden>Retry publication image</button>
+      <section id="workspace" hidden>
+        <div class="panes">
+          <figure>
+            <figcaption>
+              <h2>Sagittal count</h2>
+              <span id="primary-title"></span>
+            </figcaption>
+            <div class="frame" tabindex="0" role="region" aria-label="Scrollable whole-spine sagittal image">
+              <div class="image-box" id="main-box">
+                <canvas
+                  id="primary"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Whole-spine sagittal T1 MRI. Enable counting marks to place points on the image."
+                ></canvas
+                ><svg id="marks" aria-hidden="true"></svg>
+              </div>
+            </div>
+            <p id="primary-note"></p>
+            <div class="buttons">
+              <button id="mark" type="button" aria-pressed="false">Place counting marks</button
+              ><button id="undo" type="button" disabled>Undo last mark</button
+              ><button id="clear" type="button" disabled>Clear marks</button>
+            </div>
+            <p id="mark-count" aria-live="polite"></p>
+            <p class="hint" id="mark-help" hidden>
+              Start at C2 and mark each vertebra as you work down. Tap the image, or focus it and use the
+              arrow keys and Enter. Hold Shift for larger steps. The numbers show the order of your marks.
+            </p>
+          </figure>
+          <div class="right">
+            <figure id="secondary">
+              <figcaption>
+                <h2>Compare views</h2>
+                <label for="panel">Source panel<select id="panel"></select></label>
+              </figcaption>
+              <div class="frame" tabindex="0" role="region" aria-label="Scrollable comparison image">
+                <div class="image-box" id="comp-box"><canvas id="companion" role="img"></canvas></div>
+              </div>
+              <p id="panel-note"></p>
+            </figure>
+            <section id="exercise">
+              <h2>Check your interpretation</h2>
+              <form id="quiz">
+                <fieldset id="choices">
+                  <legend id="question"></legend>
+                  <div id="answers"></div>
+                </fieldset>
+                <button type="submit" id="check" disabled>Check answer</button>
+                <button type="button" id="reveal">Show source interpretation</button>
+              </form>
+              <p id="feedback" role="status"></p>
+            </section>
+          </div>
+        </div>
+        <details id="full">
+          <summary>Whole original figure</summary>
+          <div class="frame" tabindex="0" role="region" aria-label="Scrollable complete publication figure">
+            <div class="image-box" id="full-box"><canvas id="original" role="img"></canvas></div>
+          </div>
+        </details>
+      </section>
+      <p class="limits">
+        Apply a numbering convention only when the patient images establish the reference and coverage. A
+        magnified lumbar view can show transitional morphology while leaving the absolute vertebral number
+        unresolved.
+      </p>
+      <footer>
+        Bernhard J. Tins and Birender Balain, <cite>Insights into Imaging</cite> (2016), Figures 1–4. These
+        are the original publication images. Counting marks are optional overlays added by the reader.
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4805617/">Publication and captions</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      </footer>
+      <noscript
+        ><p>
+          Open the full publication images.
+          <a href="/source-media/reference-media/lesson-sources/vertebral-numbering/figure-1.jpg">Figure 1</a>
+          ·
+          <a href="/source-media/reference-media/lesson-sources/vertebral-numbering/figure-2.jpg">Figure 2</a>
+          ·
+          <a href="/source-media/reference-media/lesson-sources/vertebral-numbering/figure-3.jpg">Figure 3</a>
+          ·
+          <a href="/source-media/reference-media/lesson-sources/vertebral-numbering/figure-4.jpg">Figure 4</a
+          >.
+        </p></noscript
+      >
+    </main>
+  </body>
+</html>

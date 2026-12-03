@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tools.build_descriptor_reporting import compile_statement  # noqa: E402
+from tools.authoring import lumbar_mri_contrast  # noqa: E402
 
 DATA = ROOT / 'data' / 'radiology'
 OUT = DATA / 'anatomic-additions-20261130.json'
@@ -112,8 +113,8 @@ PAGES = {
         row('soft-tissues', 'Soft tissues', 'Soft tissues', 'There is no soft tissue mass or collection.', [
             finding('mass', 'Mass or collection', 'There is a soft tissue [mass / collection / haematoma] in the [anterior / medial / posterior] thigh.'),
             finding('size', 'Size', 'It measures __ mm.', ['mass'])])]},
-    'mri.spine-lumbar-contrast': {'title': 'MRI lumbar spine with contrast', 'modality': 'MRI', 'from': ['ra.mri-lumbar-disc'],
-                                  'rows': [enhancement('or epidural', '[discal / epidural / leptomeningeal / nerve root]')]},
+    'mri.spine-lumbar-contrast': {'title': 'MRI lumbar spine with contrast', 'modality': 'MRI',
+                                  'from': ['ra.mri-lumbar-disc'], 'rows': []},
     'xr.scaphoid': {'title': 'Scaphoid radiographs', 'modality': 'Radiography', 'from': ['xr.wrist'], 'rows': [
         row('scaphoid-views', 'Scaphoid', 'Scaphoid', 'There is no scaphoid fracture on the dedicated views.', [
             finding('fracture', 'Scaphoid fracture', 'There is a fracture of the scaphoid [waist / proximal pole / distal pole / tubercle].'),
@@ -187,14 +188,21 @@ def main():
     current = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else None
     # Once the catalogue holds these pages, the rows they were cloned from are read back from this file, not rebuilt.
     result = current if current and set(current['investigations']) == set(PAGES) else build()
-    # The other ten historical page snapshots keep their independently edited rows.
+    # Refresh the two lumbar pages while retaining independently edited rows of the other pages.
     lumbar = result['investigations']['ct.spine-lumbar']
     lumbar['sections'] = lumbar_ct_rows()
     lumbar['reviewed_at'] = '2026-12-03'
     lumbar['use_authored_normals'] = True
     coverage = next(entry for entry in result['coverage'] if entry['investigation_id'] == 'ct.spine-lumbar')
     coverage['expected_anatomy_ids'] = [section['id'] for section in lumbar['sections']]
+    contrast = result['investigations']['mri.spine-lumbar-contrast']
+    lumbar_mri_contrast.apply(contrast)
+    for entry in result['coverage']:
+        if entry['investigation_id'] == 'mri.spine-lumbar-contrast':
+            entry['expected_anatomy_ids'] = [section['id'] for section in contrast['sections']]
+    contrast['report_title'] = 'MRI lumbar spine'
     sources = {source['id']: source for source in result['sources']}
+    sources[lumbar_mri_contrast.SOURCE['id']] = lumbar_mri_contrast.SOURCE
     sources.update((source['id'], source) for source in LUMBAR_CT_SOURCES)
     result['sources'] = list(sources.values())
     text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'

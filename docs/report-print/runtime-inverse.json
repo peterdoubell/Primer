@@ -1,0 +1,68 @@
+{
+  "web/app.js": {
+    "before": "71e54d33579c80d420cf8681bbc65a1cd9fe94bba66d2ab8413321be5790bda5",
+    "after": "ade2e1a6c1b75f9966af0e2a65c4be47d32b3d87dbb50ec364d3dc8b2b02b48b",
+    "changes": [
+      {
+        "start": 2326,
+        "end": 2332,
+        "before": "",
+        "after": "  const print = btn({ class: 'btn small rad-print-report', onclick: () => {\n    action++;\n    if (window.PrimerStructuredReporting?.printReport) window.PrimerStructuredReporting.printReport(editor, status);\n    else status.textContent = 'The report printing tools could not load.';\n  } }, 'Print report');\n  print.disabled = !editor.textContent.trim();\n"
+      },
+      {
+        "start": 2338,
+        "end": 2339,
+        "before": "",
+        "after": "    print.disabled = !editor.textContent.trim();\n"
+      },
+      {
+        "start": 2344,
+        "end": 2345,
+        "before": "",
+        "after": "    print.disabled = !editor.textContent.trim();\n"
+      },
+      {
+        "start": 2415,
+        "end": 2416,
+        "before": "    toolbar, editor, el('div', { class: 'rad-report-actions' }, copy, download, reset), status);\n",
+        "after": "    toolbar, editor, el('div', { class: 'rad-report-actions' }, copy, print, download, reset), status);\n"
+      }
+    ]
+  },
+  "web/radiology-structured.js": {
+    "before": "a6ad801fb0e04a9a3a8b143c3a6b8b91585219c0814494dd7957a745ef542ac7",
+    "after": "6e577be520db3eb347b460ec3d9a7c5174b2fb672f96b8c1a1610d06a6cecc89",
+    "changes": [
+      {
+        "start": 231,
+        "end": 291,
+        "before": "",
+        "after": "  }\n  // Print just the draft that the reader can see. Recreate text and report typography\n  // in a separate document so links, embeds, controls and sibling reports cannot follow it.\n  function printReport(draft, status) {\n    const text = draft.innerText;\n    if (!text.trim()) {\n      status.textContent = 'Enter report text before printing.';\n      return;\n    }\n    let preview;\n    try {\n      preview = window.open('about:blank', '_blank');\n      if (!preview) {\n        status.textContent = 'Allow a new window to print this report.';\n        return;\n      }\n      preview.opener = null;\n      const doc = preview.document;\n      doc.title = 'Report';\n      doc.documentElement.lang = document.documentElement.lang || 'en';\n      const style = doc.createElement('style');\n      style.textContent = '@page{margin:16mm}body{margin:0;color:#000;background:#fff;font:12pt/1.4 Arial,sans-serif}'\n        + 'article{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:0}';\n      doc.head.append(style);\n      const paper = doc.createElement('article');\n      const copyContents = (source, target) => {\n        for (const child of source.childNodes) {\n          if (child.nodeType === Node.TEXT_NODE) {\n            target.append(doc.createTextNode(child.data));\n            continue;\n          }\n          if (child.nodeType !== Node.ELEMENT_NODE || child.hidden) continue;\n          if (child.tagName === 'BR') {\n            target.append(doc.createElement('br'));\n            continue;\n          }\n          const format = getComputedStyle(child);\n          if (format.display === 'none' || format.visibility === 'hidden') continue;\n          const block = ['DIV', 'P'].includes(child.tagName);\n          const span = doc.createElement(block ? 'div' : 'span');\n          span.style.fontWeight = format.fontWeight;\n          span.style.fontStyle = format.fontStyle;\n          if (format.textDecorationLine.includes('underline')) span.style.textDecoration = 'underline';\n          copyContents(child, span);\n          target.append(span);\n        }\n      };\n      copyContents(draft, paper);\n      doc.body.append(paper);\n      // Native contenteditables can introduce unexpected block boundaries. Keep\n      // the displayed words and paragraph breaks authoritative in that case.\n      if (paper.innerText !== text) paper.textContent = text;\n      preview.addEventListener('afterprint', () => preview.close(), {once: true});\n      preview.focus();\n      status.textContent = 'Report prepared for printing.';\n      preview.print();\n    } catch (error) {\n      preview?.close();\n      status.textContent = 'Printing could not start. Your draft is still here.';\n    }\n"
+      },
+      {
+        "start": 550,
+        "end": 551,
+        "before": "",
+        "after": "    const print = button('Print report', () => printReport(preview, feedback), 'btn rad-print-report');\n"
+      },
+      {
+        "start": 557,
+        "end": 558,
+        "before": "    actions.append(showPreview, copy);\n",
+        "after": "    actions.append(showPreview, copy, print);\n"
+      },
+      {
+        "start": 938,
+        "end": 939,
+        "before": "",
+        "after": "      print.disabled = !result.complete;\n"
+      },
+      {
+        "start": 1068,
+        "end": 1069,
+        "before": "  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport};\n",
+        "after": "  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport, printReport};\n"
+      }
+    ]
+  }
+}

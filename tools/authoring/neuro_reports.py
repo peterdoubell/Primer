@@ -847,6 +847,10 @@ for investigation_id, repeated_id, ids in [
 import sys
 sys.path.insert(0,str(ROOT))
 from tools.build_descriptor_reporting import compile_statement
+from tools.authoring import lumbar_mri_contrast
+
+OUT['sources'].append(lumbar_mri_contrast.SOURCE)
+lumbar_mri_contrast.apply(OUT['investigations']['ra.mri-lumbar-disc'])
 for investigation_id, investigation in OUT['investigations'].items():
     row_ids={r['id'] for r in investigation['sections']}
     assert len(row_ids)==len(investigation['sections']), investigation_id
