@@ -40,7 +40,7 @@ export function lumbarCTSources(exam, key) {
   }
   if (key === 'paraspinal') {
     return {
-      note: 'The s0028 masks distinguish the left and right intrinsic back muscle groups and iliopsoas. Each link opens the CT and its matching surface.',
+      note: 'The s0028 labels distinguish the two sides. Both intrinsic back muscle masks reach the upper scan boundary. Each link opens the CT and matching surface.',
       links: [
         ['autochthon_left', 'Left intrinsic back muscles'],
         ['autochthon_right', 'Right intrinsic back muscles'],
