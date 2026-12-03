@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which noun does the verb agree with? · Primer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body><main>
+  <nav aria-label="Lesson"><a href="/app/#/node/lang.2.grammar">← Grammar</a></nav>
+  <header>
+    <h1>Which noun does the verb agree with?</h1>
+    <p>The lantern above the doors <em>glows</em>. What happens when there are two lanterns?</p>
+  </header>
+  <div class="modes" aria-label="Activities" role="group">
+    <button id="explore-mode" type="button" aria-pressed="true" aria-controls="explore">Explore agreement</button>
+    <button id="play-mode" type="button" aria-pressed="false" aria-controls="play">Play the challenge</button>
+  </div>
+  <section id="explore" aria-labelledby="explore-title">
+    <h2 id="explore-title">Change the nouns</h2>
+    <p>The head is the main noun in the subject. Switch one noun at a time and read the sentence aloud.</p>
+    <div class="controls">
+      <label for="scene">Scene <select id="scene"></select></label>
+      <label for="head-number">Subject head <select id="head-number"></select></label>
+      <label for="other-number">Noun in the phrase <select id="other-number"></select></label>
+    </div>
+    <p id="example" class="sentence" aria-live="polite"></p>
+    <div class="analysis" aria-label="Sentence structure">
+      <div><span>Subject head</span><strong id="head-word"></strong></div>
+      <span class="link">agrees with</span>
+      <div><span>Verb</span><strong id="verb-word"></strong></div>
+    </div>
+    <p id="why"></p>
+    <label id="move-control" for="move"><input id="move" type="checkbox"> Put the location first</label>
+    <h2>Compare all four combinations</h2>
+    <p>Read across a row to change the second noun. Read down a column to change the subject head. Choose a cell to see its sentence.</p>
+    <table><caption id="table-title"></caption><thead><tr><th scope="col">Subject head</th><th scope="col" id="one-other"></th><th scope="col" id="many-other"></th></tr></thead><tbody id="matrix"></tbody></table>
+  </section>
+  <section id="play" aria-labelledby="play-title" hidden>
+    <h2 id="play-title">Find the head and finish the sentence</h2>
+    <p id="progress"></p>
+    <p id="prompt" class="sentence"></p>
+    <form id="answers">
+      <fieldset><legend>Which noun is the head of the subject?</legend><div id="nouns"></div></fieldset>
+      <fieldset><legend>Which verb belongs in the gap?</legend><div id="verbs"></div></fieldset>
+      <button id="check" type="submit" disabled>Check both answers</button>
+    </form>
+    <p id="feedback" role="status"></p>
+    <button id="next" type="button" aria-describedby="feedback" hidden>Next sentence</button>
+    <button id="again" type="button" aria-describedby="feedback" hidden>Play again</button>
+  </section>
+  <footer>Read about subject–verb agreement in <a href="https://dictionary.cambridge.org/grammar/british-grammar/agreement-subject-verb">English Grammar Today</a> and the <a href="https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html">Purdue Writing Lab guide</a>.</footer>
+</main></body></html>
