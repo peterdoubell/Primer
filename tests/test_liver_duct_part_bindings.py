@@ -28,10 +28,12 @@ def test_the_app_shows_the_reader_in_every_investigation_the_review_records():
     navigation = (ROOT / 'web/anatomy/bp3d-biliary-4.3/navigation.js').read_text()
     assert all("'%s'" % investigation in navigation for investigation in LIVER)
     from tools.liver_biliary_link_compatibility import PROOF, before_liver_biliary_link_bytes
+    from tools.report_print_compatibility import before_report_print_bytes
     current = (ROOT / 'web/app.js').read_bytes()
     record = json.loads(PROOF.read_text())['web/app.js']
+    historical = before_report_print_bytes('web/app.js', current)
     before = before_liver_biliary_link_bytes('web/app.js', current)
-    assert second.sha(current) == record['after'] and second.sha(before) == record['before']
+    assert second.sha(historical) == record['after'] and second.sha(before) == record['before']
     assert b"'ra.liver-masses', 'ra.liver-lirads'].includes(nodeId)) return null;\n  return el('section', {class:'card', 'aria-label':'Biliary source atlas'}" not in before
     assert before_liver_biliary_link_bytes('web/app.js', current + b'\n') == current + b'\n'
     assert before_liver_biliary_link_bytes('other', current) == current

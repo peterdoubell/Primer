@@ -1,41 +1,47 @@
 {
   "web/radiology-structured.js": {
     "before": "09cd61102555cec053e9cc6adbf7cbcb5a1df990e5610e962e9cf259087ac443",
-    "after": "16b6d693a4c8205d189ac9fa6bb296f833e4f05e0bac39f02cd0191f6fce9c8b",
+    "after": "a6ad801fb0e04a9a3a8b143c3a6b8b91585219c0814494dd7957a745ef542ac7",
     "changes": [
       {
-        "start": 264,
-        "end": 265,
+        "start": 25,
+        "end": 26,
+        "before": "",
+        "after": "    'msk.mri-brachial-plexus', 'neuro.mri-spine-cervical',\n"
+      },
+      {
+        "start": 265,
+        "end": 266,
         "before": "",
         "after": "    const studyTitle = exam.report_title || exam.title;\n"
       },
       {
-        "start": 266,
-        "end": 267,
+        "start": 267,
+        "end": 268,
         "before": "      ? [exam.title + '\\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\\n')),\n",
         "after": "      ? [studyTitle + '\\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\\n')),\n"
       },
       {
-        "start": 268,
-        "end": 269,
+        "start": 269,
+        "end": 270,
         "before": "      : [exam.title, ...examination, ...findings];\n",
         "after": "      : [studyTitle, ...examination, ...findings];\n"
       },
       {
-        "start": 484,
-        "end": 485,
+        "start": 485,
+        "end": 486,
         "before": "        else await copyReport(report.text, investigation()?.title);\n",
         "after": "        else await copyReport(report.text, investigation()?.report_title || investigation()?.title);\n"
       },
       {
-        "start": 528,
-        "end": 529,
+        "start": 529,
+        "end": 530,
         "before": "      reportOpening.append(element('h4', exam.title, 'rad-report-study'));\n",
         "after": "      reportOpening.append(element('h4', exam.report_title || exam.title, 'rad-report-study'));\n"
       },
       {
-        "start": 874,
-        "end": 875,
+        "start": 875,
+        "end": 876,
         "before": "      if (result.text) renderReportPreview(preview, result.text, exam?.title);\n",
         "after": "      if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);\n"
       }

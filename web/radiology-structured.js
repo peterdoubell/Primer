@@ -230,6 +230,66 @@ window.PrimerStructuredReporting = (() => {
       return nodes;
     }));
   }
+  // Print just the draft that the reader can see. Recreate text and report typography
+  // in a separate document so links, embeds, controls and sibling reports cannot follow it.
+  function printReport(draft, status) {
+    const text = draft.innerText;
+    if (!text.trim()) {
+      status.textContent = 'Enter report text before printing.';
+      return;
+    }
+    let preview;
+    try {
+      preview = window.open('about:blank', '_blank');
+      if (!preview) {
+        status.textContent = 'Allow a new window to print this report.';
+        return;
+      }
+      preview.opener = null;
+      const doc = preview.document;
+      doc.title = 'Report';
+      doc.documentElement.lang = document.documentElement.lang || 'en';
+      const style = doc.createElement('style');
+      style.textContent = '@page{margin:16mm}body{margin:0;color:#000;background:#fff;font:12pt/1.4 Arial,sans-serif}'
+        + 'article{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:0}';
+      doc.head.append(style);
+      const paper = doc.createElement('article');
+      const copyContents = (source, target) => {
+        for (const child of source.childNodes) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            target.append(doc.createTextNode(child.data));
+            continue;
+          }
+          if (child.nodeType !== Node.ELEMENT_NODE || child.hidden) continue;
+          if (child.tagName === 'BR') {
+            target.append(doc.createElement('br'));
+            continue;
+          }
+          const format = getComputedStyle(child);
+          if (format.display === 'none' || format.visibility === 'hidden') continue;
+          const block = ['DIV', 'P'].includes(child.tagName);
+          const span = doc.createElement(block ? 'div' : 'span');
+          span.style.fontWeight = format.fontWeight;
+          span.style.fontStyle = format.fontStyle;
+          if (format.textDecorationLine.includes('underline')) span.style.textDecoration = 'underline';
+          copyContents(child, span);
+          target.append(span);
+        }
+      };
+      copyContents(draft, paper);
+      doc.body.append(paper);
+      // Native contenteditables can introduce unexpected block boundaries. Keep
+      // the displayed words and paragraph breaks authoritative in that case.
+      if (paper.innerText !== text) paper.textContent = text;
+      preview.addEventListener('afterprint', () => preview.close(), {once: true});
+      preview.focus();
+      status.textContent = 'Report prepared for printing.';
+      preview.print();
+    } catch (error) {
+      preview?.close();
+      status.textContent = 'Printing could not start. Your draft is still here.';
+    }
+  }
   async function copyReport(text, studyTitle = '', sectionHeadings = []) {
     if (navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
       try {
@@ -488,13 +548,14 @@ window.PrimerStructuredReporting = (() => {
       } catch (error) { feedback.textContent = error.message || 'Copy unavailable. Select the report text to copy it.'; }
       finally { copying = false; copy.disabled = !reportResult().complete; }
     }, 'btn rad-copy-report');
+    const print = button('Print report', () => printReport(preview, feedback), 'btn rad-print-report');
     const draftHeading = element('h4', 'Report draft');
     draftHeading.tabIndex = -1;
     const showPreview = button('Preview', () => {
       draftHeading.focus?.({preventScroll: true});
       draftHeading.scrollIntoView?.({block: 'nearest'});
     }, 'rad-small-button');
-    actions.append(showPreview, copy);
+    actions.append(showPreview, copy, print);
     draft.append(draftHeading, preview, feedback);
     fields.append(descriptorFields, calculatorFields);
     sheet.append(fields, draft);
@@ -875,6 +936,7 @@ window.PrimerStructuredReporting = (() => {
         : 'Select findings to build the report.');
       if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);
       copy.disabled = copying || !result.complete;
+      print.disabled = !result.complete;
       const remaining = (investigation()?.sections || []).filter(section => { if(!sectionScopeActive(section,state.selections))return false; const value = selected(section); return !value.normal && !value.not_assessed && !Object.keys(value.findings || {}).length && !(value.instances || []).some?.(entry => entry?.not_assessed || Object.keys(entry?.findings || {}).length); }).length;
       feedback.textContent = result.missing.length ? 'Choose remaining details: ' + result.missing.map(item => item.label).join(', ') : remaining ? remaining + ' unselected ' + (remaining === 1 ? 'section' : 'sections') + ' — omitted from report.' : '';
       if (notify && options.onChange) options.onChange(root.getState());
@@ -1004,5 +1066,5 @@ window.PrimerStructuredReporting = (() => {
     })());
     return {node: panel, busy: () => inFlight, dispose: () => { disposed = true; sequence++; }};
   }
-  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport};
+  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport, printReport};
 })();

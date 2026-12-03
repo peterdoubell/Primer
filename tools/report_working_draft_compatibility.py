@@ -1,6 +1,7 @@
 """Recover the reviewed paste, working-editor handoff and blank-label formatting changes."""
 from pathlib import Path
 from tools.colonvessels_compatibility import _restore
+from tools.report_print_compatibility import before_report_print_bytes
 
 PROOF = Path(__file__).resolve().parents[1] / 'docs/report-working-draft/runtime-inverse.json'
 PIN = '25373a93bae4478439941d17774930c145e94c4a6cf02dc77907d203d3a85cf6'
@@ -10,10 +11,12 @@ def before_lumbar_mri_contrast_bytes(path, raw):
     if str(path) not in {'web/radiology-structured.js', 'primer/descriptor_reporting.py', 'data/radiology/anatomic-neuro.json'}:
         return raw
     proof = PROOF.parent.parent / 'lumbar-mri-reporting-requirements/contrast-inverse.json'
-    return _restore(path, raw, proof, '6988c763b62b5c4321b5be435f68e77d3ae683ef11541b385625f4bca986a85e')
+    return _restore(path, raw, proof, '7d05e458125fa3f3485586a9bb55b4d3b4e17831646ddc7a6ed913a95463f229')
 
 
 def before_additional_report_row_sources(path, raw):
+    if str(path) == 'web/radiology-structured.js':
+        raw = before_report_print_bytes(path, raw)
     raw = before_lumbar_mri_contrast_bytes(path, raw)
     if str(path) in {'web/radiology-structured.js', 'primer/descriptor_reporting.py'}:
         proof = PROOF.parent.parent / 'lumbar-ct-report/runtime-inverse.json'
