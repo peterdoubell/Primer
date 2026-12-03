@@ -4,6 +4,34 @@ import json
 from pathlib import Path
 
 
+def compile_classification_constraint(identifier, sections, constraint):
+    # Resolve explicit author IDs against real fields and finite choices before shipping a rule.
+    fields = {f['id']: (row, f) for row in sections for f in row['findings']}
+    fields.update({row['normal']['id']: (row, row['normal']) for row in sections if row['normal']})
+    control_row, control = fields[identifier + ':' + constraint['control']]
+    slot = next((s for s in control['slots'] if s['id'] == constraint['slot_id']), None)
+    if not slot or slot['kind'] != 'choice' or control_row.get('repeatable'):
+        raise ValueError('Classification needs a single non-repeating choice control')
+    choices = {option['value'] for option in slot['options']}
+    rules = []
+    for rule in constraint['rules']:
+        if not rule['values'] or not set(rule['values']) <= choices or not rule['observations']:
+            raise ValueError('Invalid classification rule: ' + identifier)
+        observations = []
+        for key in rule['observations']:
+            row, finding = fields[identifier + ':' + key]
+            if row.get('repeatable'):
+                raise ValueError('Classification observation must name a non-repeating row: ' + key)
+            if finding is row['normal']:
+                observations.append({'section_id': row['id'], 'finding_id': finding['id'],
+                                     'normal': True, 'label': finding['text']})
+            else:
+                observations.append({'section_id': row['id'], 'finding_id': finding['id'],
+                                     'label': row['label'] + ' / ' + finding['label']})
+        rules.append({'values': rule['values'], 'observations': observations})
+    return {'section_id': control_row['id'], 'finding_id': control['id'], 'slot_id': slot['id'], 'rules': rules}
+
+
 def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
     coverage = []
     changed = set()
@@ -39,7 +67,7 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                 provenance = {
                     'source_file': str(path.relative_to(root)), 'source_kind': 'curated-anatomic-report',
                     'investigation_id': identifier, 'step_index': position,
-                    'reviewed_at': definition.get('reviewed_at', authored['version']), 'source_ids': references,
+                    'reviewed_at': row.get('reviewed_at', definition.get('reviewed_at', authored['version'])), 'source_ids': references,
                     'reference_ids': [path.stem + ':' + key for key in references],
                     'clinical_approval': False,
                 }
@@ -99,6 +127,9 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                              'sections':sections,'presentation':'anatomic_rows','content_revision':definition.get('reviewed_at', authored['version']),
                              'sources':[sources[key] for key in sorted({key for row in definition['sections'] for key in row['source_ids']})],
                              'clinical_approval':False}
+            if 'classification_constraint' in definition:
+                investigation['classification_constraint'] = compile_classification_constraint(
+                    identifier, sections, definition['classification_constraint'])
             if definition.get('report_title'):
                 investigation['report_title'] = definition['report_title']
             if definition.get('use_authored_normals'):

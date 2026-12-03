@@ -152,10 +152,35 @@ def configuration():
     if not key:raise ValueError('Reporting service key is not configured on this server.')
     return url,key
 
+def current_classification_conflicts(payload):
+    """Preflight only the exact current aortic descriptor contract; earlier revisions remain the service's."""
+    state = payload.get('descriptor_state')
+    if (payload.get('guide_id') != 'rad.5.aorta' or not isinstance(state, dict)
+            or state.get('investigation_id') != 'ra.ct-acute-aortic-syndrome'
+            or any(payload.get(key) for key in ('answers', 'free_text', 'checklist'))):
+        return []
+    catalog = descriptor_forms()
+    form = catalog['forms']['rad.5.aorta']
+    if (payload.get('descriptor_version') != form['schema_hash']
+            or payload.get('snapshot_id') not in (None, catalog['source_snapshot_id'])
+            or payload.get('template_id') not in (None, form['template_id'])
+            or payload.get('form_version') not in (None, structured_forms()['schema_hash'])):
+        return []
+    from .descriptor_reporting import classification_conflicts
+    exam = next(row for row in form['investigations'] if row['id'] == state['investigation_id'])
+    return classification_conflicts(exam, state.get('selections'))
+
+
 async def forward(path,payload=None):
     try:
         base,key=configuration()
         if payload is not None and len(json.dumps(payload).encode())>100000:return JSONResponse({'error':{'code':'body_too_large'}},status_code=413)
+        if path == 'reports/structured' and isinstance(payload, dict):
+            issues = current_classification_conflicts(payload)
+            if issues:
+                return JSONResponse({'error': {'code': 'conflicting_dissection_classification',
+                                    'message': 'Review the dissection classification and conflicting observations.',
+                                    'issues': issues}}, status_code=422, headers={'Cache-Control': 'no-store'})
         async with httpx.AsyncClient(timeout=15,follow_redirects=False) as client:
             response=await client.request('POST' if payload is not None else 'GET',base+'/v1/'+path,headers={'Authorization':'Bearer '+key},json=payload if payload is not None else None)
         if response.status_code not in (200,400,404,409,422):return JSONResponse({'error':{'code':'reporting_service_unavailable'}},status_code=503)

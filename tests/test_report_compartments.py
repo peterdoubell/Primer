@@ -18,6 +18,9 @@ def test_every_structure_has_one_compartment_and_all_clinical_content_is_preserv
     previous = json.loads(gzip.decompress((ROOT/f'data/radiology/descriptor-history/{OLD}.json.gz').read_bytes()))
     current = catalog()
     before_static = json.loads(gzip.decompress((ROOT/'data/radiology/descriptor-history/c62d5d99c51ce26c55274180b652f302cf66b1f51242645cdbbeedffd44c1e44.json.gz').read_bytes()))
+    archived_aortic_class = next(s for e in before_static['forms']['rad.5.aorta']['investigations']
+                                 if e['id'] == 'ra.ct-acute-aortic-syndrome' for s in e['sections']
+                                 if s['anatomy_id'] == 'dissection-class')
     archived_lumens = {e['id']:s for f in before_static['forms'].values() for e in f['investigations']
                        for s in e['sections'] if s['anatomy_id']=='gallbladder-lumen'}
     archived_examinations = {e['id']:s for f in before_static['forms'].values() for e in f['investigations']
@@ -49,6 +52,10 @@ def test_every_structure_has_one_compartment_and_all_clinical_content_is_preserv
                 rows = {s['id']: s for s in before_knee['sections']}
             for key, section in rows.items():
                 assert section['compartment']
+                if exam['id'] == 'ra.ct-acute-aortic-syndrome' and section['anatomy_id'] == 'dissection-class':
+                    # The newer extent option and its rules have a separate exact catalogue-delta test.
+                    assert section['compartment'] == archived_aortic_class['compartment']
+                    section = archived_aortic_class
                 if section['anatomy_id']=='gallbladder-lumen':
                     # Compare the compartment-only revision before the later clinical wording update.
                     archived = archived_lumens[exam['id']]

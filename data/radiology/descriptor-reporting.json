@@ -691318,7 +691318,7 @@
                 {
                   "id": "ra.ct-acute-aortic-syndrome:dissection-class:assessment",
                   "label": "Dissection classification",
-                  "text": "Clinician-selected dissection extent [Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection].",
+                  "text": "Clinician-selected dissection extent [Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection / indeterminate on the available images].",
                   "segments": [
                     {
                       "text": "Clinician-selected dissection extent "
@@ -691352,12 +691352,16 @@
                         {
                           "value": "no dissection",
                           "label": "no dissection"
+                        },
+                        {
+                          "value": "indeterminate on the available images",
+                          "label": "indeterminate on the available images"
                         }
                       ],
-                      "source_token": "[Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection]",
+                      "source_token": "[Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection / indeterminate on the available images]",
                       "source_span": {
                         "start": 37,
-                        "end": 118,
+                        "end": 158,
                         "unit": "unicode_code_points"
                       }
                     }
@@ -691367,20 +691371,22 @@
                     "source_kind": "curated-anatomic-report",
                     "investigation_id": "ra.ct-acute-aortic-syndrome",
                     "step_index": 27,
-                    "reviewed_at": "2026-10-23",
+                    "reviewed_at": "2026-12-03",
                     "source_ids": [
                       "ref-aortic-aneurysm-rupture",
                       "ref-acute-aortic-syndrome",
-                      "ref-thoracic-aorta-how-to-measure"
+                      "ref-thoracic-aorta-how-to-measure",
+                      "acc-aha-aortic-disease-2022"
                     ],
                     "reference_ids": [
                       "anatomic-cardiorespiratory:ref-aortic-aneurysm-rupture",
                       "anatomic-cardiorespiratory:ref-acute-aortic-syndrome",
-                      "anatomic-cardiorespiratory:ref-thoracic-aorta-how-to-measure"
+                      "anatomic-cardiorespiratory:ref-thoracic-aorta-how-to-measure",
+                      "anatomic-cardiorespiratory:acc-aha-aortic-disease-2022"
                     ],
                     "clinical_approval": false,
                     "kind": "finding",
-                    "statement_sha256": "11f7bf97764dcfe7a78aebddd49656c55b0b911e02f3acc92e2eafee58fe3a01"
+                    "statement_sha256": "82e26b79ac11f10389f04583e5bf1af95303eec93b32310de9c8fbc772dd3c7d"
                   },
                   "requires_context": false
                 }
@@ -691392,6 +691398,11 @@
           "presentation": "anatomic_rows",
           "content_revision": "2026-10-23",
           "sources": [
+            {
+              "id": "acc-aha-aortic-disease-2022",
+              "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 2.4.1.2",
+              "url": "https://doi.org/10.1016/j.jacc.2022.08.004"
+            },
             {
               "id": "ref-acute-aortic-syndrome",
               "title": "Acute Aortic Syndrome",
@@ -691409,6 +691420,156 @@
             }
           ],
           "clinical_approval": false,
+          "classification_constraint": {
+            "section_id": "anatomy-dissection-class",
+            "finding_id": "ra.ct-acute-aortic-syndrome:dissection-class:assessment",
+            "slot_id": "slot-1",
+            "rules": [
+              {
+                "values": [
+                  "no dissection"
+                ],
+                "observations": [
+                  {
+                    "section_id": "anatomy-aortic-annulus",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:aortic-annulus:dissection",
+                    "label": "Aortic annulus / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-sinuses-of-valsalva",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:sinuses-of-valsalva:dissection",
+                    "label": "Sinuses of Valsalva / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-sinotubular-junction",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:sinotubular-junction:dissection",
+                    "label": "Sinotubular junction / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-ascending-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:ascending-aorta:dissection",
+                    "label": "Ascending aorta / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-proximal-aortic-arch",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:proximal-aortic-arch:dissection",
+                    "label": "Proximal aortic arch / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-distal-aortic-arch",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:distal-aortic-arch:dissection",
+                    "label": "Distal aortic arch / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-aortic-isthmus",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:aortic-isthmus:dissection",
+                    "label": "Aortic isthmus / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-proximal-descending-thoracic-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:proximal-descending-thoracic-aorta:dissection",
+                    "label": "Proximal descending thoracic aorta / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-mid-descending-thoracic-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:mid-descending-thoracic-aorta:dissection",
+                    "label": "Mid descending thoracic aorta / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-aorta-at-diaphragm",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:aorta-at-diaphragm:dissection",
+                    "label": "Aorta at diaphragm / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-suprarenal-abdominal-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:suprarenal-abdominal-aorta:dissection",
+                    "label": "Suprarenal abdominal aorta / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-infrarenal-abdominal-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:infrarenal-abdominal-aorta:dissection",
+                    "label": "Infrarenal abdominal aorta / Dissection"
+                  },
+                  {
+                    "section_id": "anatomy-brachiocephalic-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:brachiocephalic-artery:extension",
+                    "label": "Brachiocephalic artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-left-common-carotid-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:left-common-carotid-artery:extension",
+                    "label": "Left common carotid artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-left-subclavian-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:left-subclavian-artery:extension",
+                    "label": "Left subclavian artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-coeliac-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:coeliac-artery:extension",
+                    "label": "Coeliac artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-superior-mesenteric-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:superior-mesenteric-artery:extension",
+                    "label": "Superior mesenteric artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-right-renal-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:right-renal-artery:extension",
+                    "label": "Right renal artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-left-renal-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:left-renal-artery:extension",
+                    "label": "Left renal artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-right-common-iliac-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:right-common-iliac-artery:extension",
+                    "label": "Right common iliac artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-left-common-iliac-artery",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:left-common-iliac-artery:extension",
+                    "label": "Left common iliac artery / Dissection extension"
+                  },
+                  {
+                    "section_id": "anatomy-coronary-extension",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:coronary-extension:ostium",
+                    "label": "Coronary ostia / Ostial extension"
+                  }
+                ]
+              },
+              {
+                "values": [
+                  "Stanford type B",
+                  "non-A non-B arch dissection"
+                ],
+                "observations": [
+                  {
+                    "section_id": "anatomy-ascending-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:ascending-aorta:dissection",
+                    "label": "Ascending aorta / Dissection"
+                  }
+                ]
+              },
+              {
+                "values": [
+                  "Stanford type A"
+                ],
+                "observations": [
+                  {
+                    "section_id": "anatomy-ascending-aorta",
+                    "finding_id": "ra.ct-acute-aortic-syndrome:ascending-aorta:normal",
+                    "normal": true,
+                    "label": "Ascending aorta: no focal dilatation, dissection or acute wall abnormality."
+                  }
+                ]
+              }
+            ]
+          },
           "compartments": [
             {
               "id": "technique",
@@ -695871,6 +696032,11 @@
         {
           "title": "Thoracic Aorta - How to Measure",
           "url": "https://radiologyassistant.nl/cardiovascular/thoracic-aorta/aorta-dilatation-measurements"
+        },
+        {
+          "id": "acc-aha-aortic-disease-2022",
+          "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 2.4.1.2",
+          "url": "https://doi.org/10.1016/j.jacc.2022.08.004"
         }
       ],
       "provenance": {
@@ -695881,7 +696047,7 @@
         "defaults": "none",
         "anatomic_expansion": "Original structure-specific reporting choices; references retained; no clinical approval implied."
       },
-      "schema_hash": "652d9732e44f5cea9c8859ccbceaa9f2d4e6a46cbb8ec2bc3b5d6087c13ca5c9",
+      "schema_hash": "6f0123132935d33edd26882daff54ff647edfc68856bf4d9485502829aad0bdd",
       "anatomic_sources": {
         "anatomic-body:aortic-aneurysm-rupture": {
           "id": "aortic-aneurysm-rupture",
@@ -695902,6 +696068,11 @@
           "id": "ref-thoracic-aorta-how-to-measure",
           "title": "Thoracic Aorta - How to Measure",
           "url": "https://radiologyassistant.nl/cardiovascular/thoracic-aorta/aorta-dilatation-measurements"
+        },
+        "anatomic-cardiorespiratory:acc-aha-aortic-disease-2022": {
+          "id": "acc-aha-aortic-disease-2022",
+          "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 2.4.1.2",
+          "url": "https://doi.org/10.1016/j.jacc.2022.08.004"
         }
       }
     },
@@ -2026110,5 +2026281,5 @@
     "number_policy": "Only actual supplied measurements; no numeric defaults. A number picker is an input method, not a measurement source.",
     "report_policy": "All slots in selected statements must resolve before a report is complete. Preserve source statement wording."
   },
-  "schema_hash": "a2e5a1dacf9044f986aa280e3923d6bcbf30c8cb1f83f34e01e7d3b2a0e28e6e"
+  "schema_hash": "64e22bf8ae9fd4e335dd5ce53b3519f4365c1b41a9da3b6ae07b6cc47043b2ca"
 }

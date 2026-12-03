@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 from tools.colonvessels_compatibility import _restore
+from tools.aortic_classification_compatibility import before_aortic_classification_bytes
 
 PROOF = Path(__file__).resolve().parents[1] / 'docs/report-print/runtime-inverse.json'
 PIN = '5bd3fcf1d0cb00995814359794217b994ad9e23a6567c1f1b6273d10f5c8adc5'
@@ -19,7 +20,9 @@ def before_graz_row_link(path, raw):
 
 
 def before_report_print_bytes(path, raw):
-    raw = before_graz_row_link(path, raw)
     if str(path) not in {'web/app.js', 'web/radiology-structured.js'}:
         return raw
+    if str(path) == 'web/radiology-structured.js':
+        raw = before_aortic_classification_bytes(path, raw)
+        raw = before_graz_row_link(path, raw)
     return _restore(path, raw, PROOF, PIN)
