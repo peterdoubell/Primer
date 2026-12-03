@@ -22,11 +22,11 @@
       <button id="retry" type="button" hidden>Retry source study</button>
       <fieldset id="controls" disabled>
         <legend>Inspect the source</legend>
-        <label
+        <label for="object"
           >Structure
           <select id="object"></select
         ></label>
-        <label
+        <label for="display"
           >Section display
           <select id="display">
             <option value="outline">MRI with source outlines</option>
@@ -42,7 +42,7 @@
           </select></label
         >
         <label>Black point <input id="low" type="number" step="1" /></label>
-        <label>White point <input id="high" type="number" step="1" /></label>
+        <label for="high">White point <input id="high" type="number" step="1" /></label>
         <button id="focus" type="button">Focus selected structure</button>
       </fieldset>
       <p id="selected"></p>
@@ -71,15 +71,15 @@
             <button id="retry-mesh" type="button" hidden>Retry selected surface</button>
           </div>
           <div class="orbit">
-            <label
+            <label for="yaw"
               >Rotation <output id="yaw-value" for="yaw"></output
               ><input id="yaw" type="range" min="-180" max="180" value="25"
             /></label>
-            <label
+            <label for="pitch"
               >Tilt <output id="pitch-value" for="pitch"></output
               ><input id="pitch" type="range" min="-85" max="85" value="18"
             /></label>
-            <label>Zoom <input id="zoom" type="range" min=".5" max="4" value="1" step=".05" /></label>
+            <label for="zoom">Zoom <input id="zoom" type="range" min=".5" max="4" value="1" step=".05" /></label>
             <button type="button" id="reset">Reset rotation and zoom</button>
             <p>
               Drag to rotate. The rectangle marks the last active MRI section. Disconnected patches are

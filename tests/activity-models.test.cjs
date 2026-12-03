@@ -642,7 +642,13 @@ test('every registered activity has its page, script and a return link to its mo
       const dir = path.join(root, href.replace('/app/', '').replace('/index.html', ''));
       const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
       assert.ok(html.includes('href="/app/#/node/' + node + '"'), href); assert.ok(html.includes('role="status"'), href); assert.equal(html.includes('<canvas'), html.includes('role="img"'), href);
-      assert.ok(fs.existsSync(path.join(dir, 'lab.js')), href);
+      const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+      const local = scripts.filter(src => !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(src));
+      assert.ok(local.some(src => !src.startsWith('/')), href + ' has a page entry script');
+      for (const src of local) {
+        const asset = src.startsWith('/app/') ? path.resolve(root, src.slice(5)) : path.resolve(dir, src);
+        assert.ok(asset.startsWith(root + path.sep) && fs.statSync(asset).isFile(), href + ' ' + src);
+      }
       // Every control has a label.
       for (const id of [...html.matchAll(/<(?:input|select)[^>]* id="([a-z0-9-]+)"/g)].map(x => x[1])) assert.ok(html.includes('for="' + id + '"'), href + ' ' + id);
     }
