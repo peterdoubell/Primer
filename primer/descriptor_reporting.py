@@ -289,8 +289,9 @@ def render_descriptors(form, state):
             else:
                 line = statement(section['normal'], {}, key)
                 if line:
-                    line = normal_line(section['label'], line, section.get('group', '')
-                                       if normal_labels.count(section['label']) > 1 else '')
+                    if not investigation.get('use_authored_normals'):
+                        line = normal_line(section['label'], line, section.get('group', '')
+                                           if normal_labels.count(section['label']) > 1 else '')
                     if line: lines.append(line)
         elif unassessed:
             lines.append(section['label'] + ': not assessed.')

@@ -55,8 +55,9 @@ def test_catalogue_changes_only_the_22_reviewed_limitation_fields_and_their_hash
         form['schema_hash'] = digest(form)
     assert len(ids) == 346 and NONSONOGRAPHIC | SONOGRAPHIC <= ids
     expected['schema_hash'] = digest(expected)
-    packed = gzip.decompress((RAD / 'descriptor-reporting.json.gz').read_bytes())
-    assert packed == (RAD / 'descriptor-reporting.json').read_bytes()
+    acoustic_revision = '508030838e516e3f8d4073adae2c0933ebbb07235f231c36ac10b6ed0de62940'
+    packed = gzip.decompress((RAD / 'descriptor-history' / (acoustic_revision + '.json.gz')).read_bytes())
+    assert expected['schema_hash'] == acoustic_revision
     assert json.loads(packed) == expected
 
 

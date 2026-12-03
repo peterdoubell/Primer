@@ -21,6 +21,11 @@ window.PrimerStructuredReporting = (() => {
   const descriptorForm = form => form.descriptor_form || form;
   const MAX_REPEAT_INSTANCES = 50;
   const ACUTE_SOURCE_ROWS = {"anatomy-appendix": {"target": "acute_abdomen.appendix.lumen", "label": "Normal and inflamed source appendix panels"}, "anatomy-periappendiceal-fat": {"target": "acute_abdomen.appendix.periappendiceal_fat", "label": "Source periappendiceal fat change"}, "anatomy-periappendiceal-fluid": {"target": "acute_abdomen.bowel_observations.extraluminal_region", "label": "Source adjacent fluid marked +"}, "anatomy-ascending-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source ascending-colon wall change"}, "anatomy-sigmoid-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source sigmoid wall and adjacent fat examples"}, "anatomy-pancreas": {"target": "acute_abdomen.organ_pancreatic_tail.covered_tissue", "label": "Source pancreatic-tail observation"}, "anatomy-gallbladder-lumen": {"target": "acute_abdomen.gallbladder_detail.lumen", "label": "Source gallbladder lumen and sludge"}, "anatomy-gallbladder-wall": {"target": "acute_abdomen.solid_observations.abnormal_wall_or_duct_region", "label": "Source thick, striated gallbladder wall"}, "anatomy-common-bile-duct": {"target": "acute_abdomen.organ_common_bile_duct_if_resolved.lumen_or_duct_if_resolved", "label": "CBD source examples: US, T2 MRI and MRCP"}};
+  const additionalSourceReports = new Set([
+    'ra.solid-renal-masses', 'ra.renal-cysts-bosniak', 'mri.renal-mass', 'mri.renal-cyst',
+    'ct.spine-lumbar', 'ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast',
+    'msk.mri-spine-lumbar-postoperative', 'mri.thoracolumbar-trauma', 'ra.thoracolumbar-injury',
+  ]);
   function rowSourcePanel(exam, section) {
     const gallbladderRow = (['ra.ultrasound-gallbladder', 'ra.liver-masses', 'ra.liver-lirads',
       'liver.lirads-calculated', 'ra.ct-pancreatitis', 'ra.ct-pancreatic-cancer', 'ra.pancreatic-cysts'].includes(exam.id) &&
@@ -36,11 +41,12 @@ window.PrimerStructuredReporting = (() => {
     }
     const source = exam.id === 'ra.acute-abdomen' && ACUTE_SOURCE_ROWS[section.id];
     if (!source) {
+      if (!additionalSourceReports.has(exam.id)) return null;
       const extra = element('p', undefined, 'rad-source-panel-row');
       extra.hidden = true;
       import('./radiology/report-row-sources.mjs').then(module => {
         module.renderAdditionalRow(extra, exam.id, section.anatomy_id);
-      }).catch(() => extra.remove());
+      }).catch(() => { extra.hidden = true; });
       return extra;
     }
     const row = element('p', undefined, 'rad-source-panel-row'), link = element('a', source.label);
@@ -302,7 +308,7 @@ window.PrimerStructuredReporting = (() => {
       if (selected.normal && blocked.has(section.id)) { missing.push({section_id:section.id,label:"Normal conflicts with a related finding: " + section.label}); continue; }
       if (selected.normal && section.normal) {
         const result = descriptorText(section.normal, {}, context);
-        lines.push(normalLine(section.label, result.text, normalLabels.filter(label => label === section.label).length > 1 ? section.group || '' : '')); missing.push(...result.missing); selectedCount++;
+        lines.push(investigation.use_authored_normals ? result.text : normalLine(section.label, result.text, normalLabels.filter(label => label === section.label).length > 1 ? section.group || '' : '')); missing.push(...result.missing); selectedCount++;
       } else if (selected.not_assessed) {
         lines.push(section.label + ': not assessed.'); selectedCount++;
       } else {
@@ -587,7 +593,19 @@ window.PrimerStructuredReporting = (() => {
         }
       }
     }
+    function clearDependentSelections(descriptor) {
+      const selectedRows = investigation().sections.filter(row =>
+        row.requires_scope?.finding_id === descriptor.id && state.selections[row.id]
+        && sectionHasSelection(state.selections[row.id]));
+      if (selectedRows.length && !window.confirm(descriptor.scope_change_prompt)) return false;
+      for (const row of selectedRows) delete state.selections[row.id];
+      return true;
+    }
     const changeSection = (section, value) => {
+      for (const field of section.findings || []) {
+        if (field.scope_change_prompt && selected(section).findings?.[field.id]
+            && !value.findings?.[field.id] && !clearDependentSelections(field)) return;
+      }
       const records = Array.isArray(value.instances) ? value.instances : [value];
       for (const record of records) {
         if (!dictionary(record?.findings)) continue;
@@ -606,13 +624,14 @@ window.PrimerStructuredReporting = (() => {
         const row = element('div', undefined, 'rad-followup'); row.append(element('span', slot.label || 'Detail', 'rad-field-label'));
         const supplied = focusPrefix ? undefined : contextValue(context, descriptor, slot), value = present(supplied) ? supplied : values[slot.id];
         const change = next => {
+          if (descriptor.scope_change_prompt && value !== next && !clearDependentSelections(descriptor)) return;
           if (!focusPrefix) {
             if (slot.context_key) delete context[slot.context_key];
             delete context[descriptor.id + '.' + slot.id];
             if (context[descriptor.id]) delete context[descriptor.id][slot.id];
           }
           const scopeControl = (investigation()?.sections || []).map(section => section.requires_scope).find(scope => scope?.finding_id === descriptor.id && scope.slot_id === slot.id);
-          if (scopeControl && value !== next) {
+          if (scopeControl && !descriptor.scope_change_prompt && value !== next) {
             for (const key of Object.keys(state.selections)) if (key !== scopeControl.section_id) delete state.selections[key];
             state.calculator_inputs = {}; calculations.clear();
           }

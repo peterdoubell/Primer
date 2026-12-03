@@ -3,7 +3,7 @@
   "reviewed_at": "2026-10-26",
   "scope": "Every current authored and compiled reporting investigation, including supplementary cardiology and general templates",
   "current_investigations": 346,
-  "current_report_rows": 7428,
+  "current_report_rows": 7461,
   "expanded_investigation_identities": 99,
   "without_dedicated_inventory": 247,
   "relationship_counts": {
@@ -33,7 +33,7 @@
     "data/radiology/anatomic-additions-20261026.json": "d406f2ea4a89ed796a98b12d0ea0ec69d41d481108ee23f445018ecf6fd6fdde",
     "data/radiology/anatomic-additions-20261112.json": "c1cc71386104c03e94739a4b3867d0e4985c962769c3645bdab2ca29ac37aaa0",
     "data/radiology/anatomic-additions-20261119.json": "12fb0b6abf9409ca5d54d0114810eb579d15f8bbb2bdc6fcadb12fbfb4f7c032",
-    "data/radiology/anatomic-additions-20261130.json": "a1b0ea45c977c220b73d1ac253747ed2db8d8abc72f3274768524deaa8cc9f44",
+    "data/radiology/anatomic-additions-20261130.json": "dfd1407ae16e3d7a36cd479da55c1ccf5cdbe44fc8ec6fa30b65f95d45321304",
     "data/radiology/anatomic-body.json": "3ad58849434153de0c159d11c0941d4fd706f64d9518556e7d435f1fc77027f6",
     "data/radiology/anatomic-cardiorespiratory.json": "448688b1193ae5054ac1dcf81c7bd6c846c2b6f24488b63117e178223ebd73a0",
     "data/radiology/anatomic-neuro.json": "aab40d983667205432d97027cb1a6800e073d5b0773e58e199cfb5c062f0c032",
@@ -42,7 +42,7 @@
     "data/radiology/msk-anatomic-upper.json": "b3a45a93136c9b2389c177c386ae8c2efc59a9353131c3367882b111f7233632",
     "data/radiology/non-msk-structure-requirements.json": "31fdf084790bb82c1d010649dd19baeb0e0475077a9b0e41d98ed1e153a86374",
     "data/radiology/msk-structure-requirements.json": "46c9eb76d2160fa4a46e7ee2c6c9c9d1046fc64ecd953471c19af1c737d0aa18",
-    "data/radiology/descriptor-reporting.json": "f45ffc02c083612fac3e82ddbc183447649628a6da36754f19282376b5546dc7"
+    "data/radiology/descriptor-reporting.json": "cc73d83b3cd04a3f5f4729400b310f6f925b6500111a7dce2b5334e399c99146"
   },
   "investigations": [
     {
@@ -6078,7 +6078,7 @@
       "guide_id": "rad.4.spine-imaging",
       "title": "CT lumbar spine",
       "report_source_file": "data/radiology/anatomic-additions-20261130.json",
-      "report_investigation_sha256": "ff1f172f2d78a1af825c247510c028fa43791c16e2cc6face19ea1442432e490",
+      "report_investigation_sha256": "f477a9cfaeaee77b65bae363c41534dc780d503bdaa0ac55cde76a1af9e3f342",
       "relationship": "unexpanded_distinct_investigation",
       "rationale": "No equivalent expanded investigation has been established. Current named report rows remain explicit expansion work; shared adult regions, titles or module membership cannot supply paediatric, developmental, disease or modality-specific scope.",
       "related_expanded_investigation_ids": [],
@@ -6094,15 +6094,15 @@
         {
           "section_id": "examination",
           "label": "Examination performed",
-          "section_sha256": "c69e8f54a11bb96fefc74a7747c781569dc4bb92ce0a10dfb130244daf07d161",
+          "section_sha256": "628ef3bea7561e17b055d3f4f69bd0279479d1741c7323050d3b0d44cd95f93a",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "numbering",
-          "label": "Vertebral numbering",
-          "section_sha256": "57c4c0449655be47d4e7283c859ef788d81c99c08c8103c4d76988bdbb2cd069",
+          "label": "Vertebral numbering for level-specific rows",
+          "section_sha256": "744a6ce4b76ec539039fb1b6e0a047cb38604526ffcb1e7a22f8997be3f01b24",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6110,15 +6110,31 @@
         {
           "section_id": "alignment",
           "label": "Lumbar alignment",
-          "section_sha256": "b7d68209ce50266535896e3794581870b42bb1d28f90711db2fddb8bcd11a460",
+          "section_sha256": "e91137ad8b8b57ce7414e1b2eab0c1ffee4076790a0b83b425b49dbac2c8c0ba",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "cauda",
-          "label": "Cauda equina",
-          "section_sha256": "4e5483e5d717c6a3e740bfcaa03181b334dbddd05b7bc5ef4d22d6e17f2ecc75",
+          "label": "Thecal sac and neural assessment",
+          "section_sha256": "67a1c3c9ed8e6537d117b60d0bf96f8b3978f4f73b4e773b31c0f5857c1f54ac",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "relative-level",
+          "label": "Finding relative to the lumbosacral junction",
+          "section_sha256": "6e6b7b162b6ce6d1c6bdc9364dcc89db4d94e83ecb6a13698e8c6a972bc2fbfc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "relative-vertebral-body",
+          "label": "Vertebral body relative to the lowest mobile disc",
+          "section_sha256": "11f2c0c9d0d59daa88bfd9716d2fdc38756fae562a6df626efd2a78c33306003",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6126,7 +6142,7 @@
         {
           "section_id": "l1-body",
           "label": "L1 vertebral body",
-          "section_sha256": "0ec83174effa07e9d82415df7fb39be84f37a69a98de2498d084d8056c5b23b8",
+          "section_sha256": "d92af91bb87843271d6401e156c1da1f8275f6eaa5f06770051b4929b81c3518",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6134,7 +6150,7 @@
         {
           "section_id": "l2-body",
           "label": "L2 vertebral body",
-          "section_sha256": "52672ce421534cc4eafcd00619b8bd95bc304b0fa5702a020127a82dd71f7647",
+          "section_sha256": "e482de091cdffa36b4d572fba6a2f6f8a221cf315b172689d5d5f066c4d6185b",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6142,7 +6158,7 @@
         {
           "section_id": "l3-body",
           "label": "L3 vertebral body",
-          "section_sha256": "957eb3c32ebe785d04781b561d5c55ff401fa973cbd6f8a774c3ca450f245484",
+          "section_sha256": "09280cb197d9301235ba0b6b56c077269b6c0a950610c05e1beddc15311221d2",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6150,7 +6166,7 @@
         {
           "section_id": "l4-body",
           "label": "L4 vertebral body",
-          "section_sha256": "5012cc69d3a7411e7c20a4d03f5dd1ab847ed6e0cab609099caefeb88ac939a5",
+          "section_sha256": "ef68d9901082601c57c0c3b80bd924ded1adee23fbfa7660ec15cb1ca95d0368",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6158,7 +6174,15 @@
         {
           "section_id": "l5-body",
           "label": "L5 vertebral body",
-          "section_sha256": "58c79a30792e65f22576f1a8d88d56342587f1cde6b56f75bd32a64f8aed8359",
+          "section_sha256": "ad7e9a62c7745a85332f05ac4a586a9544954589c0f1cea9e49c9e48f1898edc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-body",
+          "label": "L6 vertebral body",
+          "section_sha256": "fd52309c82dabd27321c5ce92d2faaef407b487baec6401d3f5bff6cfa107f18",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6166,31 +6190,39 @@
         {
           "section_id": "s1-body",
           "label": "S1 vertebral body",
-          "section_sha256": "1722c4ec474c3b54a900a664c125fc4aeb499654387982c248051a62d195e0a0",
+          "section_sha256": "342893be0a35404d87bfca1acc3f0a42288e48effd35a80be744a7817d6b686e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l1-l2-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "a412847d04866eb878028029de83c5b5565c95048db83976f1b2fe894898006a",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l1-l2-canal",
-          "label": "L1–L2 central canal",
-          "section_sha256": "311eec556eadc91adb720bc45d065416a7380a28f2900d98588d52b63725c75a",
+          "label": "Central canal",
+          "section_sha256": "34165ff6134ee4f549644ab1e505009c09f2d45adc89db1f74b00415853da2d9",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l1-l2-right-recess",
-          "label": "Right lateral recess / L2 root",
-          "section_sha256": "d246d434d14101c3d6a096109a5b3132ba2e4a65117282f60cec2c316780cbb1",
+          "label": "Right lateral recess",
+          "section_sha256": "6a3a86a5fc3d1d3aadb477dd49848c4645075ca6870e0bfc410165eec723a144",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l1-l2-right-foramen",
-          "label": "Right foramen / L1 root",
-          "section_sha256": "871176ac4e3e404287c4ac890a8f440daa222e4bf96f7ab02ddd9abaca79fac0",
+          "label": "Right foramen",
+          "section_sha256": "99d6b58717634d08e1d19cc00f7bf01a5b5eea30fd3dc5e61031a2f981fc89b2",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6198,23 +6230,23 @@
         {
           "section_id": "l1-l2-right-facet",
           "label": "Right facet joint",
-          "section_sha256": "47df53b72a4a91c6681bcc3959d8d70c599e91c7d7a3824601b3dc77ea1513ac",
+          "section_sha256": "1549e9884f9426efc68cabe874d3c3c3645899775191e5e4330a71bdd1c57b00",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l1-l2-left-recess",
-          "label": "Left lateral recess / L2 root",
-          "section_sha256": "ea67137e64a1521aecb8d319a9b35094c527519b25e05928b33fb0d9fc6e454f",
+          "label": "Left lateral recess",
+          "section_sha256": "22d5d0b65329d096e368dbac0a91d130042293291f74b8942cd89bba62cbf381",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l1-l2-left-foramen",
-          "label": "Left foramen / L1 root",
-          "section_sha256": "29845ade10ed88d13519c02dd7ae6c6218a7afa22b2833e16d6ea177e65811be",
+          "label": "Left foramen",
+          "section_sha256": "65188bd2cbe261746e058d4ab6116182bbfb406575cd79850f133f9f9d3f5433",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6222,31 +6254,39 @@
         {
           "section_id": "l1-l2-left-facet",
           "label": "Left facet joint",
-          "section_sha256": "6eedce097387a82847fb17576c03d8fd9567ff1d53ba08294542ca9fbc76a06b",
+          "section_sha256": "c5a8a3b909620b6ca512637308e664b619c76778e1ce44144fe3c3bc75596976",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l2-l3-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "a2d68556a78a92499a93e3ffd83d425eb3e379e680722728bf41e1fc36024dca",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l2-l3-canal",
-          "label": "L2–L3 central canal",
-          "section_sha256": "4407233f55d51c31216166c34089533150fefb4e65a40fafef81aab975917fbd",
+          "label": "Central canal",
+          "section_sha256": "3835bb62a92711a5369fbcd1f9f20d6ef46822b2b38ea5867661c92ea3ea3e4e",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l2-l3-right-recess",
-          "label": "Right lateral recess / L3 root",
-          "section_sha256": "163eee1c29cd7df6b318ef5d26b08ff1969c05531bf68bfeb7af5d2551cb8603",
+          "label": "Right lateral recess",
+          "section_sha256": "95dde953e521deb2f5a13a5bf05dbf22d9412c8d77b17355e66826d6bfc205a2",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l2-l3-right-foramen",
-          "label": "Right foramen / L2 root",
-          "section_sha256": "66969787e6575f4834bc06c11ac4a31fab665ded4010fc4d32d9b1b41c483483",
+          "label": "Right foramen",
+          "section_sha256": "58bd74a102c2a5a41326dd7f04888c782f19e8dba09d695f40d974350abc5b46",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6254,23 +6294,23 @@
         {
           "section_id": "l2-l3-right-facet",
           "label": "Right facet joint",
-          "section_sha256": "0a556a3c952a662c5e93122f9a12cf691d86189b76624dd49fed02fbe59172d1",
+          "section_sha256": "484645ab509844c85268744ef05603170c577a0cecf25aeafe14eb36e401a097",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l2-l3-left-recess",
-          "label": "Left lateral recess / L3 root",
-          "section_sha256": "65a97d9fdbd770bf25879b6dee09cb6cac0bef99576aa71ff6f35dc1a0cad3ec",
+          "label": "Left lateral recess",
+          "section_sha256": "f59abfe82d37f5b20a1fecc975527ab19c64322e1a36bf0ca7c474fe00a16f34",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l2-l3-left-foramen",
-          "label": "Left foramen / L2 root",
-          "section_sha256": "bcd75197307103725fb630d7eec568706e13f7671b09fea79d345f6468173050",
+          "label": "Left foramen",
+          "section_sha256": "f9d48974315a90c80874361f619f125042e7703e86a57b61460087b2a2d9ede6",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6278,31 +6318,39 @@
         {
           "section_id": "l2-l3-left-facet",
           "label": "Left facet joint",
-          "section_sha256": "7792965159f7104e7849b56d92a0d1e13e162928f8bae01e6587e897ae77901c",
+          "section_sha256": "24486b8e15d8634c88472d5e00eacb2b1c3b5cf89fd5148a11721d54cb1f1213",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l3-l4-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "2617851b708bee9e2b3073f647d83863d72522b6561a18b950b92f168832f0aa",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l3-l4-canal",
-          "label": "L3–L4 central canal",
-          "section_sha256": "43a5ff96c1ca7dafb87dd1a639a6d41641d2363483600c25ff5d986cdb112913",
+          "label": "Central canal",
+          "section_sha256": "6a7ef793d66ad4a3da3f89e53dba3a140955c6413eaf139a3ae0997dd482abf9",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l3-l4-right-recess",
-          "label": "Right lateral recess / L4 root",
-          "section_sha256": "95efc5794f89e8bc8c4b3ad45e13f0647d10981060ba0e24b435f1114483b35c",
+          "label": "Right lateral recess",
+          "section_sha256": "7e3de7e2d4358690c55d95adde7d5a0b327793cb7d2b0e246f95ac6ef7d14dfa",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l3-l4-right-foramen",
-          "label": "Right foramen / L3 root",
-          "section_sha256": "098ae252e8ece5880cfb693f66e8edb623a50374133202e6de6a9a981e333aca",
+          "label": "Right foramen",
+          "section_sha256": "820f7d97b3558cfb629b1f42b72f30f211c8bc20925d799afc8eb9df6b39570b",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6310,23 +6358,23 @@
         {
           "section_id": "l3-l4-right-facet",
           "label": "Right facet joint",
-          "section_sha256": "99c50992454c55e77af4ca494cc27f83f2a49062dfac95819c91a87cd1b7a81a",
+          "section_sha256": "e893c0a84b3f570f0e3d5ff04bd556a267a2b47c2fd3707fd5e83921f42509c2",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l3-l4-left-recess",
-          "label": "Left lateral recess / L4 root",
-          "section_sha256": "3eb32fe1b1732e1c9ab958da1f84b5b90aa8f6a33ff204cc906bcb811f716f6c",
+          "label": "Left lateral recess",
+          "section_sha256": "97c5ec1e6ea01a44ac9bb274d272e36d96117bfccac4ef47bcdcfa18f5fa1bc5",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l3-l4-left-foramen",
-          "label": "Left foramen / L3 root",
-          "section_sha256": "e7f0220568ef994c1afa4f9a75ec64ef981583c4288fbe4dd578f1db8e44ac4e",
+          "label": "Left foramen",
+          "section_sha256": "aec711183f9005575acfdd0cd8323534dd06c2cc1773ea46725e7904695797fb",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6334,31 +6382,39 @@
         {
           "section_id": "l3-l4-left-facet",
           "label": "Left facet joint",
-          "section_sha256": "4a260adb438eddb789d29db8e88ae73cc400e211959189df803f6fa8260ac34d",
+          "section_sha256": "de543871c3104afa56ebc07b13692e8252a572160dd150de1c4b4bc2e9ea3c78",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-l5-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "973ca710212d73b4521fba31fb0fb8cf51664c22941c81e8841895917077f450",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l4-l5-canal",
-          "label": "L4–L5 central canal",
-          "section_sha256": "24196f9ecb060dd55cff33d4086ca535d7270a614081d04677abee36c71bf297",
+          "label": "Central canal",
+          "section_sha256": "32a35a47fde8a17329ed3ebe52f0259b97d0288561425c41b529a287c369f6b5",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l4-l5-right-recess",
-          "label": "Right lateral recess / L5 root",
-          "section_sha256": "8ba9b09423f43ed0b58ffbdc628457a2578020a3fcfc3ed86c0e26fe774cf34b",
+          "label": "Right lateral recess",
+          "section_sha256": "269228954295c58fdbc47dbd04c3815f012c1766d0a326870043d853a4d6c90b",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l4-l5-right-foramen",
-          "label": "Right foramen / L4 root",
-          "section_sha256": "593d09d604bfe2d764b0681d1d0febc3c5491f144933212899b50db05e9b0be1",
+          "label": "Right foramen",
+          "section_sha256": "9ea7154118db0bb039a57b034554e327900e398de37e96e420b87e0ce9ca570d",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6366,23 +6422,23 @@
         {
           "section_id": "l4-l5-right-facet",
           "label": "Right facet joint",
-          "section_sha256": "ee186173aeac45bdbcac0c8155e3d94a7652d2cbf1de9541318c0bac39bd3b74",
+          "section_sha256": "5fcdbf231eed7f8194e782394ab8979e2d0d56bb32a7c763e7d2d472ff5be10a",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l4-l5-left-recess",
-          "label": "Left lateral recess / L5 root",
-          "section_sha256": "084b10c52f3fa35cfad647735f58ef70a0bb1620920d1a62cd10b2ec25b00aaa",
+          "label": "Left lateral recess",
+          "section_sha256": "1975704050f95a6be85cd6a32965f4beed34684119b2fb186fe3bbad567d7ffd",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l4-l5-left-foramen",
-          "label": "Left foramen / L4 root",
-          "section_sha256": "0c1c8d3b254619570c7c140e1bd2e20e26051d639fda535c68154b0ecced97e4",
+          "label": "Left foramen",
+          "section_sha256": "dba801161a9ce1adcfcb83fca6b98e4755d772dd640f654117274f48ab71695d",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6390,31 +6446,103 @@
         {
           "section_id": "l4-l5-left-facet",
           "label": "Left facet joint",
-          "section_sha256": "cb39cebb29bb9a293f2b9404d109ec4c2661f03d1d2a71e257de460ac24a3b0e",
+          "section_sha256": "e8848c2d04521d315c5f247cec6a0888c451c1b421dea79f1531416edc99d089",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "49a46effd137f241acfeca7925a16ec6a20c4ee6f23acd384f33ac074d91228e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-canal",
+          "label": "Central canal",
+          "section_sha256": "55dbc5e3f8497bca6c82a68bd519d4a6ee47b59c391a6c3ffe9bfa841c74531b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-right-recess",
+          "label": "Right lateral recess",
+          "section_sha256": "1136ee3c0e9b3ff5c189365fbe91e68fcd2f5b5c654607d51a0ebeecf8a13739",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-right-foramen",
+          "label": "Right foramen",
+          "section_sha256": "170975184fbd5675e7a527c5cf7ed52537201de3abad9a4b0a890ff1f2218af0",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "0f06cfd8b2425403e73e5a24846e1199c9ccc422261e9f5058878a957ca02ea9",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-left-recess",
+          "label": "Left lateral recess",
+          "section_sha256": "1a9f6759109db26074b3d8f0de80c870b72bc1230de9fe790250e19281189a39",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-left-foramen",
+          "label": "Left foramen",
+          "section_sha256": "2706b96fc38b864fd1b701c64d7cc813113d6e77928c9dbeed4911f90ddbe7ba",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l4-s1-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "fe0d0766be4ee75fb24e019c88752a5acb7b3117992021fe9d7cba0d98dedf3b",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-s1-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "3af537a15f094c444ad4e6f50f9acf9e4a4584b0192e7d5bade64bbaa881c595",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l5-s1-canal",
-          "label": "L5–S1 central canal",
-          "section_sha256": "0cdfc58b5c595085339b18f752ba739e5ae5b391d73344e9b062de09de35fd8b",
+          "label": "Central canal",
+          "section_sha256": "1c918b93ea5d73adb07dd9acb3543ca7a52a0e60bbaf6cedde5612c83257dbb0",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l5-s1-right-recess",
-          "label": "Right lateral recess / S1 root",
-          "section_sha256": "7f6effbd14004e36e3dc1bc04ba0912838f8f083e5551aefe6356dc545a7f147",
+          "label": "Right lateral recess",
+          "section_sha256": "552efd442444cb7d92b1958ab124aa850d21dc524ace3fa7543dfa294032478c",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l5-s1-right-foramen",
-          "label": "Right foramen / L5 root",
-          "section_sha256": "9eab924b6e55b32f76b7ca434b4b538a910c28680eec7e3a45b0e616cce878d3",
+          "label": "Right foramen",
+          "section_sha256": "ae788f122b5eb2e8c2ce8f62b9d4443c5bde768ca0d3a17a669a1b3667087c2d",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6422,23 +6550,23 @@
         {
           "section_id": "l5-s1-right-facet",
           "label": "Right facet joint",
-          "section_sha256": "5a602be9022b2ecf81eb4191830a70b0f4a90d4f26042a427eca709aedee9efe",
+          "section_sha256": "c417180e18e7252ac5504020edb021f4a6faaf36c2ea530c82521af08e749106",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l5-s1-left-recess",
-          "label": "Left lateral recess / S1 root",
-          "section_sha256": "e2247e71179c3d42e1ac7e4128a03b11c3fb3c8fe28a71e15016fbdcc9fa2458",
+          "label": "Left lateral recess",
+          "section_sha256": "bc14a4e337e2baa562dfed92726e39ef10ce8a6546ce976862194b8d1291ed26",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
           "section_id": "l5-s1-left-foramen",
-          "label": "Left foramen / L5 root",
-          "section_sha256": "6084ce84ce61cb8cddc9dd54fee4a491b4d848050dd75606efbb64d574cb4262",
+          "label": "Left foramen",
+          "section_sha256": "14169a6791d569f298dd21866b0e80e55b21ca03b71ff64e71abaa59d0cae0ac",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6446,15 +6574,135 @@
         {
           "section_id": "l5-s1-left-facet",
           "label": "Left facet joint",
-          "section_sha256": "f7465805240bad182362ad86bcdc1b0417d7afd4e809973ea6f24a9559609c4e",
+          "section_sha256": "6d609c1ce03e7b53b413b20eee5ebf6e88d228420ccda56bc6ff67ea0fa0f139",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
         },
         {
-          "section_id": "paraspinal",
-          "label": "Paraspinal tissues",
-          "section_sha256": "d08982d433c4efc7b8d39652624726f372cb3e22ebefb6c29606e04526fcc7fc",
+          "section_id": "l5-l6-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "84756fc9b36def11f56b2ba34be3dcc2ff5f26e8ce9b211d30352c9bd52e4757",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-canal",
+          "label": "Central canal",
+          "section_sha256": "8a589eaa671d60fe663a7c04f983f705138948508bd1fe40c8eb405e3c279cc5",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-right-recess",
+          "label": "Right lateral recess",
+          "section_sha256": "de99c1e6d2f473df8b08b36266ed94d1b0c7e30d1b35114e5ece6883dc3b4b36",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-right-foramen",
+          "label": "Right foramen",
+          "section_sha256": "a1a040369d1826718dc816adff2ed23b656e1fdf666ec367018313a819f6e9cc",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "5b16514d770590205b26c088b0c07f2ff667d8ff3922a82c7e2c52e770be0b56",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-left-recess",
+          "label": "Left lateral recess",
+          "section_sha256": "9201ecaf120a5ec870315ddb993945a5f6d3e00917d85c9d734a870bf6af1438",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-left-foramen",
+          "label": "Left foramen",
+          "section_sha256": "ed93c884859a5f11a4d9d62b28f00721f302eb22c090723463ff82671f8fb0bb",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l5-l6-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "dd4c6c9d09d226f265e60f03df90c8b3eca6ca25106d3a007dca67b6c2d456a7",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-disc",
+          "label": "Disc and endplates",
+          "section_sha256": "928fd0b675cec30ce5c13e7cc8bd34672d1401580796dc14ede699cbb07d65f8",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-canal",
+          "label": "Central canal",
+          "section_sha256": "7015bdbfdbb7c7c99e09f5b5a8d2f2338d9ba5aa788f15967e29e49e3d48cf9a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-right-recess",
+          "label": "Right lateral recess",
+          "section_sha256": "5e9113af59bd740f21230493e668dcec1bec33e3b5f3e2ac5b3127e261abfc9a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-right-foramen",
+          "label": "Right foramen",
+          "section_sha256": "aa35be11304a9bb630b9c6bf13001cd1254b1e85bd03ae2dc8583cfb3ee3a085",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-right-facet",
+          "label": "Right facet joint",
+          "section_sha256": "d2882c35497ac5f37f80e5ef01012789bc3894ba76c6a64b0d6a7a1f3139cb5a",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-left-recess",
+          "label": "Left lateral recess",
+          "section_sha256": "c5aefc07752103accf48bbd55b79db800256137090a6752009e1e6004f50984e",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-left-foramen",
+          "label": "Left foramen",
+          "section_sha256": "79257784fd3c9dfe37235383f84b29d540112a510359661b8a55c00204e5054f",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "l6-s1-left-facet",
+          "label": "Left facet joint",
+          "section_sha256": "1bd0cae008d72593cd0ab88680dcccb204a88aab81c4951134cb63f7514ac201",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false
@@ -6462,7 +6710,23 @@
         {
           "section_id": "pars-and-posterior-elements",
           "label": "Pars and posterior elements",
-          "section_sha256": "1046dbb6c049ca963ba290153a8af9d00d601dcbe5423ac379c0c81ea4674298",
+          "section_sha256": "390ab784b8dc5969ae6dfc691f8e5bef40750304bfd3bcf292a25642f1ba56f3",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "paraspinal",
+          "label": "Paraspinal tissues",
+          "section_sha256": "ba795e0046645c399779187530872ee23a79a755b513e943564fd2c257bd1885",
+          "candidate_requirements": [],
+          "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
+          "representation_completion_claim": false
+        },
+        {
+          "section_id": "sacrum-and-sacroiliac-joints",
+          "label": "Sacrum and sacroiliac joints",
+          "section_sha256": "a3cb8ead55df1bb2fdcd6dbbbabf23c9656d74a014bf4590aad053d07521c5bc",
           "candidate_requirements": [],
           "reconciliation_status": "explicit_row_expansion_or_typed_nonanatomical_disposition_required",
           "representation_completion_claim": false

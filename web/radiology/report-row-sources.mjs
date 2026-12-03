@@ -1,9 +1,10 @@
+import { lumbarCTSources } from './lumbar-ct-report-sources.mjs';
 import { renalSourcesFor } from './renal-report-sources.mjs';
 import { sourcesFor as spineSourcesFor } from './spine-report-sources.mjs';
 
 // Render only reviewed report/section matches. The report editor works independently of teaching links.
 export function renderAdditionalRow(container, exam, section) {
-  const entry = renalSourcesFor(exam, section) || spineSourcesFor(exam, section);
+  const entry = renalSourcesFor(exam, section) || spineSourcesFor(exam, section) || lumbarCTSources(exam, section);
   if (!entry) {
     container.remove();
     return;

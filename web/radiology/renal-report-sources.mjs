@@ -1,3 +1,5 @@
+import { nativeCT } from './torso-report-link.mjs';
+
 const reports = new Set([
   'ra.solid-renal-masses',
   'ra.renal-cysts-bosniak',
@@ -18,16 +20,6 @@ const atlasGroups = {
   'right-ureter': ['FMA15571', 'Right ureter'],
   'left-ureter': ['FMA15572', 'Left ureter']
 };
-function nativeCT(exam, label, representation, text) {
-  const params = new URLSearchParams({
-    exam: 'ct.chest-abdomen-pelvis',
-    label,
-    representation,
-    from: exam
-  });
-  const anchor = representation === 'model' ? 'source-surface' : 'ct-section';
-  return { label: text, href: '/app/anatomy/ct-torso-s0028/index.html?' + params + '#' + anchor };
-}
 function atlas(exam, group, name) {
   return {
     label: name + ' in BodyParts3D',

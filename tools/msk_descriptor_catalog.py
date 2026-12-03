@@ -39,7 +39,7 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                 provenance = {
                     'source_file': str(path.relative_to(root)), 'source_kind': 'curated-anatomic-report',
                     'investigation_id': identifier, 'step_index': position,
-                    'reviewed_at': authored['version'], 'source_ids': references,
+                    'reviewed_at': definition.get('reviewed_at', authored['version']), 'source_ids': references,
                     'reference_ids': [path.stem + ':' + key for key in references],
                     'clinical_approval': False,
                 }
@@ -63,6 +63,8 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                         raise ValueError(f'Invalid anatomical dependency: {result["id"]}')
                     if dependencies:
                         result['requires_any'] = [identifier + ':' + row['id'] + ':' + key for key in dependencies]
+                    if item.get('scope_change_prompt'):
+                        result['scope_change_prompt'] = item['scope_change_prompt']
                     if item.get('exclusive_group'):
                         result['exclusive_group'] = item['exclusive_group']
                     if item.get('report') is False:
@@ -94,9 +96,11 @@ def apply_anatomic_reports(forms, root, compile_statement, digest, slug):
                 if row.get('repeatable'):
                     sections[-1].update(repeatable=True, repeat_label=row.get('repeat_label', row['label']))
             investigation = {'id':identifier,'title':definition['title'],'modality':definition['modality'],
-                             'sections':sections,'presentation':'anatomic_rows','content_revision':authored['version'],
+                             'sections':sections,'presentation':'anatomic_rows','content_revision':definition.get('reviewed_at', authored['version']),
                              'sources':[sources[key] for key in sorted({key for row in definition['sections'] for key in row['source_ids']})],
                              'clinical_approval':False}
+            if definition.get('use_authored_normals'):
+                investigation['use_authored_normals'] = True
             if definition.get('base_investigation_id'):
                 investigation['base_investigation_id'] = definition['base_investigation_id']
             raw_sections = {row['id']:row for row in definition['sections']}

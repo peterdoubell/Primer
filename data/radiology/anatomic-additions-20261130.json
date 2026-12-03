@@ -5,6 +5,26 @@
    "id": "acr-parameters",
    "title": "ACR practice parameters and technical standards",
    "url": "https://www.acr.org/clinical-resources/clinical-tools-and-reference/practice-parameters-and-technical-standards"
+  },
+  {
+   "id": "acr-low-back",
+   "title": "ACR Appropriateness Criteria: Low Back Pain",
+   "url": "https://acsearch.acr.org/docs/69483/narrative/"
+  },
+  {
+   "id": "ct-thecal-sac",
+   "title": "Peacock and Timpone: CT assessment of thecal sac effacement",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7963836/"
+  },
+  {
+   "id": "whole-spine-count",
+   "title": "Tins and Balain: whole-spine enumeration and numerical variants",
+   "url": "https://doi.org/10.1007/s13244-016-0468-7"
+  },
+  {
+   "id": "ct-pars",
+   "title": "Sasaji and colleagues: serial CT of bilateral L5 pars defects",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5168473/"
   }
  ],
  "investigations": {
@@ -5191,6 +5211,9 @@
      "label": "Examination performed",
      "group": "Technique",
      "normal": null,
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "quality",
@@ -5198,30 +5221,33 @@
        "text": "Assessment is limited by [motion / metal artefact / incomplete coverage]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ],
      "exclude_from_bulk_normal": true
     },
     {
      "id": "numbering",
-     "label": "Vertebral numbering",
+     "label": "Vertebral numbering for level-specific rows",
      "group": "Overview",
      "normal": null,
+     "source_ids": [
+      "whole-spine-count"
+     ],
      "findings": [
       {
        "id": "convention",
-       "label": "Numbering convention",
-       "text": "The lowest fully formed disc is designated [L5–S1 / L6–S1] based on [whole-spine localiser counting / the available regional images]."
+       "label": "Lowest mobile disc designation",
+       "text": "The designation of the lowest mobile disc is [L4–L5 / L4–S1 / L5–S1 / L6–S1 / indeterminate on the available images].",
+       "scope_change_prompt": "Changing vertebral numbering clears findings entered for individual levels. Continue?"
+      },
+      {
+       "id": "basis",
+       "label": "Numbering basis",
+       "text": "Level assignment is based on [counting inferiorly from C2 on whole-spine imaging / correlation with a numbered prior examination / provisional numbering on regional imaging]."
       },
       {
        "id": "transition",
-       "label": "Transitional vertebra",
-       "text": "There is [sacralisation of L5 / lumbarisation of S1]."
+       "label": "Transitional anatomy",
+       "text": "There is a transitional lumbosacral vertebra with [unilateral pseudoarticulation / bilateral pseudoarticulation / unilateral fusion / bilateral fusion / pseudoarticulation on one side and fusion on the other]."
       }
-     ],
-     "source_ids": [
-      "acr-parameters"
      ],
      "exclude_from_bulk_normal": true
     },
@@ -5230,270 +5256,610 @@
      "label": "Lumbar alignment",
      "group": "Overview",
      "normal": "Lumbar sagittal alignment is maintained.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "listhesis",
        "label": "Listhesis",
-       "text": "There is [anterolisthesis / retrolisthesis] at [L1–L2 / L2–L3 / L3–L4 / L4–L5 / L5–S1] measuring __ mm."
+       "text": "There is [anterolisthesis / retrolisthesis] at the [lowest / second-lowest / third-lowest] mobile disc space measuring __ mm."
       },
       {
        "id": "curve",
        "label": "Coronal curve",
        "text": "There is a [right-convex / left-convex] lumbar curvature."
       }
-     ],
-     "source_ids": [
-      "acr-parameters"
      ]
     },
     {
      "id": "cauda",
-     "label": "Cauda equina",
+     "label": "Thecal sac and neural assessment",
      "group": "Neural structures",
-     "normal": "The cauda equina roots are normally distributed.",
+     "normal": null,
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
-       "id": "clumping",
-       "label": "Root clumping",
-       "text": "The cauda equina roots are [centrally clumped / peripherally adherent / distorted by a focal mass]."
+       "id": "limit",
+       "label": "Root assessment limited",
+       "text": "Individual intrathecal roots are poorly delineated on this CT."
       },
       {
-       "id": "enhancement",
-       "label": "Root enhancement after contrast",
-       "text": "On post-contrast imaging there is [smooth / nodular] cauda equina enhancement."
+       "id": "sac",
+       "label": "Visible thecal sac effacement",
+       "text": "There is visible thecal sac effacement at the [lowest / second-lowest / third-lowest] mobile disc space on the soft-tissue images."
+      },
+      {
+       "id": "obscured",
+       "label": "Indistinct thecal sac",
+       "text": "The thecal sac margins cannot be reliably delineated on this CT."
       }
      ],
+     "exclude_from_bulk_normal": true
+    },
+    {
+     "id": "relative-level",
+     "label": "Finding relative to the lumbosacral junction",
+     "group": "Overview",
+     "normal": null,
      "source_ids": [
-      "acr-parameters"
-     ]
+      "whole-spine-count",
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "site",
+       "label": "Disc space relative to sacrum",
+       "text": "At the [lowest / second-lowest / third-lowest] mobile disc space there is [disc height loss / disc vacuum phenomenon / central canal narrowing / spondylolisthesis]."
+      },
+      {
+       "id": "recess",
+       "label": "Lateral recess relative to sacrum",
+       "text": "There is [right / left / bilateral] lateral recess narrowing at the [lowest / second-lowest / third-lowest] mobile disc space."
+      },
+      {
+       "id": "foramen",
+       "label": "Foramen relative to sacrum",
+       "text": "There is [right / left / bilateral] foraminal narrowing at the [lowest / second-lowest / third-lowest] mobile segment."
+      }
+     ],
+     "exclude_from_bulk_normal": true,
+     "repeatable": true,
+     "repeat_label": "Additional relative level",
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "indeterminate on the available images"
+      ]
+     }
+    },
+    {
+     "id": "relative-vertebral-body",
+     "label": "Vertebral body relative to the lowest mobile disc",
+     "group": "Overview",
+     "normal": null,
+     "source_ids": [
+      "whole-spine-count",
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "fracture",
+       "label": "Vertebral fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "There is [anterior / central / posterior] height loss of __ % in the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
+      },
+      {
+       "id": "lesion",
+       "label": "Bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      }
+     ],
+     "exclude_from_bulk_normal": true,
+     "repeatable": true,
+     "repeat_label": "Additional vertebral body",
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "indeterminate on the available images"
+      ]
+     }
     },
     {
      "id": "l1-body",
      "label": "L1 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The L1 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The L1 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The L1 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L1.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L1 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L1 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in L1."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at L1."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L1 vertebral body."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-body",
      "label": "L2 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The L2 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The L2 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The L2 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L2.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L2 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L2 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in L2."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at L2."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L2 vertebral body."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-body",
      "label": "L3 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The L3 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The L3 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The L3 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L3.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L3 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L3 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in L3."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at L3."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L3 vertebral body."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-body",
      "label": "L4 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The L4 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The L4 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The L4 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L4.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L4 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L4 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in L4."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at L4."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L4 vertebral body."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l5-body",
      "label": "L5 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The L5 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The L5 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The L5 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L5.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L5 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L5 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in L5."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at L5."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L5 vertebral body."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-body",
+     "label": "L6 vertebral body",
+     "group": "Vertebrae",
+     "normal": "The L6 vertebral body has preserved height and no visible fracture.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of L6.",
+       "invalidates_normal": []
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The L6 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A L6 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
+      },
+      {
+       "id": "lesion",
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the L6 vertebral body."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "s1-body",
      "label": "S1 vertebral body",
-     "group": "Vertebral bodies",
-     "normal": "The S1 vertebral body has preserved height without focal marrow-replacing lesion.",
+     "group": "Vertebrae",
+     "normal": "The S1 vertebral body has preserved height and no visible fracture.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
-       "id": "collapse",
-       "label": "Compression deformity",
-       "text": "The S1 vertebral body has [anterior wedge / central / diffuse] height loss."
+       "id": "fracture",
+       "label": "Body fracture",
+       "text": "There is a [superior endplate / inferior endplate / posterior wall / burst] fracture of S1.",
+       "invalidates_normal": [
+        "sacrum-and-sacroiliac-joints"
+       ]
+      },
+      {
+       "id": "height",
+       "label": "Height loss",
+       "text": "The S1 vertebral body has [anterior / central / posterior] height loss of __ %."
+      },
+      {
+       "id": "retropulsion",
+       "label": "Retropulsion",
+       "text": "A S1 fracture fragment projects __ mm into the canal.",
+       "requires_any": [
+        "fracture"
+       ]
       },
       {
        "id": "lesion",
-       "label": "Marrow lesion",
-       "text": "There is a focal fat-containing marrow abnormality in S1."
-      },
-      {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [right / left / bilateral] pars defect at S1."
+       "label": "Focal bone lesion",
+       "text": "There is a [lytic / sclerotic / mixed-density] lesion in the S1 vertebral body."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l1-l2-disc",
+     "label": "Disc and endplates",
+     "group": "L1–L2",
+     "normal": "Disc height is maintained at L1–L2.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L1–L2."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L1–L2."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L1–L2."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L1–L2 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-canal",
-     "label": "L1–L2 central canal",
+     "label": "Central canal",
      "group": "L1–L2",
-     "normal": "There is no central canal stenosis at L1–L2.",
+     "normal": "There is no osseous central canal narrowing at L1–L2.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Canal stenosis",
-       "text": "There is [mild / moderate / severe] central canal stenosis at L1–L2 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L1–L2."
       },
       {
        "id": "cause",
-       "label": "Contributors",
-       "text": "L1–L2 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst].",
+       "label": "Contributing structure",
+       "text": "At L1–L2 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
        "requires_any": [
         "stenosis"
        ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-right-recess",
-     "label": "Right lateral recess / L2 root",
+     "label": "Right lateral recess",
      "group": "L1–L2",
-     "normal": "The right L1–L2 lateral recess and traversing L2 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the right L1–L2 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The right L1–L2 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L1–L2 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The right L2 traversing root is [contacted without displacement / displaced / compressed] at L1–L2."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L1–L2 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-right-foramen",
-     "label": "Right foramen / L1 root",
+     "label": "Right foramen",
      "group": "L1–L2",
-     "normal": "The right L1–L2 neural foramen is patent without exiting L1 root compression.",
+     "normal": "There is no osseous narrowing of the right L1–L2 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] right L1–L2 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L1–L2 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting right L1 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L1–L2 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-right-facet",
      "label": "Right facet joint",
      "group": "L1–L2",
-     "normal": "The right L1–L2 facet joint shows no significant arthropathy.",
+     "normal": "The right L1–L2 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5501,67 +5867,101 @@
        "text": "There is [mild / moderate / severe] right L1–L2 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The right L1–L2 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A right L1–L2 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L1–L2 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-left-recess",
-     "label": "Left lateral recess / L2 root",
+     "label": "Left lateral recess",
      "group": "L1–L2",
-     "normal": "The left L1–L2 lateral recess and traversing L2 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the left L1–L2 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The left L1–L2 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L1–L2 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The left L2 traversing root is [contacted without displacement / displaced / compressed] at L1–L2."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L1–L2 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-left-foramen",
-     "label": "Left foramen / L1 root",
+     "label": "Left foramen",
      "group": "L1–L2",
-     "normal": "The left L1–L2 neural foramen is patent without exiting L1 root compression.",
+     "normal": "There is no osseous narrowing of the left L1–L2 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] left L1–L2 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L1–L2 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting left L1 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L1–L2 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l1-l2-left-facet",
      "label": "Left facet joint",
      "group": "L1–L2",
-     "normal": "The left L1–L2 facet joint shows no significant arthropathy.",
+     "normal": "The left L1–L2 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5569,91 +5969,179 @@
        "text": "There is [mild / moderate / severe] left L1–L2 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The left L1–L2 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A left L1–L2 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L1–L2 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l2-l3-disc",
+     "label": "Disc and endplates",
+     "group": "L2–L3",
+     "normal": "Disc height is maintained at L2–L3.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L2–L3."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L2–L3."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L2–L3."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L2–L3 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-canal",
-     "label": "L2–L3 central canal",
+     "label": "Central canal",
      "group": "L2–L3",
-     "normal": "There is no central canal stenosis at L2–L3.",
+     "normal": "There is no osseous central canal narrowing at L2–L3.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Canal stenosis",
-       "text": "There is [mild / moderate / severe] central canal stenosis at L2–L3 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L2–L3."
       },
       {
        "id": "cause",
-       "label": "Contributors",
-       "text": "L2–L3 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst].",
+       "label": "Contributing structure",
+       "text": "At L2–L3 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
        "requires_any": [
         "stenosis"
        ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-right-recess",
-     "label": "Right lateral recess / L3 root",
+     "label": "Right lateral recess",
      "group": "L2–L3",
-     "normal": "The right L2–L3 lateral recess and traversing L3 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the right L2–L3 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The right L2–L3 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L2–L3 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The right L3 traversing root is [contacted without displacement / displaced / compressed] at L2–L3."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L2–L3 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-right-foramen",
-     "label": "Right foramen / L2 root",
+     "label": "Right foramen",
      "group": "L2–L3",
-     "normal": "The right L2–L3 neural foramen is patent without exiting L2 root compression.",
+     "normal": "There is no osseous narrowing of the right L2–L3 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] right L2–L3 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L2–L3 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting right L2 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L2–L3 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-right-facet",
      "label": "Right facet joint",
      "group": "L2–L3",
-     "normal": "The right L2–L3 facet joint shows no significant arthropathy.",
+     "normal": "The right L2–L3 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5661,67 +6149,101 @@
        "text": "There is [mild / moderate / severe] right L2–L3 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The right L2–L3 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A right L2–L3 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L2–L3 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-left-recess",
-     "label": "Left lateral recess / L3 root",
+     "label": "Left lateral recess",
      "group": "L2–L3",
-     "normal": "The left L2–L3 lateral recess and traversing L3 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the left L2–L3 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The left L2–L3 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L2–L3 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The left L3 traversing root is [contacted without displacement / displaced / compressed] at L2–L3."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L2–L3 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-left-foramen",
-     "label": "Left foramen / L2 root",
+     "label": "Left foramen",
      "group": "L2–L3",
-     "normal": "The left L2–L3 neural foramen is patent without exiting L2 root compression.",
+     "normal": "There is no osseous narrowing of the left L2–L3 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] left L2–L3 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L2–L3 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting left L2 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L2–L3 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l2-l3-left-facet",
      "label": "Left facet joint",
      "group": "L2–L3",
-     "normal": "The left L2–L3 facet joint shows no significant arthropathy.",
+     "normal": "The left L2–L3 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5729,91 +6251,179 @@
        "text": "There is [mild / moderate / severe] left L2–L3 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The left L2–L3 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A left L2–L3 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L2–L3 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l3-l4-disc",
+     "label": "Disc and endplates",
+     "group": "L3–L4",
+     "normal": "Disc height is maintained at L3–L4.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L3–L4."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L3–L4."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L3–L4."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L3–L4 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-canal",
-     "label": "L3–L4 central canal",
+     "label": "Central canal",
      "group": "L3–L4",
-     "normal": "There is no central canal stenosis at L3–L4.",
+     "normal": "There is no osseous central canal narrowing at L3–L4.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Canal stenosis",
-       "text": "There is [mild / moderate / severe] central canal stenosis at L3–L4 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L3–L4."
       },
       {
        "id": "cause",
-       "label": "Contributors",
-       "text": "L3–L4 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst].",
+       "label": "Contributing structure",
+       "text": "At L3–L4 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
        "requires_any": [
         "stenosis"
        ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-right-recess",
-     "label": "Right lateral recess / L4 root",
+     "label": "Right lateral recess",
      "group": "L3–L4",
-     "normal": "The right L3–L4 lateral recess and traversing L4 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the right L3–L4 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The right L3–L4 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L3–L4 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The right L4 traversing root is [contacted without displacement / displaced / compressed] at L3–L4."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L3–L4 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-right-foramen",
-     "label": "Right foramen / L3 root",
+     "label": "Right foramen",
      "group": "L3–L4",
-     "normal": "The right L3–L4 neural foramen is patent without exiting L3 root compression.",
+     "normal": "There is no osseous narrowing of the right L3–L4 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] right L3–L4 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L3–L4 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting right L3 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L3–L4 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-right-facet",
      "label": "Right facet joint",
      "group": "L3–L4",
-     "normal": "The right L3–L4 facet joint shows no significant arthropathy.",
+     "normal": "The right L3–L4 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5821,67 +6431,101 @@
        "text": "There is [mild / moderate / severe] right L3–L4 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The right L3–L4 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A right L3–L4 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L3–L4 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-left-recess",
-     "label": "Left lateral recess / L4 root",
+     "label": "Left lateral recess",
      "group": "L3–L4",
-     "normal": "The left L3–L4 lateral recess and traversing L4 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the left L3–L4 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The left L3–L4 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L3–L4 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The left L4 traversing root is [contacted without displacement / displaced / compressed] at L3–L4."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L3–L4 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-left-foramen",
-     "label": "Left foramen / L3 root",
+     "label": "Left foramen",
      "group": "L3–L4",
-     "normal": "The left L3–L4 neural foramen is patent without exiting L3 root compression.",
+     "normal": "There is no osseous narrowing of the left L3–L4 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] left L3–L4 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L3–L4 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting left L3 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L3–L4 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l3-l4-left-facet",
      "label": "Left facet joint",
      "group": "L3–L4",
-     "normal": "The left L3–L4 facet joint shows no significant arthropathy.",
+     "normal": "The left L3–L4 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5889,91 +6533,175 @@
        "text": "There is [mild / moderate / severe] left L3–L4 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The left L3–L4 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A left L3–L4 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L3–L4 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L4–S1",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-l5-disc",
+     "label": "Disc and endplates",
+     "group": "L4–L5",
+     "normal": "Disc height is maintained at L4–L5.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L4–L5."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L4–L5."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L4–L5."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L4–L5 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-canal",
-     "label": "L4–L5 central canal",
+     "label": "Central canal",
      "group": "L4–L5",
-     "normal": "There is no central canal stenosis at L4–L5.",
+     "normal": "There is no osseous central canal narrowing at L4–L5.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Canal stenosis",
-       "text": "There is [mild / moderate / severe] central canal stenosis at L4–L5 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L4–L5."
       },
       {
        "id": "cause",
-       "label": "Contributors",
-       "text": "L4–L5 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst].",
+       "label": "Contributing structure",
+       "text": "At L4–L5 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
        "requires_any": [
         "stenosis"
        ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-right-recess",
-     "label": "Right lateral recess / L5 root",
+     "label": "Right lateral recess",
      "group": "L4–L5",
-     "normal": "The right L4–L5 lateral recess and traversing L5 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the right L4–L5 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The right L4–L5 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L4–L5 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The right L5 traversing root is [contacted without displacement / displaced / compressed] at L4–L5."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L4–L5 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-right-foramen",
-     "label": "Right foramen / L4 root",
+     "label": "Right foramen",
      "group": "L4–L5",
-     "normal": "The right L4–L5 neural foramen is patent without exiting L4 root compression.",
+     "normal": "There is no osseous narrowing of the right L4–L5 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] right L4–L5 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L4–L5 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting right L4 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L4–L5 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-right-facet",
      "label": "Right facet joint",
      "group": "L4–L5",
-     "normal": "The right L4–L5 facet joint shows no significant arthropathy.",
+     "normal": "The right L4–L5 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -5981,67 +6709,98 @@
        "text": "There is [mild / moderate / severe] right L4–L5 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The right L4–L5 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A right L4–L5 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L4–L5 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-left-recess",
-     "label": "Left lateral recess / L5 root",
+     "label": "Left lateral recess",
      "group": "L4–L5",
-     "normal": "The left L4–L5 lateral recess and traversing L5 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the left L4–L5 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The left L4–L5 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L4–L5 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The left L5 traversing root is [contacted without displacement / displaced / compressed] at L4–L5."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L4–L5 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-left-foramen",
-     "label": "Left foramen / L4 root",
+     "label": "Left foramen",
      "group": "L4–L5",
-     "normal": "The left L4–L5 neural foramen is patent without exiting L4 root compression.",
+     "normal": "There is no osseous narrowing of the left L4–L5 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] left L4–L5 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L4–L5 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting left L4 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L4–L5 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
      "id": "l4-l5-left-facet",
      "label": "Left facet joint",
      "group": "L4–L5",
-     "normal": "The left L4–L5 facet joint shows no significant arthropathy.",
+     "normal": "The left L4–L5 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -6049,91 +6808,424 @@
        "text": "There is [mild / moderate / severe] left L4–L5 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The left L4–L5 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A left L4–L5 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L4–L5 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–L5",
+       "L5–S1",
+       "L6–S1"
+      ]
+     }
     },
     {
-     "id": "l5-s1-canal",
-     "label": "L5–S1 central canal",
-     "group": "L5–S1",
-     "normal": "There is no central canal stenosis at L5–S1.",
+     "id": "l4-s1-disc",
+     "label": "Disc and endplates",
+     "group": "L4–S1",
+     "normal": "Disc height is maintained at L4–S1.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L4–S1."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L4–S1."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L4–S1."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L4–S1 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-canal",
+     "label": "Central canal",
+     "group": "L4–S1",
+     "normal": "There is no osseous central canal narrowing at L4–S1.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Canal stenosis",
-       "text": "There is [mild / moderate / severe] central canal stenosis at L5–S1 with [preserved CSF around the roots / root crowding / complete CSF effacement]."
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L4–S1."
       },
       {
        "id": "cause",
-       "label": "Contributors",
-       "text": "L5–S1 canal narrowing is contributed to by [ligamentum flavum thickening / epidural lipomatosis / congenitally short pedicles / facet-associated synovial cyst].",
+       "label": "Contributing structure",
+       "text": "At L4–S1 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
        "requires_any": [
         "stenosis"
        ]
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-right-recess",
+     "label": "Right lateral recess",
+     "group": "L4–S1",
+     "normal": "There is no osseous narrowing of the right L4–S1 lateral recess.",
      "source_ids": [
-      "acr-parameters"
-     ]
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L4–S1 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L4–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-right-foramen",
+     "label": "Right foramen",
+     "group": "L4–S1",
+     "normal": "There is no osseous narrowing of the right L4–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L4–S1 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L4–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-right-facet",
+     "label": "Right facet joint",
+     "group": "L4–S1",
+     "normal": "The right L4–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] right L4–S1 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L4–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-left-recess",
+     "label": "Left lateral recess",
+     "group": "L4–S1",
+     "normal": "There is no osseous narrowing of the left L4–S1 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L4–S1 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L4–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-left-foramen",
+     "label": "Left foramen",
+     "group": "L4–S1",
+     "normal": "There is no osseous narrowing of the left L4–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L4–S1 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L4–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l4-s1-left-facet",
+     "label": "Left facet joint",
+     "group": "L4–S1",
+     "normal": "The left L4–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] left L4–S1 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L4–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L4–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-s1-disc",
+     "label": "Disc and endplates",
+     "group": "L5–S1",
+     "normal": "Disc height is maintained at L5–S1.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L5–S1."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L5–S1."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L5–S1."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L5–S1 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-s1-canal",
+     "label": "Central canal",
+     "group": "L5–S1",
+     "normal": "There is no osseous central canal narrowing at L5–S1.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L5–S1."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "At L5–S1 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-right-recess",
-     "label": "Right lateral recess / S1 root",
+     "label": "Right lateral recess",
      "group": "L5–S1",
-     "normal": "The right L5–S1 lateral recess and traversing S1 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the right L5–S1 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The right L5–S1 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L5–S1 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The right S1 traversing root is [contacted without displacement / displaced / compressed] at L5–S1."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L5–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-right-foramen",
-     "label": "Right foramen / L5 root",
+     "label": "Right foramen",
      "group": "L5–S1",
-     "normal": "The right L5–S1 neural foramen is patent without exiting L5 root compression.",
+     "normal": "There is no osseous narrowing of the right L5–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] right L5–S1 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L5–S1 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting right L5 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L5–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-right-facet",
      "label": "Right facet joint",
      "group": "L5–S1",
-     "normal": "The right L5–S1 facet joint shows no significant arthropathy.",
+     "normal": "The right L5–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -6141,67 +7233,92 @@
        "text": "There is [mild / moderate / severe] right L5–S1 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The right L5–S1 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A right L5–S1 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L5–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-left-recess",
-     "label": "Left lateral recess / S1 root",
+     "label": "Left lateral recess",
      "group": "L5–S1",
-     "normal": "The left L5–S1 lateral recess and traversing S1 root are unimpeded.",
+     "normal": "There is no osseous narrowing of the left L5–S1 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Recess narrowing",
-       "text": "The left L5–S1 lateral recess is [mildly / moderately / severely] narrowed."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L5–S1 lateral recess."
       },
       {
-       "id": "root",
-       "label": "Traversing root effect",
-       "text": "The left S1 traversing root is [contacted without displacement / displaced / compressed] at L5–S1."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L5–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-left-foramen",
-     "label": "Left foramen / L5 root",
+     "label": "Left foramen",
      "group": "L5–S1",
-     "normal": "The left L5–S1 neural foramen is patent without exiting L5 root compression.",
+     "normal": "There is no osseous narrowing of the left L5–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "stenosis",
-       "label": "Foraminal narrowing",
-       "text": "There is [mild / moderate / severe] left L5–S1 foraminal narrowing."
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L5–S1 neural foramen."
       },
       {
-       "id": "root",
-       "label": "Exiting root effect",
-       "text": "The exiting left L5 root is [contacted / displaced / compressed] in the [foraminal / extraforaminal] region."
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L5–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
       }
      ],
-     "source_ids": [
-      "acr-parameters"
-     ]
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
     },
     {
      "id": "l5-s1-left-facet",
      "label": "Left facet joint",
      "group": "L5–S1",
-     "normal": "The left L5–S1 facet joint shows no significant arthropathy.",
+     "normal": "The left L5–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "arthropathy",
@@ -6209,18 +7326,569 @@
        "text": "There is [mild / moderate / severe] left L5–S1 facet arthropathy."
       },
       {
-       "id": "effusion",
-       "label": "Facet effusion",
-       "text": "The left L5–S1 facet joint contains an effusion."
-      },
-      {
-       "id": "cyst",
-       "label": "Facet cyst",
-       "text": "A left L5–S1 facet-associated cyst extends [medially into the canal / into the foramen / posteriorly outside the canal]."
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L5–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
       }
      ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L5–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-disc",
+     "label": "Disc and endplates",
+     "group": "L5–L6",
+     "normal": "Disc height is maintained at L5–L6.",
      "source_ids": [
-      "acr-parameters"
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L5–L6."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L5–L6."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L5–L6."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L5–L6 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-canal",
+     "label": "Central canal",
+     "group": "L5–L6",
+     "normal": "There is no osseous central canal narrowing at L5–L6.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L5–L6."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "At L5–L6 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-right-recess",
+     "label": "Right lateral recess",
+     "group": "L5–L6",
+     "normal": "There is no osseous narrowing of the right L5–L6 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L5–L6 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L5–L6 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-right-foramen",
+     "label": "Right foramen",
+     "group": "L5–L6",
+     "normal": "There is no osseous narrowing of the right L5–L6 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L5–L6 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L5–L6 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-right-facet",
+     "label": "Right facet joint",
+     "group": "L5–L6",
+     "normal": "The right L5–L6 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] right L5–L6 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L5–L6 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-left-recess",
+     "label": "Left lateral recess",
+     "group": "L5–L6",
+     "normal": "There is no osseous narrowing of the left L5–L6 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L5–L6 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L5–L6 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-left-foramen",
+     "label": "Left foramen",
+     "group": "L5–L6",
+     "normal": "There is no osseous narrowing of the left L5–L6 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L5–L6 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L5–L6 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l5-l6-left-facet",
+     "label": "Left facet joint",
+     "group": "L5–L6",
+     "normal": "The left L5–L6 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] left L5–L6 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L5–L6 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-disc",
+     "label": "Disc and endplates",
+     "group": "L6–S1",
+     "normal": "Disc height is maintained at L6–S1.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "height",
+       "label": "Disc height loss",
+       "text": "There is [mild / moderate / severe] disc height loss at L6–S1."
+      },
+      {
+       "id": "vacuum",
+       "label": "Disc vacuum",
+       "text": "There is intradiscal gas at L6–S1."
+      },
+      {
+       "id": "endplates",
+       "label": "Endplate change",
+       "text": "There is [endplate sclerosis / marginal osteophyte formation / endplate erosion] at L6–S1."
+      },
+      {
+       "id": "disc",
+       "label": "Visible displaced disc material",
+       "text": "At L6–S1 displaced disc material extends into the [central canal / right subarticular zone / left subarticular zone / right foramen / left foramen]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-canal",
+     "label": "Central canal",
+     "group": "L6–S1",
+     "normal": "There is no osseous central canal narrowing at L6–S1.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-thecal-sac"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Canal narrowing",
+       "text": "There is [mild / moderate / severe] central canal narrowing at L6–S1."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "At L6–S1 the canal is narrowed by [a disc-osteophyte complex / facet hypertrophy / retropulsed bone / thickened ligamentum flavum / epidural fat].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-right-recess",
+     "label": "Right lateral recess",
+     "group": "L6–S1",
+     "normal": "There is no osseous narrowing of the right L6–S1 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L6–S1 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L6–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-right-foramen",
+     "label": "Right foramen",
+     "group": "L6–S1",
+     "normal": "There is no osseous narrowing of the right L6–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the right L6–S1 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The right L6–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-right-facet",
+     "label": "Right facet joint",
+     "group": "L6–S1",
+     "normal": "The right L6–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] right L6–S1 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The right L6–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-left-recess",
+     "label": "Left lateral recess",
+     "group": "L6–S1",
+     "normal": "There is no osseous narrowing of the left L6–S1 lateral recess.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L6–S1 lateral recess."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L6–S1 lateral recess is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-left-foramen",
+     "label": "Left foramen",
+     "group": "L6–S1",
+     "normal": "There is no osseous narrowing of the left L6–S1 neural foramen.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "stenosis",
+       "label": "Narrowing",
+       "text": "There is [mild / moderate / severe] narrowing of the left L6–S1 neural foramen."
+      },
+      {
+       "id": "cause",
+       "label": "Contributing structure",
+       "text": "The left L6–S1 neural foramen is narrowed by [osteophytes / hypertrophic facet bone / displaced disc material / fracture fragments].",
+       "requires_any": [
+        "stenosis"
+       ]
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "l6-s1-left-facet",
+     "label": "Left facet joint",
+     "group": "L6–S1",
+     "normal": "The left L6–S1 facet joint is aligned without significant arthropathy.",
+     "source_ids": [
+      "acr-low-back"
+     ],
+     "findings": [
+      {
+       "id": "arthropathy",
+       "label": "Facet arthropathy",
+       "text": "There is [mild / moderate / severe] left L6–S1 facet arthropathy."
+      },
+      {
+       "id": "change",
+       "label": "Facet detail",
+       "text": "The left L6–S1 facet joint shows [joint space narrowing / subchondral sclerosis / marginal osteophytes / vacuum phenomenon / joint widening]."
+      }
+     ],
+     "requires_scope": {
+      "section_id": "numbering",
+      "finding_id": "convention",
+      "slot_id": "slot-1",
+      "values": [
+       "L6–S1"
+      ]
+     }
+    },
+    {
+     "id": "pars-and-posterior-elements",
+     "label": "Pars and posterior elements",
+     "group": "Vertebrae",
+     "normal": "The pars interarticularis is intact bilaterally. The other posterior elements are intact.",
+     "source_ids": [
+      "acr-low-back",
+      "ct-pars"
+     ],
+     "findings": [
+      {
+       "id": "pars",
+       "label": "Pars defect",
+       "text": "There is a [right / left / bilateral] pars defect of the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      },
+      {
+       "id": "margins",
+       "label": "Defect margins",
+       "text": "The pars defect shows [sclerotic corticated margins / a thin cortical fissure].",
+       "requires_any": [
+        "pars"
+       ]
+      },
+      {
+       "id": "union",
+       "label": "Interval union",
+       "text": "Compared with prior CT, bridging bone spans the previous [right / left / bilateral] pars defect of the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      },
+      {
+       "id": "fracture",
+       "label": "Posterior element fracture",
+       "text": "There is a [right pedicle / left pedicle / right lamina / left lamina / right transverse process / left transverse process / spinous process / right articular process / left articular process] fracture of the [first / second / third / fourth / fifth / sixth] vertebra cranial to the lowest mobile disc."
+      }
      ]
     },
     {
@@ -6228,44 +7896,46 @@
      "label": "Paraspinal tissues",
      "group": "Additional findings",
      "normal": "No focal collection is seen in the visualised paraspinal tissues.",
+     "source_ids": [
+      "acr-low-back"
+     ],
      "findings": [
       {
        "id": "atrophy",
-       "label": "Paraspinal muscle atrophy",
-       "text": "There is [mild / moderate / severe] fatty atrophy of the paraspinal muscles."
+       "label": "Muscle atrophy",
+       "text": "There is [right / left / bilateral] fatty atrophy of the paraspinal muscles."
       },
       {
        "id": "collection",
        "label": "Collection",
        "text": "There is a [right / left / midline] [paraspinal / psoas / posterior subcutaneous] collection."
       }
-     ],
-     "source_ids": [
-      "acr-parameters"
      ]
     },
     {
-     "id": "pars-and-posterior-elements",
-     "label": "Pars and posterior elements",
-     "group": "Vertebrae",
-     "normal": "The pars interarticularis and posterior elements are intact.",
+     "id": "sacrum-and-sacroiliac-joints",
+     "label": "Sacrum and sacroiliac joints",
+     "group": "Additional findings",
+     "normal": "No fracture is seen in the imaged sacrum. The imaged sacroiliac joints are aligned.",
      "source_ids": [
-      "acr-parameters"
+      "acr-low-back"
      ],
      "findings": [
       {
-       "id": "pars",
-       "label": "Pars defect",
-       "text": "There is a [unilateral / bilateral] pars defect at [L1 / L2 / L3 / L4 / L5]."
+       "id": "fracture",
+       "label": "Sacral fracture",
+       "text": "A fracture involves the [right sacral ala / left sacral ala / central sacrum]."
       },
       {
-       "id": "fracture",
-       "label": "Posterior element fracture",
-       "text": "There is a [lamina / pedicle / spinous process / transverse process] fracture at [L1 / L2 / L3 / L4 / L5]."
+       "id": "joint",
+       "label": "Sacroiliac joint change",
+       "text": "There is [right / left / bilateral] sacroiliac [erosion / sclerosis / ankylosis / joint widening]."
       }
      ]
     }
-   ]
+   ],
+   "reviewed_at": "2026-12-03",
+   "use_authored_normals": true
   },
   "ct.spine-thoracic": {
    "guide_id": "rad.4.spine-imaging",
@@ -13137,12 +14807,16 @@
     "numbering",
     "alignment",
     "cauda",
+    "relative-level",
+    "relative-vertebral-body",
     "l1-body",
     "l2-body",
     "l3-body",
     "l4-body",
     "l5-body",
+    "l6-body",
     "s1-body",
+    "l1-l2-disc",
     "l1-l2-canal",
     "l1-l2-right-recess",
     "l1-l2-right-foramen",
@@ -13150,6 +14824,7 @@
     "l1-l2-left-recess",
     "l1-l2-left-foramen",
     "l1-l2-left-facet",
+    "l2-l3-disc",
     "l2-l3-canal",
     "l2-l3-right-recess",
     "l2-l3-right-foramen",
@@ -13157,6 +14832,7 @@
     "l2-l3-left-recess",
     "l2-l3-left-foramen",
     "l2-l3-left-facet",
+    "l3-l4-disc",
     "l3-l4-canal",
     "l3-l4-right-recess",
     "l3-l4-right-foramen",
@@ -13164,6 +14840,7 @@
     "l3-l4-left-recess",
     "l3-l4-left-foramen",
     "l3-l4-left-facet",
+    "l4-l5-disc",
     "l4-l5-canal",
     "l4-l5-right-recess",
     "l4-l5-right-foramen",
@@ -13171,6 +14848,15 @@
     "l4-l5-left-recess",
     "l4-l5-left-foramen",
     "l4-l5-left-facet",
+    "l4-s1-disc",
+    "l4-s1-canal",
+    "l4-s1-right-recess",
+    "l4-s1-right-foramen",
+    "l4-s1-right-facet",
+    "l4-s1-left-recess",
+    "l4-s1-left-foramen",
+    "l4-s1-left-facet",
+    "l5-s1-disc",
     "l5-s1-canal",
     "l5-s1-right-recess",
     "l5-s1-right-foramen",
@@ -13178,8 +14864,25 @@
     "l5-s1-left-recess",
     "l5-s1-left-foramen",
     "l5-s1-left-facet",
+    "l5-l6-disc",
+    "l5-l6-canal",
+    "l5-l6-right-recess",
+    "l5-l6-right-foramen",
+    "l5-l6-right-facet",
+    "l5-l6-left-recess",
+    "l5-l6-left-foramen",
+    "l5-l6-left-facet",
+    "l6-s1-disc",
+    "l6-s1-canal",
+    "l6-s1-right-recess",
+    "l6-s1-right-foramen",
+    "l6-s1-right-facet",
+    "l6-s1-left-recess",
+    "l6-s1-left-foramen",
+    "l6-s1-left-facet",
+    "pars-and-posterior-elements",
     "paraspinal",
-    "pars-and-posterior-elements"
+    "sacrum-and-sacroiliac-joints"
    ]
   },
   {

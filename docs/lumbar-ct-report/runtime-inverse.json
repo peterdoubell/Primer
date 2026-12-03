@@ -1,0 +1,68 @@
+{
+  "web/radiology-structured.js": {
+    "before": "b722f3c9b39fa3bbe48ddde074d687985f90299fab8dbbe9c5ac6a1a8384ea8f",
+    "after": "09cd61102555cec053e9cc6adbf7cbcb5a1df990e5610e962e9cf259087ac443",
+    "changes": [
+      {
+        "start": 23,
+        "end": 28,
+        "before": "",
+        "after": "  const additionalSourceReports = new Set([\n    'ra.solid-renal-masses', 'ra.renal-cysts-bosniak', 'mri.renal-mass', 'mri.renal-cyst',\n    'ct.spine-lumbar', 'ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast',\n    'msk.mri-spine-lumbar-postoperative', 'mri.thoracolumbar-trauma', 'ra.thoracolumbar-injury',\n  ]);\n"
+      },
+      {
+        "start": 43,
+        "end": 44,
+        "before": "",
+        "after": "      if (!additionalSourceReports.has(exam.id)) return null;\n"
+      },
+      {
+        "start": 48,
+        "end": 49,
+        "before": "      }).catch(() => extra.remove());\n",
+        "after": "      }).catch(() => { extra.hidden = true; });\n"
+      },
+      {
+        "start": 310,
+        "end": 311,
+        "before": "        lines.push(normalLine(section.label, result.text, normalLabels.filter(label => label === section.label).length > 1 ? section.group || '' : '')); missing.push(...result.missing); selectedCount++;\n",
+        "after": "        lines.push(investigation.use_authored_normals ? result.text : normalLine(section.label, result.text, normalLabels.filter(label => label === section.label).length > 1 ? section.group || '' : '')); missing.push(...result.missing); selectedCount++;\n"
+      },
+      {
+        "start": 595,
+        "end": 603,
+        "before": "",
+        "after": "    function clearDependentSelections(descriptor) {\n      const selectedRows = investigation().sections.filter(row =>\n        row.requires_scope?.finding_id === descriptor.id && state.selections[row.id]\n        && sectionHasSelection(state.selections[row.id]));\n      if (selectedRows.length && !window.confirm(descriptor.scope_change_prompt)) return false;\n      for (const row of selectedRows) delete state.selections[row.id];\n      return true;\n    }\n"
+      },
+      {
+        "start": 604,
+        "end": 608,
+        "before": "",
+        "after": "      for (const field of section.findings || []) {\n        if (field.scope_change_prompt && selected(section).findings?.[field.id]\n            && !value.findings?.[field.id] && !clearDependentSelections(field)) return;\n      }\n"
+      },
+      {
+        "start": 626,
+        "end": 627,
+        "before": "",
+        "after": "          if (descriptor.scope_change_prompt && value !== next && !clearDependentSelections(descriptor)) return;\n"
+      },
+      {
+        "start": 633,
+        "end": 634,
+        "before": "          if (scopeControl && value !== next) {\n",
+        "after": "          if (scopeControl && !descriptor.scope_change_prompt && value !== next) {\n"
+      }
+    ]
+  },
+  "primer/descriptor_reporting.py": {
+    "before": "ea6cdfd48eee770a1da73760c2d7362a635329435bd5b028f250024e823c4b00",
+    "after": "700821e147c6d16851ffa46afdfd4340505c4c103e3cba014f25e69f3cb58c0c",
+    "changes": [
+      {
+        "start": 291,
+        "end": 294,
+        "before": "                    line = normal_line(section['label'], line, section.get('group', '')\n                                       if normal_labels.count(section['label']) > 1 else '')\n",
+        "after": "                    if not investigation.get('use_authored_normals'):\n                        line = normal_line(section['label'], line, section.get('group', '')\n                                           if normal_labels.count(section['label']) > 1 else '')\n"
+      }
+    ]
+  }
+}
