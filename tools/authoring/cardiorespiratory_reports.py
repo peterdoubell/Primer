@@ -275,9 +275,25 @@ def aorta_rows(acute=False):
     return rr
 
 s=new('ra.ct-acute-aortic-syndrome');s+=quality('Aortic CTA',True)+aorta_rows(True)
-for name in ['Brachiocephalic artery','Left common carotid artery','Left subclavian artery','Coeliac artery','Superior mesenteric artery','Right renal artery','Left renal artery','Right common iliac artery','Left common iliac artery']:
+aortic_branches = ['Brachiocephalic artery','Left common carotid artery','Left subclavian artery','Coeliac artery','Superior mesenteric artery','Right renal artery','Left renal artery','Right common iliac artery','Left common iliac artery']
+for name in aortic_branches:
  s.append(row(slug(name),name,'Branch vessels',f'{name}: patent without visible dissection.',[f('extension','Dissection extension',f'{name}: dissection extends into the vessel.'),f('origin','Origin from lumen',f'{name}: arises from the [true lumen / false lumen / both lumina].'),f('obstruction','Obstruction',f'{name}: [dynamic narrowing / static narrowing / occlusion].'),f('perfusion','Downstream effect',f'{name}: [preserved / delayed / absent] downstream enhancement.')],exclude=True))
-s += [row('coronary-extension','Coronary ostia','Root complications',None,[f('ostium','Ostial extension','Dissection extends into the [right / left / both] coronary ostia.')],exclude=True),row('aortic-pericardium','Pericardium','Complications','No haemopericardium.',[f('haemopericardium','Haemopericardium','Hyperattenuating pericardial fluid is compatible with haemopericardium.')]),row('aortic-pleura','Pleural spaces','Complications','No haemothorax.',[f('haemothorax','Haemothorax','[Right / left / bilateral] high-attenuation pleural fluid is compatible with haemothorax.')]),choice_row('dissection-class','Dissection classification','Interpretation','Clinician-selected dissection extent',['Stanford type A','Stanford type B','non-A non-B arch dissection','no dissection'])]
+s += [row('coronary-extension','Coronary ostia','Root complications',None,[f('ostium','Ostial extension','Dissection extends into the [right / left / both] coronary ostia.')],exclude=True),row('aortic-pericardium','Pericardium','Complications','No haemopericardium.',[f('haemopericardium','Haemopericardium','Hyperattenuating pericardial fluid is compatible with haemopericardium.')]),row('aortic-pleura','Pleural spaces','Complications','No haemothorax.',[f('haemothorax','Haemothorax','[Right / left / bilateral] high-attenuation pleural fluid is compatible with haemothorax.')]),choice_row('dissection-class','Dissection classification','Interpretation','Clinician-selected dissection extent',['Stanford type A','Stanford type B','non-A non-B arch dissection','no dissection','indeterminate on the available images'])]
+s[-1]['source_ids'] = [*s[-1]['source_ids'], 'acc-aha-aortic-disease-2022']
+s[-1]['reviewed_at'] = '2026-12-03'
+reports['ra.ct-acute-aortic-syndrome']['classification_constraint'] = {
+    'control': 'dissection-class:assessment', 'slot_id': 'slot-1',
+    'rules': [
+        {'values': ['no dissection'],
+         'observations': [slug(name) + ':dissection' for name in AORTIC_LEVELS]
+                         + [slug(name) + ':extension' for name in aortic_branches]
+                         + ['coronary-extension:ostium']},
+        {'values': ['Stanford type B', 'non-A non-B arch dissection'],
+         'observations': ['ascending-aorta:dissection']},
+        {'values': ['Stanford type A'], 'observations': ['ascending-aorta:normal']},
+    ],
+}
+
 
 s=new('ra.thoracic-aorta-measurement');s+=quality('Thoracic aortic CT',True)
 s += [choice_row('gating','ECG acquisition','Measurement method','Acquisition',['ECG-gated systolic','ECG-gated diastolic','nongated']),choice_row('edge-convention','Edge convention','Measurement method','Reported edge convention',['inner edge to inner edge','outer edge to outer edge']),choice_row('root-method','Root method','Measurement method','Root measurement method',['sinus to sinus','sinus to commissure'])]+aorta_rows()
@@ -707,6 +723,11 @@ for r in reports['ra.cardiac-masses']['sections']:
             if v['id']=='mass':v['invalidates_normal']=['cardiac-lesion']
 
 # Keep the reproducible JSON, references and explicit coverage together.
+# Append after assigning the frozen guide references, whose duplicate-ID suffixes depend on insertion order.
+source('acc-aha-aortic-disease-2022',
+       '2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 2.4.1.2',
+       'https://doi.org/10.1016/j.jacc.2022.08.004')
+
 def build():
     assert set(reports)==set(assignments), sorted(set(assignments)-set(reports))
     coverage=[]

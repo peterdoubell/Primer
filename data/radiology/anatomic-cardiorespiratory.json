@@ -2,6 +2,11 @@
   "version": "2026-10-23",
   "sources": [
     {
+      "id": "acc-aha-aortic-disease-2022",
+      "title": "2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 2.4.1.2",
+      "url": "https://doi.org/10.1016/j.jacc.2022.08.004"
+    },
+    {
       "id": "acr-birads-2025",
       "title": "ACR BI-RADS v2025 resources",
       "url": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS"
@@ -21880,17 +21885,71 @@
             {
               "id": "assessment",
               "label": "Dissection classification",
-              "text": "Clinician-selected dissection extent [Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection]."
+              "text": "Clinician-selected dissection extent [Stanford type A / Stanford type B / non-A non-B arch dissection / no dissection / indeterminate on the available images]."
             }
           ],
           "source_ids": [
             "ref-aortic-aneurysm-rupture",
             "ref-acute-aortic-syndrome",
-            "ref-thoracic-aorta-how-to-measure"
+            "ref-thoracic-aorta-how-to-measure",
+            "acc-aha-aortic-disease-2022"
           ],
-          "exclude_from_bulk_normal": true
+          "exclude_from_bulk_normal": true,
+          "reviewed_at": "2026-12-03"
         }
-      ]
+      ],
+      "classification_constraint": {
+        "control": "dissection-class:assessment",
+        "slot_id": "slot-1",
+        "rules": [
+          {
+            "values": [
+              "no dissection"
+            ],
+            "observations": [
+              "aortic-annulus:dissection",
+              "sinuses-of-valsalva:dissection",
+              "sinotubular-junction:dissection",
+              "ascending-aorta:dissection",
+              "proximal-aortic-arch:dissection",
+              "distal-aortic-arch:dissection",
+              "aortic-isthmus:dissection",
+              "proximal-descending-thoracic-aorta:dissection",
+              "mid-descending-thoracic-aorta:dissection",
+              "aorta-at-diaphragm:dissection",
+              "suprarenal-abdominal-aorta:dissection",
+              "infrarenal-abdominal-aorta:dissection",
+              "brachiocephalic-artery:extension",
+              "left-common-carotid-artery:extension",
+              "left-subclavian-artery:extension",
+              "coeliac-artery:extension",
+              "superior-mesenteric-artery:extension",
+              "right-renal-artery:extension",
+              "left-renal-artery:extension",
+              "right-common-iliac-artery:extension",
+              "left-common-iliac-artery:extension",
+              "coronary-extension:ostium"
+            ]
+          },
+          {
+            "values": [
+              "Stanford type B",
+              "non-A non-B arch dissection"
+            ],
+            "observations": [
+              "ascending-aorta:dissection"
+            ]
+          },
+          {
+            "values": [
+              "Stanford type A"
+            ],
+            "observations": [
+              "ascending-aorta:normal"
+            ]
+          }
+        ]
+      }
     },
     "ra.thoracic-aorta-measurement": {
       "guide_id": "rad.5.aorta",

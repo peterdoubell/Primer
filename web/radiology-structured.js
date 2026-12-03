@@ -23,7 +23,7 @@ window.PrimerStructuredReporting = (() => {
   const ACUTE_SOURCE_ROWS = {"anatomy-appendix": {"target": "acute_abdomen.appendix.lumen", "label": "Normal and inflamed source appendix panels"}, "anatomy-periappendiceal-fat": {"target": "acute_abdomen.appendix.periappendiceal_fat", "label": "Source periappendiceal fat change"}, "anatomy-periappendiceal-fluid": {"target": "acute_abdomen.bowel_observations.extraluminal_region", "label": "Source adjacent fluid marked +"}, "anatomy-ascending-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source ascending-colon wall change"}, "anatomy-sigmoid-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source sigmoid wall and adjacent fat examples"}, "anatomy-pancreas": {"target": "acute_abdomen.organ_pancreatic_tail.covered_tissue", "label": "Source pancreatic-tail observation"}, "anatomy-gallbladder-lumen": {"target": "acute_abdomen.gallbladder_detail.lumen", "label": "Source gallbladder lumen and sludge"}, "anatomy-gallbladder-wall": {"target": "acute_abdomen.solid_observations.abnormal_wall_or_duct_region", "label": "Source thick, striated gallbladder wall"}, "anatomy-common-bile-duct": {"target": "acute_abdomen.organ_common_bile_duct_if_resolved.lumen_or_duct_if_resolved", "label": "CBD source examples: US, T2 MRI and MRCP"}};
   const additionalSourceReports = new Set([
     'ra.solid-renal-masses', 'ra.renal-cysts-bosniak', 'mri.renal-mass', 'mri.renal-cyst',
-    'msk.mri-brachial-plexus', 'neuro.mri-spine-cervical',
+    'msk.mri-brachial-plexus', 'neuro.mri-spine-cervical', 'ra.ct-acute-aortic-syndrome', 'ra.thoracic-aorta-measurement',
     'ct.spine-lumbar', 'ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast',
     'msk.mri-spine-lumbar-postoperative', 'mri.thoracolumbar-trauma', 'ra.thoracolumbar-injury',
   ]);
@@ -331,6 +331,30 @@ window.PrimerStructuredReporting = (() => {
     return [block('Clinical history', fields.clinical_history?.trim()), block('Comparison', fields.comparison?.trim()),
       ...study, block('Impression', fields.impression?.trim()), block('Recommendation', fields.recommendation?.trim())].join('\n\n');
   }
+  function classificationConflicts(investigation, selections) {
+    const control = investigation.classification_constraint;
+    if (!control) return [];
+    const answers = key => {
+      const row = selections?.[key];
+      return dictionary(row) && !row.normal && !row.not_assessed && dictionary(row.findings) ? row.findings : {};
+    };
+    const value = answers(control.section_id)[control.finding_id]?.[control.slot_id];
+    const issues = [];
+    for (const rule of control.rules) {
+      if (!rule.values.includes(value)) continue;
+      for (const observation of rule.observations) {
+        const row = selections?.[observation.section_id];
+        const selected = observation.normal ? row?.normal === true && !row.not_assessed
+          : dictionary(answers(observation.section_id)[observation.finding_id]);
+        if (selected) {
+          issues.push({code: 'conflicting_dissection_classification', section_id: control.section_id,
+            finding_id: control.finding_id, slot_id: control.slot_id, conflicting_finding_id: observation.finding_id,
+            label: value + ' conflicts with ' + observation.label});
+        }
+      }
+    }
+    return issues;
+  }
   function compose(form, state = {}, context = {}) {
     const schema = descriptorForm(form);
     let investigation = (schema.investigations || []).find(item => item.id === state.investigation_id);
@@ -422,7 +446,9 @@ window.PrimerStructuredReporting = (() => {
         slot_id: scope.slot_id, label: 'Confirmed acquisition conflicts with ' + section.label + ' (' + value +
           '). Clear that selection or unconfirm the acquisition.'});
     }
-    const text = conflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)
+    const clinicalConflicts = classificationConflicts(investigation, state.selections);
+    missing.push(...clinicalConflicts);
+    const text = conflicts.length || clinicalConflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)
       : sections.map(section => section.label + (compact ? ':\n' : '\n') + section.text).join('\n\n');
     return {text, sections, missing, complete: (structured ? Boolean(text) : selectedCount > 0) && missing.length === 0, selected_count: selectedCount};
   }
@@ -931,7 +957,9 @@ window.PrimerStructuredReporting = (() => {
       normal.disabled = !(exam?.sections || []).some(section => canFillNormal(section, blocked));
       const result = reportResult();
       const acquisitionConflict = result.missing.some(item => item.code === 'conflicting_report_protocol');
-      preview.textContent = result.text || (acquisitionConflict
+      const classificationConflict = result.missing.some(item => item.code === 'conflicting_dissection_classification');
+      preview.textContent = result.text || (classificationConflict
+        ? 'Review the dissection classification and the conflicting observation. Your selections are retained.' : acquisitionConflict
         ? 'Resolve the acquisition conflict to preview and copy this report. Your other findings are retained.'
         : 'Select findings to build the report.');
       if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);

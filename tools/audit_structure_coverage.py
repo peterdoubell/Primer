@@ -105,7 +105,8 @@ def live_coverage():
         for path in builder.OUTPUTS.values():
             item = json.loads((root / path).read_text())
             study_rows.append((item, path, builder.references(item, root)))
-    typed_sources = {}
+    from tools.anatomy_sources import graz_aortic_lumen_links as graz
+    study_sources = {}
     typed_contexts = {}
     for typed, path, links in [(neck, OUTPUT, neck_links), (torso, cap.OUTPUT, cap.references(torso, root)), *study_rows]:
         identifier = typed['investigation_id']
@@ -114,7 +115,7 @@ def live_coverage():
         adapted = descriptor_anatomical_inventory(typed)
         matching = [asset for asset in assets if identifier in asset.get('investigation_ids', [])]
         typed_audit = audit(adapted, {'assets': matching}, root=root)
-        typed_sources[identifier] = links
+        study_sources[identifier] = links
         typed_contexts[identifier] = [entry for entry in typed.get('source_contexts', []) if 'href' in entry]
         obligations[identifier] = apply_partial_sources(typed_audit['requirements'], links)
         inventories[identifier] = dict(kind='typed_descriptor_inventory', path=path,
@@ -123,6 +124,12 @@ def live_coverage():
             typed_evidence_by_type=typed['counts']['evidence_records_by_type'],
             patient_evidence_status='Requires actual current examination; teaching assets cannot satisfy these records.',
             clinical_completion_claim=False)
+
+    # The aortic study already has an inventory. Attach this case only to its two channel-identity leaves.
+    lumen_links = graz.references(root, obligations[graz.EXAM])
+    if lumen_links:
+        study_sources[graz.EXAM] = lumen_links
+        obligations[graz.EXAM] = apply_partial_sources(obligations[graz.EXAM], lumen_links)
 
     rows = []
     for identifier, item in sorted(current.items()):
@@ -134,7 +141,7 @@ def live_coverage():
             report_sections=len(report_rows[identifier]),
             inventory_status='dedicated_inventory_present' if known else 'no_dedicated_inventory',
             inventory=inventories.get(identifier), legacy_literal_binding_counts=literal.get(identifier),
-            source_links=typed_sources.get(identifier, []), source_context_links=typed_contexts.get(identifier, []),
+            source_links=study_sources.get(identifier, []), source_context_links=typed_contexts.get(identifier, []),
             representations=reps, anatomical_representation_complete=known and all(row['complete_set'] for row in reps.values()),
             clinical_completion_claim=False))
     all_obligations = [row for group in obligations.values() for row in group]

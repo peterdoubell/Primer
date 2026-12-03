@@ -113,6 +113,40 @@ def format_study_report(investigation, fields, sections, assessments=()):
                         block('Impression', fields.get('impression')),
                         block('Recommendation', fields.get('recommendation'))))
 
+def classification_conflicts(investigation, selections):
+    """Identify explicit incompatible observations without changing the reader's selections."""
+    constraint = investigation.get('classification_constraint')
+    if not constraint or not isinstance(selections, dict):
+        return []
+    def answers(key):
+        row = selections.get(key)
+        if isinstance(row, dict) and not row.get('normal') and not row.get('not_assessed'):
+            fields = row.get('findings')
+            if isinstance(fields, dict):
+                return fields
+        return {}
+    control = answers(constraint['section_id']).get(constraint['finding_id'])
+    if not isinstance(control, dict):
+        return []
+    value = control.get(constraint['slot_id'])
+    issues = []
+    for rule in constraint['rules']:
+        if value not in rule['values']:
+            continue
+        for observation in rule['observations']:
+            row = selections.get(observation['section_id'])
+            if observation.get('normal'):
+                selected = isinstance(row, dict) and row.get('normal') is True and not row.get('not_assessed')
+            else:
+                selected = isinstance(answers(observation['section_id']).get(observation['finding_id']), dict)
+            if selected:
+                issues.append({'code': 'conflicting_dissection_classification', 'severity': 'error',
+                               'section_id': constraint['section_id'], 'finding_id': constraint['finding_id'],
+                               'slot_id': constraint['slot_id'], 'conflicting_finding_id': observation['finding_id'],
+                               'label': value + ' conflicts with ' + observation['label']})
+    return issues
+
+
 def render_descriptors(form, state):
     issues = []
 
@@ -163,6 +197,7 @@ def render_descriptors(form, state):
                         finding_id=scope['finding_id'], slot_id=scope['slot_id'],
                         label='Confirmed acquisition conflicts with ' + section['label'] + ' (' + value +
                               '). Clear that selection or unconfirm the acquisition.')
+    issues.extend(classification_conflicts(investigation, selections))
     original_ids = {section['id'] for section in investigation['sections']}
     for key in selections:
         if key not in original_ids:

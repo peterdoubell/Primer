@@ -177,9 +177,9 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing, modality = 
   }
   function uploadSection() {
     if (!section) return;
-    const { data, axes, fixed } = section;
+    const { data, vertices } = section;
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, sectionQuad(axes, section.bounds, spacing, fixed), gl.DYNAMIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(
       gl.TEXTURE_2D,
@@ -211,11 +211,9 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing, modality = 
     gl.uniform1f(uniform.pitch, (orbit.pitch.valueAsNumber * Math.PI) / 180);
     gl.uniform1f(uniform.radius, radius / orbit.zoom.valueAsNumber);
     gl.uniform1f(uniform.aspect, w / h);
-    const direction = [0, 0, 0];
-    if (section) direction[section.axes.normal] = 1;
-    gl.uniform3fv(uniform.axis, direction);
+    gl.uniform3fv(uniform.axis, section?.normal || [0, 0, 0]);
     gl.uniform1f(uniform.cut, section ? cut : 0);
-    gl.uniform1f(uniform.fixedMm, section ? section.fixed * spacing[section.axes.normal] : 0);
+    gl.uniform1f(uniform.fixedMm, section?.offset ?? 0);
     gl.uniform1i(uniform.textured, 0);
     gl.uniform1i(uniform.sectionImage, 0);
     let triangles = 0;
@@ -269,6 +267,15 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing, modality = 
     draw();
   });
   new ResizeObserver(draw).observe(canvas);
+  function setPlane(data, pose, selected, cutDirection) {
+    visible = new Set(selected);
+    cut = cutDirection;
+    section = data && pose ? { data, ...pose } : null;
+    if (!gl.isContextLost()) {
+      uploadSection();
+      draw();
+    }
+  }
   return {
     setMeshes(items) {
       sourceMeshes = items;
@@ -278,14 +285,15 @@ export function surfaceScene(canvas, status, orbit, bounds, spacing, modality = 
       }
     },
     update(data, axes, fixed, selected, cutDirection, sectionBounds = bounds) {
-      visible = new Set(selected);
-      cut = cutDirection;
-      section = data ? { data, axes, fixed, bounds: sectionBounds } : null;
-      if (!gl.isContextLost()) {
-        uploadSection();
-        draw();
+      let pose = null;
+      if (data) {
+        const normal = [0, 0, 0];
+        normal[axes.normal] = 1;
+        pose = {normal, offset: fixed * spacing[axes.normal], vertices: sectionQuad(axes, sectionBounds, spacing, fixed)};
       }
+      setPlane(data, pose, selected, cutDirection);
     },
+    setPlane,
     draw
   };
 }
