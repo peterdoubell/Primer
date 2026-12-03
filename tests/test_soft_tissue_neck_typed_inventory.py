@@ -110,11 +110,11 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
     assert index['count'] == live['investigations'] == 346
     assert {row['id'] for row in index['modules']} == {row['investigation_id'] for row in live['rows']}
     assert live['report_sections'] == 7428
-    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (141, 205)
-    assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 5)
+    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (143, 203)
+    assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 7)
     cap = next(row for row in live['rows'] if row['investigation_id'] == 'ct.chest-abdomen-pelvis')
     assert cap['report_sections'] == 14 and cap['inventory']['typed_evidence_records'] == 44
-    assert live['typed_patient_evidence_records'] == 467
+    assert live['typed_patient_evidence_records'] == 971
     for kind, partial in {'clinical_image': 75, 'schematic': 75, 'model': 75}.items():
         counts = cap['representations'][kind]
         assert (counts['required'], counts['verified'], counts['source_linked'], counts['partial'], counts['missing']) == (
@@ -150,19 +150,36 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
 
 
 def test_live_known_representation_counts_conserve_leaves_and_unknown_studies_stay_unknown(live):
-    assert live['known_representation_obligations'] == 153576
+    assert live['known_representation_obligations'] == 154203
     assert live['total_representation_obligations'] is None
     for kind in KINDS:
         total = live['representations'][kind]
-        assert total['required'] == 51192
+        assert total['required'] == 51401
         assert total['required'] == total['verified'] + total['partial'] + total['unverified'] + total['missing']
         assert total['explicitly_bound'] == total['verified'] + total['unverified']
         assert total['with_partial_candidates'] <= total['explicitly_bound']
         assert sum(row['representations'][kind]['required'] or 0 for row in live['rows']) == total['required']
     unknown = [row for row in live['rows'] if row['inventory_status'] == 'no_dedicated_inventory']
-    assert len(unknown) == 205
+    assert len(unknown) == 203
     assert all(row['representations'][kind]['required'] is None and not row['representations'][kind]['complete_set'] for row in unknown for kind in KINDS)
     assert all(not row['clinical_completion_claim'] for row in live['rows'])
+
+
+def test_lumbar_live_rows_keep_whole_canal_and_cross_modality_sources_partial(live):
+    expected = {
+        'mri.spine-lumbar-contrast': (53, 151, 275, {'clinical_image': 0, 'schematic': 2, 'model': 2}),
+        'msk.mri-spine-lumbar-postoperative': (52, 58, 229, {'clinical_image': 1, 'schematic': 1, 'model': 1}),
+    }
+    for exam, (sections, targets, records, by_kind) in expected.items():
+        row, = [r for r in live['rows'] if r['investigation_id'] == exam]
+        assert row['report_sections'] == sections
+        assert row['inventory']['typed_evidence_records'] == records
+        assert len(row['source_context_links']) == 3
+        for kind, partial in by_kind.items():
+            counts = row['representations'][kind]
+            assert (counts['required'], counts['verified'], counts['source_linked'],
+                    counts['partial'], counts['missing']) == (targets, 0, partial, partial, targets-partial)
+        assert not row['anatomical_representation_complete'] and not row['clinical_completion_claim']
 
 
 def test_two_partial_sources_cannot_be_summed_into_complete_sets(inventory):
