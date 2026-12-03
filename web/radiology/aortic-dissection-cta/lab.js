@@ -1,3 +1,4 @@
+import { obliqueStudy } from './oblique-reader.mjs';
 import { openNativeStudy } from '../native-sections/reader.mjs';
 
 const byId = (id) => document.getElementById(id);
@@ -71,6 +72,7 @@ function drawProfile() {
 }
 function setup(record, controls) {
   scan = record;
+  obliqueStudy(record, controls, () => current);
   jump = controls.go;
   slider.max = record.shape[2] - 1;
   slider.disabled = false;
@@ -127,8 +129,8 @@ openNativeStudy({
     'plane-ik-235.gz',
     'plane-jk-218.gz'
   ],
-  referrers: ['ra.ct-acute-aortic-syndrome'],
-  returnLabel: 'Return to the acute aortic syndrome report',
+  referrers: ['ra.ct-acute-aortic-syndrome', 'ra.thoracic-aorta-measurement'],
+  returnLabel: 'Return to the referring aortic report',
   groups: [],
   displayViews: ['raw', 'map'],
   focusModel: true,

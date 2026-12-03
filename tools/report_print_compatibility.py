@@ -8,6 +8,8 @@ PIN = '5bd3fcf1d0cb00995814359794217b994ad9e23a6567c1f1b6273d10f5c8adc5'
 
 
 def before_graz_row_link(path, raw):
+    if str(path) == 'web/radiology-structured.js' and hashlib.sha256(raw).hexdigest() == 'e74ab813a4f05200432f1575a5c54d8e2e6e4cc0d34632928db3011c8f4016eb':
+        raw = raw.replace(b" 'ra.thoracic-aorta-measurement',", b'', 1)
     if str(path) != 'web/radiology-structured.js' or hashlib.sha256(raw).hexdigest() != 'ea40f5a14943b46bd01862fe1052d440edd09b4d05a7dab1482fb35fdcbdc905':
         return raw
     restored = raw.replace(b" 'ra.ct-acute-aortic-syndrome',", b'', 1)

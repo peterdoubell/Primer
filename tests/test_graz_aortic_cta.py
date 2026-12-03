@@ -107,3 +107,9 @@ def test_surface_retains_every_reviewed_source_vertex_and_triangle_in_ras(index)
         row['code'] == source['source_label_value'] and row['name'].lower() == source['source_name'].lower()
     )
     assert sha((REVIEW / (kind + 'lumen17.seg.nrrd')).read_bytes()) == row['sourceMaskSHA256']
+
+
+def test_oblique_reslicing_against_independent_original_nrrd_reference():
+    import subprocess
+
+    subprocess.run(['node', '--test', 'tests/graz-oblique.test.mjs'], cwd=ROOT, check=True)

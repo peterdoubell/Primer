@@ -157,11 +157,17 @@ export function openNativeStudy(study) {
         .map((r) => r.code)
     );
   }
+  let obliqueCut = null;
   function updateScene() {
     if (!scene) return;
     const p = panels.get($('section').value),
       shown = selection(),
       cut = Number($('cut').value);
+    if ($('section').value === 'oblique') {
+      const cap = obliqueCut?.(shown);
+      scene.setPlane(cap?.data, cap?.pose, shown, cut);
+      return;
+    }
     let data = p?.drawn;
     if (data && cut && shown.size !== all.size) {
       data = sectionData(
@@ -394,10 +400,26 @@ export function openNativeStudy(study) {
         ...record.labels.map((row) => new Option(row.name + ' · code ' + row.code, row.code))
       );
       study.onReady?.(record, {
+        read,
+        setObliqueCut(build) {
+          obliqueCut = build;
+          if ($('section').value === 'oblique') updateScene();
+        },
+        showObliqueCut() {
+          $('section').value = 'oblique';
+          $('cut').value = '1';
+          $('section').dispatchEvent(new Event('change'));
+          loadModel();
+          $('model').scrollIntoView({block: 'center'});
+        },
         select: (code) => choose(byCode.get(code) || null),
         go: (ijk) => {
           if (!ijk.every((v, k) => Number.isInteger(v) && v >= 0 && v < record.shape[k])) return;
           point = [...ijk];
+          if (point.some((v, axis) => v < bounds[0][axis] || v > bounds[1][axis])) {
+            $('field').value = 'full';
+            rebuildFrame();
+          }
           refresh();
         }
       });

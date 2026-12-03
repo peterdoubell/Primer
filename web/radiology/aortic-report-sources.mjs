@@ -7,6 +7,18 @@ const reviewedSections = new Set([
 ]);
 
 export function aorticSourcesFor(exam, key) {
+  if (exam === 'ra.thoracic-aorta-measurement') {
+    if (key !== 'edge-convention' && (!reviewedSections.has(key) || key === 'dissection-class')) return null;
+    return {
+      note: 'Set the local axis and place calipers on the original CTA. Specify the edge convention used. The source labels show lumen contours only.',
+      links: [
+        {
+          label: 'Measure on a double-oblique CTA plane',
+          href: casePage + '?from=ra.thoracic-aorta-measurement#oblique-study'
+        }
+      ]
+    };
+  }
   if (exam !== 'ra.ct-acute-aortic-syndrome' || !reviewedSections.has(key)) return null;
   const study = casePage + '?from=ra.ct-acute-aortic-syndrome';
   return {

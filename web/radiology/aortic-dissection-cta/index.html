@@ -76,6 +76,7 @@
                 <option value="jk">Sagittal</option>
                 <option value="ik">Coronal</option>
                 <option value="ij">Axial</option>
+                <option value="oblique">Double-oblique landmarks</option>
               </select></label
             >
             <label for="cut"
@@ -123,6 +124,82 @@
           <tbody id="volume-table"></tbody>
         </table>
       </section>
+      <details id="oblique-study">
+        <summary>Double-oblique reformat and calipers</summary>
+        <p>
+          Choose two nearby points along the same lumen in the three native views. The plane is perpendicular
+          to the line between your landmarks. The example uses two labelled true-lumen points; you can change
+          either one.
+        </p>
+        <fieldset id="oblique-controls" disabled>
+          <legend>Vessel axis</legend>
+          <div class="landmark">
+            <button id="oblique-mark-a">Set A from crosshair</button><output id="oblique-a"></output
+            ><button id="oblique-locate-a">Locate A on CTA</button>
+          </div>
+          <div class="landmark">
+            <button id="oblique-mark-b">Set B from crosshair</button><output id="oblique-b"></output
+            ><button id="oblique-locate-b">Locate B on CTA</button>
+          </div>
+          <label for="oblique-at"
+            >Position between A and B <output id="oblique-percent" for="oblique-at">50%</output>
+            <input id="oblique-at" type="range" min="0" max="100" value="50"
+          /></label>
+          <label for="oblique-field"
+            >Field width
+            <select id="oblique-field">
+              <option>72</option>
+              <option selected>96</option>
+              <option>144</option>
+            </select>
+            mm</label
+          >
+          <label for="oblique-mode"
+            >Display
+            <select id="oblique-mode">
+              <option value="outline">CTA with contours</option>
+              <option value="raw">Unmarked CTA</option>
+              <option value="map">Lumen map</option>
+            </select></label
+          >
+          <button id="oblique-example">Restore example landmarks</button>
+        </fieldset>
+        <div class="oblique-workspace">
+          <div class="oblique-image" id="oblique-frame" hidden>
+            <canvas
+              id="oblique-ct"
+              tabindex="0"
+              role="img"
+              aria-label="Double-oblique CTA. Arrow keys move one sample, Shift moves ten. Press Enter to set a caliper."
+            ></canvas>
+            <svg id="oblique-markers" aria-hidden="true"></svg>
+          </div>
+          <div>
+            <p id="oblique-status" role="status">Open the reformat to load its native samples.</p>
+            <button id="oblique-retry" hidden>Retry this plane</button>
+            <p id="oblique-geometry"></p>
+            <p id="oblique-areas"></p>
+            <h3>Measure a distance</h3>
+            <p>
+              Click two points on the image, or move with the arrow keys and press Enter. A third point starts
+              a new measurement. Choose the wall or lumen edges appropriate to your question.
+            </p>
+            <p id="oblique-distance" aria-live="polite"></p>
+            <p id="oblique-probe"></p>
+            <button id="oblique-locate" disabled>Locate cursor on native CTA</button>
+            <button id="oblique-clear" disabled>Clear calipers</button>
+            <button id="oblique-show-model" disabled>Show this cut in 3D</button>
+          </div>
+        </div>
+        <p>
+          CT values are interpolated from the original voxels. Each map sample takes the nearest original
+          label. Area is estimated within the displayed plane on a 0.5 mm grid. The result depends on landmark
+          direction and edge placement.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9876736/"
+            >ACC/AHA aortic imaging and measurement guidance</a
+          >
+        </p>
+      </details>
       <details>
         <summary>Acquisition, annotation and source</summary>
         <p id="source-meta"></p>
