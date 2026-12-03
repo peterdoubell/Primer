@@ -2,7 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from tools.report_print_compatibility import PROOF, before_report_print_bytes
+from tools.report_print_compatibility import PROOF, before_graz_row_link, before_report_print_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -11,7 +11,7 @@ def test_only_the_reviewed_print_action_is_reversed_for_historical_checks():
     files = json.loads(PROOF.read_text())
     assert set(files) == {'web/app.js', 'web/radiology-structured.js'}
     for path, record in files.items():
-        current = (ROOT / path).read_bytes()
+        current = before_graz_row_link(path, (ROOT / path).read_bytes())
         original = before_report_print_bytes(path, current)
         assert hashlib.sha256(current).hexdigest() == record['after']
         assert hashlib.sha256(original).hexdigest() == record['before']
