@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stokes’ theorem on a surface · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/app/#/node/math.4.multivar">Multivariable Calculus</a></nav>
+      <h1>Stokes’ theorem on a surface</h1>
+      <p class="lead">
+        Raise the interior of a triangulated sheet, then cut a hole or reverse the normal. Compare
+        the work around its oriented boundary with the flux of curl through its faces.
+      </p>
+      <fieldset>
+        <legend>Field and surface</legend>
+        <label for="field"
+          >Vector field<select id="field">
+            <option value="coupled">Spatially varying curl</option>
+            <option value="shear">Linear shear</option>
+            <option value="sideways">Horizontal curl</option>
+            <option value="potential">Gradient of xyz</option>
+          </select></label
+        >
+        <label for="relief"
+          >Interior relief<select id="relief">
+            <option value="-2">Deep trough</option>
+            <option value="-1">Trough</option>
+            <option value="0">Flat interior</option>
+            <option value="1" selected>Raised ridge</option>
+            <option value="2">High ridge</option>
+          </select></label
+        >
+        <label for="tilt"
+          >Boundary plane<select id="tilt">
+            <option value="-1">z = 1 − x</option>
+            <option value="0" selected>z = 0</option>
+            <option value="1">z = x − 1</option>
+          </select></label
+        >
+        <label for="mesh"
+          >Mesh<select id="mesh">
+            <option value="8">8 × 8 cells</option>
+            <option value="16">16 × 16 cells</option>
+          </select></label
+        >
+        <label class="choice" for="hole"><input type="checkbox" id="hole" />Square hole</label
+        ><label class="choice" for="reverse"
+          ><input type="checkbox" id="reverse" />Reverse orientation</label
+        ><label class="choice" for="diagonal"
+          ><input type="checkbox" id="diagonal" />Flip cell diagonals</label
+        >
+      </fieldset>
+      <p id="formula"></p>
+      <div class="totals">
+        <div>Boundary circulation ∮ F · dr<strong id="boundary"></strong></div>
+        <div>Curl flux ∬ curl F · dS<strong id="flux"></strong></div>
+      </div>
+      <div class="workspace">
+        <section>
+          <h2>Oriented mesh</h2>
+          <canvas
+            id="surface"
+            width="720"
+            height="468"
+            role="img"
+            aria-label="Oriented triangular mesh. Click a visible face, drag to rotate, or adjust the labelled controls."
+            tabindex="0"
+          ></canvas>
+          <p class="legend">Mean signed curl along the unit normal <span id="scale"></span></p>
+          <div class="controls">
+            <label for="yaw"
+              >Rotation <output id="yawvalue"></output
+              ><input id="yaw" type="range" min="-180" max="180" step="1" value="-34" /></label
+            ><label for="pitch"
+              >Elevation <output id="pitchvalue"></output
+              ><input id="pitch" type="range" min="-80" max="80" step="1" value="24" /></label
+            ><button id="reset">Reset view</button>
+          </div>
+          <p class="caption">
+            Arrows follow the boundary. The selected face is outlined through the sheet, with its
+            oriented normal in violet and its selected edge in orange.
+          </p>
+        </section>
+        <section>
+          <h2>Boundary components</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Loop</th>
+                <th>Viewed from +z</th>
+                <th>Circulation</th>
+              </tr>
+            </thead>
+            <tbody id="loops"></tbody>
+          </table>
+          <p id="cancellations"></p>
+          <h2>Inspect one face</h2>
+          <div class="controls">
+            <label for="face">Face<select id="face"></select></label
+            ><label for="edge">Directed edge<select id="edge"></select></label>
+          </div>
+          <p id="vertices"></p>
+          <p id="area"></p>
+          <p id="curl-at-face"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Exact work</th>
+              </tr>
+            </thead>
+            <tbody id="edges"></tbody>
+          </table>
+          <p id="local"></p>
+          <details>
+            <summary>Evaluate the selected edge</summary>
+            <p>
+              Use r(t) = a + t(b − a) and combine the three tangent projections with weights 1/6,
+              4/6 and 1/6.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>t</th>
+                  <th>F(r(t))</th>
+                  <th>F · (b − a)</th>
+                </tr>
+              </thead>
+              <tbody id="samples"></tbody>
+            </table>
+            <p id="selected-work"></p>
+          </details>
+          <p id="opposite"></p>
+          <button id="cross">Inspect the neighbouring face</button>
+        </section>
+      </div>
+      <section class="exercise">
+        <h2>Reverse a boundary</h2>
+        <p id="question"></p>
+        <label for="guess"
+          >Signed circulation<input
+            id="guess"
+            type="text"
+            inputmode="text"
+            placeholder="Integer or fraction" /></label
+        ><button id="check">Check answer</button>
+        <p id="feedback" role="status"></p>
+      </section>
+      <details>
+        <summary>How the two integrals are calculated</summary>
+        <p>
+          The footprint is [−1, 3] × [−2, 2]. The optional hole removes [0, 2] × [−1, 1]. Vertices
+          on every boundary stay in the selected plane as interior relief changes. A tilted boundary
+          changes the space curve.
+        </p>
+        <p>
+          On an oriented edge from a to b, the work is the integral of F(a + t(b − a)) · (b − a)
+          from 0 to 1. These fields have degree at most two, so Simpson’s endpoint and midpoint
+          weights (1, 4, 1)/6 give the exact integral.
+        </p>
+        <p>
+          Each planar face with ordered vertices a, b, c has oriented area vector (b − a) × (c −
+          a)/2. The curl of each field is affine or constant, so evaluating it at the triangle
+          centroid gives its exact face average. The displayed flux is computed directly from the
+          faces. Interior edges occur in opposite directions in adjacent faces.
+        </p>
+        <p>
+          <a href="https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem"
+            >Stokes’ theorem · OpenStax Calculus Volume 3</a
+          >
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

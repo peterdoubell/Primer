@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cystic renal masses on CT and MRI · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="back" href="/app/#/node/rad.4.kidney">Return to The Renal Mass</a></nav>
+      <h1>Cystic renal masses on CT and MRI</h1>
+      <p>
+        Compare original panels within each published case. The arrows and panel letters are the
+        authors’ annotations.
+      </p>
+      <div class="controls">
+        <label for="figure">Published figure<select id="figure" disabled></select></label>
+        <label for="first">First view<select id="first" disabled></select></label>
+        <label for="second">Companion view<select id="second" disabled></select></label>
+        <label for="scale"
+          >Display scale<select id="scale">
+            <option value="fit">Fit panel</option>
+            <option value="native">Original pixels</option>
+          </select></label
+        >
+      </div>
+      <p id="status" role="status">Loading source metadata…</p>
+      <button type="button" id="retry" hidden>Retry source image</button>
+      <div class="views">
+        <figure id="left" hidden>
+          <h2></h2>
+          <div class="viewport" tabindex="0"><canvas role="img"></canvas></div>
+          <figcaption></figcaption>
+        </figure>
+        <figure id="right" hidden>
+          <h2></h2>
+          <div class="viewport" tabindex="0"><canvas role="img"></canvas></div>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+      <details id="context">
+        <summary>Full source figure</summary>
+        <div class="viewport" tabindex="0">
+          <canvas id="whole" role="img" aria-label="Whole published renal mass figure"></canvas>
+        </div>
+      </details>
+      <p id="credit"></p>
+      <p>
+        <a id="original" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9623058/">Published study</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </p>
+      <p>
+        These three image sets each show a different right renal lesion. Assess the actual sequences and
+        phases available before describing a patient's lesion. The published panels retain their source
+        display windows and provide no DICOM calibration for new measurements.
+      </p>
+      <h2>Original CT and contour geometry in a separate case</h2>
+      <p>
+        <a id="contour" href="/app/anatomy/cptac-renal-contours/index.html"
+          >Inspect the same source voxel in three planes and rotate the 75 original lesion outlines</a
+        >
+      </p>
+    </main>
+  </body>
+</html>

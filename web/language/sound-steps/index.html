@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Change one sound · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Lessons">
+        <a href="/app/#/node/lang.0.phonics">Letter sounds</a> ·
+        <a href="/app/#/node/lang.0.rhymes">Rhymes</a> ·
+        <a href="/app/#/node/lang.1.spelling">Spelling</a>
+      </nav>
+      <header>
+        <h1>Change one sound</h1>
+        <p>Listen to two short words. Can you hear what stays the same?</p>
+      </header>
+      <p id="load" role="status">Loading the word recordings…</p>
+      <button id="retry" hidden>Retry word bank</button>
+      <div id="workspace" inert>
+        <div id="modes" class="buttons" aria-label="Activities">
+          <button data-mode="compare" aria-controls="compare">Listen and compare</button
+          ><button data-mode="trail" aria-controls="trail">Build a sound trail</button
+          ><button data-mode="game" aria-controls="game">Play a listening game</button>
+        </div>
+        <section id="compare" aria-labelledby="compare-title">
+          <h2 id="compare-title">Listen and compare</h2>
+          <div id="pictures" class="pictures" aria-label="Choose a picture word"></div>
+          <div class="fields">
+            <label for="first">First word<select id="first"></select></label
+            ><label for="second">Change one sound<select id="second"></select></label
+            ><button id="both">Hear both words</button>
+          </div>
+          <div class="comparison" id="cards"></div>
+          <p class="finding" id="finding"></p>
+          <details>
+            <summary>Sound and spelling table</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th>Word</th>
+                  <th>Beginning</th>
+                  <th>Vowel</th>
+                  <th>End</th>
+                </tr>
+              </thead>
+              <tbody id="sound-table"></tbody>
+            </table>
+            <p>
+              Each waveform shows the recorded sound changing over time. The tiles below each word group
+              letters by sound.
+            </p>
+          </details>
+        </section>
+        <section id="trail" hidden aria-labelledby="trail-title">
+          <h2 id="trail-title">Build a sound trail</h2>
+          <p>Try to reach the goal by changing one sound at each step. Select a word to move.</p>
+          <div class="fields">
+            <label for="trail-start">Start<select id="trail-start"></select></label
+            ><label for="trail-goal">Goal<select id="trail-goal"></select></label
+            ><button id="restart">Start over</button>
+          </div>
+          <ol id="path" aria-label="Your trail"></ol>
+          <p id="trail-status" role="status"></p>
+          <div id="moves" class="buttons"></div>
+          <div class="buttons">
+            <button id="back">Step back</button><button id="hint">Show a shortest way</button>
+          </div>
+          <p id="path-hint" aria-live="polite"></p>
+          <details>
+            <summary>How the shortest trail is found</summary>
+            <p>
+              Two words are neighbours when their three sounds differ in exactly one place. Search all
+              neighbours one step away, then two steps away, then three. The first visit to the goal
+              gives a shortest trail in this word bank.
+            </p>
+          </details>
+        </section>
+        <section id="game" hidden aria-labelledby="game-title">
+          <h2 id="game-title">Play a listening game</h2>
+          <div class="fields">
+            <label for="kind"
+              >Game<select id="kind">
+                <option value="picture">Match the picture</option>
+                <option value="change">Find the changed sound</option>
+                <option value="spelling">Fill the spelling gap</option>
+                <option value="rhyme">Rhyme or different endings?</option>
+              </select></label
+            ><button id="new-game">New game</button>
+          </div>
+          <p id="score"></p>
+          <h3 id="prompt"></h3>
+          <button id="game-play">Hear the recording</button>
+          <details id="transcript">
+            <summary>See the words</summary>
+            <p id="game-words"></p>
+          </details>
+          <div id="choices" class="buttons"></div>
+          <p id="feedback" role="status"></p>
+          <button id="next" disabled>Next round</button>
+        </section>
+        <p id="audio-status" role="status"></p>
+        <details>
+          <summary>Recordings, photographs and pronunciation guide</summary>
+          <p>
+            The recordings are individual US-English pronunciations from Wikimedia Commons. CMUdict
+            supplies the dictionary sounds. Pronunciations can vary by speaker and region. The source
+            links identify the recording and licence for each word.
+          </p>
+          <div id="credits"></div>
+          <p>
+            <a href="https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690"
+              >Carnegie Mellon Pronouncing Dictionary</a
+            >
+            · <a href="cmudict-license.txt">Dictionary licence</a>
+          </p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

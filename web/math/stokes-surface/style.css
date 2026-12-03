@@ -1,0 +1,222 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #203732;
+  background: #f5f4e9;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 82rem;
+  margin: auto;
+  padding: 1.25rem clamp(0.8rem, 3vw, 2.8rem) 3rem;
+}
+a {
+  color: #145e63;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 0.4rem;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 0.25rem 0 0.65rem;
+}
+.lead {
+  max-width: 57rem;
+}
+p {
+  line-height: 1.5;
+}
+fieldset,
+.controls {
+  display: flex;
+  gap: 0.6rem 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+fieldset {
+  border: 1px solid #9aada0;
+  border-radius: 0.5rem;
+  background: #e8eddf;
+  padding: 0.75rem 1rem;
+}
+legend {
+  font-weight: bold;
+}
+label {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 550;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+}
+select,
+button,
+input {
+  font: inherit;
+}
+button,
+select,
+input[type='text'] {
+  padding: 0.42rem 0.62rem;
+  border: 1px solid #8a9d92;
+  background: #fffef8;
+  color: inherit;
+  border-radius: 0.3rem;
+  min-height: 2.4rem;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #e3ede5;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #ba5315;
+  outline-offset: 2px;
+}
+#formula {
+  font-family: ui-monospace, monospace;
+}
+.totals {
+  display: flex;
+  gap: 1rem;
+  margin: 0.9rem 0;
+}
+.totals div {
+  flex: 1;
+  border-left: 4px solid #1e7777;
+  background: #e7eee3;
+  padding: 0.5rem 1rem;
+}
+.totals strong {
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+  display: block;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.workspace section,
+.exercise {
+  border: 1px solid #abb9ad;
+  border-radius: 0.5rem;
+  padding: clamp(0.65rem, 1.5vw, 1.1rem);
+  background: #fffef8;
+}
+canvas {
+  width: 100%;
+  aspect-ratio: 20/13;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  border: 1px solid #b5c1b6;
+}
+.legend,
+.caption {
+  font-size: 0.88rem;
+}
+.legend span {
+  display: inline-block;
+  padding-left: 0.5rem;
+}
+.ramp {
+  vertical-align: middle;
+  display: inline-block;
+  width: 4.3rem;
+  height: 0.65rem;
+  margin: 0 0.25rem;
+  background: linear-gradient(90deg, #784b99, #e0e6db, #0f8482);
+}
+.controls label {
+  min-width: 6rem;
+}
+.controls output {
+  display: contents;
+}
+.controls input {
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  text-align: left;
+  padding: 0.28rem 0.42rem;
+  border-bottom: 1px solid #bdc9c0;
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+#opposite,
+#area,
+#vertices,
+#local {
+  margin: 0.55rem 0;
+}
+.exercise {
+  margin: 1rem 0;
+}
+.exercise label {
+  display: inline-grid;
+  margin-right: 0.5rem;
+}
+.exercise input {
+  max-width: 12rem;
+}
+details {
+  max-width: 58rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .totals {
+    gap: 0.45rem;
+  }
+  .totals div {
+    padding: 0.4rem 0.55rem;
+  }
+  .controls {
+    gap: 0.4rem;
+  }
+  .controls label {
+    flex: 1 1 5rem;
+  }
+  .controls input {
+    width: 100%;
+  }
+  fieldset label:not(.choice) {
+    flex: 1 1 8rem;
+  }
+  fieldset select {
+    max-width: 100%;
+  }
+}

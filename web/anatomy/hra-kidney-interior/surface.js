@@ -94,10 +94,25 @@ async function loadSurfaces() {
   document.querySelector('#fit').onclick=()=>{fit();draw();};
   document.querySelector('#group').onchange=event=>{
     const group=event.target.value;
-    layers.forEach((layer,i)=>{layer.checked=group==='all'||(group==='internal'&&!['kidney capsule','hilum of kidney','outer cortex of kidney','renal column','right ureter'].includes(rows[i].name))||rows[i].source_fma===group;});
+    layers.forEach((layer,i)=>{layer.checked=group==='all'||(group==='collecting'&&['minor calyx','major calyx','renal pelvis'].includes(rows[i].name))||(group==='internal'&&!['kidney capsule','hilum of kidney','outer cortex of kidney','renal column','right ureter'].includes(rows[i].name))||rows[i].source_fma===group;});
     fit();draw();
   };
   for(const control of [...layers,document.querySelector('#rotation'),document.querySelector('#tilt')])control?.addEventListener('input',draw);
+  const params = new URLSearchParams(location.search);
+  const ref = params.getAll('from');
+  if(ref.length===1 && ['ra.solid-renal-masses','ra.renal-cysts-bosniak','mri.renal-mass','mri.renal-cyst'].includes(ref[0])) {
+    const back=document.getElementById('report-return');
+    back.href='/app/#/radiology/'+ref[0];back.textContent='Return to the referring renal report';
+  }
+  const selection=params.getAll('group'), group=document.getElementById('group');
+  if(selection.length && (selection.length!==1 || ![...group.options].some(o=>o.value===selection[0]))) {
+    const notice=document.getElementById('group-status');
+    notice.textContent='Unrecognised structure group. Choose a group to inspect.';notice.hidden=false;
+    for(const input of layers) input.checked=false;
+    group.selectedIndex=-1;
+  } else if(selection.length) {
+    group.value=selection[0];group.dispatchEvent(new Event('change'));
+  }
   draw();
   if (gl.isContextLost()) throw Error('Graphics context lost during source loading');
   setControlsEnabled(true);
