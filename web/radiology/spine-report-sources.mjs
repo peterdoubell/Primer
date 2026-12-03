@@ -7,6 +7,18 @@ const labels = {
 };
 
 export function sourcesFor(exam, key) {
+  const plexusRoot = exam === 'msk.mri-brachial-plexus' && /^(?:right|left)-(c[5-8]|t1)-root$/.exec(key);
+  const cervicalCord = exam === 'neuro.mri-spine-cervical' && key === 'neural';
+  if (plexusRoot || cervicalCord) {
+    const level = plexusRoot ? plexusRoot[1].toUpperCase() : 'cord';
+    const path = '/app/radiology/cervical-rootlets-mri/index.html?' + new URLSearchParams({ from: exam, level });
+    return {
+      note: plexusRoot
+        ? 'This reference groups dorsal and ventral rootlets from both sides at the indicated spinal level. Assess the individual exiting root and any injury on the patient examination.'
+        : 'The source scan has a manual spinal cord mask and separate level-specific rootlet annotations.',
+      links: [{label: plexusRoot ? 'Inspect ' + level + ' rootlets on MRI and in 3D' : 'Inspect the cervical cord on MRI and in 3D', href: path}]
+    };
+  }
   let group;
   if (primary.has(exam)) {
     if (key === 'numbering' || /^l[1-5]-body$/.test(key)) group = 'vertebra';

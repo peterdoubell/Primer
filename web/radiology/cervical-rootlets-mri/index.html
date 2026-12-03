@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Cervical nerve rootlets on MRI · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="return" href="/app/#/node/rad.4.spine-imaging">← Spine Imaging</a></nav>
+      <header>
+        <h1>Cervical nerve rootlets on MRI</h1>
+        <p>
+          Follow the labelled rootlets next to the spinal cord on a neutral-position 3 T T2 scan. Each colour
+          groups dorsal and ventral rootlets on both sides by spinal level.
+        </p>
+      </header>
+      <p id="status" role="status">Loading the source index…</p>
+      <button id="retry" type="button" hidden>Retry source study</button>
+      <fieldset id="controls" disabled>
+        <legend>Inspect the source</legend>
+        <label
+          >Structure
+          <select id="object"></select
+        ></label>
+        <label
+          >Section display
+          <select id="display">
+            <option value="outline">MRI with source outlines</option>
+            <option value="signal">Unmarked MRI</option>
+            <option value="map">Selected label map</option>
+          </select></label
+        >
+        <label
+          >Field of view
+          <select id="field">
+            <option value="region">Structure and margin</option>
+            <option value="full">Complete acquisition</option>
+          </select></label
+        >
+        <label>Black point <input id="low" type="number" step="1" /></label>
+        <label>White point <input id="high" type="number" step="1" /></label>
+        <button id="focus" type="button">Focus selected structure</button>
+      </fieldset>
+      <p id="selected"></p>
+      <div class="scans" id="scans"></div>
+      <p id="voxel" aria-live="polite"></p>
+      <p class="instruction">
+        Select a pixel to move all three sections to that voxel. Use a section slider or the arrow keys on a
+        focused image to step through the scan. White in the label map marks shared rootlet and cord voxels.
+      </p>
+      <section id="model" aria-labelledby="model-title">
+        <h2 id="model-title">Selected source surface</h2>
+        <div class="model-layout">
+          <div>
+            <div class="model-frame">
+              <canvas
+                id="surface"
+                width="640"
+                height="480"
+                role="img"
+                tabindex="0"
+                aria-label="Selected source structure in three dimensions. Arrow keys rotate, plus and minus zoom."
+              ></canvas>
+              <svg id="locator" viewBox="0 0 640 480" aria-hidden="true"></svg>
+            </div>
+            <p id="mesh-status" role="status"></p>
+            <button id="retry-mesh" type="button" hidden>Retry selected surface</button>
+          </div>
+          <div class="orbit">
+            <label
+              >Rotation <output id="yaw-value" for="yaw"></output
+              ><input id="yaw" type="range" min="-180" max="180" value="25"
+            /></label>
+            <label
+              >Tilt <output id="pitch-value" for="pitch"></output
+              ><input id="pitch" type="range" min="-85" max="85" value="18"
+            /></label>
+            <label>Zoom <input id="zoom" type="range" min=".5" max="4" value="1" step=".05" /></label>
+            <button type="button" id="reset">Reset rotation and zoom</button>
+            <p>
+              Drag to rotate. The rectangle marks the last active MRI section. Disconnected patches are
+              preserved from the source annotation.
+            </p>
+          </div>
+        </div>
+      </section>
+      <details>
+        <summary>Acquisition, labels and limits</summary>
+        <p id="geometry"></p>
+        <p>
+          The dataset labels spinal segments C2–T1. A single class at each level groups left and right, dorsal
+          and ventral rootlets. It supplies no separate instance or side labels, complete exiting nerve
+          courses, foraminal margins, or evidence of compression or avulsion.
+        </p>
+        <p>
+          The spinal cord is a separate manual mask. Where the cord mask reaches the acquired inferior
+          boundary its surface stays open. Surface contours interpolate the native binary masks at their
+          half-value boundary. Branch thickness and gaps depend on voxel sampling.
+        </p>
+        <p>
+          The source rootlet file stores its first axis in the opposite direction to the MRI. The reader
+          reverses that index without interpolation. The images are slightly oblique. Patient coordinates use
+          the original MRI affine.
+        </p>
+      </details>
+      <footer>
+        <p>
+          S. Bédard and J. Cohen-Adad, <cite>Spinal Cord Head Positions</cite>, OpenNeuro ds004507 v1.1.2.
+          Neutral-position scan of participant 002. Rootlet annotation by Jan Valosek, Theo Mathieu and
+          Katerina Krejci. Cord annotation by Sandrine Bédard. Original images and masks are distributed under
+          CC0. Primer derived the section display and surfaces.
+        </p>
+        <p>
+          <a href="https://doi.org/10.18112/openneuro.ds004507.v1.1.2">Versioned dataset</a> ·
+          <a href="https://www.nature.com/articles/s41598-026-49164-0">Rootlet segmentation study</a> ·
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
