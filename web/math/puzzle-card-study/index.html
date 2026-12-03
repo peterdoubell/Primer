@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who gets the puzzle hint? · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/app/#/node/math.3.statistics">Statistics</a></nav>
+      <header>
+        <h1>Who gets the puzzle hint?</h1>
+        <p>
+          Twelve fictional pupils solve a puzzle scored out of 25. Six get a strategy card. Change who
+          gets it and see how the same card can appear to help or hurt.
+        </p>
+      </header>
+      <section aria-labelledby="design-title">
+        <h2 id="design-title">Assign the cards</h2>
+        <label for="design"
+          >Assignment rule
+          <select id="design">
+            <option value="experience">Mostly new pupils get cards</option>
+            <option value="baseline">Mostly new pupils, prioritising lower baseline scores</option>
+            <option value="complete">Lottery · six of all twelve</option>
+            <option value="blocked">Balanced lottery · three from each experience group</option>
+          </select></label
+        >
+        <p id="rule"></p>
+        <div id="lottery" hidden>
+          <div class="controls">
+            <label for="seed"
+              >Replay seed <input id="seed" type="number" value="27" min="1" max="4294967295" step="1"
+            /></label>
+            <button id="replay" type="button">Restart seed</button
+            ><button id="next" type="button">Draw next</button>
+            <label for="number"
+              >Assignment number <input id="number" type="number" value="1" min="1" step="1"
+            /></label>
+            <button id="open" type="button">Open number</button>
+          </div>
+          <p id="draw-info" role="status"></p>
+        </div>
+        <div id="classroom" aria-label="Pupils grouped by prior puzzle experience"></div>
+        <p class="key">
+          <span class="card-dot"></span> Card <span class="plain-dot"></span> No card · Scores are the
+          outcomes observed under this assignment.
+        </p>
+        <label class="reveal" for="truth"
+          ><input type="checkbox" id="truth" /> Reveal the model’s two scores for the selected
+          pupil</label
+        >
+        <p id="individual" role="status"></p>
+      </section>
+      <section aria-labelledby="compare-title">
+        <h2 id="compare-title">Compare like with like</h2>
+        <table>
+          <caption>
+            Scores by card assignment
+          </caption>
+          <thead>
+            <tr>
+              <th>Experience</th>
+              <th>Card<br />pupils</th>
+              <th>No card<br />pupils</th>
+              <th>Card<br />mean</th>
+              <th>No card<br />mean</th>
+              <th>Difference</th>
+            </tr>
+          </thead>
+          <tbody id="groups"></tbody>
+        </table>
+        <div class="metrics">
+          <div><span>Difference of overall means</span><strong id="crude"></strong></div>
+          <div><span>Experience-standardized difference</span><strong id="adjusted"></strong></div>
+        </div>
+        <p id="weighting"></p>
+        <p id="explanation"></p>
+        <p id="truth-line" hidden></p>
+      </section>
+      <section id="inference" aria-labelledby="infer-title" hidden>
+        <h2 id="infer-title">Every possible lottery result</h2>
+        <label for="mode"
+          >Question
+          <select id="mode">
+            <option value="effects">How much can the measured difference vary?</option>
+            <option value="null">How extreme is it under a sharp no-effect hypothesis?</option>
+          </select></label
+        >
+        <p id="experiment"></p>
+        <canvas
+          id="plot"
+          role="img"
+          aria-label="Exact distribution of differences in mean scores. Counts for every value are available in the table below."
+        ></canvas>
+        <p id="summary" role="status"></p>
+        <details>
+          <summary>Assignment counts for every difference</summary>
+          <table>
+            <caption>
+              Difference in points and number of equally likely assignments
+            </caption>
+            <thead>
+              <tr>
+                <th>Difference</th>
+                <th>Assignments</th>
+              </tr>
+            </thead>
+            <tbody id="bins"></tbody>
+          </table>
+        </details>
+      </section>
+      <details class="methods">
+        <summary>What this model can establish</summary>
+        <p>
+          This is a designed finite population. Each pupil has a fixed score with a card and a fixed score
+          without one. A pupil’s score depends only on their own assignment. Randomization concerns these
+          twelve pupils. Applying the result to another class needs additional evidence.
+        </p>
+        <p>
+          The standardized comparison gives each experience group its share of the class, one half. Its
+          causal interpretation requires comparable card and no-card groups within each stratum and
+          representation of both treatments. The puzzles’ baseline scores can vary even within one
+          experience group.
+        </p>
+        <p>
+          The replay seed generates a reproducible sequence of example draws. The chart and counts use
+          every allowed allocation regardless of the seed.
+        </p>
+        <p>
+          The exact test holds every pupil’s observed score fixed under the sharp hypothesis of zero
+          effect for each pupil. It counts assignments whose absolute difference is at least as large as
+          the observed one, including ties. A hypothesis of zero average effect would allow differing
+          individual effects and requires a different argument.
+        </p>
+        <p>
+          <a href="https://miguelhernan.org/whatifbook"
+            >Hernán and Robins, <cite>Causal Inference: What If</cite></a
+          >
+          · <a href="https://arxiv.org/abs/1809.07419">Wu and Ding, randomization tests</a>
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

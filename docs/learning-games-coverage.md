@@ -7,7 +7,7 @@ Every module opens with a short interactive sequence that follows one loop: intr
 ## Summary
 
 - Modules with a learning sequence: **558 of 558**
-- Sequences: **568**, checked steps: **2421**
+- Sequences: **569**, checked steps: **2424**
 - Authoring problems: **0**
 
 | Domain | Modules | With a sequence |
@@ -34,11 +34,11 @@ Every module opens with a short interactive sequence that follows one loop: intr
 
 | Interaction type | Steps |
 |---|---:|
-| prediction | 1101 |
+| prediction | 1103 |
 | matching | 313 |
 | classification | 273 |
 | ordering | 253 |
-| missing value | 227 |
+| missing value | 228 |
 | structural comparison | 76 |
 | parameter exploration | 68 |
 | minimum information | 32 |
@@ -48,16 +48,16 @@ Every module opens with a short interactive sequence that follows one loop: intr
 
 | Review status | Sequences |
 |---|---:|
-| authored, awaiting subject review | 472 |
+| authored, awaiting subject review | 473 |
 | derived from reviewed reference | 83 |
 | awaiting radiologist review | 13 |
 
 ## Remaining content and review gaps
 
-1. **No authored sequence has had subject review.** All 472 authored sequences were written for Primer and validated mechanically (every step solvable, distractors tagged, hints and explanations present, explore targets reachable, no step repeating a quiz question). Each still needs a reviewer in its field before it is marked reviewed.
+1. **No authored sequence has had subject review.** All 473 authored sequences were written for Primer and validated mechanically (every step solvable, distractors tagged, hints and explanations present, explore targets reachable, no step repeating a quiz question). Each still needs a reviewer in its field before it is marked reviewed.
 2. **13 clinical radiology sequences await a radiologist.** They were written from each module's own goal and question bank, without a reviewed reporting reference, and say so to the reader: `rad.4.paediatric`, `rad.5.anal-cancer`, `rad.5.breast-implants-male`, `rad.5.craniosynostosis`, `rad.5.elbow-mri`, `rad.5.esophagus-swallowing`, `rad.5.gi-tumours-foreign-bodies`, `rad.5.gi-ultrasound`, `rad.5.neonatal-spine`, `rad.5.pelvic-floor`, `rad.5.sella`, `rad.5.tinnitus`, `rad.5.trigeminal`.
 3. **83 radiology sequences are derived** from each module's reviewed reporting reference. Their statements come from the reference; the question framing and distractors were generated and are not separately reviewed.
-4. **37 authored sequences use only two interaction types.** They meet the minimum; a reviewer may want a third kind of step.
+4. **38 authored sequences use only two interaction types.** They meet the minimum; a reviewer may want a third kind of step.
 5. **Language Arcade is not on main.** It exists only as uncommitted work in a separate checkout, so it is not linked from any sequence. The language sequences here stand on their own.
 6. **Explore models are deliberately simple.** Parameter explorers use stated, idealised formulas (for example a fixed sound speed or a single-energy attenuation law); each step's explanation names the simplification.
 
@@ -110,7 +110,8 @@ Columns: the learning objective, the interaction types in order of first use, ho
 | `math.3.quadratics` Quadratic Equations | 3 | Factor a quadratic, find its roots, and read what the roots mean. | missing value, prediction, construction, parameter exploration | 9 anticipated errors (9 kinds); 5 hints; Why on every step; 1 worked by calculation | A ball is thrown up and its height is h = 20t − 5t² metres after t seconds. When does it land? | Quadratic Equations · equations and graphs; Linked algebra coordinate chart · 3D inspection; Solving a quadratic three ways; Unlimited practice | authored, awaiting subject review |
 | `math.3.sequences` Sequences and Series | 3 | Tell arithmetic from geometric sequences, find a general term, and add up a series. | classification, missing value, prediction | 8 anticipated errors (8 kinds); 4 hints; Why on every step | A ball is dropped from 8 m. Each bounce reaches half the height of the one before. How far has it travelled, up and down, by the time it stops? | Terms, partial sums and infinite series; Counting blocks · 3D study; Add up arithmetic and geometric series | authored, awaiting subject review |
 | `math.3.slope` Slope and Lines | 3 | Read the slope and intercept of a line from its equation and from two of its points. | missing value, matching, structural comparison, parameter exploration, prediction | 8 anticipated errors (8 kinds); 5 hints; Why on every step; 1 worked by calculation | A candle is 20 cm tall and burns down 2 cm every hour. Which equation gives its height h after t hours? | Slope and Lines · equations and graphs; Linked algebra coordinate chart · 3D inspection; The line through two points; Unlimited practice | authored, awaiting subject review |
-| `math.3.statistics` Statistics | 3 | Describe the centre and spread of data, and question a statistical claim. | prediction, missing value, select all that apply | 9 anticipated errors (8 kinds); 4 hints; Why on every step | A survey of 100 people leaving a gym finds that 90% exercise every week. What is the main problem with claiming that 90% of the town does? | Centre, deviations and spread; Probability urn · 3D study; Compare real measurements of Palmer penguins; Test systematic sampling on 47 liver CT sections; Comp… | authored, awaiting subject review |
+| `math.3.statistics` Statistics: Statistics | 3 | Describe the centre and spread of data, and question a statistical claim. | prediction, missing value, select all that apply | 9 anticipated errors (8 kinds); 4 hints; Why on every step | A survey of 100 people leaving a gym finds that 90% exercise every week. What is the main problem with claiming that 90% of the town does? | Centre, deviations and spread; Probability urn · 3D study; Compare real measurements of Palmer penguins; Test systematic sampling on 47 liver CT sections; Who… | authored, awaiting subject review |
+| `math.3.statistics` Statistics: Who gets the puzzle hint? | 3 | Distinguish a pooled association from a causal effect and compare complete with experience-balanced random assignment. | prediction, missing value | 6 anticipated errors (6 kinds); 3 hints; Why on every step | For a new run you want both arms to contain exactly three new and three practised pupils, while giving every pupil a fair chance at the card. Which lottery does that? | Centre, deviations and spread; Probability urn · 3D study; Compare real measurements of Palmer penguins; Test systematic sampling on 47 liver CT sections; Who… | authored, awaiting subject review |
 | `math.3.systems` Systems of Equations | 3 | Solve two equations in two unknowns, and recognise when the information given is enough. | prediction, ordering, minimum information | 9 anticipated errors (4 kinds); 4 hints; Why on every step | Adult tickets cost £8 and child tickets £5. Ten tickets cost £65 in all. How many were adult tickets? | Where do both equations hold?; Exact systems: equations, elimination and residual surfaces; Equal-arm balance · 3D study; Find where two lines meet | authored, awaiting subject review |
 | `math.3.trig` Trigonometry: Trigonometry | 3 | Use sine, cosine and tangent as ratios of sides in a right-angled triangle. | matching, prediction, missing value, parameter exploration | 7 anticipated errors (6 kinds); 5 hints; Why on every step; 1 worked by calculation | A ramp rises 1 m over a horizontal distance of 4 m. Which statement gives its angle θ? | Coordinates on the unit circle; Coordinate surface · 3D study; Read sine and cosine from the unit circle; Survey the Washington Monument in 3D; Unlimited pract… | authored, awaiting subject review |
 | `math.3.trig` Trigonometry: Sight a survey reflector | 3 | Reconstruct a height from horizontal distance and elevation angle and account for the instrument and target offsets. | prediction, missing value | 6 anticipated errors (6 kinds); 3 hints; Why on every step | At the USFS mark the instrument axis is 0.4275 m above the floor. The modelled rise is 168.9908 m and the reflector is 0.3723 m above the peak. Which expression gives the peak’s h… | Coordinates on the unit circle; Coordinate surface · 3D study; Read sine and cosine from the unit circle; Survey the Washington Monument in 3D; Unlimited pract… | authored, awaiting subject review |
