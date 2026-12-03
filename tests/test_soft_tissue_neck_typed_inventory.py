@@ -111,11 +111,11 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
     assert {row['id'] for row in index['modules']} == {row['investigation_id'] for row in live['rows']}
     current = json.loads((ROOT / 'data/radiology/descriptor-reporting.json').read_bytes())
     assert live['report_sections'] == current['summary']['anatomic_structures'] == 7462
-    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (143, 203)
-    assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 7)
+    assert (live['with_dedicated_inventory'], live['without_dedicated_inventory']) == (144, 202)
+    assert (live['legacy_inventory_investigations'], live['typed_descriptor_investigations']) == (136, 8)
     cap = next(row for row in live['rows'] if row['investigation_id'] == 'ct.chest-abdomen-pelvis')
     assert cap['report_sections'] == 14 and cap['inventory']['typed_evidence_records'] == 44
-    assert live['typed_patient_evidence_records'] == 971
+    assert live['typed_patient_evidence_records'] == 1282
     for kind, partial in {'clinical_image': 75, 'schematic': 75, 'model': 75}.items():
         counts = cap['representations'][kind]
         assert (counts['required'], counts['verified'], counts['source_linked'], counts['partial'], counts['missing']) == (
@@ -151,17 +151,17 @@ def test_live_denominator_is_the_real_app_index_and_neck_has_three_distinct_deno
 
 
 def test_live_known_representation_counts_conserve_leaves_and_unknown_studies_stay_unknown(live):
-    assert live['known_representation_obligations'] == 154203
+    assert live['known_representation_obligations'] == 154698
     assert live['total_representation_obligations'] is None
     for kind in KINDS:
         total = live['representations'][kind]
-        assert total['required'] == 51401
+        assert total['required'] == 51566
         assert total['required'] == total['verified'] + total['partial'] + total['unverified'] + total['missing']
         assert total['explicitly_bound'] == total['verified'] + total['unverified']
         assert total['with_partial_candidates'] <= total['explicitly_bound']
         assert sum(row['representations'][kind]['required'] or 0 for row in live['rows']) == total['required']
     unknown = [row for row in live['rows'] if row['inventory_status'] == 'no_dedicated_inventory']
-    assert len(unknown) == 203
+    assert len(unknown) == 202
     assert all(row['representations'][kind]['required'] is None and not row['representations'][kind]['complete_set'] for row in unknown for kind in KINDS)
     assert all(not row['clinical_completion_claim'] for row in live['rows'])
 
