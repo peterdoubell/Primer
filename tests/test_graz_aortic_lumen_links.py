@@ -44,7 +44,9 @@ def test_live_case_only_adds_partial_representations_for_two_channel_identity_le
     for kind in KINDS:
         counts = row['representations'][kind]
         assert counts['required'] == 750 and counts['source_linked'] == counts['partial'] == expected
-        assert counts['missing'] == 750 - expected and counts['verified'] == counts['explicitly_bound'] == 0
+        # Ledger bindings on leaves (the leaf pass of 2026-12-04) are candidates: partial and unverified, never verified.
+        assert counts['explicitly_bound'] == counts['unverified'] == counts['with_partial_candidates']
+        assert counts['missing'] == 750 - expected - counts['unverified'] and counts['verified'] == 0
         assert counts['complete_set'] is False
     assert len(links) == expected * 3
     if not expected:

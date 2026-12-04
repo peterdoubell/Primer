@@ -151,7 +151,9 @@ def test_full_report_contract_and_named_fine_anatomy_floor_remain_unapproved(sta
     assert 'AVM_nidus_maximum_diameter' in names and 'subependymal_vein' in names and 'chronic_hemosiderin_ferritin_rim' in names
     result=audit({'investigations':[item],'scope':{'catalog_investigation_ids':[INV]},'clinical_validation_status':'draft_requires_neuroradiologist_review'},
                  {'assets':assets},ROOT,expected_catalog_ids={INV})
-    assert result['counts']=={'verified':0,'unverified':0,'missing':10884}
+    # Since the leaf pass of 2026-12-04 some obligations have a ledger candidate. Each is partial and unreviewed; none is verified.
+    assert result['counts']['verified']==0 and sum(result['counts'].values())==10884
+    assert all('requirement_coverage_partial' in issues for r in result['requirements'] for issues in r['candidates'].values())
     assert all(only_caption_bindings(a) and a['anatomical_review']['status']=='pending' for a in assets)
 
 

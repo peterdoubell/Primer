@@ -111,6 +111,9 @@ def bind():
 
 def before_liver_biliary_mesh_bindings(raw):
     """Exact earlier bytes of the evidence file; any other state is returned unchanged."""
+    # The leaf bindings of 2026-12-04 came later, so they are undone first.
+    from tools.anatomy_sources.bind_leaf_requirements import before_leaf_requirement_bindings
+    raw = before_leaf_requirement_bindings(raw)
     receipt = json.loads(RECEIPT.read_text())
     if second.sha(raw) != receipt['after_sha256']:
         return raw
