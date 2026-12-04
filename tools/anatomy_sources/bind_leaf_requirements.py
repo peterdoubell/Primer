@@ -205,22 +205,36 @@ def bind():
     return changes
 
 
+_RECEIPT = {}
+
+
+def receipt():
+    """The parsed receipt, read again only when the file changes: every dated test that reads the ledger walks this link."""
+    stamp = (RECEIPT.stat().st_mtime_ns, RECEIPT.stat().st_size)
+    if _RECEIPT.get('stamp') != stamp:
+        _RECEIPT.update(stamp=stamp, value=json.loads(RECEIPT.read_text()))
+    return _RECEIPT['value']
+
+
 def before_leaf_requirement_bindings(raw):
     """Exact earlier bytes of the evidence file; any other state is returned unchanged."""
-    receipt = json.loads(RECEIPT.read_text())
-    if second.sha(raw) != receipt['after_sha256']:
+    record = receipt()
+    if second.sha(raw) != record['after_sha256']:
         return raw
-    # Offsets are byte positions in the earlier file, so undo from the last edit to the first.
-    shift = sum(len(new.encode()) - len(old.encode()) for _, old, new in receipt['edits'])
-    for start, old, new in sorted(receipt['edits'], reverse=True):
-        shift -= len(new.encode()) - len(old.encode())
+    # Offsets are byte positions in the earlier file. The file is rebuilt in one pass: copying it once per edit made every
+    # walk of the receipt chain a second slower.
+    pieces, done, shift = [], 0, 0
+    for start, old, new in sorted(record['edits']):
+        old, new = old.encode(), new.encode()
         at = start + shift
-        if raw[at:at + len(new.encode())] != new.encode():
+        if raw[at:at + len(new)] != new:
             raise ValueError('Leaf binding literal changed')
-        raw = raw[:at] + old.encode() + raw[at + len(new.encode()):]
-    if second.sha(raw) != receipt['before_sha256']:
+        pieces += [raw[done:at], old]
+        done, shift = at + len(new), shift + len(new) - len(old)
+    before = b''.join(pieces + [raw[done:]])
+    if second.sha(before) != record['before_sha256']:
         raise ValueError('Leaf binding inverse changed unrelated bytes')
-    return raw
+    return before
 
 
 if __name__ == '__main__':

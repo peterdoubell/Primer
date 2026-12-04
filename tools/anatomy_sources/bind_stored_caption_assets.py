@@ -109,6 +109,22 @@ def plan():
     return out
 
 
+_LEAF = {}
+
+
+def leaf_rows():
+    """Per asset, the leaves the leaf pass added, in the order it added them. Read again only when its review changes."""
+    stamp = (LEAF_REVIEW.stat().st_mtime_ns, LEAF_REVIEW.stat().st_size)
+    if _LEAF.get('stamp') != stamp:
+        review, rows = json.loads(LEAF_REVIEW.read_text()), {}
+        for row in review['refined']:
+            rows.setdefault(row['asset_id'], []).append(row['leaf_id'])
+        for row in review['accepted']:
+            rows.setdefault(row['asset_id'], []).append(row['structure_id'])
+        _LEAF.update(stamp=stamp, rows=rows)
+    return _LEAF['rows']
+
+
 def only_caption_bindings(asset):
     """True when an asset carries no bindings, or exactly its reviewed bindings, all partial.
 
@@ -117,9 +133,7 @@ def only_caption_bindings(asset):
     peritoneal records."""
     wanted = [row['structure_id'] for path in (REVIEW, PASS2_REVIEW, FINDINGS_REVIEW, UNLOCKED_REVIEW, MODEL_REVIEW)
               for row in json.loads(path.read_text())['accepted'] if row['asset_id'] == asset['id']]
-    leaf = json.loads(LEAF_REVIEW.read_text())
-    wanted += [row['leaf_id'] for row in leaf['refined'] if row['asset_id'] == asset['id']]
-    wanted += [row['structure_id'] for row in leaf['accepted'] if row['asset_id'] == asset['id']]
+    wanted += leaf_rows().get(asset['id'], [])
     return (asset['structure_ids'] == wanted and sorted(asset['requirement_coverage']) == sorted(wanted)
             and all(item['extent'] == 'partial' for item in asset['requirement_coverage'].values()))
 
