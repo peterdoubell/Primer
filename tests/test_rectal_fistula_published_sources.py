@@ -9,6 +9,7 @@ import pytest
 
 from primer import radiology_catalog as catalog
 from primer.curriculum import Curriculum
+from tools.anatomy_sources.bind_anorectal_figures import before_anorectal_figure_bindings
 from tools.check_msk_fidelity import requirements_for
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,7 +103,11 @@ def test_fistula_original_pairs_do_not_imply_registered_masks_or_merged_identity
 
 def test_reporting_scope_requires_actual_interfaces_without_normal_presets_or_coverage_approval():
     inventory = json.loads((ROOT / 'data/radiology/non-msk-structure-requirements.json').read_text())
-    assets = json.loads((ROOT / 'data/radiology/radiology-asset-evidence.json').read_text())['assets']
+    # The figures were stored without bindings and marked as context only. On 2026-12-04 the project owner had that restriction
+    # lifted and the figures bound (docs/anorectal-figure-bindings-20261204); that pass is undone here to see the stored state.
+    raw = (ROOT / 'data/radiology/radiology-asset-evidence.json').read_bytes()
+    assets = json.loads(before_anorectal_figure_bindings(raw))['assets']
+    today = {a['id']: a for a in json.loads(raw)['assets']}
     new_assets = [a for a in assets if a['id'].startswith(PREFIX)]
     assert len(new_assets) == 30
     for identifier, groups, obligations in [(IDS[0], 79, 1422), (IDS[1], 82, 1476)]:
@@ -117,6 +122,9 @@ def test_reporting_scope_requires_actual_interfaces_without_normal_presets_or_co
     for asset in new_assets:
         assert asset['anatomical_review']['status'] == 'pending'
         assert not asset['structure_ids'] and not asset['requirement_coverage']
+        # Today's bindings are partial and unreviewed: still no coverage approval.
+        assert today[asset['id']]['anatomical_review']['status'] == 'pending'
+        assert all(entry['extent'] == 'partial' for entry in today[asset['id']]['requirement_coverage'].values())
         rights = asset['source']['license']
         assert rights['commercial_use'] and rights['redistribution']
         assert hashlib.sha256((ROOT / rights['evidence_path']).read_bytes()).hexdigest() == rights['evidence_sha256']

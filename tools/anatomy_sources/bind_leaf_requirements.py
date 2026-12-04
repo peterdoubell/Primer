@@ -218,6 +218,9 @@ def receipt():
 
 def before_leaf_requirement_bindings(raw):
     """Exact earlier bytes of the evidence file; any other state is returned unchanged."""
+    # The anorectal figure bindings of 2026-12-04 came later, so they are undone first.
+    from tools.anatomy_sources.bind_anorectal_figures import before_anorectal_figure_bindings
+    raw = before_anorectal_figure_bindings(raw)
     record = receipt()
     if second.sha(raw) != record['after_sha256']:
         return raw

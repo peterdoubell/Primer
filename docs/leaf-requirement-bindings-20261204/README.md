@@ -183,6 +183,9 @@ the pelvic node stations. By this pass's reading of those captions, lifting the 
 allow about 100 leaf bindings in the two investigations. That is the owner's decision, not this
 pass's.
 
+The owner decided the same day to lift the restriction and bind the figures. That pass is
+`docs/anorectal-figure-bindings-20261204`.
+
 ## Inverse and tests
 
 `inverse.json` holds the 988 literal edits of the ledger. `before_leaf_requirement_bindings`
