@@ -88,10 +88,11 @@ def test_the_records_are_what_the_tool_plans_and_the_checker_accepts_each_bindin
                 assert inspect_requirement_coverage(item, requirement) == ['requirement_coverage_partial']
 
 
-def test_the_change_has_an_exact_inverse_and_is_the_newest_link_of_the_evidence_file():
+def test_the_change_has_an_exact_inverse_and_older_links_peel_it_first():
     from tools.acute_abdomen_panels_compatibility import PROOF, before_acute_panel_evidence
+    from tools.anatomy_sources.bind_liver_biliary_meshes import before_liver_biliary_mesh_bindings
     receipt = json.loads(tool.RECEIPT.read_text())
-    raw = tool.EVIDENCE.read_bytes()
+    raw = before_liver_biliary_mesh_bindings(tool.EVIDENCE.read_bytes())   # the pass of 2026-12-04 is newer and is peeled first
     assert second.sha(raw) == receipt['after_sha256'] and receipt['path'] == PATH and len(receipt['edits']) == 2
     before = tool.before_liver_duct_part_bindings(raw)
     assert second.sha(before) == receipt['before_sha256'] == json.loads(PROOF.read_text())[PATH]['after']

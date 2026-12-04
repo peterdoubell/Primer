@@ -1,0 +1,1273 @@
+{
+ "reviewed_at": "2026-12-04",
+ "reviewer": "Claude review of the biliary reader’s source labels and the liver investigations’ requirement leaves; not a radiologist review",
+ "decision": "Bind the biliary reader’s other meshes in the liver investigations. Requested by the project owner on 2026-12-04.",
+ "rule": "A label mesh is recorded and bound when the reader that shows it is shown in the requirement’s investigation, its own source label names the requirement (own words, another name, or one member of a group), the leaf is the structure itself, the part the label names, the structure’s own body, or one member of a named group, the requirement is anatomy and not an example of pathology, a lumen leaf comes from a source that segments the opacified lumen, the source’s population fits the investigation, the object lies where its label says and is no wider than its label, and a stated side agrees with the requirement and with where the decoded mesh lies: a body side against the source midline and the mirror mesh, an organ half against its named partner. A whole is not bound to its parts, and a part is not bound to its whole. Coverage is always partial.",
+ "readers": {
+  "bp3d-biliary-4.3": {
+   "kind": "surfaces",
+   "atlas": "bodyparts3d-4.3",
+   "directory": "bp3d-biliary-4.3",
+   "frame": "bodyparts3d",
+   "label_before_dot": true,
+   "investigations": [
+    "ra.biliary-duct-pathology",
+    "ra.liver-lirads",
+    "ra.liver-masses",
+    "ra.ultrasound-gallbladder"
+   ],
+   "shown_by": "web/app.js renderBiliaryAtlasStudy links the biliary atlas from these investigations; the two liver investigations were added on 2026-11-30."
+  },
+  "bodyparts3d": {
+   "kind": "bodyparts3d",
+   "atlas": "bodyparts3d",
+   "directory": "bodyparts3d",
+   "manifest": "bodyparts3d/manifest.json",
+   "frame": "bodyparts3d",
+   "regions": {
+    "liver": [
+     "ra.liver-lirads",
+     "ra.liver-masses"
+    ],
+    "renal": [
+     "ra.adrenal-lesions",
+     "ra.paediatric-renal-tumours",
+     "ra.renal-cysts-bosniak",
+     "ra.solid-renal-masses"
+    ],
+    "coronary": [
+     "ra.cardiac-masses",
+     "ra.cardiovascular-devices",
+     "ra.ct-cardiovascular-pearls",
+     "ra.ct-coronary",
+     "ra.mri-cardiomyopathy"
+    ],
+    "brain": [
+     "ra.acute-stroke",
+     "ra.brain-anatomy",
+     "ra.ct-traumatic-haemorrhage",
+     "ra.intracranial-haemorrhage",
+     "ra.intracranial-hypotension",
+     "ra.mri-brain-tumours",
+     "ra.mri-cns-enhancement",
+     "ra.mri-dementia",
+     "ra.mri-epilepsy",
+     "ra.mri-ms",
+     "ra.ultrasound-neonatal-brain",
+     "ra.venous-sinus-thrombosis"
+    ],
+    "prostate": []
+   },
+   "aliases": {
+    "heart": "coronary",
+    "kidney": "renal"
+   },
+   "shown_by": "The 3D tab shows the BodyParts3D region named by the investigation’s spatial-model family (web/radiology-detailed-anatomy.js ALIASES map heart to coronary and kidney to renal) when the investigation has no source anatomy reference of its own; ra.brain-anatomy names the BodyParts3D brain as its whole-brain context reference. The prostate investigation has its own source reference, so no investigation shows the prostate region."
+  }
+ },
+ "readers_note": "The BodyParts3D 4.0 atlas is listed only because its midline meshes fix the source frame’s midline. This pass records none of its meshes.",
+ "frames": {
+  "bodyparts3d": {
+   "axes_basis": "anatomy",
+   "right": "-x",
+   "unit_mm": 1.0,
+   "fit": "plane",
+   "midline_meshes": [
+    "bodyparts3d/FJ1730.bin",
+    "bodyparts3d/FJ1731.bin",
+    "bodyparts3d/FJ3139.bin"
+   ],
+   "labels": [
+    "third ventricle",
+    "fourth ventricle",
+    "prostate"
+   ],
+   "why": "BodyParts3D axes in millimetres with Z up. The liver’s right lobe (hepatovenous segments V to VIII) and the gallbladder lie at -X, and the ventricular wall and the circumflex artery at +X, so -X is the body’s right. The third and fourth ventricles and the prostate mark the midline from head to pelvis. The BodyParts3D 4.3 readers (biliary, dural, cardiac, thoracic) use the same coordinates: their gallbladder and atrial-wall meshes have exactly the centroids of the 4.0 meshes with the same identifiers."
+  }
+ },
+ "sources": {
+  "bodyparts3d-4.3": {
+   "title": "BodyParts3D 4.3 objects (one adult male reference body)",
+   "url": "https://lifesciencedb.jp/bp3d/",
+   "license": {
+    "name": "CC BY-SA 2.1 Japan",
+    "url": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+    "commercial_use": true,
+    "redistribution": true,
+    "review_status": "verified",
+    "reviewed_at": "2026-11-19",
+    "evidence_path": "docs/carotid-obstruction-source-review/upstream-bodyparts-license.html",
+    "evidence_sha256": "63d46abcf1b112da9f2d587677d0f4edb7d1654a3c9a8a2bfd1c3d080340512e",
+    "attribution": "BodyParts3D, Copyright © 2008 Database Center for Life Science (DBCLS), licensed under CC BY-SA 2.1 Japan",
+    "conditions": "Attribution and share-alike: adaptations are distributed under the same licence."
+   },
+   "source_context": {
+    "setting": "unknown",
+    "population": {
+     "life_stage": "adult",
+     "sex": "male"
+    },
+    "depicted_state": "curated_source_reference_not_approved_normal_anatomy",
+    "extent": "complete"
+   },
+   "visual_review": {
+    "bp3d-biliary-4.3": {
+     "status": "source_checked",
+     "reviewed_at": "2026-11-13",
+     "evidence_path": "web/anatomy/bp3d-biliary-4.3/provenance.json",
+     "scope": "The provenance record matches all 20 delivered objects with the previously reviewed original BodyParts3D 4.3 objects of the CRC-verified archive."
+    },
+    "bp3d-biliary-4.3/FJ3079-common-hepatic.mesh.gz": {
+     "status": "source_checked",
+     "reviewed_at": "2026-11-24",
+     "evidence_path": "docs/bp3d-biliary-duct-partition-20261124/review.json",
+     "scope": "A test compares the two delivered parts of object FJ3079 with the kept source object: together they hold exactly its 1,364 triangles, each once, with its float32 coordinates."
+    },
+    "bp3d-biliary-4.3/FJ3079-common-bile.mesh.gz": {
+     "status": "source_checked",
+     "reviewed_at": "2026-11-24",
+     "evidence_path": "docs/bp3d-biliary-duct-partition-20261124/review.json",
+     "scope": "A test compares the two delivered parts of object FJ3079 with the kept source object: together they hold exactly its 1,364 triangles, each once, with its float32 coordinates."
+    }
+   }
+  },
+  "bodyparts3d": {
+   "title": "BodyParts3D 4.0 atlas (one adult male reference body)",
+   "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": true,
+    "redistribution": true,
+    "review_status": "verified",
+    "reviewed_at": "2026-11-19",
+    "evidence_path": "docs/body-reader-model-bindings-20261119/evidence/bodyparts3d-4.0-README_e.html",
+    "evidence_sha256": "f9a90b4d945ad0fe50db45c712e931aa54e52667187b30d7085b6cc394f40107",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "conditions": "The official README (updated 25 February 2025) licenses the database under CC BY 4.0: use, redistribution and derivative works with attribution."
+   },
+   "source_context": {
+    "setting": "unknown",
+    "population": {
+     "life_stage": "adult",
+     "sex": "male"
+    },
+    "depicted_state": "curated_source_reference_not_approved_normal_anatomy",
+    "extent": "complete"
+   },
+   "visual_review": {
+    "bodyparts3d": {
+     "status": "pending",
+     "reason": "No review has compared this delivered mesh with its source object or with the requirement.",
+     "recorded_at": "2026-10-28",
+     "evidence_path": "web/anatomy/bodyparts3d/manifest.json",
+     "scope": "The manifest records each mesh’s source concept identifiers, source and derived file hashes and geometry counts; tools/build_detailed_anatomy.py reproduces the meshes from the official archive."
+    }
+   }
+  }
+ },
+ "regions": [
+  "abdomen",
+  "aorta",
+  "brain",
+  "heart",
+  "pelvis",
+  "thorax"
+ ],
+ "body_parts": [
+  "actual parenchymal territory",
+  "complete acquired renal extent",
+  "acquired whole renal extent",
+  "complete branch tree",
+  "complete surface",
+  "complete region",
+  "full covered course",
+  "complete covered course",
+  "complete reported region",
+  "acquired vessel lumen/course",
+  "acquired luminal extent",
+  "complete lumen",
+  "covered course",
+  "full actual acquired extent and unassessed limits",
+  "complete actual acquired extent and unassessed limits"
+ ],
+ "lumen_sources": {
+  "colonvessels": "On contrast-enhanced CT the surgeons’ vessel segmentation (manual, with some large vessels extracted semi-automatically) outlines the opacified blood column, which is the lumen; the source segments arteries on the arterial phase and veins on the venous phase, and the wall is not segmented separately."
+ },
+ "partners": {
+  "bp3d-biliary-4.3/FJ1883.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3072.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3071.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3072.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3088.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3071.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3089.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3072.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3090.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3071.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3096.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3123.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3103.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3072.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3104.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3071.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3105.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3071.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3108.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3109.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3110.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ3123.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3096.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ5812.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3072.mesh.gz",
+   "kind": "organ_half"
+  },
+  "bp3d-biliary-4.3/FJ5819.mesh.gz": {
+   "partner": "bp3d-biliary-4.3/FJ3072.mesh.gz",
+   "kind": "organ_half"
+  }
+ },
+ "population_limits": {
+  "ra.paediatric-renal-tumours": {
+   "life_stage": "immature",
+   "reason": "paediatric anatomy needs a paediatric source"
+  },
+  "ra.ultrasound-neonatal-brain": {
+   "life_stage": "immature",
+   "reason": "neonatal anatomy needs a neonatal source"
+  }
+ },
+ "unbound_sources": {
+  "kcl-cervix": "pregnancy population atlases; the cervical cancer requirements concern the non-pregnant cervix",
+  "hyperpic": "simulation boundaries: cut planes and the wall of the whole computational domain",
+  "totalsegmentator": "the source reviews limit the cardiac labels to CT context, and no thoracic ultrasound requirement names a lobe, the liver or the spleen as a whole",
+  "hva-ct": "both labels are whole venous systems, and the requirements name their parts"
+ },
+ "another_name_pairs": [
+  {
+   "label_word": "lateral superior tributary of left hepatic biliary tree",
+   "requirement_word": "left lateral ii"
+  },
+  {
+   "label_word": "lateral inferior tributary of left hepatic biliary tree",
+   "requirement_word": "left lateral iii"
+  }
+ ],
+ "another_name_reasons": {
+  "lateral superior tributary of left hepatic biliary tree>left lateral ii": "the lateral superior tributary of the left hepatic duct drains segment II of the left lateral section",
+  "lateral inferior tributary of left hepatic biliary tree>left lateral iii": "the lateral inferior tributary of the left hepatic duct drains segment III of the left lateral section"
+ },
+ "kind_of_pairs": [
+  {
+   "label_word": "medial superior tributary of left hepatic biliary tree",
+   "requirement_word": "subsegmental branch"
+  },
+  {
+   "label_word": "medial inferior tributary of left hepatic biliary tree",
+   "requirement_word": "subsegmental branch"
+  },
+  {
+   "label_word": "tributary of left hepatic biliary tree",
+   "requirement_word": "intrahepatic branches"
+  },
+  {
+   "label_word": "lateral superior tributary of left hepatic biliary tree",
+   "requirement_word": "left segmental ducts"
+  },
+  {
+   "label_word": "lateral inferior tributary of left hepatic biliary tree",
+   "requirement_word": "left segmental ducts"
+  },
+  {
+   "label_word": "medial superior tributary of left hepatic biliary tree",
+   "requirement_word": "left segmental ducts"
+  },
+  {
+   "label_word": "medial inferior tributary of left hepatic biliary tree",
+   "requirement_word": "left segmental ducts"
+  },
+  {
+   "label_word": "caudate lobe tributary of left hepatic biliary tree",
+   "requirement_word": "caudate ducts"
+  }
+ ],
+ "kind_of_reasons": {
+  "medial superior tributary of left hepatic biliary tree>subsegmental branch": "the medial superior tributary of the left hepatic duct drains the superior part of segment IV (IVa), so it is one of segment IV’s subsegmental branches",
+  "medial inferior tributary of left hepatic biliary tree>subsegmental branch": "the medial inferior tributary of the left hepatic duct drains the inferior part of segment IV (IVb), so it is one of segment IV’s subsegmental branches",
+  "tributary of left hepatic biliary tree>intrahepatic branches": "each segmental tributary of the left hepatic duct is an intrahepatic bile duct branch",
+  "lateral superior tributary of left hepatic biliary tree>left segmental ducts": "the lateral superior tributary of the left hepatic duct drains segment II, so it is one of the left segmental ducts",
+  "lateral inferior tributary of left hepatic biliary tree>left segmental ducts": "the lateral inferior tributary of the left hepatic duct drains segment III, so it is one of the left segmental ducts",
+  "medial superior tributary of left hepatic biliary tree>left segmental ducts": "the medial superior tributary of the left hepatic duct drains the superior part of segment IV, so it is one of the left segmental ducts",
+  "medial inferior tributary of left hepatic biliary tree>left segmental ducts": "the medial inferior tributary of the left hepatic duct drains the inferior part of segment IV, so it is one of the left segmental ducts",
+  "caudate lobe tributary of left hepatic biliary tree>caudate ducts": "the source labels this object a caudate lobe tributary of the biliary tree, so it is one of the caudate ducts"
+ },
+ "not_recorded": {
+  "bodyparts3d/FJ1730.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ1731.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ1767.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ1814.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2038.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2046.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2414.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2415.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2416.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2428.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2438.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2439.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2631.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2723.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2737.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2816.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2817.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2818.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2819.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2820.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2821.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2822.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2823.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ2824.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3082.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3102.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3122.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3137.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3139.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3143.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3144.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3145.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3146.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3147.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3149.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FJ3413.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FMA3840.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FMA3895.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FMA61819.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FMA67292.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bodyparts3d/FMA67944.bin": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bp3d-biliary-4.3/FJ3071.mesh.gz": "A tributary of the right hepatic duct. The liver investigations name the right anterior sector duct, which the anterior tributaries join to form; a branch is not the duct it drains into.",
+  "bp3d-biliary-4.3/FJ3072.mesh.gz": "A tributary of the right hepatic duct. The liver investigations name the right anterior sector duct, which the anterior tributaries join to form; a branch is not the duct it drains into.",
+  "bp3d-biliary-4.3/FJ3079-common-bile.mesh.gz": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bp3d-biliary-4.3/FJ3079-common-hepatic.mesh.gz": "Not part of this pass. Recorded or listed by an earlier review (docs/body-reader-model-bindings-20261119, docs/biliary-duct-part-binding-20261124, docs/liver-duct-part-bindings-20261130).",
+  "bp3d-biliary-4.3/FJ3080.mesh.gz": "The liver investigations name the cystic duct relationship, not the cystic duct.",
+  "bp3d-biliary-4.3/FJ3108.mesh.gz": "A tributary of the right hepatic duct. The liver investigations name the right posterior sector duct, which the posterior tributaries join to form; a branch is not the duct it drains into.",
+  "bp3d-biliary-4.3/FJ3109.mesh.gz": "A tributary of the right hepatic duct. The liver investigations name the right posterior sector duct, which the posterior tributaries join to form; a branch is not the duct it drains into.",
+  "bp3d-biliary-4.3/FJ3110.mesh.gz": "A tributary of the right hepatic duct. The liver investigations name the right posterior sector duct, which the posterior tributaries join to form; a branch is not the duct it drains into.",
+  "bp3d-biliary-4.3/FJ4526.mesh.gz": "The liver investigations name the cystic duct relationship, not the cystic duct."
+ },
+ "candidates_not_bound": {
+  "liver_mass.segment_*.biliary_drainage, lirads.segment_*.biliary_drainage": "Each names a drainage relationship of a segment, not a duct.",
+  "*.biliary_anatomy.right_anterior_duct, .right_posterior_duct": "A sector duct is formed by its tributaries; the source has no sector duct object.",
+  "*.biliary_anatomy.duct_confluence, .cystic_duct_relationship, .duct_wall_lumen, .variant_drainage": "A junction, a relationship, walls and lumens, or variants: no mesh label names them."
+ },
+ "method": "Every mesh of the biliary reader was compared with every biliary requirement leaf of the two liver investigations. The existing rows of the twelve meshes are repeated unchanged so that the tool rebuilds each whole record.",
+ "accepted": [
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3088",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_lateral_II.complete_branch_tree",
+   "name": "Actual left_lateral_II biliary branches: complete branch tree",
+   "kind": "structure",
+   "evidence": "another_name",
+   "another_name": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left lateral ii"
+   },
+   "leaf_basis": "body_part",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3090.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3090",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_lateral_II.complete_branch_tree",
+   "name": "Actual left_lateral_II biliary branches: complete branch tree",
+   "kind": "structure",
+   "evidence": "another_name",
+   "another_name": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left lateral ii"
+   },
+   "leaf_basis": "body_part",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3089",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral inferior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_lateral_III.complete_branch_tree",
+   "name": "Actual left_lateral_III biliary branches: complete branch tree",
+   "kind": "structure",
+   "evidence": "another_name",
+   "another_name": {
+    "label_word": "lateral inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left lateral iii"
+   },
+   "leaf_basis": "body_part",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3104.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3104",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_medial_IV.each_subsegmental_branch",
+   "name": "Actual left_medial_IV biliary branches: each subsegmental branch",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "subsegmental branch"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3105.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3105",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_medial_IV.each_subsegmental_branch",
+   "name": "Actual left_medial_IV biliary branches: each subsegmental branch",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "subsegmental branch"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3103.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3103",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_medial_IV.each_subsegmental_branch",
+   "name": "Actual left_medial_IV biliary branches: each subsegmental branch",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "subsegmental branch"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5819.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5819",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "biliary.segment_left_medial_IV.each_subsegmental_branch",
+   "name": "Actual left_medial_IV biliary branches: each subsegmental branch",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "subsegmental branch"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.biliary-duct-pathology"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3088",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3090.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3090",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3089",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral inferior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3104.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3104",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3105.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3105",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3103.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3103",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5819.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5819",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ1883.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ1883",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5812.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5812",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "gallbladder.ducts.visible_intrahepatic_branches",
+   "name": "Actual acquired ductal distribution: visible intrahepatic branches",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "tributary of left hepatic biliary tree",
+    "requirement_word": "intrahepatic branches"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3123.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3123",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Right hepatic duct",
+   "structure_id": "gallbladder.ducts.right_hepatic_duct",
+   "name": "Actual acquired ductal distribution: right hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "right hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_right",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3096.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3096",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Left hepatic duct",
+   "structure_id": "gallbladder.ducts.left_hepatic_duct",
+   "name": "Actual acquired ductal distribution: left hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "left hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ2817.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ2817",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Gallbladder",
+   "structure_id": "gallbladder.whole.complete_surface",
+   "name": "Whole acquired gallbladder extent and geometry: complete surface",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "gallbladder",
+   "leaf_basis": "body_part",
+   "investigations": [
+    "ra.ultrasound-gallbladder"
+   ],
+   "side_basis": "unsided",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3123.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3123",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Right hepatic duct",
+   "structure_id": "liver_mass.biliary_anatomy.right_duct",
+   "name": "Biliary anatomy and continuity: Right hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "right hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_right",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3096.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3096",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Left hepatic duct",
+   "structure_id": "liver_mass.biliary_anatomy.left_duct",
+   "name": "Biliary anatomy and continuity: Left hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "left hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ2817.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ2817",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Gallbladder",
+   "structure_id": "liver_mass.biliary_anatomy.gallbladder",
+   "name": "Biliary anatomy and continuity: Acquired gallbladder",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "gallbladder",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "unsided",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3088",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3090.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3090",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3089",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral inferior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3104.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3104",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3105.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3105",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3103.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3103",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5819.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5819",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ1883.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ1883",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.caudate_ducts",
+   "name": "Biliary anatomy and continuity: Source-defined caudate ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "caudate lobe tributary of left hepatic biliary tree",
+    "requirement_word": "caudate ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5812.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5812",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "liver_mass.biliary_anatomy.caudate_ducts",
+   "name": "Biliary anatomy and continuity: Source-defined caudate ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "caudate lobe tributary of left hepatic biliary tree",
+    "requirement_word": "caudate ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-masses"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3123.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3123",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Right hepatic duct",
+   "structure_id": "lirads.biliary_anatomy.right_duct",
+   "name": "Biliary anatomy and continuity: Right hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "right hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_right",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3096.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3096",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Left hepatic duct",
+   "structure_id": "lirads.biliary_anatomy.left_duct",
+   "name": "Biliary anatomy and continuity: Left hepatic duct",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "left hepatic duct",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ2817.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ2817",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Gallbladder",
+   "structure_id": "lirads.biliary_anatomy.gallbladder",
+   "name": "Biliary anatomy and continuity: Acquired gallbladder",
+   "kind": "structure",
+   "evidence": "own_word",
+   "term": "gallbladder",
+   "leaf_basis": "named_part",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "unsided",
+   "mesh_side": "right",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3088.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3088",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3090.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3090",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral superior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3089.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3089",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Lateral inferior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "lateral inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3104.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3104",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3105.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3105",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial superior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial superior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ3103.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ3103",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5819.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5819",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Medial inferior tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.left_segmental_ducts",
+   "name": "Biliary anatomy and continuity: Actual left segmental ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "medial inferior tributary of left hepatic biliary tree",
+    "requirement_word": "left segmental ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ1883.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ1883",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.caudate_ducts",
+   "name": "Biliary anatomy and continuity: Source-defined caudate ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "caudate lobe tributary of left hepatic biliary tree",
+    "requirement_word": "caudate ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  },
+  {
+   "mesh": "bp3d-biliary-4.3/FJ5812.mesh.gz",
+   "asset_id": "bp3d-biliary-4.3-FJ5812",
+   "atlas": "bodyparts3d-4.3",
+   "quote": "Caudate lobe tributary of left hepatic biliary tree",
+   "structure_id": "lirads.biliary_anatomy.caudate_ducts",
+   "name": "Biliary anatomy and continuity: Source-defined caudate ducts",
+   "kind": "structure",
+   "evidence": "kind_of",
+   "kind_of": {
+    "label_word": "caudate lobe tributary of left hepatic biliary tree",
+    "requirement_word": "caudate ducts"
+   },
+   "leaf_basis": "group_member",
+   "investigations": [
+    "ra.liver-lirads"
+   ],
+   "side_basis": "organ_left",
+   "mesh_side": "left",
+   "region": "abdomen"
+  }
+ ]
+}
