@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from tools.anatomy_sources import bind_body_reader_models as body
+from tools.anatomy_sources import bind_leaf_requirements as leaf
 from tools.anatomy_sources import bind_liver_biliary_meshes as tool
 from tools.anatomy_sources import bind_liver_duct_parts as ducts
 from tools.anatomy_sources import bind_stored_caption_assets_pass2 as second
@@ -15,7 +16,7 @@ LIVER = {'ra.liver-lirads', 'ra.liver-masses'}
 
 
 def ledgers():
-    raw = tool.EVIDENCE.read_bytes()
+    raw = leaf.before_leaf_requirement_bindings(tool.EVIDENCE.read_bytes())    # the ledger as this pass left it
     before = tool.before_liver_biliary_mesh_bindings(raw)
     index = lambda data: {item['id']: item for item in json.loads(data)['assets']}  # noqa: E731
     return raw, before, index(raw), index(before)

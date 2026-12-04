@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from primer.curriculum import Curriculum
 from primer.radiology_catalog import detail,resolve
+from tools.anatomy_sources.bind_leaf_requirements import before_leaf_requirement_bindings
 from tools.check_msk_fidelity import inspect_binding
 
 ROOT=Path(__file__).resolve().parents[1];REVIEW=ROOT/'docs/peritoneal-published-source-review'
@@ -14,7 +15,9 @@ def test_seven_original_figures_are_available_with_no_approved_structure_credit(
     rows=[r for r in detail(Curriculum(),resolve(module))['radiology_reference']['structure_atlas'] if r['id'].startswith('open-peritoneal-')]
     assert len(rows)==7 and len({r['id'] for r in rows})==7
     source=json.loads((REVIEW/'original-source-review.json').read_text());streams=json.loads((REVIEW/'original-pdf-stream-selection.json').read_text())
-    assets=json.loads((ROOT/'data/radiology/radiology-asset-evidence.json').read_text())['assets']
+    raw=(ROOT/'data/radiology/radiology-asset-evidence.json').read_bytes()
+    # The figures were stored without bindings. The leaf pass of 2026-12-04 bound four records to parts; that is undone to see the stored state.
+    assets=json.loads(before_leaf_requirement_bindings(raw))['assets'];today={a['id']:a for a in json.loads(raw)['assets']}
     for r in rows:
         original=next(s for s in source['figures'] if s['figure_number']==r['figure_number'])
         stream=next(s for s in streams['figures'] if s['figure_number']==r['figure_number'])
@@ -27,6 +30,8 @@ def test_seven_original_figures_are_available_with_no_approved_structure_credit(
         a=next(a for a in assets if a['id']==r['id'])
         assert a['investigation_ids']==[module] and a['structure_ids']==[] and a['requirement_coverage']=={}
         assert a['anatomical_review']['status']=='pending'
+        # Later bindings are partial and unreviewed, so there is still no approved structure credit.
+        assert today[r['id']]['anatomical_review']['status']=='pending' and all(c['extent']=='partial' for c in today[r['id']]['requirement_coverage'].values())
 
 
 def test_operative_visibility_cannot_be_borrowed_as_ct_anatomy():

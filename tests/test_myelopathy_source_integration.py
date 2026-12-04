@@ -167,7 +167,9 @@ def test_exact_current_walkthrough_all_fields_and_pending_fine_obligations(sourc
  assert 'not acquired' in str(walk['steps'][3]['normal'])
  assert all(only_caption_bindings(a) and a['anatomical_review']['status']=='pending' for a in assets)
  report=audit({'investigations':[item],'scope':{'catalog_investigation_ids':[INV]},'clinical_validation_status':'draft'}, {'assets':assets},ROOT,expected_catalog_ids={INV})
- assert report['representation_requirements']==7266 and report['counts']=={'verified':0,'unverified':0,'missing':7266}
+ # Since the leaf pass of 2026-12-04 some fine obligations have a ledger candidate. Each is partial and unreviewed; none is verified.
+ assert report['representation_requirements']==7266 and report['counts']['verified']==0 and sum(report['counts'].values())==7266
+ assert all('requirement_coverage_partial' in issues for r in report['requirements'] for issues in r['candidates'].values())
  assert report['clinical_commercial_ready'] is False
 
 
