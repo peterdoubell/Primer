@@ -19,7 +19,10 @@ BRAIN = 'Sagittal T1. Axial T2, FLAIR and T1, 5 mm. Axial DWI with ADC (b 0 and 
 NECK = ('Axial and coronal T1 and T2 fat-sat, 3 to 4 mm, skull base to thoracic inlet. Axial DWI with ADC (b 0 and 1000). '
         'Axial and coronal T1 fat-sat after gadolinium.')
 LIVER = ('Axial and coronal T2 single-shot, axial T2 fat-sat. Axial in and opposed phase T1. Axial DWI with ADC (b 50, 400 and 800). '
-         'Dynamic 3D T1 fat-sat before gadolinium and in the late arterial, portal venous (70 s) and delayed (3 to 5 min) phases.')
+         'Dynamic 3D T1 fat-sat before gadolinium and in the late arterial, portal venous (70 s) and delayed (2 to 5 min) phases. '
+         # Guideline review 2026-12-06, LI-RADS CT/MRI v2018 Core (ACR), pages 13 and 19: the delayed phase is typically at
+         # 2 to 5 minutes; with gadoxetate the required images are a transitional and a hepatobiliary phase instead.
+         'With gadoxetate, a transitional phase (2 to 5 min) in place of the delayed phase and a hepatobiliary phase at about 20 minutes.')
 RENAL = ('Axial and coronal T2 single-shot. Axial in and opposed phase T1. Axial DWI with ADC (b 50, 400 and 800). Dynamic 3D T1 fat-sat '
          'before gadolinium and in the corticomedullary, nephrographic and excretory phases, with subtraction.')
 PAEDIATRIC_ABDOMEN = ('Coronal and axial T2 with and without fat-sat, diaphragm to pelvic floor. Axial T1. Axial DWI with ADC (b 0, 400 and 800). '
@@ -176,8 +179,12 @@ PROTOCOLS = {
                       'avascular necrosis.'),
     'mri.bony-pelvis': ('Coronal T1 and STIR, iliac crests to the lesser trochanters. Axial T1 and T2 fat-sat. Oblique coronal or sagittal T2 '
                         'fat-sat through the sacrum. T1 fat-sat after gadolinium for a mass or infection.'),
-    'msk.mri-sacroiliac': ('Oblique coronal T1 and STIR parallel to the sacrum, 4 mm, through both sacroiliac joints. Oblique axial T2 fat-sat '
-                           'perpendicular to them. Sagittal STIR of the lumbar spine for axial spondyloarthritis.'),
+    # Guideline review 2026-12-06, ASAS-SPARTAN image acquisition protocol (Lambert et al., Ann Rheum Dis 2024;83:1628): four
+    # sequences at least, three semicoronal parallel to the dorsal cortex of S2, one of them erosion-sensitive (thin-slice
+    # 3D T1 gradient echo strongly recommended), and one semiaxial for inflammation.
+    'msk.mri-sacroiliac': ('Oblique coronal T1 and STIR, 4 mm, parallel to the dorsal cortex of S2, through both sacroiliac joints. Oblique '
+                           'coronal thin-slice 3D T1 gradient echo for erosions. Oblique axial T2 fat-sat perpendicular to them. Sagittal '
+                           'STIR of the lumbar spine for axial spondyloarthritis.'),
     'ra.mri-ankle': ('Axial T1 and PD fat-sat, distal tibia to the plantar fascia. Coronal PD fat-sat. Sagittal T1 and STIR. 3 mm slices, foot '
                      'at 90 degrees.'),
     'msk.mri-foot': ('Short-axis T1 and T2 fat-sat perpendicular to the metatarsals. Long-axis T1 and STIR. Sagittal STIR. 3 mm slices, a marker '
