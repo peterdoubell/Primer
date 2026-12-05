@@ -534,6 +534,36 @@ CATEGORY = {
     'ra.male-breast': 'BI-RADS = [].', 'us.male-breast': 'BI-RADS = [].', 'chest.ct-lung-screening': 'Lung-RADS = [].',
     'ct.colonography': 'C-RADS = [].', 'us.adnexal-orads': 'O-RADS = [].',
 }
+# Guideline review (Peter, 2026-12-05: "continue upgrading all templates"). A study named for, or always reported
+# by, a published system has a blank for its result; none of these lines states a threshold. Sources, read 2026-12-05:
+# LI-RADS CT/MRI v2018 is still ACR's current diagnostic release (acr.org LI-RADS page); VI-RADS, Panebianco et al.,
+# Eur Urol 2018;74:294; O-RADS MRI risk score, ACR (file revised May 2024), scores 0 to 5; Bosniak classification
+# version 2019, Silverman et al., Radiology 2019;292:475; AO Spine thoracolumbar classification, Vaccaro et al.,
+# Spine 2013;38:2028; adrenal washout, ACR incidental adrenal mass white paper, Mayo-Smith et al., JACR 2017;14:1038;
+# MTA (Scheltens 1992), Koedam (2011) and Fazekas (1987) visual scales; FDG PET/CT, EANM procedure guideline
+# version 2.0, Boellaard et al., EJNMMI 2015;42:328, which asks that glucose, activity and uptake time be reported.
+CATEGORY.update({
+    'liver.lirads-calculated': 'LI-RADS = [].', 'ct.liver-lirads-calculated': 'LI-RADS = [].',
+    'ra.liver-lirads': 'LI-RADS = [].', 'ct.liver-lirads': 'LI-RADS = [].',
+    'ra.mri-bladder': 'VI-RADS = [].', 'mri.adnexal-mass': 'O-RADS MRI = [].',
+    'ra.thoracolumbar-fractures': 'AO Spine classification = [].',
+})
+GUIDELINE = {
+    'mri.renal-cyst': [('No cystic renal mass.', 'No cystic renal mass. Bosniak class = [].')],
+    'ra.renal-cysts-bosniak': [('No cystic renal mass.', 'No cystic renal mass. Bosniak class = [].')],
+    'ra.adrenal-lesions': [('Normal left adrenal gland.',
+                            ['Normal left adrenal gland.',
+                             'Unenhanced attenuation = [] HU. Absolute washout = [] %. Relative washout = [] %.'])],
+    'ra.mri-dementia': [('Normal hippocampal volumes for age.',
+                         'Normal hippocampal volumes for age. MTA score = [] on the right, [] on the left.'),
+                        ('No disproportionate parietal or precuneus atrophy.',
+                         'No disproportionate parietal or precuneus atrophy. Koedam score = [].'),
+                        ('No significant white matter hyperintensities or lacunes.',
+                         'No significant white matter hyperintensities or lacunes. Fazekas grade = [].')],
+    'template:pet-ct-report': [('Head and neck: no abnormal FDG uptake.',
+                                ['Blood glucose = [] mmol/L. Administered activity = [] MBq. Uptake time = [] min.',
+                                 'Head and neck: no abnormal FDG uptake.'])],
+}
 # Mammogram and breast ultrasound: the practice performs and reports the two together, each under its own name.
 TEXT['mg.mammogram-ultrasound'] = [
     'Mammogram',
@@ -578,7 +608,9 @@ def lines(identifier, item):
         normal[normal.index(old):normal.index(old) + 1] = new
     for old, new in REFINE.get(identifier, []):
         normal[normal.index(old):normal.index(old) + 1] = [] if new is None else [new] if isinstance(new, str) else new
-    marked = [*normal, *([CATEGORY[identifier]] if identifier in CATEGORY else [])]
+    for old, new in GUIDELINE.get(identifier, []):
+        normal[normal.index(old):normal.index(old) + 1] = [new] if isinstance(new, str) else new
+    marked = [*normal,*([CATEGORY[identifier]] if identifier in CATEGORY else [])]
     body = paragraphs(marked)
     return [*[line if line == '' or line.endswith(('.', ':')) else line + ':' for line in body], '[]']
 
