@@ -63,3 +63,7 @@ figures do not state a side.
 Update 2026-11-17: the side rule has since been relaxed (see
 `docs/stored-asset-caption-bindings-pass2-20261117/README.md`). The Radiology Assistant sections
 that name sided structures have not yet been reviewed under the new rule.
+
+Update 2026-12-05: 126 more figures were stored and bound for eight investigations whose inventory is
+one requirement per reporting-checklist row (`docs/radiology-assistant-checklist-figures-20261205/README.md`).
+That pass reads each article block by block instead of matching structure names.
