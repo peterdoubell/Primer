@@ -164,8 +164,15 @@ commercial licence. Every asset records `commercial_use: false`, keeps the check
 credits the article's authors, the article title, the Radiology Assistant and the article address.
 All ten articles whose figures are stored name their authors.
 
-The figures are stored under `web/reference-media/radiology-assistant/`, 7.8 MB in all. The app
-does not show them: it reads neither the ledger nor that folder.
+## Where the figures are stored
+
+The 126 files are in `figures/` beside this README, 7.8 MB in all. The app shows none of them: it
+does not read the ledger.
+
+The earlier passes stored their 116 figures under `web/reference-media/radiology-assistant/`. That
+folder is deployed with the app. The hosted function is within about 0.5 MB of its 225 MB limit, and
+with these 126 files under `web/` its build failed. Nothing under `docs/` is deployed, so the files
+are kept here, with the rest of this pass's review evidence.
 
 ## Inverse and tests
 
@@ -180,6 +187,8 @@ undoes this pass first, so every earlier receipt still reads the ledger as its p
 - every binding is partial, quotes its sentence, and passes the checker;
 - every modality is one the row allows, the two drawings are the only schematics, and no rejected
   figure is stored;
+- the stored files are exactly the records' files, and they are under `docs/`, outside the deployed
+  bundle;
 - stated sides are in the sentence, unstated sides are bound in listed pairs only, and removing a
   pair makes the tool refuse;
 - every pairing of other words is used, has a reason, and is required;

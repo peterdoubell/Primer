@@ -15,6 +15,10 @@ modalities were rejected, as were figures in a modality the requirement does not
 
 The licence is educational only, so every asset keeps the commercial-rights issue. Coverage is
 always partial. Nothing here is a clinical approval, and no radiologist has reviewed the bindings.
+
+The figures are stored beside the review record, under docs/, and not under web/ as the earlier
+passes' figures are. They are review evidence that the app never shows, and nothing under docs/ is
+deployed: with them under web/ the hosted function exceeded its size limit.
 """
 import functools
 import json
@@ -25,11 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.anatomy_sources.package_radiology_assistant_figures import (  # noqa: E402
-    EVIDENCE, LIST_END, MEDIA, TERMS, block, download, sha)
+    EVIDENCE, LIST_END, TERMS, block, download, sha)
 
 REQUIREMENTS = ROOT / 'data/radiology/non-msk-structure-requirements.json'
 DOCS = ROOT / 'docs/radiology-assistant-checklist-figures-20261205'
-REVIEW, RECEIPT = DOCS / 'review.json', DOCS / 'inverse.json'
+REVIEW, RECEIPT, FIGURES = DOCS / 'review.json', DOCS / 'inverse.json', DOCS / 'figures'
 SCOPE = 'reporting_checklist_rows_without_sub_part_expansion'
 KINDS = {'clinical_image': ('CT', 'MRI', 'Radiography', 'Ultrasound'), 'schematic': ('Schematic',)}
 STATES = ('published_teaching_figure', 'published_case_example')
@@ -182,10 +186,11 @@ def records(fetch=False):
         article = first['url'].split('#')[0]
         credit = review['article_credits'][article]
         name = stem(figure, article)
-        path = MEDIA / (name + '.' + figure.rsplit('.', 1)[1].lower())
+        path = FIGURES / (name + '.' + figure.rsplit('.', 1)[1].lower())
         if not path.is_file():
             if not fetch:
                 raise ValueError('Stored figure missing: ' + path.name)
+            FIGURES.mkdir(exist_ok=True)
             path.write_bytes(download(figure))
         asset = {
             'id': 'ra-figure-' + name, 'kind': first['kind'],

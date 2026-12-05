@@ -58,9 +58,21 @@ def test_each_modality_is_one_the_requirement_allows_and_composites_are_rejected
     for row in data['rejected']:
         assert row['reason'].strip() and row['figure'] not in accepted and row['investigation_id'] in INVESTIGATIONS
         article = row['url'].split('#')[0]
-        assert not (tool.MEDIA / (tool.stem(row['figure'], article) + '.' + row['figure'].rsplit('.', 1)[1].lower())).exists()
+        assert not (tool.FIGURES / (tool.stem(row['figure'], article) + '.' + row['figure'].rsplit('.', 1)[1].lower())).exists()
     reasons = ' '.join(row['reason'] for row in data['rejected'])
     assert 'in one composite' in reasons and 'radiograph; the requirements are for CT and MRI' in reasons
+
+
+def test_figures_are_review_evidence_outside_the_deployed_bundle():
+    made = tool.records()
+    assert all(item['local_path'].startswith('docs/radiology-assistant-checklist-figures-20261205/figures/') for item in made)
+    stored = list(tool.FIGURES.iterdir())
+    assert {path.name for path in stored} == {item['local_path'].rsplit('/', 1)[1] for item in made}
+    # Nothing under docs/ is deployed. Under web/ these 7.8 MB took the hosted function over its size limit.
+    assert 'docs/*' in (tool.ROOT / '.vercelignore').read_text().splitlines()
+    assert 7_800_000 < sum(path.stat().st_size for path in stored) < 7_900_000
+    earlier = tool.ROOT / 'web/reference-media/radiology-assistant'
+    assert len(list(earlier.iterdir())) == 116 and not {path.name for path in stored} & {path.name for path in earlier.iterdir()}
 
 
 def test_sides_follow_the_quoted_sentence():
