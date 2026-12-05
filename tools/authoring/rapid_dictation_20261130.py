@@ -40,6 +40,7 @@ TEXT = {
         'The right lobe measures [] x [] x [] mm.',
         'The left lobe measures [] x [] x [] mm.',
         'The isthmus measures [] mm.',
+        'TI-RADS = [].',  # Peter, 2026-12-06: "add all" (ACR TI-RADS, Tessler et al., JACR 2017;14:587)
         '[]',
     ],
 }
@@ -547,6 +548,8 @@ CATEGORY.update({
     'ra.liver-lirads': 'LI-RADS = [].', 'ct.liver-lirads': 'LI-RADS = [].',
     'ra.mri-bladder': 'VI-RADS = [].', 'mri.adnexal-mass': 'O-RADS MRI = [].',
     'ra.thoracolumbar-fractures': 'AO Spine classification = [].',
+    # Peter, 2026-12-06: "add all". ACR NI-RADS gives the primary site and the neck separate categories (acr.org, read 2026-12-05).
+    'neck.ct-post-treatment': 'NI-RADS: primary = [], neck = [].', 'neck.mri-post-treatment': 'NI-RADS: primary = [], neck = [].',
 })
 GUIDELINE = {
     'mri.renal-cyst': [('No cystic renal mass.', 'No cystic renal mass. Bosniak class = [].')],

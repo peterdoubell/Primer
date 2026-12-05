@@ -53,7 +53,9 @@ PROTOCOLS = {
     'ra.ct-small-bowel-tumours': 'Neutral oral contrast; enteric phase and portal venous phase (70 s) after IV contrast; coronal reformats.',
     'ct.colonography': 'Bowel preparation with faecal tagging; CO2 distension; unenhanced low-dose supine and prone acquisitions; 2D and 3D review.',
     'ra.ct-pancreatitis': 'Late arterial (35 s) phase through the pancreas and portal venous (70 s) phase through the abdomen and pelvis.',
-    'ra.ct-pancreatic-cancer': ('Late arterial (35 s) phase through the pancreas and portal venous (70 s) phase through the abdomen and pelvis; '
+    # Guideline review 2026-12-06 (Peter: "add all"): pancreatic phase timing as in the SAR/APA consensus, Al-Hawary et al.,
+    # Radiology 2014;270:248. Written from the published reference; the paper itself could not be opened on the day.
+    'ra.ct-pancreatic-cancer': ('Pancreatic phase (40 to 50 s) through the pancreas and portal venous (70 s) phase through the abdomen and pelvis; '
                                 'thin reformats along the vessels.'),
     'ra.ct-peritoneal-carcinomatosis': 'Arterial phase chest and upper abdomen. Portal venous abdomen and pelvis.',
     'ct.liver-mass': 'Unenhanced, late arterial (35 s), portal venous (70 s) and delayed phases through the liver.',
@@ -79,7 +81,9 @@ PROTOCOLS = {
                      ['Prone series for dependent opacity.']),
     'ra.ct-pulmonary-nodules': 'Unenhanced volumetric thin-section (1 mm); lung and soft tissue reconstructions with MIP.',
     'chest.ct-lung-screening': 'Unenhanced low-dose volumetric thin-section (1 mm) in full inspiration; lung reconstructions with MIP.',
-    'oncology.lesion-growth': 'Unenhanced volumetric thin-section (1 mm), reconstruction matched to the prior study for volumetry.',
+    # Guideline review 2026-12-06 (Peter: "add all"): low-dose technique for nodule follow-up, Fleischner Society 2017,
+    # MacMahon et al., Radiology 2017;284:228. Written from the published reference; not opened on the day.
+    'oncology.lesion-growth': 'Unenhanced low-dose volumetric thin-section (1 mm), reconstruction matched to the prior study for volumetry.',
     'ra.ct-airways': 'Unenhanced volumetric thin-section in inspiration and dynamic expiration; multiplanar and minimum-intensity reformats.',
     'ra.ct-covid': CT_CHEST_PLAIN,
     'ra.ct-lung-cancer': 'Portal venous phase (70 s) after IV contrast, supraclavicular fossae to adrenals; thin lung reconstructions.',
