@@ -56,6 +56,11 @@ def test_protocol_omission_and_unlisted_choices_are_explicit():
 
 
 def test_standard_acquisition_exists_for_each_mri_and_ct():
+    confirmed_lumbar_titles = {
+        'ra.mri-lumbar-disc': 'MRI lumbar disc disease',
+        'mri.spine-lumbar-contrast': 'MRI lumbar spine',
+    }
+    assert confirmed_lumbar_titles.keys() <= EXAMS.keys()
     for form, exam in EXAMS.values():
         if exam['modality'] in ('MRI', 'CT'):
             protocol = exam['report_protocol']['standard_text']
@@ -63,7 +68,20 @@ def test_standard_acquisition_exists_for_each_mri_and_ct():
             state = {'investigation_id': exam['id'], 'report_fields': {'clinical_history': 'Clinical question'}}
             report = render_descriptors(form, state)['text']
             heading = 'Protocol' if exam['modality'] == 'MRI' else 'Technique'
-            assert exam['title'] + '\n' + heading + ':\n' + protocol + '\n\nFindings:' in report, exam['id']
+            if exam['id'] in confirmed_lumbar_titles:
+                title = confirmed_lumbar_titles[exam['id']]
+                acquisition = exam['report_protocol']
+                assert acquisition['confirmed_only'] and acquisition['options']
+                assert title in report.splitlines() and heading + ':' not in report.splitlines()
+                assert all(option not in report for option in acquisition['options'])
+                for option in acquisition['options']:
+                    fields = dict(state['report_fields'], protocol_options=[option])
+                    selected = render_descriptors(form, dict(state, report_fields=fields))
+                    assert selected['valid']
+                    assert title + '\n' + heading + ':\n' + option + '\n\nFindings:' in selected['text']
+                    assert all(other not in selected['text'] for other in acquisition['options'] if other != option)
+            else:
+                assert exam['title'] + '\n' + heading + ':\n' + protocol + '\n\nFindings:' in report, exam['id']
         else:
             assert not exam.get('report_protocol'), exam['id']
 

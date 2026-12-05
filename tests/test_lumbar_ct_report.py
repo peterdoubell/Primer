@@ -27,7 +27,11 @@ def test_previous_spine_draft_and_the_two_mri_exams_retain_their_original_wordin
     previous = json.loads(gzip.decompress((RAD / 'descriptor-history' / (BEFORE + '.json.gz')).read_bytes()))
     old = {e['id']: e for e in previous['forms'][GUIDE]['investigations']}
     exams = {e['id']: e for e in form['investigations']}
-    assert {k for k in exams if exams[k] != old[k]} == {EXAM}
+    ct_revision = '7a22ad82beb94d8a742e4e3a6122328dc7ffa67e05ae730ad5587a84daa9ae1c'
+    revised = json.loads(gzip.decompress((RAD / 'descriptor-history' / (ct_revision + '.json.gz')).read_bytes()))
+    revision_exams = {e['id']: e for e in revised['forms'][GUIDE]['investigations']}
+    assert {k for k in revision_exams if revision_exams[k] != old[k]} == {EXAM}
+    assert exams[EXAM] == revision_exams[EXAM]
     assert all('cauda equina enhancement' in json.dumps(exams[k]).lower()
                for k in ('ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast'))
     cauda = {'anatomy-cauda': {'findings': {EXAM + ':cauda:enhancement': {'slot-1': 'nodular'}}}}

@@ -130,6 +130,8 @@ def bind():
 
 def before_liver_duct_part_bindings(raw):
     """Exact earlier bytes of the evidence file; any other state is returned unchanged."""
+    from tools.anatomy_sources.bind_liver_biliary_meshes import before_liver_biliary_mesh_bindings
+    raw = before_liver_biliary_mesh_bindings(raw)  # the newer link (2026-12-04) is peeled first
     receipt = json.loads(RECEIPT.read_text())
     if second.sha(raw) != receipt['after_sha256']:
         return raw

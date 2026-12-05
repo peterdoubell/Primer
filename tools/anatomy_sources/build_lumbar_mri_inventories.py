@@ -36,7 +36,7 @@ FIELDS = {
     'numbering': {'convention': 'level_numbering', 'transition': 'level_numbering'},
     'alignment': {'listhesis': 'measurement', 'curve': 'alignment'},
     'conus': {'level': 'neural_localisation', 'signal': 'signal', 'mass': 'morphology'},
-    'cauda': {'clumping': 'neural_distribution', 'enhancement': 'enhancement'},
+    'cauda': {'clumping': 'neural_distribution'},
     'body': {'collapse': 'morphology', 'lesion': 'signal', 'pars': 'morphology'},
     'disc': {
         'degeneration': 'degeneration',
@@ -53,7 +53,7 @@ FIELDS = {
     'foramen': {'stenosis': 'stenosis', 'root': 'neural_compromise'},
     'facet': {'arthropathy': 'degeneration', 'effusion': 'fluid', 'cyst': 'morphology'},
     'paraspinal': {'atrophy': 'degeneration', 'collection': 'collection'},
-    'enhancement': {'lesion': 'enhancement', 'size': 'measurement', 'pattern': 'enhancement'},
+    'enhancement': {'lesion': 'enhancement', 'size': 'measurement', 'pattern': 'enhancement', 'cauda-enhancement': 'enhancement'},
     'operation': {'assessment': 'operative_history_and_site'},
     'hardware': {
         'configuration': 'implant_configuration',
@@ -460,6 +460,11 @@ def structured_records(exam, author, compiled):
                 ],
                 **location(sid),
             )
+            if group == 'enhancement':
+                scope = output['requires_scope']
+                if scope['section_id'] != 'anatomy-examination' or scope['finding_id'] != exam + ':examination:method':
+                    raise ValueError('Unexpected postcontrast assessment scope')
+                result['requires_acquisition'] = scope
             if group == 'postop_canal_or_bed' and key == 'material':
                 result['indeterminate_option'] = 'indeterminate scar versus disc without contrast'
             if group in ('operation', 'hardware'):
@@ -640,7 +645,7 @@ def build(exam, root=ROOT):
             [
                 dict(
                     source_field='examination:method',
-                    gap='The structured form permits a noncontrast examination. The report title and default quick technique cannot establish contrast administration; document enhancement only when evaluable.',
+                    gap='The structured enhancement section requires a confirmed diagnostic precontrast/postcontrast acquisition. The quick report still requires the reader to check the performed technique.',
                 ),
                 dict(
                     source_field='numbering:convention',

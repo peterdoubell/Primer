@@ -1,0 +1,251 @@
+:root {
+  font:
+    16px/1.48 'Source Sans 3',
+    system-ui,
+    sans-serif;
+  color: #e9f0ef;
+  background: #0c161d;
+  --surface: #162630;
+  --border: #3b535e;
+  --muted: #bacdd0;
+  --aqua: #90e9d8;
+  --orange: #ffbb76;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 73rem;
+  margin: auto;
+  padding: clamp(1rem, 3.5vw, 3rem);
+}
+a {
+  color: var(--aqua);
+  text-underline-offset: 0.18em;
+}
+h1,
+h2,
+figure,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 5.3vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  line-height: 1.17;
+}
+header {
+  margin: 1.6rem 0;
+}
+header p {
+  margin-top: 0.5rem;
+  max-width: 81ch;
+}
+.card {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  padding: clamp(0.85rem, 1.6vw, 1.25rem);
+  min-width: 0;
+}
+.top,
+.plots {
+  display: grid;
+  grid-template-columns: 1.27fr 1fr;
+  gap: 1rem;
+}
+.top > .card {
+  margin: 0;
+}
+.plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+canvas {
+  display: block;
+  width: 100%;
+  background: #0a1720;
+  border-radius: 0.35rem;
+}
+#ring {
+  height: clamp(15rem, 28vw, 22rem);
+  margin: 0.7rem 0;
+  touch-action: none;
+  cursor: grab;
+}
+.plots canvas {
+  height: 15rem;
+}
+.plots figcaption {
+  font-weight: 650;
+  margin: 0.4rem 0;
+}
+.plots figure {
+  min-width: 0;
+}
+.key {
+  display: flex;
+  gap: 0.25rem 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.current {
+  color: var(--aqua);
+}
+.applied {
+  color: var(--orange);
+}
+.small,
+small,
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.card p {
+  margin: 0.6rem 0;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+label {
+  display: block;
+  margin: 0.85rem 0 0.5rem;
+  color: var(--muted);
+}
+label output {
+  float: right;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0.35rem 0 0.7rem;
+  accent-color: var(--aqua);
+  min-height: 1.7rem;
+}
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: #203c46;
+  border: 1px solid #60838c;
+  border-radius: 0.35rem;
+  min-height: 2.7rem;
+  padding: 0.35rem 0.65rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+select {
+  display: block;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+small {
+  margin-left: 0.6rem;
+}
+.measure {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.measure > div {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+.measure strong,
+.measure span,
+.measure small {
+  display: block;
+}
+.measure span,
+.measure small {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin: 0;
+}
+.measure strong {
+  font-size: clamp(1rem, 2.3vw, 1.35rem);
+  font-variant-numeric: tabular-nums;
+}
+.card summary {
+  cursor: pointer;
+  color: var(--aqua);
+}
+.card details {
+  margin-top: 0.8rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+td,
+th {
+  padding: 0.3rem 0.65rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.challenge label {
+  max-width: 21rem;
+}
+.eq {
+  font:
+    1rem/1.65 'IBM Plex Mono',
+    monospace;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+}
+.controls #state-note {
+  border-left: 3px solid var(--orange);
+  padding-left: 0.65rem;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+canvas:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffd596;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .top,
+  .plots {
+    grid-template-columns: 1fr;
+  }
+  .measure {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plots canvas {
+    height: 13rem;
+  }
+  #ring {
+    height: 16rem;
+  }
+  .top {
+    gap: 0.8rem;
+  }
+  .card small {
+    margin: 0 0.3rem;
+  }
+}

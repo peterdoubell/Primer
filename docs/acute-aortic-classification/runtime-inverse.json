@@ -1,0 +1,62 @@
+{
+  "web/radiology-structured.js": {
+    "before": "e74ab813a4f05200432f1575a5c54d8e2e6e4cc0d34632928db3011c8f4016eb",
+    "after": "195d4d11c90901314c3d300180257bec766582f70fc8551e66e1ba6caa37e769",
+    "changes": [
+      {
+        "start": 333,
+        "end": 357,
+        "before": "",
+        "after": "  function classificationConflicts(investigation, selections) {\n    const control = investigation.classification_constraint;\n    if (!control) return [];\n    const answers = key => {\n      const row = selections?.[key];\n      return dictionary(row) && !row.normal && !row.not_assessed && dictionary(row.findings) ? row.findings : {};\n    };\n    const value = answers(control.section_id)[control.finding_id]?.[control.slot_id];\n    const issues = [];\n    for (const rule of control.rules) {\n      if (!rule.values.includes(value)) continue;\n      for (const observation of rule.observations) {\n        const row = selections?.[observation.section_id];\n        const selected = observation.normal ? row?.normal === true && !row.not_assessed\n          : dictionary(answers(observation.section_id)[observation.finding_id]);\n        if (selected) {\n          issues.push({code: 'conflicting_dissection_classification', section_id: control.section_id,\n            finding_id: control.finding_id, slot_id: control.slot_id, conflicting_finding_id: observation.finding_id,\n            label: value + ' conflicts with ' + observation.label});\n        }\n      }\n    }\n    return issues;\n  }\n"
+      },
+      {
+        "start": 448,
+        "end": 451,
+        "before": "    const text = conflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)\n",
+        "after": "    const clinicalConflicts = classificationConflicts(investigation, state.selections);\n    missing.push(...clinicalConflicts);\n    const text = conflicts.length || clinicalConflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)\n"
+      },
+      {
+        "start": 959,
+        "end": 962,
+        "before": "      preview.textContent = result.text || (acquisitionConflict\n",
+        "after": "      const classificationConflict = result.missing.some(item => item.code === 'conflicting_dissection_classification');\n      preview.textContent = result.text || (classificationConflict\n        ? 'Review the dissection classification and the conflicting observation. Your selections are retained.' : acquisitionConflict\n"
+      }
+    ]
+  },
+  "primer/descriptor_reporting.py": {
+    "before": "e7550cdd0eb7b898e73d1df4c6b1b08a3a7f49a975b9b6541152cc61c5861ffe",
+    "after": "656fb58ce3fd1993b15387a775adcf00ef4cb5b6634103e0b67acc3b7706a038",
+    "changes": [
+      {
+        "start": 115,
+        "end": 149,
+        "before": "",
+        "after": "def classification_conflicts(investigation, selections):\n    \"\"\"Identify explicit incompatible observations without changing the reader's selections.\"\"\"\n    constraint = investigation.get('classification_constraint')\n    if not constraint or not isinstance(selections, dict):\n        return []\n    def answers(key):\n        row = selections.get(key)\n        if isinstance(row, dict) and not row.get('normal') and not row.get('not_assessed'):\n            fields = row.get('findings')\n            if isinstance(fields, dict):\n                return fields\n        return {}\n    control = answers(constraint['section_id']).get(constraint['finding_id'])\n    if not isinstance(control, dict):\n        return []\n    value = control.get(constraint['slot_id'])\n    issues = []\n    for rule in constraint['rules']:\n        if value not in rule['values']:\n            continue\n        for observation in rule['observations']:\n            row = selections.get(observation['section_id'])\n            if observation.get('normal'):\n                selected = isinstance(row, dict) and row.get('normal') is True and not row.get('not_assessed')\n            else:\n                selected = isinstance(answers(observation['section_id']).get(observation['finding_id']), dict)\n            if selected:\n                issues.append({'code': 'conflicting_dissection_classification', 'severity': 'error',\n                               'section_id': constraint['section_id'], 'finding_id': constraint['finding_id'],\n                               'slot_id': constraint['slot_id'], 'conflicting_finding_id': observation['finding_id'],\n                               'label': value + ' conflicts with ' + observation['label']})\n    return issues\n\n\n"
+      },
+      {
+        "start": 199,
+        "end": 200,
+        "before": "",
+        "after": "    issues.extend(classification_conflicts(investigation, selections))\n"
+      }
+    ]
+  },
+  "primer/reporting_bridge.py": {
+    "before": "84c3f68761dac79e23b837467906d2e8cde6e0ccaff744656b9307913bf7e2da",
+    "after": "250251eca3edaf54edfac30e50db2776afa8877756849fb79d205c0ee1da054c",
+    "changes": [
+      {
+        "start": 154,
+        "end": 173,
+        "before": "",
+        "after": "def current_classification_conflicts(payload):\n    \"\"\"Preflight only the exact current aortic descriptor contract; earlier revisions remain the service's.\"\"\"\n    state = payload.get('descriptor_state')\n    if (payload.get('guide_id') != 'rad.5.aorta' or not isinstance(state, dict)\n            or state.get('investigation_id') != 'ra.ct-acute-aortic-syndrome'\n            or any(payload.get(key) for key in ('answers', 'free_text', 'checklist'))):\n        return []\n    catalog = descriptor_forms()\n    form = catalog['forms']['rad.5.aorta']\n    if (payload.get('descriptor_version') != form['schema_hash']\n            or payload.get('snapshot_id') not in (None, catalog['source_snapshot_id'])\n            or payload.get('template_id') not in (None, form['template_id'])\n            or payload.get('form_version') not in (None, structured_forms()['schema_hash'])):\n        return []\n    from .descriptor_reporting import classification_conflicts\n    exam = next(row for row in form['investigations'] if row['id'] == state['investigation_id'])\n    return classification_conflicts(exam, state.get('selections'))\n\n\n"
+      },
+      {
+        "start": 177,
+        "end": 183,
+        "before": "",
+        "after": "        if path == 'reports/structured' and isinstance(payload, dict):\n            issues = current_classification_conflicts(payload)\n            if issues:\n                return JSONResponse({'error': {'code': 'conflicting_dissection_classification',\n                                    'message': 'Review the dissection classification and conflicting observations.',\n                                    'issues': issues}}, status_code=422, headers={'Cache-Control': 'no-store'})\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+@ lang.3.essays
+~ Edit a claim about a study
+from: https://doi.org/10.1126/sciadv.aau6200
+goal: Match a claim to the outcome and population measured, and answer a specific objection to the evidence.
+intro: A newspaper paragraph can use a true number and still lead readers astray. In Seattle, two high schools changed their start time from 07:50 to 08:45. Researchers compared two spring cohorts of science students and separately checked attendance records for both schools.
+  show: table Source | Covers ;; Sleep monitors | Sampled students in each spring ;; Attendance records | First period across each school
+demo: “The bell rang 55 minutes later” establishes a change in the timetable. To make a claim about sleep, the reporter needs sleep measurements. The median school-day sleep duration rose from about 6 h 50 min to 7 h 24 min across the two samples.
+  show: steps Identify the claim’s outcome ;; Find the measurement for that outcome ;; State who was measured
+C: Which sentence reports what the two sleep samples can establish?
+  left: Every student slept 34 minutes longer.
+  right: The later sample had a median school-day sleep duration about 34 minutes higher.
+  + The right sentence, because it compares sample medians :: Different students took part in the two springs. A difference between the medians describes the groups.
+  - The left sentence, because the difference is 34 minutes :: [median-to-individual] The number is right, but the word “every” converts it into a claim about each person.
+  - Both, because a median describes all the students equally :: [median-as-uniform] A median marks the middle. Students can have different sleep durations.
+  hint: Ask whether the researchers followed each person across the two years.
+  why: A claim about individual gains needs individual changes. The two independent cohorts supply a comparison of groups.
+P: Your editor asks about a possible objection: the two sleep cohorts may have differed. Which reply addresses that concern fairly?
+  + Both cohorts took the same course in the same season at the same schools, though other differences could remain. :: These similarities make the comparison more informative while keeping its limits visible.
+  - An early start is unpopular, so the study must be right. :: [popularity-as-evidence] Popularity tells a reader little about whether the two groups are comparable.
+  - A wrist monitor records movement, so the two cohorts were identical. :: [measurement-for-design] The device concerns the measurement. It cannot make different groups identical.
+  hint: Use a study-design detail that bears on comparability.
+  why: A useful reply tackles the objection actually raised and explains how far the source can answer it.
+>P: First-period tardies per student fell from 6.2 to 4.3 at Franklin and from 3.5 to 3.4 at Roosevelt. Which sentence would you publish?
+  + The observed decline was larger at Franklin than at Roosevelt. :: The two changes are 1.9 and 0.1 tardies per student, respectively.
+  - Each Franklin student arrived late exactly 1.9 fewer times. :: [rate-as-individual] A change in a schoolwide average is compatible with different changes for individual students.
+  - The later bell ended lateness across Seattle. :: [unsupported-scope] The figures cover two schools and both still recorded late arrivals.
+  hint: Compare the two rates and keep the claim at the school level.
+  why: This comparison has a defined unit, two named schools and a bounded observation period. It leaves the cause open.
+done: Edit an evidence-based paragraph from the learner’s notebook. Choose a claim, evidence, reasoning, an objection and a reply that work together.

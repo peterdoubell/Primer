@@ -23,6 +23,7 @@ window.PrimerStructuredReporting = (() => {
   const ACUTE_SOURCE_ROWS = {"anatomy-appendix": {"target": "acute_abdomen.appendix.lumen", "label": "Normal and inflamed source appendix panels"}, "anatomy-periappendiceal-fat": {"target": "acute_abdomen.appendix.periappendiceal_fat", "label": "Source periappendiceal fat change"}, "anatomy-periappendiceal-fluid": {"target": "acute_abdomen.bowel_observations.extraluminal_region", "label": "Source adjacent fluid marked +"}, "anatomy-ascending-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source ascending-colon wall change"}, "anatomy-sigmoid-colon": {"target": "acute_abdomen.bowel_observations.wall_thickening_site", "label": "Source sigmoid wall and adjacent fat examples"}, "anatomy-pancreas": {"target": "acute_abdomen.organ_pancreatic_tail.covered_tissue", "label": "Source pancreatic-tail observation"}, "anatomy-gallbladder-lumen": {"target": "acute_abdomen.gallbladder_detail.lumen", "label": "Source gallbladder lumen and sludge"}, "anatomy-gallbladder-wall": {"target": "acute_abdomen.solid_observations.abnormal_wall_or_duct_region", "label": "Source thick, striated gallbladder wall"}, "anatomy-common-bile-duct": {"target": "acute_abdomen.organ_common_bile_duct_if_resolved.lumen_or_duct_if_resolved", "label": "CBD source examples: US, T2 MRI and MRCP"}};
   const additionalSourceReports = new Set([
     'ra.solid-renal-masses', 'ra.renal-cysts-bosniak', 'mri.renal-mass', 'mri.renal-cyst',
+    'msk.mri-brachial-plexus', 'neuro.mri-spine-cervical', 'ra.ct-acute-aortic-syndrome', 'ra.thoracic-aorta-measurement',
     'ct.spine-lumbar', 'ra.mri-lumbar-disc', 'mri.spine-lumbar-contrast',
     'msk.mri-spine-lumbar-postoperative', 'mri.thoracolumbar-trauma', 'ra.thoracolumbar-injury',
   ]);
@@ -229,6 +230,66 @@ window.PrimerStructuredReporting = (() => {
       return nodes;
     }));
   }
+  // Print just the draft that the reader can see. Recreate text and report typography
+  // in a separate document so links, embeds, controls and sibling reports cannot follow it.
+  function printReport(draft, status) {
+    const text = draft.innerText;
+    if (!text.trim()) {
+      status.textContent = 'Enter report text before printing.';
+      return;
+    }
+    let preview;
+    try {
+      preview = window.open('about:blank', '_blank');
+      if (!preview) {
+        status.textContent = 'Allow a new window to print this report.';
+        return;
+      }
+      preview.opener = null;
+      const doc = preview.document;
+      doc.title = 'Report';
+      doc.documentElement.lang = document.documentElement.lang || 'en';
+      const style = doc.createElement('style');
+      style.textContent = '@page{margin:16mm}body{margin:0;color:#000;background:#fff;font:12pt/1.4 Arial,sans-serif}'
+        + 'article{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:0}';
+      doc.head.append(style);
+      const paper = doc.createElement('article');
+      const copyContents = (source, target) => {
+        for (const child of source.childNodes) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            target.append(doc.createTextNode(child.data));
+            continue;
+          }
+          if (child.nodeType !== Node.ELEMENT_NODE || child.hidden) continue;
+          if (child.tagName === 'BR') {
+            target.append(doc.createElement('br'));
+            continue;
+          }
+          const format = getComputedStyle(child);
+          if (format.display === 'none' || format.visibility === 'hidden') continue;
+          const block = ['DIV', 'P'].includes(child.tagName);
+          const span = doc.createElement(block ? 'div' : 'span');
+          span.style.fontWeight = format.fontWeight;
+          span.style.fontStyle = format.fontStyle;
+          if (format.textDecorationLine.includes('underline')) span.style.textDecoration = 'underline';
+          copyContents(child, span);
+          target.append(span);
+        }
+      };
+      copyContents(draft, paper);
+      doc.body.append(paper);
+      // Native contenteditables can introduce unexpected block boundaries. Keep
+      // the displayed words and paragraph breaks authoritative in that case.
+      if (paper.innerText !== text) paper.textContent = text;
+      preview.addEventListener('afterprint', () => preview.close(), {once: true});
+      preview.focus();
+      status.textContent = 'Report prepared for printing.';
+      preview.print();
+    } catch (error) {
+      preview?.close();
+      status.textContent = 'Printing could not start. Your draft is still here.';
+    }
+  }
   async function copyReport(text, studyTitle = '', sectionHeadings = []) {
     if (navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
       try {
@@ -262,12 +323,37 @@ window.PrimerStructuredReporting = (() => {
       } else findings.push(block(section.label === section.label.toUpperCase() ? section.label.charAt(0) + section.label.slice(1).toLowerCase() : section.label, section.text));
     }
     findings.push(...assessments);
+    const studyTitle = exam.report_title || exam.title;
     const study = includeProtocol
-      ? [exam.title + '\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\n')),
+      ? [studyTitle + '\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\n')),
         block('Findings', findings.join('\n\n'))]
-      : [exam.title, ...examination, ...findings];
+      : [studyTitle, ...examination, ...findings];
     return [block('Clinical history', fields.clinical_history?.trim()), block('Comparison', fields.comparison?.trim()),
       ...study, block('Impression', fields.impression?.trim()), block('Recommendation', fields.recommendation?.trim())].join('\n\n');
+  }
+  function classificationConflicts(investigation, selections) {
+    const control = investigation.classification_constraint;
+    if (!control) return [];
+    const answers = key => {
+      const row = selections?.[key];
+      return dictionary(row) && !row.normal && !row.not_assessed && dictionary(row.findings) ? row.findings : {};
+    };
+    const value = answers(control.section_id)[control.finding_id]?.[control.slot_id];
+    const issues = [];
+    for (const rule of control.rules) {
+      if (!rule.values.includes(value)) continue;
+      for (const observation of rule.observations) {
+        const row = selections?.[observation.section_id];
+        const selected = observation.normal ? row?.normal === true && !row.not_assessed
+          : dictionary(answers(observation.section_id)[observation.finding_id]);
+        if (selected) {
+          issues.push({code: 'conflicting_dissection_classification', section_id: control.section_id,
+            finding_id: control.finding_id, slot_id: control.slot_id, conflicting_finding_id: observation.finding_id,
+            label: value + ' conflicts with ' + observation.label});
+        }
+      }
+    }
+    return issues;
   }
   function compose(form, state = {}, context = {}) {
     const schema = descriptorForm(form);
@@ -360,7 +446,9 @@ window.PrimerStructuredReporting = (() => {
         slot_id: scope.slot_id, label: 'Confirmed acquisition conflicts with ' + section.label + ' (' + value +
           '). Clear that selection or unconfirm the acquisition.'});
     }
-    const text = conflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)
+    const clinicalConflicts = classificationConflicts(investigation, state.selections);
+    missing.push(...clinicalConflicts);
+    const text = conflicts.length || clinicalConflicts.length ? '' : structured ? formatStudyReport(investigation, fields, sections)
       : sections.map(section => section.label + (compact ? ':\n' : '\n') + section.text).join('\n\n');
     return {text, sections, missing, complete: (structured ? Boolean(text) : selectedCount > 0) && missing.length === 0, selected_count: selectedCount};
   }
@@ -481,18 +569,19 @@ window.PrimerStructuredReporting = (() => {
         await root.flush(); const report = reportResult();
         if (!report.complete) throw Error('Complete the selected findings before copying.');
         if (options.onCopy) await options.onCopy(root.getState(), report.text);
-        else await copyReport(report.text, investigation()?.title);
+        else await copyReport(report.text, investigation()?.report_title || investigation()?.title);
         feedback.textContent = 'Report copied.';
       } catch (error) { feedback.textContent = error.message || 'Copy unavailable. Select the report text to copy it.'; }
       finally { copying = false; copy.disabled = !reportResult().complete; }
     }, 'btn rad-copy-report');
+    const print = button('Print report', () => printReport(preview, feedback), 'btn rad-print-report');
     const draftHeading = element('h4', 'Report draft');
     draftHeading.tabIndex = -1;
     const showPreview = button('Preview', () => {
       draftHeading.focus?.({preventScroll: true});
       draftHeading.scrollIntoView?.({block: 'nearest'});
     }, 'rad-small-button');
-    actions.append(showPreview, copy);
+    actions.append(showPreview, copy, print);
     draft.append(draftHeading, preview, feedback);
     fields.append(descriptorFields, calculatorFields);
     sheet.append(fields, draft);
@@ -525,7 +614,7 @@ window.PrimerStructuredReporting = (() => {
       };
       edit(reportOpening, 'clinical_history');
       edit(reportOpening, 'comparison');
-      reportOpening.append(element('h4', exam.title, 'rad-report-study'));
+      reportOpening.append(element('h4', exam.report_title || exam.title, 'rad-report-study'));
       const protocol = exam.report_protocol;
       if (protocol) {
         edit(reportOpening, 'protocol', protocol.confirmed_only ? 'Acquisition details (if performed)' : protocolHeading(exam));
@@ -868,11 +957,14 @@ window.PrimerStructuredReporting = (() => {
       normal.disabled = !(exam?.sections || []).some(section => canFillNormal(section, blocked));
       const result = reportResult();
       const acquisitionConflict = result.missing.some(item => item.code === 'conflicting_report_protocol');
-      preview.textContent = result.text || (acquisitionConflict
+      const classificationConflict = result.missing.some(item => item.code === 'conflicting_dissection_classification');
+      preview.textContent = result.text || (classificationConflict
+        ? 'Review the dissection classification and the conflicting observation. Your selections are retained.' : acquisitionConflict
         ? 'Resolve the acquisition conflict to preview and copy this report. Your other findings are retained.'
         : 'Select findings to build the report.');
-      if (result.text) renderReportPreview(preview, result.text, exam?.title);
+      if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);
       copy.disabled = copying || !result.complete;
+      print.disabled = !result.complete;
       const remaining = (investigation()?.sections || []).filter(section => { if(!sectionScopeActive(section,state.selections))return false; const value = selected(section); return !value.normal && !value.not_assessed && !Object.keys(value.findings || {}).length && !(value.instances || []).some?.(entry => entry?.not_assessed || Object.keys(entry?.findings || {}).length); }).length;
       feedback.textContent = result.missing.length ? 'Choose remaining details: ' + result.missing.map(item => item.label).join(', ') : remaining ? remaining + ' unselected ' + (remaining === 1 ? 'section' : 'sections') + ' — omitted from report.' : '';
       if (notify && options.onChange) options.onChange(root.getState());
@@ -1002,5 +1094,5 @@ window.PrimerStructuredReporting = (() => {
     })());
     return {node: panel, busy: () => inFlight, dispose: () => { disposed = true; sequence++; }};
   }
-  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport};
+  return {render, compose, descriptorText, descriptorCalculationJobs, reportHTML, renderReportPreview, copyReport, printReport};
 })();

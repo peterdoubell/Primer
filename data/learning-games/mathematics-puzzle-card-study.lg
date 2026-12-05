@@ -1,0 +1,27 @@
+@ math.3.statistics
+~ Who gets the puzzle hint?
+goal: Distinguish a pooled association from a causal effect and compare complete with experience-balanced random assignment.
+intro: In a designed class of twelve pupils, six get a strategy card for a puzzle. Six pupils are new to the puzzle and six have practised. Which pupils get the card changes what the observed score comparison means.
+  show: flow Choose who gets the card > Observe one score for each pupil > Compare like with like
+demo: Five new pupils get cards and average 10 points. The one new pupil without a card scores 6. One practised pupil gets a card and scores 18. The five practised pupils without a card average 16.
+  show: table Experience | Card holders | Without card ;; New | 5 pupils, mean 10 | 1 pupil, mean 6 ;; Practised | 1 pupil, mean 18 | 5 pupils, mean 16
+P: The overall card average is 11⅓ points and the no-card average is 14⅓. Which explanation fits the within-group comparisons?
+  + The card group contains more new pupils, who generally score lower. :: The two groups mix new and practised pupils in different proportions.
+  - The card group scores lower within each experience group. :: [pooled-as-within] Among new pupils the card group is ahead by 4. Among practised pupils it is ahead by 2.
+  - Six card holders and six pupils without cards guarantees fair comparison. :: [equal-counts-as-balance] Equal totals leave room for a 5:1 imbalance in prior experience.
+  hint: Look at how many new pupils are in each arm.
+  why: A raw difference combines differences within groups with differences in the mix of pupils.
+F: Give equal weight to the two experience groups. What is the average of the within-group score differences, +4 and +2?
+  frame: Experience-standardized difference = __ points
+  answer: 3 | +3
+  x -3 :: [used-pooled-difference] −3 is the pooled difference, which weights the groups differently.
+  x 6 :: [sum-as-average] Divide the sum of the two differences by two.
+  hint: Each experience group is half of this class.
+  why: One half times four plus one half times two is three. Outside this constructed example, causal interpretation still needs comparable groups within experience levels.
+>P: For a new run you want both arms to contain exactly three new and three practised pupils, while giving every pupil a fair chance at the card. Which lottery does that?
+  + Randomly select three of the six new pupils and three of the six practised pupils. :: Randomization takes place within each experience group.
+  - Pick any six at random from the full class. :: [chance-as-guarantee] This is a valid lottery, but some assignments give all six cards to new pupils.
+  - Give cards to the three pupils with the lowest expected scores in each group. :: [balance-as-randomness] Experience is balanced, but selecting on expected score can bias the comparison within the groups.
+  hint: Fix experience counts in advance, then use chance to pick names.
+  why: There are 20 ways to choose three new pupils and 20 ways to choose three practised pupils, giving 400 equally likely allocations.
+done: Open Who gets the puzzle hint? and compare the full lottery with the balanced lottery. Test how often each produces a result as extreme as your observed one under a sharp no-effect hypothesis.

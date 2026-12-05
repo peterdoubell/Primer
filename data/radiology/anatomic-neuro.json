@@ -205,6 +205,11 @@
       "id": "neuro-ref-54",
       "title": "ACR Appropriateness Criteria: Cranial Neuropathy (2022)",
       "url": "https://acsearch.acr.org/docs/69509/Narrative/"
+    },
+    {
+      "id": "acr-asnr-adult-spine",
+      "title": "ACR–ASNR–SABI–SSR Practice Parameter for MRI of the Adult Spine",
+      "url": "https://www.acr.org/-/media/ACR/Files/Practice-Parameters/MR-Adult-Spine.pdf"
     }
   ],
   "investigations": {
@@ -3513,14 +3518,16 @@
           "normal": null,
           "source_ids": [
             "neuro-ref-15",
-            "neuro-ref-14"
+            "neuro-ref-14",
+            "acr-asnr-adult-spine"
           ],
           "findings": [
             {
               "id": "method",
-              "label": "Modality",
-              "text": "The examination was performed using [non-contrast lumbar MRI / lumbar MRI with intravenous contrast].",
-              "exclusive_group": "method"
+              "label": "Performed acquisition",
+              "text": "The examination included [unenhanced lumbar MRI only / matched precontrast and diagnostic postcontrast T1-weighted lumbar images / IV contrast administration with nondiagnostic postcontrast lumbar images].",
+              "exclusive_group": "method",
+              "scope_change_prompt": "Changing the acquisition clears contrast-dependent observations. Continue?"
             },
             {
               "id": "quality",
@@ -3621,11 +3628,6 @@
               "id": "clumping",
               "label": "Root clumping",
               "text": "The cauda equina roots are [centrally clumped / peripherally adherent / distorted by a focal mass]."
-            },
-            {
-              "id": "enhancement",
-              "label": "Root enhancement after contrast",
-              "text": "On post-contrast imaging there is [smooth / nodular] cauda equina enhancement."
             }
           ]
         },
@@ -4967,8 +4969,57 @@
               "text": "There is a [right / left / midline] [paraspinal / psoas / posterior subcutaneous] collection."
             }
           ]
+        },
+        {
+          "id": "enhancement",
+          "label": "Abnormal lumbar enhancement",
+          "group": "Enhancement",
+          "normal": "No abnormal lumbar enhancement is seen on the acquired postcontrast images.",
+          "source_ids": [
+            "acr-asnr-adult-spine"
+          ],
+          "exclude_from_bulk_normal": true,
+          "requires_scope": {
+            "section_id": "examination",
+            "finding_id": "method",
+            "slot_id": "slot-1",
+            "values": [
+              "matched precontrast and diagnostic postcontrast T1-weighted lumbar images"
+            ]
+          },
+          "findings": [
+            {
+              "id": "lesion",
+              "label": "Enhancing lesion",
+              "text": "An enhancing [vertebral / discal / epidural / intradural / paraspinal] lesion shows [rim / solid / nodular / heterogeneous] enhancement."
+            },
+            {
+              "id": "size",
+              "label": "Lesion size",
+              "text": "The enhancing lesion measures __ mm.",
+              "requires_any": [
+                "lesion"
+              ],
+              "slot_overrides": {
+                "slot-1": {
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "id": "pattern",
+              "label": "Distribution",
+              "text": "There is abnormal [discal / epidural / leptomeningeal / paraspinal] enhancement."
+            },
+            {
+              "id": "cauda-enhancement",
+              "label": "Cauda equina root enhancement",
+              "text": "There is [smooth / nodular] cauda equina enhancement."
+            }
+          ]
         }
-      ]
+      ],
+      "reviewed_at": "2026-12-03"
     },
     "ra.mri-myelopathy": {
       "guide_id": "rad.4.spine-imaging",
@@ -32351,7 +32402,8 @@
         "l5-s1-left-recess",
         "l5-s1-left-foramen",
         "l5-s1-left-facet",
-        "paraspinal"
+        "paraspinal",
+        "enhancement"
       ]
     },
     {

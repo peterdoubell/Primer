@@ -56,3 +56,8 @@ the requirement is anatomy and not a lumen, the population fits, and the fidelit
 - `web/anatomy/bp3d-biliary-4.3/navigation.js` and `delivery.json`: the return link.
 - `tools/anatomy_sources/bind_liver_duct_parts.py`, `review.json`, `inverse.json`.
 - `tests/test_liver_duct_part_bindings.py`.
+
+## Later
+
+On 2026-12-04 the reader's other meshes were bound in the liver investigations
+(`docs/liver-biliary-mesh-bindings-20261204`).

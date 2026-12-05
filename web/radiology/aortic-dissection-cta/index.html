@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>True and false lumens on aortic CTA · Primer</title>
+    <link rel="stylesheet" href="../liver-segment-assembly/style.css" />
+    <link rel="stylesheet" href="../lumbar-source-mri/style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a id="return" href="/app/#/node/rad.5.aorta">Return to aortic imaging</a></nav>
+      <h1>True and false lumens on CTA</h1>
+      <p>
+        Follow the channels of a type B aortic dissection through three linked sections of the same scan.
+        Orange marks the true lumen and blue marks the false lumen. Select a point to see its source
+        coordinates and CT value.
+      </p>
+      <p id="status" role="status">Loading source geometry…</p>
+      <button id="retry" hidden>Retry study</button>
+      <fieldset id="controls" disabled>
+        <legend>Source selection</legend>
+        <label for="object">Anatomical structure<select id="object"></select></label>
+        <label for="display"
+          >Display<select id="display">
+            <option value="outline">CTA with lumen outlines</option>
+            <option value="raw">Unmarked CTA</option>
+            <option value="map">Section label map</option>
+          </select></label
+        >
+        <label for="field"
+          >Field of view<select id="field">
+            <option value="vessels">Labelled aorta and margin</option>
+            <option value="full">Full acquisition</option>
+          </select></label
+        >
+        <label for="black"
+          >Black point<input id="black" type="number" value="-100" min="-32768" max="32767" /></label
+        ><label for="white"
+          >White point<input id="white" type="number" value="550" min="-32768" max="32767"
+        /></label>
+        <button id="focus">Focus selected structure</button>
+      </fieldset>
+      <p id="selected-meta"></p>
+      <p id="voxel" aria-live="polite"></p>
+      <div id="planes"></div>
+      <section class="assembly">
+        <h2>Lumen surfaces and CT cutaway</h2>
+        <div class="scene-grid">
+          <div>
+            <div class="model-frame">
+              <canvas
+                id="model"
+                width="720"
+                height="540"
+                role="img"
+                tabindex="0"
+                aria-label="True and false lumens in 3D. Drag or use arrow keys to rotate."
+              ></canvas
+              ><svg id="model-reference" aria-label="RAS orientation and physical scale"></svg>
+            </div>
+            <p id="model-status" role="status">Load the surfaces to inspect their spatial relationships.</p>
+            <button id="load-model">Load 3D surfaces</button>
+          </div>
+          <div id="settings">
+            <label for="visible"
+              >Show in 3D<select id="visible">
+                <option value="all">Both channels</option>
+                <option value="selected">Selected channel</option>
+              </select></label
+            >
+            <label for="section"
+              >Section plane<select id="section">
+                <option value="jk">Sagittal</option>
+                <option value="ik">Coronal</option>
+                <option value="ij">Axial</option>
+                <option value="oblique">Double-oblique landmarks</option>
+              </select></label
+            >
+            <label for="cut"
+              >Cutaway<select id="cut">
+                <option value="0">Intact</option>
+                <option value="1">Keep lower indices</option>
+                <option value="-1">Keep higher indices</option>
+              </select></label
+            >
+            <label for="yaw">Rotation<input id="yaw" type="range" min="-180" max="180" value="63" /></label
+            ><label for="pitch">Tilt<input id="pitch" type="range" min="-89" max="89" value="8" /></label
+            ><label for="zoom"
+              >Zoom<input id="zoom" type="range" min=".5" max="4" step=".05" value="1" /></label
+            ><button id="reset">Reset view</button>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="profile-title" class="area-profile">
+        <h2 id="profile-title">Lumen area by axial section</h2>
+        <p>
+          Choose a point on the graph or use the section slider to inspect the corresponding CTA. The graph
+          sums every labelled crossing at that height. Near the arch, a single plane can intersect the aorta
+          more than once. Vessel obliquity affects each area.
+        </p>
+        <canvas
+          id="profile"
+          width="960"
+          height="225"
+          aria-label="True and false lumen areas by original axial index from inferior to superior. Use the axial index slider to explore the data."
+        ></canvas>
+        <label for="profile-k">Axial index K <output id="profile-value" for="profile-k"></output></label>
+        <input id="profile-k" type="range" step="1" min="0" max="459" disabled />
+        <p id="profile-result" aria-live="polite"></p>
+        <table>
+          <caption>
+            Segmented volumes across the complete scan
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Channel</th>
+              <th scope="col">Native mask</th>
+              <th scope="col">Publication, Table 2</th>
+            </tr>
+          </thead>
+          <tbody id="volume-table"></tbody>
+        </table>
+      </section>
+      <details id="oblique-study">
+        <summary>Double-oblique reformat and calipers</summary>
+        <p>
+          Choose two nearby points along the same lumen in the three native views. The plane is perpendicular
+          to the line between your landmarks. The example uses two labelled true-lumen points; you can change
+          either one.
+        </p>
+        <fieldset id="oblique-controls" disabled>
+          <legend>Vessel axis</legend>
+          <div class="landmark">
+            <button id="oblique-mark-a">Set A from crosshair</button><output id="oblique-a"></output
+            ><button id="oblique-locate-a">Locate A on CTA</button>
+          </div>
+          <div class="landmark">
+            <button id="oblique-mark-b">Set B from crosshair</button><output id="oblique-b"></output
+            ><button id="oblique-locate-b">Locate B on CTA</button>
+          </div>
+          <label for="oblique-at"
+            >Position between A and B <output id="oblique-percent" for="oblique-at">50%</output>
+            <input id="oblique-at" type="range" min="0" max="100" value="50"
+          /></label>
+          <label for="oblique-field"
+            >Field width
+            <select id="oblique-field">
+              <option>72</option>
+              <option selected>96</option>
+              <option>144</option>
+            </select>
+            mm</label
+          >
+          <label for="oblique-mode"
+            >Display
+            <select id="oblique-mode">
+              <option value="outline">CTA with contours</option>
+              <option value="raw">Unmarked CTA</option>
+              <option value="map">Lumen map</option>
+            </select></label
+          >
+          <button id="oblique-example">Restore example landmarks</button>
+        </fieldset>
+        <div class="oblique-workspace">
+          <div class="oblique-image" id="oblique-frame" hidden>
+            <canvas
+              id="oblique-ct"
+              tabindex="0"
+              role="img"
+              aria-label="Double-oblique CTA. Arrow keys move one sample, Shift moves ten. Press Enter to set a caliper."
+            ></canvas>
+            <svg id="oblique-markers" aria-hidden="true"></svg>
+          </div>
+          <div>
+            <p id="oblique-status" role="status">Open the reformat to load its native samples.</p>
+            <button id="oblique-retry" hidden>Retry this plane</button>
+            <p id="oblique-geometry"></p>
+            <p id="oblique-areas"></p>
+            <h3>Measure a distance</h3>
+            <p>
+              Click two points on the image, or move with the arrow keys and press Enter. A third point starts
+              a new measurement. Choose the wall or lumen edges appropriate to your question.
+            </p>
+            <p id="oblique-distance" aria-live="polite"></p>
+            <p id="oblique-probe"></p>
+            <button id="oblique-locate" disabled>Locate cursor on native CTA</button>
+            <button id="oblique-clear" disabled>Clear calipers</button>
+            <button id="oblique-show-model" disabled>Show this cut in 3D</button>
+          </div>
+        </div>
+        <p>
+          CT values are interpolated from the original voxels. Each map sample takes the nearest original
+          label. Area is estimated within the displayed plane on a 0.5 mm grid. The result depends on landmark
+          direction and edge placement.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9876736/"
+            >ACC/AHA aortic imaging and measurement guidance</a
+          >
+        </p>
+      </details>
+      <details>
+        <summary>Acquisition, annotation and source</summary>
+        <p id="source-meta"></p>
+        <p>
+          The publication describes case 17 as an arterial-phase, non-ECG-gated study with helical dissection
+          and iliac involvement. The authors excluded clearly thrombosed segments and included some dark
+          regions they attributed to delayed filling. Entry and re-entry tears, the flap, individual branch
+          origins and perfusion territories have no separate labels here.
+        </p>
+        <p>
+          The source files mark the true lumen as completed and the false lumen as in progress. The authors
+          describe a final expert review of the dataset. The viewer preserves every stored CT value and both
+          released masks. The rotatable surfaces follow the native mask boundaries with all components
+          retained. RAS coordinates and areas use the NRRD geometry. The source tables report HU; the viewer
+          displays the stored values because the original DICOM calibration is unavailable.
+        </p>
+        <p>
+          Christian Mayer, Antonio Pepe and colleagues, Medical University of Graz. Aortic Dissection Dataset
+          and Segmentations, version 1. Primer packaged the native samples, rendered the label contours and
+          derived the two surfaces and area profiles.
+          <a href="https://doi.org/10.6084/m9.figshare.22269091.v1">Original dataset</a> ·
+          <a href="https://doi.org/10.1038/s41597-024-03284-2">Study and source tables</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Fluxoid quantization in a ring · Primer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/app/#/node/phys.5.condensed">← Condensed Matter</a></nav>
+      <header>
+        <h1>Fluxoid quantization in a ring</h1>
+        <p>
+          A Cooper-pair phase that returns to its starting value after a circuit of the ring can wind by an
+          integer number of turns. Sweep the applied flux and follow the current needed to satisfy that
+          condition.
+        </p>
+      </header>
+      <div class="top">
+        <section class="card">
+          <h2>The superconducting loop</h2>
+          <canvas id="ring" tabindex="0" role="img"
+            >Parametrised 3D ring with an applied field along its axis.</canvas
+          >
+          <p class="key">
+            <span class="current" id="current-key">Circulating current</span
+            ><span class="applied" id="field-key">Applied field</span>
+          </p>
+          <p id="direction"></p>
+          <p class="small">
+            Colour follows the condensate phase around the wire in a symmetric gauge, using the +2e phase
+            convention. One colour cycle is one full phase turn. The wire is enlarged for visibility.
+          </p>
+          <button id="view" type="button">Reset camera</button
+          ><small>Drag or use the arrow keys to rotate.</small>
+        </section>
+        <section class="card controls">
+          <h2>Prepare the ring</h2>
+          <label for="policy"
+            >State policy<select id="policy">
+              <option value="hold">Hold prepared winding</option>
+              <option value="lowest">Follow lowest energy</option>
+            </select></label
+          >
+          <label for="winding" id="winding-control">Prepared winding n<select id="winding"></select></label>
+          <label for="tie" id="tie-control" hidden>Show tied minimum<select id="tie"></select></label>
+          <label for="flux"
+            >Applied flux <output id="flux-value" for="flux"></output
+            ><input type="range" id="flux" min="-100" max="100" step="1" value="45"
+          /></label>
+          <label for="kinetic"
+            >Kinetic inductance <output id="kinetic-value" for="kinetic"></output
+            ><input type="range" id="kinetic" min="0" max="200" step="5" value="50"
+          /></label>
+          <p class="small">
+            Geometric inductance 50 pH · effective ring radius 10 µm · uniform, perpendicular applied field.
+          </p>
+          <p id="state-note" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="measure">
+        <div><span>Circulating current</span><strong id="current"></strong></div>
+        <div>
+          <span>Magnetic flux · Φa + Lg I</span><strong id="magnetic"></strong
+          ><small id="magnetic-si"></small>
+        </div>
+        <div><span>Kinetic term Lk I</span><strong id="kinetic-flux"></strong></div>
+        <div>
+          <span>Fluxoid · Φmag + Lk I</span><strong id="fluxoid"></strong><small id="fluxoid-si"></small>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Winding branches</h2>
+        <p class="key">
+          <span class="current">━ Shown winding</span><span class="applied">┄ Lowest energy</span
+          ><span>━ Other windings</span>
+        </p>
+        <div class="plots">
+          <figure>
+            <figcaption>Branch energy (zJ)</figcaption>
+            <canvas id="energy-plot" role="img"></canvas>
+          </figure>
+          <figure>
+            <figcaption>Circulating current (µA)</figcaption>
+            <canvas id="current-plot" role="img"></canvas>
+          </figure>
+        </div>
+        <p id="energy"></p>
+        <details>
+          <summary>Branch values at this applied flux</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Winding</th>
+                  <th>Current (µA)</th>
+                  <th>Magnetic flux (Φ₀)</th>
+                  <th>Energy (zJ)</th>
+                </tr>
+              </thead>
+              <tbody id="branches"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section class="card challenge">
+        <h2>Try a ring state</h2>
+        <label for="task">Exercise<select id="task"></select></label>
+        <p id="prompt"></p>
+        <div>
+          <button type="button" id="check">Check ring state</button>
+          <button type="button" id="hint">Show hint</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </section>
+      <details class="card">
+        <summary>The model and its limits</summary>
+        <p>
+          For a junction-free, uniform thin ring below its critical temperature, the flux quantum is Φ₀ =
+          h/(2e) = 2.067833848… fWb. A femtoweber (fWb) is 10⁻¹⁵ Wb. Positive current circulates
+          counterclockwise when viewed from the positive ring normal.
+        </p>
+        <p class="eq">
+          Iₙ = (nΦ₀ − Φa)/(Lg + Lk)<br />Φmag = Φa + Lg Iₙ<br />Φmag + Lk Iₙ = nΦ₀<br />Fₙ = ½ (Lg + Lk) Iₙ²
+        </p>
+        <p>
+          Φa is the external flux linked by the ring’s effective contour. Lg I is the magnetic self-flux. Lk I
+          is the contribution from Cooper-pair motion. At fixed external flux, branch energy includes magnetic
+          self-energy and condensate kinetic energy. It omits an external-source contribution common to all
+          windings. The magnetic-flux limit is approached as Lk/Lg tends to zero. The uniform applied field is
+          B = Φa/(πR²).
+        </p>
+        <p>
+          Holding n excludes phase slips. Such a branch can persist above the minimum energy while a barrier
+          survives. Following the minimum instead assumes that the system can relax and ignores thermal
+          mixing. These linear-inductance branches apply below depairing, with one continuous superconducting
+          path. They do not predict a specific sample’s switching current, slip rate or transition
+          temperature.
+        </p>
+      </details>
+      <footer>
+        The ring and curves are computed from the circuit equations.
+        <a href="https://physics.nist.gov/cgi-bin/cuu/Value?flxquhs2e">NIST flux quantum</a> ·
+        <a href="https://doi.org/10.1103/PhysRev.135.A944">Hunt and Mercereau, fluxoid conservation</a> ·
+        <a href="https://doi.org/10.1038/ncomms13551">Petković and colleagues, phase slips in rings</a>.
+      </footer>
+    </main>
+  </body>
+</html>

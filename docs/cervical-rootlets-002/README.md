@@ -1,0 +1,19 @@
+# Neutral-position cervical MRI with level-labelled nerve rootlets
+
+The reader opens from the Spine Imaging lesson, the right and left C5–T1 root rows in MR brachial plexus, and the neural-elements row in degenerative cervical MRI. It shows the complete T2 acquisition, a manual cord mask and eight rootlet classes from participant 002, neutral-position session, OpenNeuro ds004507 v1.1.2. S. Bédard and J. Cohen-Adad released the data under CC0. [OpenNeuro release](https://doi.org/10.18112/openneuro.ds004507.v1.1.2) · [Pinned release tree](https://github.com/OpenNeuroDatasets/ds004507/tree/b16a7d13311e65ea19ab76b40e9d185e32721559) · [Licence](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Jan Valosek and Theo Mathieu corrected the earlier dorsal labels. Katerina Krejci's 2025 revision explicitly records dorsal and ventral C2–T1 rootlets. The authors' protocol orders label values from 2 at C2 to 9 at T1. Each integer groups both sides and both rootlet types. The viewer cannot isolate a left or right rootlet, separate dorsal from ventral fibres, or establish a foraminal, extraforaminal or brachial plexus lesion. The older Spine Generic sub-amu02 comparison in this repository covers a separate subject and dorsal annotations. [Case sidecar](https://raw.githubusercontent.com/OpenNeuroDatasets/ds004507/1.1.2/derivatives/labels/sub-002/ses-headNormal/anat/sub-002_ses-headNormal_T2w_label-rootlets_dseg.json) · [Level convention](https://github.com/ivadomed/model-spinal-rootlets/issues/17) · [RootletSeg paper](https://doi.org/10.1038/s41598-026-49164-0).
+
+The three original NIfTI files are delivered byte-for-byte. MRI and cord are stored with axes close to right, anterior and superior. The rootlet mask stores its first axis in the opposite direction. Reversing I preserves every voxel without interpolation. All corresponding corners agree in patient coordinates within 0.00005 mm. The cord file omits the spatial-unit flag. Its sform is numerically identical to the millimetre MRI sform. All 27 shared cord/rootlet voxels remain members of both masks; the reader highlights shared cells in white.
+
+Each 3D surface follows the 0.5 boundary of a separate binary class in native-axis millimetres. The derivation keeps all components and all acquisition-edge intersections. The cord reaches the inferior acquisition boundary. Source labels give sampled occupancy; the surfaces provide neither measured fibre diameter nor complete anatomical tissue boundaries.
+
+To reproduce, retrieve the exact paths in `source-members.json` from its source URL into a directory using the recorded basenames. The NIfTI SHA-256s and sizes match the release's Git annex keys. The JSON and README members match the release tree directly. With the repository anatomy-source dependencies installed, run:
+
+```shell
+python tools/anatomy_sources/package_cervical_rootlets_002.py /path/to/downloaded-source
+```
+
+The comparison checks all three input files, grid correspondence, every class, every mesh transition edge, source mixed-cell vertices and uncapped acquisition boundaries. Raw and decoded transport hashes are retained in the runtime study manifest. The source comparison includes a native-mask hash and a focus-voxel value and RAS location for each class. Clinical review remains open.
+
+The browser comparison used SimpleITK as a second reader of the original files. At each of nine focus voxels it compared the full RGBA pixels in all three planes for the raw MRI, outlined MRI and selected map. It also checked source signal and patient coordinates, two shared voxels, keyboard section stepping and model rotation. The 1,280-pixel desktop view matched 81 rasters, and the 390-pixel phone view matched 27. The per-level receipts concatenate the nine SHA-256 hex strings in IJ, IK, JK plane order, with signal, outline and map within each plane. [Browser comparison](browser-comparison.json).

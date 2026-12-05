@@ -52,6 +52,30 @@ const normalised = text.replace(/\r\n?/g, '\n');
       const copied=await page.evaluate(()=>window.copied);assert.ok(copied['text/plain'].startsWith(normalised));assert.ok(copied['text/html'].includes('font-size:12pt'));assert.ok(copied['text/html'].includes('&lt; 8 mm; a &amp; b.'));
       const saved=await fast.innerHTML();await drafts.nth(2).locator('[contenteditable]').focus();await page.evaluate(()=>appendPrompts(system));assert.equal(await fast.innerHTML(),saved,'switching to another draft keeps the previous report');
       assert.ok((await drafts.nth(2).locator('[contenteditable]').innerText()).includes('STAGING REVIEW'));
+      // Capture the real print window before the native dialog takes control.
+      await page.evaluate(() => {
+        const open = window.open.bind(window);
+        window.open = (...args) => {
+          const target = open(...args);
+          target.print = () => { target.printRequested = true; };
+          return target;
+        };
+      });
+      const print = drafts.nth(1).getByRole('button', {name: 'Print report', exact: true});
+      const [printPage] = await Promise.all([page.waitForEvent('popup'), print.click()]);
+      await printPage.waitForFunction(() => window.printRequested);
+      assert.equal(await printPage.locator('body').innerText(), await fast.innerText());
+      assert.equal(await printPage.locator('button, input, [contenteditable], a, iframe').count(), 0);
+      assert.equal(await printPage.locator('article').evaluate(n => getComputedStyle(n).fontSize), '16px');
+      assert.ok(await printPage.locator('span').evaluateAll(nodes =>
+        nodes.some(n => n.textContent === 'Extent:' && getComputedStyle(n).fontStyle === 'italic')));
+      const closed = printPage.waitForEvent('close');
+      await printPage.evaluate(() => dispatchEvent(new Event('afterprint')));
+      await closed;
+      assert.equal(await fast.innerHTML(), saved);
+      assert.equal(await first.innerHTML(), original);
+      await fast.fill('');
+      assert.ok(await print.isDisabled());
       assert.ok(await page.evaluate(()=>!window.untrusted));
       console.log(width+' report paste: paragraph spacing, escaped text, exact measurements, native undo/redo, active draft, unchanged other drafts, heading styles and both clipboard formats passed');
       await page.close();

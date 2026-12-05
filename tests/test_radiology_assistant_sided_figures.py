@@ -2,13 +2,15 @@ import json
 import re
 
 from tools.anatomy_sources import package_radiology_assistant_sided_figures as tool
+from tools.anatomy_sources.bind_leaf_requirements import before_leaf_requirement_bindings
 from tools.check_msk_fidelity import inspect_binding, inspect_requirement_coverage, side_unstated
 from tools.msk_runtime_rights import license_issues
 
 
 def test_sided_publisher_figures_are_stored_quoted_and_partial():
     review = json.loads(tool.REVIEW.read_text())
-    assets = {item['id']: item for item in json.loads(tool.EVIDENCE.read_text())['assets']}
+    # The records as this pass stored them: the leaf pass of 2026-12-04 added leaf bindings to some, which is undone here.
+    assets = {item['id']: item for item in json.loads(before_leaf_requirement_bindings(tool.EVIDENCE.read_bytes()))['assets']}
     made, required = tool.records(), tool.requirements()
     assert len(made) == 39 and len(review['accepted']) == 62 and review['candidate_figures'] == 118
     assert 'not a radiologist review' in review['reviewer']

@@ -1,0 +1,110 @@
+{
+  "web/radiology-structured.js": {
+    "before": "09cd61102555cec053e9cc6adbf7cbcb5a1df990e5610e962e9cf259087ac443",
+    "after": "a6ad801fb0e04a9a3a8b143c3a6b8b91585219c0814494dd7957a745ef542ac7",
+    "changes": [
+      {
+        "start": 25,
+        "end": 26,
+        "before": "",
+        "after": "    'msk.mri-brachial-plexus', 'neuro.mri-spine-cervical',\n"
+      },
+      {
+        "start": 265,
+        "end": 266,
+        "before": "",
+        "after": "    const studyTitle = exam.report_title || exam.title;\n"
+      },
+      {
+        "start": 267,
+        "end": 268,
+        "before": "      ? [exam.title + '\\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\\n')),\n",
+        "after": "      ? [studyTitle + '\\n' + block(protocolHeading(exam), protocol.filter(Boolean).join('\\n')),\n"
+      },
+      {
+        "start": 269,
+        "end": 270,
+        "before": "      : [exam.title, ...examination, ...findings];\n",
+        "after": "      : [studyTitle, ...examination, ...findings];\n"
+      },
+      {
+        "start": 485,
+        "end": 486,
+        "before": "        else await copyReport(report.text, investigation()?.title);\n",
+        "after": "        else await copyReport(report.text, investigation()?.report_title || investigation()?.title);\n"
+      },
+      {
+        "start": 529,
+        "end": 530,
+        "before": "      reportOpening.append(element('h4', exam.title, 'rad-report-study'));\n",
+        "after": "      reportOpening.append(element('h4', exam.report_title || exam.title, 'rad-report-study'));\n"
+      },
+      {
+        "start": 875,
+        "end": 876,
+        "before": "      if (result.text) renderReportPreview(preview, result.text, exam?.title);\n",
+        "after": "      if (result.text) renderReportPreview(preview, result.text, exam?.report_title || exam?.title);\n"
+      }
+    ]
+  },
+  "primer/descriptor_reporting.py": {
+    "before": "700821e147c6d16851ffa46afdfd4340505c4c103e3cba014f25e69f3cb58c0c",
+    "after": "e7550cdd0eb7b898e73d1df4c6b1b08a3a7f49a975b9b6541152cc61c5861ffe",
+    "changes": [
+      {
+        "start": 103,
+        "end": 104,
+        "before": "    study = [investigation['title']]\n",
+        "after": "    study = [investigation.get('report_title', investigation['title'])]\n"
+      }
+    ]
+  },
+  "data/radiology/anatomic-neuro.json": {
+    "before": "aab40d983667205432d97027cb1a6800e073d5b0773e58e199cfb5c062f0c032",
+    "after": "7850fe8d14441048dfa45e45235fa286a506b34e551e503b779b4fb0394933b6",
+    "changes": [
+      {
+        "start": 207,
+        "end": 212,
+        "before": "",
+        "after": "    },\n    {\n      \"id\": \"acr-asnr-adult-spine\",\n      \"title\": \"ACR–ASNR–SABI–SSR Practice Parameter for MRI of the Adult Spine\",\n      \"url\": \"https://www.acr.org/-/media/ACR/Files/Practice-Parameters/MR-Adult-Spine.pdf\"\n"
+      },
+      {
+        "start": 3520,
+        "end": 3522,
+        "before": "            \"neuro-ref-14\"\n",
+        "after": "            \"neuro-ref-14\",\n            \"acr-asnr-adult-spine\"\n"
+      },
+      {
+        "start": 3526,
+        "end": 3530,
+        "before": "              \"label\": \"Modality\",\n              \"text\": \"The examination was performed using [non-contrast lumbar MRI / lumbar MRI with intravenous contrast].\",\n              \"exclusive_group\": \"method\"\n",
+        "after": "              \"label\": \"Performed acquisition\",\n              \"text\": \"The examination included [unenhanced lumbar MRI only / matched precontrast and diagnostic postcontrast T1-weighted lumbar images / IV contrast administration with nondiagnostic postcontrast lumbar images].\",\n              \"exclusive_group\": \"method\",\n              \"scope_change_prompt\": \"Changing the acquisition clears contrast-dependent observations. Continue?\"\n"
+      },
+      {
+        "start": 3630,
+        "end": 3630,
+        "before": "            },\n            {\n              \"id\": \"enhancement\",\n              \"label\": \"Root enhancement after contrast\",\n              \"text\": \"On post-contrast imaging there is [smooth / nodular] cauda equina enhancement.\"\n",
+        "after": ""
+      },
+      {
+        "start": 4971,
+        "end": 5019,
+        "before": "",
+        "after": "        },\n        {\n          \"id\": \"enhancement\",\n          \"label\": \"Abnormal lumbar enhancement\",\n          \"group\": \"Enhancement\",\n          \"normal\": \"No abnormal lumbar enhancement is seen on the acquired postcontrast images.\",\n          \"source_ids\": [\n            \"acr-asnr-adult-spine\"\n          ],\n          \"exclude_from_bulk_normal\": true,\n          \"requires_scope\": {\n            \"section_id\": \"examination\",\n            \"finding_id\": \"method\",\n            \"slot_id\": \"slot-1\",\n            \"values\": [\n              \"matched precontrast and diagnostic postcontrast T1-weighted lumbar images\"\n            ]\n          },\n          \"findings\": [\n            {\n              \"id\": \"lesion\",\n              \"label\": \"Enhancing lesion\",\n              \"text\": \"An enhancing [vertebral / discal / epidural / intradural / paraspinal] lesion shows [rim / solid / nodular / heterogeneous] enhancement.\"\n            },\n            {\n              \"id\": \"size\",\n              \"label\": \"Lesion size\",\n              \"text\": \"The enhancing lesion measures __ mm.\",\n              \"requires_any\": [\n                \"lesion\"\n              ],\n              \"slot_overrides\": {\n                \"slot-1\": {\n                  \"minimum\": 0\n                }\n              }\n            },\n            {\n              \"id\": \"pattern\",\n              \"label\": \"Distribution\",\n              \"text\": \"There is abnormal [discal / epidural / leptomeningeal / paraspinal] enhancement.\"\n            },\n            {\n              \"id\": \"cauda-enhancement\",\n              \"label\": \"Cauda equina root enhancement\",\n              \"text\": \"There is [smooth / nodular] cauda equina enhancement.\"\n            }\n          ]\n"
+      },
+      {
+        "start": 5020,
+        "end": 5022,
+        "before": "      ]\n",
+        "after": "      ],\n      \"reviewed_at\": \"2026-12-03\"\n"
+      },
+      {
+        "start": 32404,
+        "end": 32406,
+        "before": "        \"paraspinal\"\n",
+        "after": "        \"paraspinal\",\n        \"enhancement\"\n"
+      }
+    ]
+  }
+}
