@@ -1,0 +1,1761 @@
+{
+ "reviewed_at": "2026-12-04",
+ "reviewer": "Claude published caption and figure comparison at reduced size; not a radiologist review",
+ "decision": "On 2026-12-04 the project owner was told that the 30 anorectal figure records restrict every panel to context, that the fidelity checker refuses them for it, and that two earlier passes had kept the restriction. The owner decided: “lift the restriction and bind them”.",
+ "rule": "The restriction is lifted for the selected panels of the 30 records: each takes the record’s own figure-level state, and no other context value changes. A figure is then bound to the part “complete actual source extent” of a structure or finding when a sentence of its published caption names that structure or finding, the sentence is about a selected panel, the fidelity checker finds no conflict, and the figure was looked at. A stated side binds that side; an unstated side binds each side only where the two sides are mirror images. Coverage is always partial.",
+ "method": "All 30 captions were read against the 79 structures of the rectal cancer inventory and the 82 of the perianal fistula inventory, and each figure was looked at with its caption. 108 pairs on 28 figures were accepted. Two figures name no requirement of their inventory. Candidates that were read and not bound are listed under not_bound_candidates.",
+ "restriction": {
+  "panel_state": "source_only_case_or_illustration",
+  "checker_issue": "source_context_selected_panel_state_mismatch",
+  "records": 30,
+  "lifted_for": "the selected panels of each record",
+  "kept_for": "panels that are not selected: drawings, histology, the specimen photograph and the derived plot",
+  "new_state": "each record’s figure-level depicted_state, source_anorectal_anatomy_pathology_or_postoperative_example",
+  "earlier_passes": [
+   "docs/source-context-code-repairs-20261118 kept the restriction on one of these records",
+   "docs/leaf-requirement-bindings-20261204 kept it on all 30 and put the decision to the project owner"
+  ],
+  "catalog": "data/radiology/radiology-open-images.json is not changed; the app does not read panel states"
+ },
+ "own_body_part": "complete actual source extent",
+ "evidence_values": {
+  "own_word": "the quoted sentence uses the requirement’s own word",
+  "kind_of": "the quoted sentence names the requirement by an abbreviation or another name, or names something that is by definition a kind of it"
+ },
+ "side_values": {
+  "caption_states_side": "the record states no side; the quoted sentence states this side or both sides",
+  "side_not_stated": "the record and the quoted sentence state no side; bound on the mirror-image assumption",
+  "not_sided": "the requirement has no left or right side"
+ },
+ "mirror_image_regions": "A binding whose caption states no side rests on the mirror-image assumption only for the anal sphincters, the puborectalis, the ischioanal fossae, the obturator compartments, the vaginal walls and the pelvic node stations.",
+ "label": "letters on the selected panels that the quoted legend entry spells out (UB, urinary bladder)",
+ "kind_of_pairs": [
+  {
+   "caption_word": "MRF",
+   "requirement_word": "mesorectal fascial"
+  },
+  {
+   "caption_word": "EMVI",
+   "requirement_word": "extramural venous invasion"
+  },
+  {
+   "caption_word": "invasion of compartment outside the mesorectum",
+   "requirement_word": "adjacent extension"
+  },
+  {
+   "caption_word": "invading the dorsal bladder wall",
+   "requirement_word": "adjacent extension"
+  },
+  {
+   "caption_word": "ischiorectal fossae",
+   "requirement_word": "ischioanal fossa"
+  },
+  {
+   "caption_word": "fistula",
+   "requirement_word": "primary tract"
+  },
+  {
+   "caption_word": "extends superiorly through the levator ani muscle",
+   "requirement_word": "supralevator extension"
+  }
+ ],
+ "kind_of_reasons": {
+  "MRF>mesorectal fascial": "MRF is the abbreviation of mesorectal fascia, as the same article spells out",
+  "EMVI>extramural venous invasion": "EMVI is the abbreviation of extramural venous invasion",
+  "invasion of compartment outside the mesorectum>adjacent extension": "tumour that invades a compartment outside the mesorectum has extended into an adjacent structure",
+  "invading the dorsal bladder wall>adjacent extension": "tumour that invades the bladder wall has extended into an adjacent organ",
+  "ischiorectal fossae>ischioanal fossa": "ischiorectal fossa is the older name of the ischioanal fossa",
+  "fistula>primary tract": "the main channel of a perianal fistula is its primary tract, and its type names how that tract crosses the sphincters",
+  "extends superiorly through the levator ani muscle>supralevator extension": "a tract that passes up through the levator ani extends above it"
+ },
+ "not_bound": [
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig2-mri-perianal-fistula",
+   "reason": "The caption names the layered appearance of the rectal wall and a polypoid tumour. The perianal fistula inventory has no tumour requirement, and the caption does not name a wall layer on an MRI panel."
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig21-mri-perianal-fistula",
+   "reason": "The figure shows the clock-face convention around the anal canal. The inventory has no requirement for the anal canal as a whole or for the convention."
+  }
+ ],
+ "not_bound_candidates": [
+  {
+   "name": "Levator ani",
+   "figures": "PMC9849549 Figs 5 and 9; PMC13512459 Figs 1, 2, 3 and 28",
+   "reason": "The inventories name the pubococcygeal and the iliococcygeal component. The captions name the levator ani or the pelvic floor as a whole."
+  },
+  {
+   "name": "Muscularis propria",
+   "figures": "PMC9849549 Figs 1, 2 and 11",
+   "reason": "The inventories name the inner circular and the outer longitudinal layer. These captions name the muscularis propria as a whole. PMC13512459 Fig. 2 names the inner circular layer and is bound."
+  },
+  {
+   "name": "Rectal mucosa and submucosa",
+   "figures": "PMC9849549 Fig. 2",
+   "reason": "The layers are named only in legends printed on the panels, not in the caption, and the caption says that the submucosa is not separately visible on panel d."
+  },
+  {
+   "name": "Landmarks named in passing",
+   "figures": "PMC9849549 Figs 3, 7 and 10; PMC13512459 Figs 22 to 25",
+   "reason": "The seminal vesicles, the pouch of Douglas, the fascia of Waldeyer, the sacrum and the pubic bone are named as the level of something else and are not marked. The anal verge is named in the fistula captions only as the origin of a distance."
+  },
+  {
+   "name": "Dentate line and anal margin on MRI",
+   "figures": "PMC9849549 Fig. 4",
+   "reason": "They are on the drawing, which is not a selected panel; the caption says that they are not well appreciated on MRI."
+  },
+  {
+   "name": "Anal canal, rectum and sigmoid",
+   "figures": "several",
+   "reason": "The inventories have no requirement for these organs as a whole."
+  },
+  {
+   "name": "Primary tumour in the fistula module",
+   "figures": "PMC9849549 Figs 2 and 5 as stored for ra.mri-perianal-fistula",
+   "reason": "The perianal fistula inventory has no tumour requirement. Fig. 5 is bound there for its sphincters only."
+  },
+  {
+   "name": "Branching, abscess or collection",
+   "figures": "PMC13512459 Figs 22, 23 and 25",
+   "reason": "The captions say that none is identified. A statement of absence binds nothing."
+  },
+  {
+   "name": "Sequence frames, movement and clinical correspondence",
+   "figures": "all",
+   "reason": "Acquisition descriptors and catch-all requirements are not bound."
+  }
+ ],
+ "accepted": [
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig1-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "Axial T2-weighted images of a low risk T3ab tumour without MRF involvement (a) and a high-risk T3cd tumour with MRF involvement (b)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig1-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension.complete_actual_source_extent",
+   "name": "Each actual MRF peritoneal or adjacent extension",
+   "kind": "finding",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "The right patient is a 55-year-old female patient with extensive extramural invasion from 4 to 6 o’clock with broad-based involvement of the MRF (white arrowheads)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig1-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_mesorectal_fat_and_each_fascial_interface",
+   "leaf_id": "rectal_cancer.not_applicable_mesorectal_fat_and_each_fascial_interface.complete_actual_source_extent",
+   "name": "Mesorectal fat and each fascial interface",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "There is a sufficient margin (> 1 mm) between the tumour and MRF",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "MRF",
+    "requirement_word": "mesorectal fascial"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig2-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "Figure d shows an example of a 63-year-old male rectal cancer patient with a polypoid tumour staged as cT1-2",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig3-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_sigmoid_takeoff_and_rectosigmoid_transition",
+   "leaf_id": "rectal_cancer.not_applicable_sigmoid_takeoff_and_rectosigmoid_transition.complete_actual_source_extent",
+   "name": "Sigmoid takeoff and rectosigmoid transition",
+   "kind": "structure",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal and axial T2-weighted images of a normal rectum of a male individual (without rectal cancer) demonstrating the sigmoid take-off (STO, indicated by the *) as the point from which the sigmoid sweeps horizontally on a sagittal view (a) and ventrally on an axial view (b), away from the sacrum",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig3-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_anorectal_junction",
+   "leaf_id": "rectal_cancer.not_applicable_anorectal_junction.complete_actual_source_extent",
+   "name": "Anorectal junction",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "The white dashed line on the sagittal view indicates the anorectal junction (ARJ)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig4-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_anorectal_junction",
+   "leaf_id": "rectal_cancer.not_applicable_anorectal_junction.complete_actual_source_extent",
+   "name": "Anorectal junction",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal T2-weighted MR image (a) demonstrating the normal anatomy of the anorectal junction (see also Fig. 2a) and the anal verge in a male individual without rectal cancer",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig4-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_anal_verge_and_margin",
+   "leaf_id": "rectal_cancer.not_applicable_anal_verge_and_margin.complete_actual_source_extent",
+   "name": "Anal verge and margin",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal T2-weighted MR image (a) demonstrating the normal anatomy of the anorectal junction (see also Fig. 2a) and the anal verge in a male individual without rectal cancer",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "b",
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal T2-weighted MRI in b is an example of a 62 year old male patient with a cT3a tumour (white arrow showing an irregular rectal wall with ± 1 mm perirectal extension) that extends into the anal canal and invades the right internal anal sphincter. The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "rectal_cancer.right_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "right internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal T2-weighted MRI in b is an example of a 62 year old male patient with a cT3a tumour (white arrow showing an irregular rectal wall with ± 1 mm perirectal extension) that extends into the anal canal and invades the right internal anal sphincter",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "rectal_cancer.left_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "left internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "rectal_cancer.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_puborectalis_and_anorectal_sling",
+   "leaf_id": "rectal_cancer.left_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "left puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig6-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_mesorectal_fat_and_each_fascial_interface",
+   "leaf_id": "rectal_cancer.not_applicable_mesorectal_fat_and_each_fascial_interface.complete_actual_source_extent",
+   "name": "Mesorectal fat and each fascial interface",
+   "kind": "structure",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "T2-weighted axial MR image a of a male individual demonstrating the mesorectal fascia as a thin hypointense line (arrowheads) surrounding the mesorectal compartment. Coronal image b demonstrating the distal tapering of the mesorectum",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig7-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_anterior_peritoneal_reflection_and_actual_peritoneal_covering",
+   "leaf_id": "rectal_cancer.not_applicable_anterior_peritoneal_reflection_and_actual_peritoneal_covering.complete_actual_source_extent",
+   "name": "Anterior peritoneal reflection and actual peritoneal covering",
+   "kind": "structure",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal T2-weighted MR images demonstrating the anterior peritoneal reflection in a male individual (without rectal cancer), at the top of the seminal vesicles (a) and in a female (without rectal cancer) where it is located at the level of Douglas’ pouch (b)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig8-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension.complete_actual_source_extent",
+   "name": "Each actual MRF peritoneal or adjacent extension",
+   "kind": "finding",
+   "panels": [
+    "a_MRI",
+    "b_MRI"
+   ],
+   "field": "source_caption_full",
+   "quote": "Invasion of the peritoneum including the anterior peritoneal reflection entails cT4a disease (a, b)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig8-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_anterior_peritoneal_reflection_and_actual_peritoneal_covering",
+   "leaf_id": "rectal_cancer.not_applicable_anterior_peritoneal_reflection_and_actual_peritoneal_covering.complete_actual_source_extent",
+   "name": "Anterior peritoneal reflection and actual peritoneal covering",
+   "kind": "structure",
+   "panels": [
+    "a_MRI",
+    "b_MRI"
+   ],
+   "field": "source_caption_full",
+   "quote": "Invasion of the peritoneum including the anterior peritoneal reflection entails cT4a disease (a, b)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "a",
+    "b",
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "Coronal T2-weighted image (a) and axial T2-weighted cross sections at two different levels (b, c) of a 48 year old female patient with a cT4b rectal tumour",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "rectal_cancer.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the left external anal sphincter (white arrow in a; = skeletal muscle invasion)",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_obturator_compartment_and_muscle",
+   "leaf_id": "rectal_cancer.left_obturator_compartment_and_muscle.complete_actual_source_extent",
+   "name": "left obturator compartment and muscle",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the obturator compartment (arrowheads in b; = invasion of compartment outside the mesorectum)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_obturator_compartment_and_muscle",
+   "leaf_id": "rectal_cancer.right_obturator_compartment_and_muscle.complete_actual_source_extent",
+   "name": "right obturator compartment and muscle",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the obturator compartment (arrowheads in b; = invasion of compartment outside the mesorectum)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_vagina_cervix_uterus_or_adnexal_interface_when_present",
+   "leaf_id": "rectal_cancer.left_vagina_cervix_uterus_or_adnexal_interface_when_present.complete_actual_source_extent",
+   "name": "left vagina cervix uterus or adnexal interface when present",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the vagina (white arrow in b; = organ invasion)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_vagina_cervix_uterus_or_adnexal_interface_when_present",
+   "leaf_id": "rectal_cancer.right_vagina_cervix_uterus_or_adnexal_interface_when_present.complete_actual_source_extent",
+   "name": "right vagina cervix uterus or adnexal interface when present",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the vagina (white arrow in b; = organ invasion)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_sacral_or_sciatic_nerve_interface_when_reported",
+   "leaf_id": "rectal_cancer.left_sacral_or_sciatic_nerve_interface_when_reported.complete_actual_source_extent",
+   "name": "left sacral or sciatic nerve interface when reported",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "There is also a close relation to the sacral nerve plexus (white dotted lines) on the left side (arrowhead in c)",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig9-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension.complete_actual_source_extent",
+   "name": "Each actual MRF peritoneal or adjacent extension",
+   "kind": "finding",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "invasion of the obturator compartment (arrowheads in b; = invasion of compartment outside the mesorectum)",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "invasion of compartment outside the mesorectum",
+    "requirement_word": "adjacent extension"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig10-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_superior_rectal_artery_and_each_branch",
+   "leaf_id": "rectal_cancer.not_applicable_superior_rectal_artery_and_each_branch.complete_actual_source_extent",
+   "name": "Superior rectal artery and each branch",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal images of a male individual without rectal cancer (a, b) demonstrating the superior rectal artery (black arrows in a) and superior rectal vein (white arrows in a) that form the main blood supply of the rectum",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig10-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_superior_rectal_vein_and_each_branch",
+   "leaf_id": "rectal_cancer.not_applicable_superior_rectal_vein_and_each_branch.complete_actual_source_extent",
+   "name": "Superior rectal vein and each branch",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal images of a male individual without rectal cancer (a, b) demonstrating the superior rectal artery (black arrows in a) and superior rectal vein (white arrows in a) that form the main blood supply of the rectum",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig10-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_presacral_venous_plexus",
+   "leaf_id": "rectal_cancer.not_applicable_presacral_venous_plexus.complete_actual_source_extent",
+   "name": "Presacral venous plexus",
+   "kind": "structure",
+   "panels": [
+    "b",
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The dashed arrows in b show the small venous structures that form the presacral venous plexus situated outside the mesorectal compartment behind Waldeyer’s fascia. The sagittal image in c shows a different case where the presacral venous plexus is severely dilated (black arrowheads)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig11-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "The image in b shows a semicircular tumour that involves the rectal wall",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig11-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_extramural_venous_invasion_route",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_extramural_venous_invasion_route.complete_actual_source_extent",
+   "name": "Each actual extramural venous invasion route",
+   "kind": "finding",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "The intermediate signal of the tumour extends into the adjacent vessels. The vessels is expanded, and the vessel contour is disrupted. These are all signs indicative of EMVI",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "EMVI",
+    "requirement_word": "extramural venous invasion"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_mesorectal_and_superior_rectal_route_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.left_mesorectal_and_superior_rectal_route_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "left mesorectal and superior rectal route each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "b",
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The mesorectal lymph nodes (Mes) in orange include all nodes in the mesorectal compartment, including the high mesorectal nodes that follow the superior rectal artery and vein towards the inferior mesenteric vein",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_mesorectal_and_superior_rectal_route_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.right_mesorectal_and_superior_rectal_route_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "right mesorectal and superior rectal route each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "b",
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The mesorectal lymph nodes (Mes) in orange include all nodes in the mesorectal compartment, including the high mesorectal nodes that follow the superior rectal artery and vein towards the inferior mesenteric vein",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_obturator_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.left_obturator_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "left obturator each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "b",
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The obturator nodes in green, are located dorsal from the external iliac vein and lateral from the lateral border of the main trunk of the internal iliac vessels, that separate the obturator (O) from the internal iliac (II) compartment in yellow",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_obturator_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.right_obturator_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "right obturator each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "b",
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The obturator nodes in green, are located dorsal from the external iliac vein and lateral from the lateral border of the main trunk of the internal iliac vessels, that separate the obturator (O) from the internal iliac (II) compartment in yellow",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_internal_iliac_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.left_internal_iliac_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "left internal iliac each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The obturator nodes in green, are located dorsal from the external iliac vein and lateral from the lateral border of the main trunk of the internal iliac vessels, that separate the obturator (O) from the internal iliac (II) compartment in yellow",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_internal_iliac_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.right_internal_iliac_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "right internal iliac each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The obturator nodes in green, are located dorsal from the external iliac vein and lateral from the lateral border of the main trunk of the internal iliac vessels, that separate the obturator (O) from the internal iliac (II) compartment in yellow",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.left_external_iliac_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.left_external_iliac_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "left external iliac each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The external iliac nodes (EI) in blue are located alongside the external iliac vessels",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig12-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.right_external_iliac_each_actual_node_and_vessel_interface",
+   "leaf_id": "rectal_cancer.right_external_iliac_each_actual_node_and_vessel_interface.complete_actual_source_extent",
+   "name": "right external iliac each actual node and vessel interface",
+   "kind": "structure",
+   "panels": [
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "The external iliac nodes (EI) in blue are located alongside the external iliac vessels",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig13-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_primary_tumour_and_every_component.complete_actual_source_extent",
+   "name": "Each actual primary tumour and every component",
+   "kind": "finding",
+   "panels": [
+    "a",
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "Pre-treatment and post-chemoradiotherapy T2-weighted MR images of 74-year-old male patient with a distal tumour primarily staged as cT1-2 (upper row; a = pre-treatment, b = post-treatment, arrowheads indicating intact bowel wall around the tumour), and another 62 year old male patient with a more advanced cT4b tumour invading the dorsal bladder wall (bottom row, c = pre-treatment, d = post-treatment, arrows indicating invasion of the bladder)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig13-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis.complete_actual_source_extent",
+   "name": "Each actual source baseline treated tumour bed and fibrosis",
+   "kind": "finding",
+   "panels": [
+    "b",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "In both cases the tumour has decreased in size and become largely hypointense after CRT, indicating a fibrotic transformation (white arrowheads in b, white arrows in d)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig13-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "rectal_cancer.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "c",
+    "d"
+   ],
+   "field": "source_caption_full",
+   "quote": "another 62 year old male patient with a more advanced cT4b tumour invading the dorsal bladder wall (bottom row, c = pre-treatment, d = post-treatment, arrows indicating invasion of the bladder)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig13-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_MRF_peritoneal_or_adjacent_extension.complete_actual_source_extent",
+   "name": "Each actual MRF peritoneal or adjacent extension",
+   "kind": "finding",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "another 62 year old male patient with a more advanced cT4b tumour invading the dorsal bladder wall (bottom row, c = pre-treatment, d = post-treatment, arrows indicating invasion of the bladder)",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "invading the dorsal bladder wall",
+    "requirement_word": "adjacent extension"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig14-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_resection_anastomosis_flap_stoma_or_device",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_resection_anastomosis_flap_stoma_or_device.complete_actual_source_extent",
+   "name": "Each actual resection anastomosis flap stoma or device",
+   "kind": "finding",
+   "panels": [
+    "a_MRI"
+   ],
+   "field": "source_caption_full",
+   "quote": "With TAMIS and TEM (a), a full-thickness resection of the tumour and the rectal wall results in a focal wall defect and surrounding fibrotic changes on post-operative MRI (white arrowheads)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig14-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis.complete_actual_source_extent",
+   "name": "Each actual source baseline treated tumour bed and fibrosis",
+   "kind": "finding",
+   "panels": [
+    "a_MRI"
+   ],
+   "field": "source_caption_full",
+   "quote": "With TAMIS and TEM (a), a full-thickness resection of the tumour and the rectal wall results in a focal wall defect and surrounding fibrotic changes on post-operative MRI (white arrowheads)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig15-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_resection_anastomosis_flap_stoma_or_device",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_resection_anastomosis_flap_stoma_or_device.complete_actual_source_extent",
+   "name": "Each actual resection anastomosis flap stoma or device",
+   "kind": "finding",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal (a) and axial (b) T2-weighted images of a 41-year-old male patient who underwent an abdominoperineal resection for a ypT3N2 low rectal tumour",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig15-mri-rectal-cancer",
+   "structure_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis",
+   "leaf_id": "rectal_cancer.not_applicable_each_actual_source_baseline_treated_tumour_bed_and_fibrosis.complete_actual_source_extent",
+   "name": "Each actual source baseline treated tumour bed and fibrosis",
+   "kind": "finding",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "Note the extensive post-operative fibrotic changes (white arrows)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig4-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anorectal_junction",
+   "leaf_id": "perianal_fistula.not_applicable_anorectal_junction.complete_actual_source_extent",
+   "name": "Anorectal junction",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal T2-weighted MR image (a) demonstrating the normal anatomy of the anorectal junction (see also Fig. 2a) and the anal verge in a male individual without rectal cancer",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig4-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anal_verge_and_margin",
+   "leaf_id": "perianal_fistula.not_applicable_anal_verge_and_margin.complete_actual_source_extent",
+   "name": "Anal verge and margin",
+   "kind": "structure",
+   "panels": [
+    "a"
+   ],
+   "field": "source_caption_full",
+   "quote": "Sagittal T2-weighted MR image (a) demonstrating the normal anatomy of the anorectal junction (see also Fig. 2a) and the anal verge in a male individual without rectal cancer",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "right internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal T2-weighted MRI in b is an example of a 62 year old male patient with a cT3a tumour (white arrow showing an irregular rectal wall with ± 1 mm perirectal extension) that extends into the anal canal and invades the right internal anal sphincter",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "left internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig5-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.left_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "left puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "c"
+   ],
+   "field": "source_caption_full",
+   "quote": "The coronal image in c is an example of a 59-year-old female patient with a cT4b rectal tumour that invades the internal sphincter on both sides and extends into the external sphincter, levator ani, and puborectalis muscles on the left side",
+   "side": "caption_states_side",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc9849549-fig6-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_mesorectal_fat_and_each_fascial_interface",
+   "leaf_id": "perianal_fistula.not_applicable_mesorectal_fat_and_each_fascial_interface.complete_actual_source_extent",
+   "name": "Mesorectal fat and each fascial interface",
+   "kind": "structure",
+   "panels": [
+    "a",
+    "b"
+   ],
+   "field": "source_caption_full",
+   "quote": "T2-weighted axial MR image a of a male individual demonstrating the mesorectal fascia as a thin hypointense line (arrowheads) surrounding the mesorectal compartment. Coronal image b demonstrating the distal tapering of the mesorectum",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anal_verge_and_margin",
+   "leaf_id": "perianal_fistula.not_applicable_anal_verge_and_margin.complete_actual_source_extent",
+   "name": "Anal verge and margin",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_dentate_line_with_separate_clinical_correlation",
+   "leaf_id": "perianal_fistula.not_applicable_dentate_line_with_separate_clinical_correlation.complete_actual_source_extent",
+   "name": "Dentate line with separate clinical correlation",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anorectal_junction",
+   "leaf_id": "perianal_fistula.not_applicable_anorectal_junction.complete_actual_source_extent",
+   "name": "Anorectal junction",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "left internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "right internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "right external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.left_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "left puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.right_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "right puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram illustrates the anal and perianal anatomy, showing the anal verge (A), anal canal (AC), dentate line (D), anorectal junction (AR), rectum (R), internal anal sphincter (IAS), external anal sphincter (EAS), puborectalis muscle (PR) and levator ani muscle (LA)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig1-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "full"
+   ],
+   "field": "source_caption_full",
+   "quote": "The diagram also shows the four types of perianal fistulae: intersphincteric fistula (1), transsphincteric fistula (2), suprasphincteric fistula (3), and extrasphincteric fistula (4)",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "fistula",
+    "requirement_word": "primary tract"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_ischioanal_fossa_and_fat",
+   "leaf_id": "perianal_fistula.left_ischioanal_fossa_and_fat.complete_actual_source_extent",
+   "name": "left ischioanal fossa and fat",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the high signal intensity fat around the anal canal (AC) and bilateral ischiorectal fossae (IRF)",
+   "side": "caption_states_side",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "ischiorectal fossae",
+    "requirement_word": "ischioanal fossa"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_ischioanal_fossa_and_fat",
+   "leaf_id": "perianal_fistula.right_ischioanal_fossa_and_fat.complete_actual_source_extent",
+   "name": "right ischioanal fossa and fat",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the high signal intensity fat around the anal canal (AC) and bilateral ischiorectal fossae (IRF)",
+   "side": "caption_states_side",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "ischiorectal fossae",
+    "requirement_word": "ischioanal fossa"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "left internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "right internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "right external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.left_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "left puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.right_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "right puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_inner_circular_muscularis_propria",
+   "leaf_id": "perianal_fistula.not_applicable_inner_circular_muscularis_propria.complete_actual_source_extent",
+   "name": "Inner circular muscularis propria",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anal_longitudinal_muscle_and_intersphincteric_plane",
+   "leaf_id": "perianal_fistula.not_applicable_anal_longitudinal_muscle_and_intersphincteric_plane.complete_actual_source_extent",
+   "name": "Anal longitudinal muscle and intersphincteric plane",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal T2-weighted image showing the internal anal sphincter (green line) continuous with the inner circular smooth muscle of the rectum (blue line), external anal sphincter (yellow line), the intersphincteric space in between, the puborectalis muscle (red lines), and the levator ani muscles bilaterally (arrows)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig2-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "C"
+   ],
+   "field": "source_caption_full",
+   "quote": "UB: Urinary bladder.",
+   "side": "not_sided",
+   "evidence": "own_word",
+   "label": "UB"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.left_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "left internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity",
+   "leaf_id": "perianal_fistula.right_internal_anal_sphincter_and_smooth_muscle_continuity.complete_actual_source_extent",
+   "name": "right internal anal sphincter and smooth muscle continuity",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.left_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "left external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component",
+   "leaf_id": "perianal_fistula.right_external_anal_sphincter_and_each_source_resolved_component.complete_actual_source_extent",
+   "name": "right external anal sphincter and each source resolved component",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_anal_longitudinal_muscle_and_intersphincteric_plane",
+   "leaf_id": "perianal_fistula.not_applicable_anal_longitudinal_muscle_and_intersphincteric_plane.complete_actual_source_extent",
+   "name": "Anal longitudinal muscle and intersphincteric plane",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_ischioanal_fossa_and_fat",
+   "leaf_id": "perianal_fistula.left_ischioanal_fossa_and_fat.complete_actual_source_extent",
+   "name": "left ischioanal fossa and fat",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "ischiorectal fossae",
+    "requirement_word": "ischioanal fossa"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig3-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_ischioanal_fossa_and_fat",
+   "leaf_id": "perianal_fistula.right_ischioanal_fossa_and_fat.complete_actual_source_extent",
+   "name": "right ischioanal fossa and fat",
+   "kind": "structure",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial T2-weighted image showing the internal anal sphincter (green line), external anal sphincter (yellow line), the high-signal intersphincteric space between the sphincters, and the ischiorectal fossae (IRF)",
+   "side": "side_not_stated",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "ischiorectal fossae",
+    "requirement_word": "ischioanal fossa"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig22-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation.complete_actual_source_extent",
+   "name": "Each actual internal opening and crypt duct relation",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial STIR T2-weighted image showing a perianal fistula arising from the left posterior anal sphincter region at the 5 o’clock position (arrow) around the anal canal (dot) in the lithotomy position, with the internal opening located 20 mm from the anal verge",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig22-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 53 mm in length and 8 mm in width, extending inferiorly in the left posterior quadrant to form an external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig22-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface.complete_actual_source_extent",
+   "name": "Each actual external opening and skin interface",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 53 mm in length and 8 mm in width, extending inferiorly in the left posterior quadrant to form an external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig22-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "B"
+   ],
+   "field": "source_caption_full",
+   "quote": "UB: Urinary bladder.",
+   "side": "not_sided",
+   "evidence": "own_word",
+   "label": "UB"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig23-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation.complete_actual_source_extent",
+   "name": "Each actual internal opening and crypt duct relation",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial STIR T2-weighted image showing a perianal fistula arising from the posterior anal sphincter region at the 6 o’clock position (arrow) around the anal canal (dot) in the lithotomy position, with the internal opening located approximately 20 mm from the anal verge",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig23-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 35 mm in length and 3 mm in width, extending inferiorly in the posterior midline to form an external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig23-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface.complete_actual_source_extent",
+   "name": "Each actual external opening and skin interface",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 35 mm in length and 3 mm in width, extending inferiorly in the posterior midline to form an external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig24-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation.complete_actual_source_extent",
+   "name": "Each actual internal opening and crypt duct relation",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial DIXON T1-weighted image showing a perianal fistula arising from the right posterior anal sphincter region at the 7 o’clock position (arrow) around the anal canal (dot) in the lithotomy position, with the internal opening located approximately 35 mm from the anal verge",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig24-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 60 mm in length and 3 mm in width, extending inferiorly in the right posterior quadrant to form two external openings",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig24-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface.complete_actual_source_extent",
+   "name": "Each actual external opening and skin interface",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing an intersphincteric fistulous tract measuring 60 mm in length and 3 mm in width, extending inferiorly in the right posterior quadrant to form two external openings",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig24-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_secondary_branch_and_blind_endpoint",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_secondary_branch_and_blind_endpoint.complete_actual_source_extent",
+   "name": "Each actual secondary branch and blind endpoint",
+   "kind": "finding",
+   "panels": [
+    "C",
+    "C+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(C) Sagittal STIR T2-weighted image showing part of the branching fistulous tract and the two external openings",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig24-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "C"
+   ],
+   "field": "source_caption_full",
+   "quote": "UB: Urinary bladder.",
+   "side": "not_sided",
+   "evidence": "own_word",
+   "label": "UB"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig25-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation.complete_actual_source_extent",
+   "name": "Each actual internal opening and crypt duct relation",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial STIR T2-weighted image showing a transsphincteric perianal fistula arising from the right anterior anal sphincter region at the 2 o’clock position (arrow) around the anal canal (dot) in the lithotomy position, with the internal opening located approximately 40 mm from the anal verge",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig25-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing the distal part of the fistulous tract, measuring 70 mm in length and 6 mm in width, extending inferiorly in the right anterior quadrant to form a single external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig25-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_external_opening_and_skin_interface.complete_actual_source_extent",
+   "name": "Each actual external opening and skin interface",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal STIR T2-weighted image showing the distal part of the fistulous tract, measuring 70 mm in length and 6 mm in width, extending inferiorly in the right anterior quadrant to form a single external opening",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig25-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "C"
+   ],
+   "field": "source_caption_full",
+   "quote": "UB: Urinary bladder.",
+   "side": "not_sided",
+   "evidence": "own_word",
+   "label": "UB"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig26-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_horseshoe_or_bilateral_extension",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_horseshoe_or_bilateral_extension.complete_actual_source_extent",
+   "name": "Each actual horseshoe or bilateral extension",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial fat-suppressed T2-weighted image showing a complex transsphincteric perianal fistula arising from the anterior midline anal sphincter region at the 12 o’clock position and extending into both sides of the perineum around the anal canal (dot), forming a horseshoe fistula",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig26-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial fat-suppressed T2-weighted image showing a complex transsphincteric perianal fistula arising from the anterior midline anal sphincter region at the 12 o’clock position and extending into both sides of the perineum around the anal canal (dot), forming a horseshoe fistula",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "fistula",
+    "requirement_word": "primary tract"
+   }
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig26-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_proctitis_skin_change_or_separate_source_finding",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_proctitis_skin_change_or_separate_source_finding.complete_actual_source_extent",
+   "name": "Each actual proctitis skin change or separate source finding",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "Marked skin thickening and a hyperintense area are present in the left medial buttock, consistent with cellulitis (arrows)",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig26-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone",
+   "leaf_id": "perianal_fistula.not_applicable_urinary_bladder_wall_lumen_and_trigone.complete_actual_source_extent",
+   "name": "Urinary bladder wall lumen and trigone",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "UB: Urinary bladder.",
+   "side": "not_sided",
+   "evidence": "own_word",
+   "label": "UB"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig27-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_sinus_without_proven_complete_fistula",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_sinus_without_proven_complete_fistula.complete_actual_source_extent",
+   "name": "Each actual sinus without proven complete fistula",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial post-contrast T1-weighted image showing a small blind-ending sinus tract (filled with yellow color) arising from the posterior midline around the anal canal",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_internal_opening_and_crypt_duct_relation.complete_actual_source_extent",
+   "name": "Each actual internal opening and crypt duct relation",
+   "kind": "finding",
+   "panels": [
+    "A",
+    "A+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(A) Axial fat-suppressed T2-weighted image showing the internal opening of a perianal fistula arising from the posterior midline anal sphincter region",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_primary_tract_wall_lumen_and_crossing.complete_actual_source_extent",
+   "name": "Each actual primary tract wall lumen and crossing",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal fat-suppressed T2-weighted image showing a solitary fistulous tract extending superior to the puborectalis muscle (dot) before dividing into two branches",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_secondary_branch_and_blind_endpoint",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_secondary_branch_and_blind_endpoint.complete_actual_source_extent",
+   "name": "Each actual secondary branch and blind endpoint",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal fat-suppressed T2-weighted image showing a solitary fistulous tract extending superior to the puborectalis muscle (dot) before dividing into two branches",
+   "side": "not_sided",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.left_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.left_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "left puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal fat-suppressed T2-weighted image showing a solitary fistulous tract extending superior to the puborectalis muscle (dot) before dividing into two branches",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.right_puborectalis_and_anorectal_sling",
+   "leaf_id": "perianal_fistula.right_puborectalis_and_anorectal_sling.complete_actual_source_extent",
+   "name": "right puborectalis and anorectal sling",
+   "kind": "structure",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "(B) Coronal fat-suppressed T2-weighted image showing a solitary fistulous tract extending superior to the puborectalis muscle (dot) before dividing into two branches",
+   "side": "side_not_stated",
+   "evidence": "own_word"
+  },
+  {
+   "asset_id": "open-anorectal-pmc13512459-fig28-mri-perianal-fistula",
+   "structure_id": "perianal_fistula.not_applicable_each_actual_supralevator_or_deep_compartment_extension",
+   "leaf_id": "perianal_fistula.not_applicable_each_actual_supralevator_or_deep_compartment_extension.complete_actual_source_extent",
+   "name": "Each actual supralevator or deep compartment extension",
+   "kind": "finding",
+   "panels": [
+    "B",
+    "B+"
+   ],
+   "field": "source_caption_full",
+   "quote": "One branch forms a suprasphincteric tract (short arrow) coursing inferiorly towards the anal canal and opening at the 6 o’clock position, while the second branch extends superiorly through the levator ani muscle to form an extrasphincteric tract (long arrow) opening into the rectum",
+   "side": "not_sided",
+   "evidence": "kind_of",
+   "kind_of": {
+    "caption_word": "extends superiorly through the levator ani muscle",
+    "requirement_word": "supralevator extension"
+   }
+  }
+ ]
+}

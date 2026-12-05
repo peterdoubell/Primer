@@ -12,10 +12,12 @@ jobs:
   quality:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
-    # Large native studies make checkout time variable. Observed checkout
-    # (15m31s) plus the complete suite (20m30s) can exceed a 30-minute job.
+    # Large native studies make checkout time variable, and the complete suite
+    # keeps growing. Observed on 2026-12-04: checkout 2m to 3m (15m31s earlier)
+    # and the complete suite 38m36s to 41m35s. That reached the earlier
+    # 45-minute limit and cancelled runs on main and on pull requests.
     # Keep every check and test, with headroom for source transport and execution.
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       # Matrix jobs run on separate ephemeral VMs, so fixed /tmp paths remain
       # isolated without using the step-only `runner.temp` context here.

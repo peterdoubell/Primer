@@ -26,6 +26,7 @@ FINDINGS_REVIEW = ROOT / 'docs/finding-figure-bindings-20261118/review.json'
 UNLOCKED_REVIEW = ROOT / 'docs/unlocked-figure-bindings-20261118/review.json'
 MODEL_REVIEW = ROOT / 'docs/model-bindings-20261118/review.json'
 LEAF_REVIEW = ROOT / 'docs/leaf-requirement-bindings-20261204/review.json'
+ANORECTAL_REVIEW = ROOT / 'docs/anorectal-figure-bindings-20261204/review.json'
 EMPTY_IDS = re.compile(rb'"structure_ids":\s*\[\s*\]')
 EMPTY_COVERAGE = re.compile(rb'"requirement_coverage":\s*\{\s*\}')
 
@@ -113,14 +114,18 @@ _LEAF = {}
 
 
 def leaf_rows():
-    """Per asset, the leaves the leaf pass added, in the order it added them. Read again only when its review changes."""
-    stamp = (LEAF_REVIEW.stat().st_mtime_ns, LEAF_REVIEW.stat().st_size)
+    """Per asset, the leaves that the leaf pass and then the anorectal pass added, in the order they added them.
+
+    Read again only when one of the two reviews changes."""
+    stamp = tuple((path.stat().st_mtime_ns, path.stat().st_size) for path in (LEAF_REVIEW, ANORECTAL_REVIEW))
     if _LEAF.get('stamp') != stamp:
         review, rows = json.loads(LEAF_REVIEW.read_text()), {}
         for row in review['refined']:
             rows.setdefault(row['asset_id'], []).append(row['leaf_id'])
         for row in review['accepted']:
             rows.setdefault(row['asset_id'], []).append(row['structure_id'])
+        for row in json.loads(ANORECTAL_REVIEW.read_text())['accepted']:
+            rows.setdefault(row['asset_id'], []).append(row['leaf_id'])
         _LEAF.update(stamp=stamp, rows=rows)
     return _LEAF['rows']
 
@@ -128,9 +133,9 @@ def leaf_rows():
 def only_caption_bindings(asset):
     """True when an asset carries no bindings, or exactly its reviewed bindings, all partial.
 
-    The reviews are the four caption passes over figures, the label pass over 3D models (MODEL_REVIEW) and the leaf pass
-    (LEAF_REVIEW). The leaf pass added, after those bindings, the leaves they support and the first bindings of four
-    peritoneal records."""
+    The reviews are the four caption passes over figures, the label pass over 3D models (MODEL_REVIEW), the leaf pass
+    (LEAF_REVIEW) and the anorectal pass (ANORECTAL_REVIEW). The leaf pass added, after those bindings, the leaves they
+    support and the first bindings of four peritoneal records; the anorectal pass bound 28 anorectal figures."""
     wanted = [row['structure_id'] for path in (REVIEW, PASS2_REVIEW, FINDINGS_REVIEW, UNLOCKED_REVIEW, MODEL_REVIEW)
               for row in json.loads(path.read_text())['accepted'] if row['asset_id'] == asset['id']]
     wanted += leaf_rows().get(asset['id'], [])
