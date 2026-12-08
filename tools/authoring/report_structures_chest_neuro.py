@@ -472,16 +472,15 @@ Left saphenous veins | Patent left great and small saphenous veins. | Superficia
 ! Central veins
 ! Axillary and brachial veins
 ! Superficial veins
-> Central veins
-Internal jugular vein | Patent, compressible internal jugular vein. | Thrombus in the internal jugular vein [ ].
-Subclavian vein | Patent subclavian vein with normal respiratory variation and cardiac pulsatility. | Thrombus in the [subclavian / brachiocephalic] vein [ ]. | Loss of pulsatility, suggesting central venous obstruction.
 > Deep veins
+Internal jugular vein | Fully compressible internal jugular vein. | Thrombus in the internal jugular vein [ ].
+Subclavian vein | Patent subclavian vein, with normal respiratory phasicity and cardiac pulsatility. | Thrombus in the [subclavian / brachiocephalic] vein [ ]. | Loss of pulsatility, suggesting central venous obstruction.
 Axillary vein | Fully compressible axillary vein. | [Occlusive / Non-occlusive] thrombus in the axillary vein.
 Brachial veins | Fully compressible brachial veins. | [Occlusive / Non-occlusive] thrombus in the brachial veins.
 Radial and ulnar veins | Compressible radial and ulnar veins. | Thrombus in the [radial / ulnar] veins.
 > Superficial veins
-Cephalic vein | Patent. | Thrombus in the cephalic vein [ ].
-Basilic vein | Patent. | Thrombus in the basilic vein [ ].
+Cephalic vein | Fully compressible cephalic vein. | Thrombus in the cephalic vein [ ].
+Basilic vein | Fully compressible basilic vein. | Thrombus in the basilic vein [ ].
 >
 = Lines and other findings
 

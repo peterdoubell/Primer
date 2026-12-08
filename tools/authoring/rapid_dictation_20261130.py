@@ -120,6 +120,20 @@ TEXT['msk.ultrasound-knee'] = [
     "No Baker's cyst. Normal popliteal vessels.",
     '[]',
 ]
+# Retrograde pyelogram in theatre (Peter, 2026-12-08: "create and assign template for fluoroscopic retrograde
+# pyelogram"): the radiologist reports images the urology team stored in theatre, so the report says where they came
+# from and what the contrast filled, then the template's own normal lines and the pelviureteric junction. Prism's
+# title ("RETRO-GRADE REPORT THEATER IMAGE") has no side, so the bar asks for it.
+TEXT['fl.retrograde-pyelogram'] = [
+    'Intra-operative fluoroscopic images acquired by the urology team.',
+    'Contrast injected via a ureteric catheter outlines the ureter and pelvicalyceal system.',
+    'Normal ureteric calibre and course.',
+    'No ureteric stricture or filling defect.',
+    'Normal pelviureteric junction.',
+    'Non-dilated pelvicalyceal system without filling defect.',
+    'No contrast extravasation.',
+    '[]',
+]
 # Early pregnancy, renal Doppler and carotid duplex (Peter, 2026-11-30: "add measurement blanks to early pregnancy,
 # renal doppler and carotid"): the template's normal report with a blank for each measurement the study reports.
 # The wording is authored here; the kidney lines are his own.
@@ -516,6 +530,10 @@ REFINE = {
                            ('Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O.',
                             'Clear CSF obtained and sent for analysis. Opening pressure = [] cm H2O. Volume = [] mL.')],
     'fl.hip-arthrogram': [('Intra-articular contrast confirmed.', 'Intra-articular contrast confirmed. Volume injected = [] mL.')],
+    # Upper limb DVT (2026-12-08, a reviewer's reading of standard practice): the forearm veins are not part of the
+    # routine study, and a line is reported when there is one, so neither is a normal line of the rapid text.
+    'us.venous-duplex-upper-limb': [('Compressible radial and ulnar veins.', None),
+                                    ('No catheter-related thrombus or other abnormality.', None)],
     'fl.shoulder-arthrogram': [('Intra-articular contrast confirmed.', 'Intra-articular contrast confirmed. Volume injected = [] mL.')],
     'mg.stereotactic-biopsy': [('Stereotactic vacuum-assisted biopsy of the target.',
                                 'Stereotactic vacuum-assisted biopsy of the target. Target = []. Needle gauge = []. Number of specimens = [].')],
