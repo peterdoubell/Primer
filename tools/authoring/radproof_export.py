@@ -11,11 +11,10 @@ Every template opens with the clinical history and the comparison, then the stud
   **__Findings:__**            after a protocol or technique; radiographs, ultrasound and
                                fluoroscopy run from the study title straight into their findings
   **__Impression:__** (dictation) or **__Conclusion:__** (normal report)
-The dictation layout (--dictation) is the live one and differs: the study name first, then
-**__Clinical history:__** [] and **__Comparison:__** [], a plain Protocol: or Technique: with a plain
-Findings: after it (CT and MRI only), the findings, then **__Conclusion:__** [] and **__Recommendation:__** [].
-Each of those four headings keeps its blank beside it: the bar leaves out a line that holds only a blank
-and the heading above it (see dictation_text).
+The dictation layout (--dictation) is the live one and differs: **__Clinical history:__** and
+**__Comparison:__**, each with its blank on the line below, the study name, a plain Protocol: or Technique:
+with a plain Findings: after it (CT and MRI only), the findings, then **__Conclusion:__** and
+**__Recommendation:__**, each with its blank below (see dictation_text).
 The normal-report layout writes one sentence per line. Every line reads on its own, adjective first: a
 bare "Normal." under Spleen is written "Normal spleen.", and a line that two sections share takes its
 heading ("Right vertebral artery: patent ..."). Headings under one subheading that are normal in the same
@@ -126,9 +125,9 @@ def sentences(text):
 HISTORY = ['**__Clinical history:__**', '[]', '', '**__Comparison:__**', '[]', '']
 # Bold and underline only for headings (Peter's M3GAN layout, 2026-11-19): every section heading is both,
 # as RadProof sets out a section heading; subheadings and the headings with a blank are plain.
-# The dictation layout's own four headings, each with its blank beside it (see dictation_text).
-OPENING = ['**__Clinical history:__** []', '', '**__Comparison:__** []', '']
-CLOSING = ['**__Conclusion:__** []', '', '**__Recommendation:__** []']
+# The dictation layout's own four headings, each with its blank on the line below (see dictation_text).
+OPENING = ['**__Clinical history:__**', '[]', '', '**__Comparison:__**', '[]', '']
+CLOSING = ['**__Conclusion:__**', '[]', '', '**__Recommendation:__**', '[]']
 SECTION = {name + ':': '**__' + name + ':__**' for name in ('Protocol', 'Technique', 'Findings', 'Impression', 'Recommendation')}
 
 
@@ -138,22 +137,23 @@ def title_heading(title):
 
 
 def dictation_text(item, acquisition, title):
-    """The study name, then clinical history, comparison, the protocol or technique, the findings, conclusion and
-    recommendation.
+    """Clinical history, comparison, the study name, the protocol or technique, the findings, conclusion and
+    recommendation: Peter's "goal state" photo of an abdominal radiograph report (2026-12-01).
 
-    The study name is the first line because the bar takes a template's first line for the study title. Each of the
-    four section headings every report has is bold and underlined with its blank beside it, on one line: the bar
-    leaves out a line that holds only a blank, and with it a heading that then has nothing under it (Peter's photos
-    of an MRI shoulder, 2026-11-30, and a soft tissue ultrasound, 2026-12-01: the headings were stored, with the
-    blank on the line below, and none reached Prism). Protocol, Technique and Findings are subheadings, typed plain
-    (Peter: "protocol/findings subheadings should not be bolded"), and Findings stands only under a protocol or
-    technique, to part the findings from it: an ultrasound or a radiograph has its findings straight under the
-    comparison (Peter, 2026-12-01: "Findings subheading not required for ultrasound").
+    Each of the four section headings is bold and underlined with its blank on the line below it, and the findings
+    start straight under the study name. Protocol, Technique and Findings are subheadings, typed plain (Peter:
+    "protocol/findings subheadings should not be bolded"), and Findings stands only under a protocol or technique,
+    to part the findings from it (Peter: "Findings subheading not required for ultrasound").
 
-    Peter's photo of abdominal radiographs (2026-12-01) confirmed this form reaches Prism whole. His "goal state"
-    (history and comparison first, each blank on the line below) replaced it that day, and on 2026-12-07 his photos
-    of finger radiographs and a shoulder ultrasound showed the four headings dropped again although RadProof had
-    stored them: he chose to switch every template back to this form ("Yes, switch all")."""
+    What the bar has done with this form, from his photos: on 2026-11-30 it left out all four headings (an MRI
+    shoulder), and with the study name first as well (a soft tissue ultrasound, 2026-12-01); with the blank
+    beside the heading and the study name first it kept them all. He was told so and chose this layout
+    ("Apply it anyway").
+
+    On 2026-12-07 every template was switched to the beside form after his finger and shoulder reports lost
+    their headings; on 2026-12-08 his chest radiograph showed F9 (the tidy) removing every section still left
+    blank, which most likely explains those reports. He chose this layout again: "f8 should insert what I want
+    regardless of f9 layout"."""
     draft = rt.render_dictation(item, acquisition)
     study = draft['text'].split('\n\n', 2)[2]
     closing = '\n\nImpression:\n[]\n\nRecommendation:\n[]'
@@ -167,7 +167,7 @@ def dictation_text(item, acquisition, title):
         body = [acquisition + ':', study[2], '', 'Findings:', *study[5:]]
     else:
         body = study[1:]
-    return '\n'.join([title_heading(name), *OPENING, *body, '', *CLOSING])
+    return '\n'.join([*OPENING, title_heading(name), *body, '', *CLOSING])
 
 
 def export(*, dictation=False):
