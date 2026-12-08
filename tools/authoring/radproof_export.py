@@ -173,7 +173,7 @@ def dictation_text(item, acquisition, title):
 def export(*, dictation=False):
     library = rt.library()
     prism = json.loads((DATA / 'prism-titles.json').read_text())
-    practice = {n['name'].lower() for n in json.loads((DATA / 'radproof-practice-library.json').read_text())['templates']}
+    practice = {n['name'].lower(): n['name'] for n in json.loads((DATA / 'radproof-practice-library.json').read_text())['templates']}
     out, names = [], set()
     for identifier, item in library.items():
         if identifier in prism['not_performed_studies']:
@@ -181,8 +181,9 @@ def export(*, dictation=False):
         title = study_title(item['title'])
         name = title.replace('{Side} ', '').replace('{side} ', '')
         name = re.sub(r'[^A-Za-z0-9 ,()&+\'.\-]', ' ', name[0].upper() + name[1:]).replace('  ', ' ').strip()
-        if name.lower() in practice:
-            name += ' (Primer)'  # a practice name would replace the practice's own normal
+        # A personal template with a practice template's name replaces it for that profile. Peter uses only his
+        # own (2026-12-03): beside the practice's "MRI shoulder", his "MRI shoulder (Primer)" was passed over at F8.
+        name = practice.get(name.lower(), name)
         base, n = name, 2
         while name.lower() in names:
             name, n = f'{base} ({n})', n + 1
