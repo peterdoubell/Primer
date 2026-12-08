@@ -170,10 +170,124 @@ def dictation_text(item, acquisition, title):
     return '\n'.join([*OPENING, title_heading(name), *body, '', *CLOSING])
 
 
+# The practice's own templates that answer to the same Prism titles as one of Peter's (2026-12-08, Peter: "Yes,
+# replace them", after asking that every template be "all the same"). A personal template with a practice
+# template's name replaces it for his profile, so the one Peter template that reports each study takes the practice
+# name; F8 then has only his layout to insert.
+PRACTICE_NAMES = {
+    'Abdominal and erect chest radiographs': 'xr.acute-abdomen-series',
+    'Abdominal radiograph': 'xr.abdomen',
+    'Acromioclavicular joint radiograph': 'xr.ac-joints',
+    'Ankle radiograph': 'xr.ankle',
+    'Ankle stress radiograph': 'xr.ankle-stress',
+    'Bone age': 'xr.bone-age',
+    'Bone densitometry': 'dxa.bone-densitometry',
+    'Calcaneus radiograph': 'xr.calcaneus',
+    'Cervical spine flexion and extension radiographs': 'xr.cervical-spine-flexion-extension',
+    'Cervical spine radiograph': 'xr.spine-cervical',
+    'Chest radiograph': 'ra.chest-radiography',
+    'Clavicle radiograph': 'xr.clavicle',
+    'Contrast enema': 'fl.contrast-enema',
+    'CT abdomen and pelvis': 'ra.acute-abdomen',
+    'CT abdomen and pelvis (multiphase)': 'ct.abdomen-multiphase',
+    'CT angiogram of the brain': 'ct.angiogram-brain',
+    'CT angiogram of the lower limbs': 'ct.angiogram-lower-limbs',
+    'CT angiogram of the neck vessels': 'ct.angiogram-carotids',
+    'CT angiogram of the upper limb': 'ct.angiogram-upper-limb',
+    'CT aortogram': 'ra.ct-acute-aortic-syndrome',
+    'CT brain': 'neuro.ct-brain-routine',
+    'CT calcium score': 'ct.calcium-score',
+    'CT chest': 'ra.ct-mediastinum',
+    'CT chest high resolution': 'ra.hrct-lung',
+    'CT chest, abdomen and pelvis': 'ct.chest-abdomen-pelvis',
+    'CT neck': 'ct.neck',
+    'CT pelvis': 'ct.pelvis',
+    'CT sinuses': 'ct.sinuses',
+    'CT skull base to pubic symphysis': 'ct.oncology-staging',
+    'CT trauma (pan-scan)': 'ct.trauma-panscan',
+    'Elbow radiograph': 'xr.elbow',
+    'Facial bones radiograph': 'xr.facial-bones',
+    'Femur radiograph': 'xr.femur',
+    'Finger radiograph': 'xr.finger',
+    'Foot radiograph': 'xr.foot',
+    'Forearm radiograph': 'xr.forearm',
+    'Hand radiograph': 'xr.hand',
+    'Hip radiograph': 'xr.hip',
+    'Humerus radiograph': 'xr.humerus',
+    'Immigration chest radiograph': 'xr.chest-immigration',
+    'Knee radiograph': 'xr.knee',
+    'Lateral cephalogram': 'xr.cephalogram',
+    'Lower leg radiograph': 'xr.tibia-fibula',
+    'Lower limb alignment radiograph': 'xr.lower-limb-alignment',
+    'Lumbar spine flexion and extension radiographs': 'xr.lumbar-spine-flexion-extension',
+    'Lumbar spine radiograph': 'xr.spine-lumbar',
+    'Mandible radiograph': 'xr.mandible',
+    'MR angiogram of the brain': 'mri.angiogram-brain',
+    'MR angiogram of the neck vessels': 'mri.angiogram-carotids',
+    'MRI internal auditory canals': 'ra.tinnitus',
+    'MRI liver and pancreas': 'ra.liver-masses',
+    'MRI neck': 'ra.mri-neck-spaces',
+    'MRI prostate': 'ra.mri-prostate',
+    'MRI rectum': 'ra.mri-rectal-cancer',
+    'Orbits radiograph': 'xr.orbits',
+    'Pelvis and hip radiograph': 'xr.pelvis-hips',
+    'Retrograde pyelogram in theatre': 'fl.retrograde-pyelogram',
+    'Rib radiograph': 'xr.ribs',
+    'Sacroiliac joint radiograph': 'xr.sacroiliac',
+    'Sacrum and coccyx radiograph': 'xr.sacrum-coccyx',
+    'Scaphoid radiograph': 'xr.scaphoid',
+    'Scapula radiograph': 'xr.scapula',
+    'Scoliosis radiograph': 'xr.scoliosis',
+    'Sesamoid radiograph': 'xr.sesamoid',
+    'Shoulder radiograph': 'xr.shoulder',
+    'Sinuses radiograph': 'xr.sinuses',
+    'Skull radiograph': 'xr.skull',
+    'Soft tissue neck radiograph': 'xr.soft-tissue-neck',
+    'Standing foot radiographs (both)': 'xr.standing-feet',
+    'Standing knee radiographs (both)': 'xr.standing-knees',
+    'Sternoclavicular joint radiograph': 'xr.sternoclavicular',
+    'Sternum radiograph': 'xr.sternum',
+    'Temporomandibular joint radiograph': 'xr.tmj',
+    'Thoracic spine radiograph': 'xr.spine-thoracic',
+    'Toe radiograph': 'xr.toe',
+    'Ultrasound abdomen and pelvis (female)': 'us.abdomen-pelvis-female',
+    'Ultrasound abdomen and pelvis (male)': 'us.abdomen-pelvis-male',
+    'Ultrasound both lower limb veins': 'us.lower-limb-veins-bilateral',
+    'Ultrasound breasts': 'ra.ultrasound-breast',
+    'Ultrasound carotid Doppler': 'ra.carotid-obstruction',
+    'Ultrasound infant hips': 'ra.ultrasound-ddh',
+    'Ultrasound lower limb veins': 'us.venous-duplex-lower-limb',
+    'Ultrasound neck': 'us.soft-tissue-neck',
+    'Ultrasound neonatal brain': 'ra.ultrasound-neonatal-brain',
+    'Ultrasound pelvis': 'ra.ultrasound-acute-gynaecology',
+    'Ultrasound pleural space': 'ra.thoracic-ultrasound',
+    'Ultrasound renal tract': 'us.renal-bladder',
+    'Ultrasound-guided biopsy': 'template:biopsy-safety-report',
+    'Wrist radiograph': 'xr.wrist',
+}
+# Practice templates whose study one of Peter's already reports under another name (or under the practice's own
+# name for a related study, as his mammogram and breast ultrasound does): a copy of his template under
+# the practice name hides the practice's own. A copy has no Prism titles of its own: his template keeps those.
+PRACTICE_COPIES = {
+    'Unilateral mammogram and breast ultrasound': 'mg.mammogram-ultrasound',
+    'Mobile chest radiograph': 'ra.chest-radiography',
+    'Ultrasound chest wall': 'msk.ultrasound-soft-tissue-mass',
+    'Ultrasound lower limb soft tissues': 'msk.ultrasound-soft-tissue-mass',
+    'Ultrasound upper limb soft tissues': 'msk.ultrasound-soft-tissue-mass',
+}
+
+
+def practice_copies(templates):
+    """Copies of Peter's templates under the practice names in PRACTICE_COPIES."""
+    by_id = {template['id']: template for template in templates}
+    return [{'id': identifier, 'name': name, 'names': [], 'text': by_id[identifier]['text'], 'copy': True}
+            for name, identifier in PRACTICE_COPIES.items()]
+
+
 def export(*, dictation=False):
     library = rt.library()
     prism = json.loads((DATA / 'prism-titles.json').read_text())
-    practice = {n['name'].lower() for n in json.loads((DATA / 'radproof-practice-library.json').read_text())['templates']}
+    practice = {n['name'].lower(): n['name'] for n in json.loads((DATA / 'radproof-practice-library.json').read_text())['templates']}
     out, names = [], set()
     for identifier, item in library.items():
         if identifier in prism['not_performed_studies']:
@@ -181,8 +295,10 @@ def export(*, dictation=False):
         title = study_title(item['title'])
         name = title.replace('{Side} ', '').replace('{side} ', '')
         name = re.sub(r'[^A-Za-z0-9 ,()&+\'.\-]', ' ', name[0].upper() + name[1:]).replace('  ', ' ').strip()
-        if name.lower() in practice:
-            name += ' (Primer)'  # a practice name would replace the practice's own normal
+        # A personal template with a practice template's name replaces it for that profile. Peter uses only his
+        # own (2026-12-03): beside the practice's "MRI shoulder", his "MRI shoulder (Primer)" was passed over at F8.
+        name = practice.get(name.lower(), name)
+        name = {v: k for k, v in PRACTICE_NAMES.items()}.get(identifier, name)
         base, n = name, 2
         while name.lower() in names:
             name, n = f'{base} ({n})', n + 1
@@ -212,5 +328,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dictation', action='store_true', help='Export the editable dictation templates.')
     result = export(dictation=parser.parse_args().dictation)
+    result += practice_copies(result)
     sys.stdout.write(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
     print(len(result), 'templates;', sum(len(t['names']) for t in result), 'Prism titles', file=sys.stderr)
