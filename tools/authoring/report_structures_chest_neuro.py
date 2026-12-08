@@ -441,47 +441,46 @@ Lung apex, soft tissues and bones | Clear lung apex. No soft tissue or bone abno
 ## us.venous-duplex-lower-limb
 ! Femoral and popliteal veins
 > Deep veins
-Common femoral vein | Fully compressible common femoral vein with spontaneous, phasic flow. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the common femoral vein, extending [ ].
-Femoral and deep femoral veins | Fully compressible femoral and deep femoral veins. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the [femoral / deep femoral] vein, extending [ ].
-Popliteal vein | Fully compressible popliteal vein. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the popliteal vein, extending [ ].
-= Calf veins -> Posterior tibial and peroneal veins
-Gastrocnemius and soleal veins | Compressible gastrocnemius and soleal veins. | Thrombus in the [gastrocnemius / soleal] veins.
+Common femoral vein | Fully compressible common femoral vein. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the common femoral vein, extending [ ].
+Femoral and deep femoral veins | Fully compressible femoral vein and proximal deep femoral vein. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the [femoral / deep femoral] vein, extending [ ].
+Popliteal vein | Fully compressible popliteal vein with phasic flow. | [Occlusive / Non-occlusive] [acute / chronic] thrombus in the popliteal vein, extending [ ].
+= Calf veins -> Posterior tibial and peroneal veins | Fully compressible posterior tibial and peroneal veins.
+Gastrocnemius and soleal veins | Fully compressible gastrocnemius and soleal veins. | Thrombus in the [gastrocnemius / soleal] veins.
 > Superficial veins
-Great saphenous vein | Patent, compressible great saphenous vein and saphenofemoral junction. | Thrombus in the great saphenous vein, [ ] cm from the saphenofemoral junction.
-Small saphenous vein | Patent, compressible small saphenous vein. | Thrombus in the small saphenous vein, [ ] cm from the saphenopopliteal junction.
+Great saphenous vein | Fully compressible great saphenous vein at the saphenofemoral junction. | Thrombus in the great saphenous vein, [ ] cm from the saphenofemoral junction.
+Small saphenous vein | Fully compressible small saphenous vein at the saphenopopliteal junction. | Thrombus in the small saphenous vein, [ ] cm from the saphenopopliteal junction.
 >
-= Iliac veins
-= Popliteal fossa and soft tissues
+= Iliac veins -> Iliac veins | Symmetrical phasic flow in both common femoral veins.
+= Popliteal fossa and soft tissues -> Popliteal fossa and soft tissues | No Baker's cyst or soft tissue collection.
 
 ## us.lower-limb-veins-bilateral
 ! Deep veins
 ! Calf veins
 > Right leg
-Right femoral and popliteal veins | Fully compressible right common femoral, femoral and popliteal veins. | [Occlusive / Non-occlusive] thrombus in the right [common femoral / femoral / popliteal] vein.
-Right calf veins | Compressible right posterior tibial, peroneal and muscular veins. | Thrombus in the right [posterior tibial / peroneal / gastrocnemius / soleal] veins.
-Right saphenous veins | Patent right great and small saphenous veins. | Superficial thrombophlebitis of the right [great / small] saphenous vein.
+Right femoral and popliteal veins | Fully compressible right common femoral, femoral, proximal deep femoral and popliteal veins. | [Occlusive / Non-occlusive] thrombus in the right [common femoral / femoral / popliteal] vein.
+Right calf veins | Fully compressible right posterior tibial, peroneal, gastrocnemius and soleal veins. | Thrombus in the right [posterior tibial / peroneal / gastrocnemius / soleal] veins.
+Right saphenous veins | Fully compressible right great saphenous vein at the saphenofemoral junction. Fully compressible right small saphenous vein at the saphenopopliteal junction. | Superficial thrombophlebitis of the right [great / small] saphenous vein.
 > Left leg
-Left femoral and popliteal veins | Fully compressible left common femoral, femoral and popliteal veins. | [Occlusive / Non-occlusive] thrombus in the left [common femoral / femoral / popliteal] vein.
-Left calf veins | Compressible left posterior tibial, peroneal and muscular veins. | Thrombus in the left [posterior tibial / peroneal / gastrocnemius / soleal] veins.
-Left saphenous veins | Patent left great and small saphenous veins. | Superficial thrombophlebitis of the left [great / small] saphenous vein.
+Left femoral and popliteal veins | Fully compressible left common femoral, femoral, proximal deep femoral and popliteal veins. | [Occlusive / Non-occlusive] thrombus in the left [common femoral / femoral / popliteal] vein.
+Left calf veins | Fully compressible left posterior tibial, peroneal, gastrocnemius and soleal veins. | Thrombus in the left [posterior tibial / peroneal / gastrocnemius / soleal] veins.
+Left saphenous veins | Fully compressible left great saphenous vein at the saphenofemoral junction. Fully compressible left small saphenous vein at the saphenopopliteal junction. | Superficial thrombophlebitis of the left [great / small] saphenous vein.
 >
-= Flow
+= Flow -> Flow | Symmetrical phasic flow in both common femoral veins. Phasic flow in both popliteal veins.
 = Superficial veins and popliteal fossae -> Popliteal fossae and soft tissues | No Baker's cyst or soft tissue collection.
 
 ## us.venous-duplex-upper-limb
 ! Central veins
 ! Axillary and brachial veins
 ! Superficial veins
-> Central veins
-Internal jugular vein | Patent, compressible internal jugular vein. | Thrombus in the internal jugular vein [ ].
-Subclavian vein | Patent subclavian vein with normal respiratory variation and cardiac pulsatility. | Thrombus in the [subclavian / brachiocephalic] vein [ ]. | Loss of pulsatility, suggesting central venous obstruction.
 > Deep veins
+Internal jugular vein | Fully compressible internal jugular vein. | Thrombus in the internal jugular vein [ ].
+Subclavian vein | Patent subclavian vein, with normal respiratory phasicity and cardiac pulsatility. | Thrombus in the [subclavian / brachiocephalic] vein [ ]. | Loss of pulsatility, suggesting central venous obstruction.
 Axillary vein | Fully compressible axillary vein. | [Occlusive / Non-occlusive] thrombus in the axillary vein.
 Brachial veins | Fully compressible brachial veins. | [Occlusive / Non-occlusive] thrombus in the brachial veins.
 Radial and ulnar veins | Compressible radial and ulnar veins. | Thrombus in the [radial / ulnar] veins.
 > Superficial veins
-Cephalic vein | Patent. | Thrombus in the cephalic vein [ ].
-Basilic vein | Patent. | Thrombus in the basilic vein [ ].
+Cephalic vein | Fully compressible cephalic vein. | Thrombus in the cephalic vein [ ].
+Basilic vein | Fully compressible basilic vein. | Thrombus in the basilic vein [ ].
 >
 = Lines and other findings
 
