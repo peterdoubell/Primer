@@ -260,7 +260,7 @@ def test_the_soft_tissue_neck_ultrasound_surveys_the_whole_neck():
     assert PRISM['practice_studies']['Ultrasound neck'] == 'us.soft-tissue-neck'
     dictation = {template['id']: template for template in radproof_export.export(dictation=True)}
     neck = dictation['us.soft-tissue-neck']
-    assert neck['name'] == 'Ultrasound soft tissue neck'
+    assert neck['name'] == 'Ultrasound neck'  # the practice's name, so it replaces the practice's own
     # Its dictation text is rapid text since 2026-11-30: the area of concern, then the normal neck already written.
     assert '**__Ultrasound soft tissue neck:__**\n**__Clinical history:__** []\n\n**__Comparison:__** []\n\nArea of concern = [].\nNormal parotid and submandibular glands.\n' in neck['text']
     # The click builder has the same structures, every finding enumerated.
@@ -327,7 +327,7 @@ def test_ct_chest_abdomen_and_pelvis_is_the_staging_scan_without_the_neck():
     assert PRISM['titles']['ra.recist'] == ['CT chest abdomen and pelvis RECIST baseline', 'CT CAP baseline']
     assert PRISM['practice_studies']['CT chest, abdomen and pelvis'] == 'ct.chest-abdomen-pelvis'
     dictation = {template['id']: template for template in radproof_export.export(dictation=True)}
-    assert dictation['ct.chest-abdomen-pelvis']['name'] == 'CT chest, abdomen and pelvis with contrast'
+    assert dictation['ct.chest-abdomen-pelvis']['name'] == 'CT chest, abdomen and pelvis'  # the practice's name
     assert dictation['ct.chest-abdomen-pelvis']['text'].startswith(
         '**__CT chest, abdomen and pelvis with contrast:__**\n**__Clinical history:__** []\n\n**__Comparison:__** []\n\n'
         'Technique:\nArterial phase chest and upper abdomen. Portal venous abdomen and pelvis.\n\n'
@@ -399,7 +399,7 @@ def test_densitometry_keeps_peters_line_for_each_site():
         'Clinical history:\n[]\n\nComparison:\n[]\n\nBone densitometry (DXA)\n' + lines
         + '\n\nImpression:\n[]\n\nRecommendation:\n[]')
     exported = {template['id']: template for template in radproof_export.export(dictation=True)}[identifier]
-    assert exported['name'] == 'Bone densitometry (DXA)'
+    assert exported['name'] == 'Bone densitometry'  # the practice's name
     assert exported['text'] == (
         '**__Bone densitometry (DXA):__**\n**__Clinical history:__** []\n\n**__Comparison:__** []\n\n' + lines
         + '\n\n**__Conclusion:__** []\n\n**__Recommendation:__** []')
