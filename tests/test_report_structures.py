@@ -591,6 +591,8 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     # A title the practice files under several studies ("MRI PELVIS") is carried by each Primer template of those studies,
     # so the study no longer opens with the practice's own text, without the house headings.
     assert PRISM['shared_titles'] == practice.SHARED
+    # Prism's "SKULL BASE TO SYMPH PUBIS/CONTRAST" offers the oncology staging and the trauma pan-scan (Peter, 2026-12-10).
+    assert practice.SHARED['skull base to symph pubis/contrast'] == ['ct.oncology-staging', 'ct.trauma-panscan']
     for title, owners in practice.SHARED.items():
         assert title.lower() not in owner and len(owners) > 1
         for identifier in owners:

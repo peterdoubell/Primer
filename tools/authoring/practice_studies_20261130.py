@@ -100,6 +100,10 @@ SHARED = {
     'MRI pelvis': ['mri.female-pelvis', 'ra.mri-prostate', 'ra.mri-rectal-cancer', 'ra.mri-perianal-fistula'],
     **{title: ['us.abdomen-pelvis-female', 'us.abdomen-pelvis-male'] for title in (
         'ultrasound abdomen and pelvis', 'U/S abdomen and pelvis', 'abdominal and pelvic ultrasound', 'sonar abdomen and pelvis')},
+    # Prism's "SKULL BASE TO SYMPH PUBIS/CONTRAST" (Peter, 2026-12-10: "should link to templates for either trauma
+    # pan-scan or onco"): both templates are offered for it, and he picks one.
+    **{title: ['ct.oncology-staging', 'ct.trauma-panscan'] for title in (
+        'skull base to symph pubis/contrast', 'skull base to symph pubis')},
 }
 
 BONE_CT = 'Unenhanced; thin bone-kernel axial with sagittal and coronal reformats.'
