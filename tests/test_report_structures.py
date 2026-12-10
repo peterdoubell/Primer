@@ -676,7 +676,8 @@ def test_chest_radiograph_is_peters_own_report():
     lines = ('Major airways patent and undisplaced.\nNormal cardiomediastinal contours.\nCardiothoracic ratio = []\n'
              'Normal bronchovascular markings.\nNormal pulmonary insufflation.\nNo confluent airspace opacification.\n'
              'No pulmonary nodules, masses or cavities.\nNo pleural effusion or pneumothorax.\nNo sinister bone lesions.\n[]\n\n')
-    exported = {template['name']: template['text'] for template in radproof_export.export(dictation=True)}
+    templates = radproof_export.export(dictation=True)
+    exported = {template['name']: template['text'] for template in [*templates, *radproof_export.practice_copies(templates)]}
     for name in ('Chest radiograph', 'Mobile chest radiograph'):
         assert '**__Chest radiograph{s}:__**\n' + lines + '**__Conclusion:__**' in exported[name], name
 
