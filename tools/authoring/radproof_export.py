@@ -140,6 +140,16 @@ def title_heading(title):
     return '**__' + title + ':__**'
 
 
+# A protocol in parts, each named and starting a sentence ("Brain: Axial T2 ... Orbits: Axial ..."), as in Peter's own MRI
+# brain protocol (2026-12-10): each name on a line of its own, its sequences on the line under it.
+PROTOCOL_PART = re.compile(r'(?:^|(?<=\. ))((?:Brain|Orbits|Internal auditory meatus)): (?=[A-Z0-9])')
+
+
+def protocol_lines(protocol):
+    """The protocol's lines: one, or a name and its sequences for each part of a protocol in parts."""
+    return [part.strip() for part in PROTOCOL_PART.sub(r'\n\1:\n', protocol).strip().split('\n')]
+
+
 def dictation_text(item, acquisition, title):
     """Clinical history, comparison, the study name, the protocol or technique, the findings, conclusion and
     recommendation: Peter's own layout (his typed knee and MRI brain reports, 2026-12-08), each of the four
@@ -168,7 +178,7 @@ def dictation_text(item, acquisition, title):
     name = draft['title'] if draft['title'] != item['title'] else title
     if acquisition:
         assert study[1] == acquisition + ':' and study[3:5] == ['', 'Findings:']
-        body = [acquisition + ':', study[2], '', 'Findings:', *study[5:]]
+        body = [acquisition + ':', *protocol_lines(study[2]), '', 'Findings:', *study[5:]]
     else:
         body = study[1:]
     return '\n'.join([*OPENING, title_heading(name), *body, '', *CLOSING])

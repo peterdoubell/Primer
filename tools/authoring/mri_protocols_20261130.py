@@ -14,8 +14,18 @@ from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[2] / 'data' / 'radiology' / 'report-templates'
 UNCHANGED = {'neuro.mri-spine-cervical'}  # Peter's own protocol (2026-11-19: "keep protocol unchanged")
+# Peter's own MRI brain protocol as he types it (2026-12-10), outside the house wording of the others ("DWI with ADC", "after
+# gadolinium").
+OWN = {'neuro.mri-brain-routine', 'mri.brain-contrast'}
 
 BRAIN = 'Sagittal T1. Axial T2, FLAIR and T1, 5 mm. Axial DWI with ADC (b 0 and 1000). Axial SWI. Coronal T2.'
+BRAIN_OWN = ('Brain: Axial T2 FLAIR fat-sat, axial DWI and SWI, sagittal T1 FLAIR, axial and coronal T2. Axial T1. '
+             'Orbits: Axial and coronal T1 fat-sat. '
+             'Internal auditory meatus: 3D axial T2 CUBE (0.6 mm slice thickness).')
+BRAIN_OWN_CONTRAST = ('Brain: Axial T2 FLAIR fat-sat, axial DWI and SWI, sagittal T1 FLAIR, axial and coronal T2. Axial T1. Axial and '
+                      'coronal T1 postcontrast, 3D axial T1 MP-RAGE. '
+                      'Orbits: Axial and coronal T1 fat-sat pre and postcontrast. '
+                      'Internal auditory meatus: 3D axial T2 CUBE (0.6 mm slice thickness).')
 NECK = ('Axial and coronal T1 and T2 fat-sat, 3 to 4 mm, skull base to thoracic inlet. Axial DWI with ADC (b 0 and 1000). '
         'Axial and coronal T1 fat-sat after gadolinium.')
 LIVER = ('Axial and coronal T2 single-shot, axial T2 fat-sat. Axial in and opposed phase T1. Axial DWI with ADC (b 50, 400 and 800). '
@@ -40,8 +50,10 @@ SHOULDER = ('Axial PD fat-sat, acromioclavicular joint to axillary recess. Obliq
 
 PROTOCOLS = {
     # Brain: ACR-ASNR-SPR practice parameter for MRI of the brain; indication protocols as named.
-    'neuro.mri-brain-routine': BRAIN,
-    'mri.brain-contrast': BRAIN + ' Axial and coronal T1 and 3D T1 after gadolinium.',
+    # Peter's own MRI brain protocol (his typed report, 2026-12-10), brain, orbits and internal auditory meatus each named
+    # (the RadProof export puts each name on a line of its own); the unenhanced study leaves out what follows gadolinium.
+    'neuro.mri-brain-routine': BRAIN_OWN,
+    'mri.brain-contrast': BRAIN_OWN_CONTRAST,
     'mri.brain-stroke': ('Axial DWI with ADC (b 0 and 1000), FLAIR, T2 and SWI. 3D time-of-flight MR angiogram of the circle of Willis. '
                          'Contrast-enhanced MR angiogram of the neck vessels and perfusion where they change treatment.'),
     'mri.brain-haemorrhage': ('Sagittal T1. Axial T1, T2, FLAIR, DWI with ADC (b 0 and 1000) and SWI. 3D time-of-flight MR angiogram of the '
