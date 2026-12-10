@@ -670,6 +670,17 @@ def test_mri_brain_is_peters_own_report():
         'mri.brain-contrast', 'neuro.mri-brain-routine']
 
 
+def test_chest_radiograph_is_peters_own_report():
+    """Peter, 2026-12-10: "update chest radiograph template", with a photo of his own typed chest report: his lines
+    word for word, for the chest radiograph and its mobile copy."""
+    lines = ('Major airways patent and undisplaced.\nNormal cardiomediastinal contours.\nCardiothoracic ratio = []\n'
+             'Normal bronchovascular markings.\nNormal pulmonary insufflation.\nNo confluent airspace opacification.\n'
+             'No pulmonary nodules, masses or cavities.\nNo pleural effusion or pneumothorax.\nNo sinister bone lesions.\n[]\n\n')
+    exported = {template['name']: template['text'] for template in radproof_export.export(dictation=True)}
+    for name in ('Chest radiograph', 'Mobile chest radiograph'):
+        assert '**__Chest radiograph{s}:__**\n' + lines + '**__Conclusion:__**' in exported[name], name
+
+
 def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
     """Peter, 2026-11-30: "add protocol and findings subheadings to all MRIs (with international standard protocols
     detailed)". Every performed MRI prints Protocol and Findings, and its protocol is written out in sentences

@@ -622,6 +622,21 @@ CONTRAST_AT = OWN_REPORT['neuro.mri-brain-routine'].index('Normal orbital conten
 OWN_REPORT['mri.brain-contrast'] = [*OWN_REPORT['neuro.mri-brain-routine'][:CONTRAST_AT], '[] enhancement.',
                                     *OWN_REPORT['neuro.mri-brain-routine'][CONTRAST_AT:]]
 
+# Chest radiograph (Peter, 2026-12-10: "update chest radiograph template", with a photo of his own typed chest report):
+# his lines word for word, the cardiothoracic ratio a blank as he leaves it. The mobile chest radiograph is a copy.
+OWN_REPORT['ra.chest-radiography'] = [
+    'Major airways patent and undisplaced.',
+    'Normal cardiomediastinal contours.',
+    'Cardiothoracic ratio = []',
+    'Normal bronchovascular markings.',
+    'Normal pulmonary insufflation.',
+    'No confluent airspace opacification.',
+    'No pulmonary nodules, masses or cavities.',
+    'No pleural effusion or pneumothorax.',
+    'No sinister bone lesions.',
+    '[]',
+]
+
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -633,8 +648,9 @@ def rapid(identifier, item):
 
 def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
-    if identifier in OWN_REPORT:
-        return uniform(OWN_REPORT[identifier])
+    if identifier in OWN_REPORT:  # as he types it, with its one free line last
+        assert OWN_REPORT[identifier][-1] == '[]' and OWN_REPORT[identifier].count('[]') == 1, identifier
+        return list(OWN_REPORT[identifier])
     if identifier in TEXT:
         return uniform(TEXT[identifier])
     multi_region = identifier in radproof_export.MULTI_REGION
