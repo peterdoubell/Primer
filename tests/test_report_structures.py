@@ -511,6 +511,8 @@ def test_every_rapid_text_has_one_format():
         lines = rapid.lines(identifier, library[identifier])
         assert lines[-1] == '[]' and lines.count('[]') == 1, identifier  # one free line, last
         groups = {section.get('group') for section in library[identifier]['sections']}
+        if identifier in rapid.OWN_REPORT:
+            continue  # Peter's own MRI brain findings, word for word (2026-12-10)
         for line in lines[:-1]:
             where = (identifier, line)
             if line == '':
@@ -554,11 +556,11 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     assert not re.search(r'perfusion|ASPECTS|angiogram|vessel occlusion', routine)
     # With contrast is its own study, with its own technique and an enhancement line.
     for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', 'No abnormal parenchymal or meningeal enhancement.'),
-                                   ('mri.brain-contrast', 'MRI brain with contrast', 'No abnormal parenchymal, meningeal or ependymal enhancement.'),
+                                   ('mri.brain-contrast', 'MRI brain with contrast', '[] enhancement.'),
                                    ('mri.spine-lumbar-contrast', 'MRI lumbar spine with contrast', 'No abnormal enhancement.')):
         text = exported[identifier]['text']
         assert owner[name.lower()] == identifier and f'**__{name}:__**' in text and line + '\n' in text, identifier
-        assert re.search(r'post-contrast|after gadolinium', text), identifier
+        assert re.search(r'post-?contrast|after gadolinium', text), identifier
     assert 'with contrast' not in ' '.join(exported['neuro.mri-brain-routine']['names'] + exported['neuro.ct-brain-routine']['names']).replace(
         'without contrast', '')
     # A pelvis and hip radiograph is of native hips; the arthroplasty template is named for what it reports.
@@ -648,6 +650,26 @@ def test_the_review_leaves_every_line_with_its_subject_and_said_once():
     assert 'Level = []. Needle gauge = [].' in exported['fl.lumbar-puncture'] and 'Volume injected = [] mL.' in exported['fl.hip-arthrogram']
 
 
+def test_mri_brain_is_peters_own_report():
+    """Peter, 2026-12-10: "update mri brain template to something closer to this", with a photo of his own typed MRI
+    brain report: his protocol, brain, orbits and internal auditory meatus each named on a line of its own, and his
+    findings word for word; the enhanced study adds what follows gadolinium and a free line for enhancement."""
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    protocol = ('Protocol:\nBrain:\nAxial T2 FLAIR fat-sat, axial DWI and SWI, sagittal T1 FLAIR, axial and coronal T2. Axial T1.{brain}\n'
+                'Orbits:\nAxial and coronal T1 fat-sat{orbits}.\nInternal auditory meatus:\n3D axial T2 CUBE (0.6 mm slice thickness).\n\n'
+                'Findings:\nThe surface sulci, basal cisterns and 4th ventricle are patent.\n[] atrophy.\nNormal grey-white differentiation.\n'
+                '[] T2 FLAIR white matter hyperintensities.\n[] restricted diffusion.\nNormal midline and posterior fossa structures.\n'
+                'No intra or extra-axial space-occupying lesions or haemorrhage.\nThe midline is central. No hydrocephalus.\n{contrast}'
+                'Normal orbital contents.\nParanasal sinuses and mastoid air cells clear.\nNo sinister craniofacial bone lesions.\n[]\n\n')
+    assert '**__MRI brain:__**\n' + protocol.format(brain='', orbits='', contrast='') in exported['neuro.mri-brain-routine']
+    assert '**__MRI brain with contrast:__**\n' + protocol.format(
+        brain=' Axial and coronal T1 postcontrast, 3D axial T1 MP-RAGE.', orbits=' pre and postcontrast',
+        contrast='[] enhancement.\n') in exported['mri.brain-contrast']
+    # Only these two protocols are set out in parts.
+    assert sorted(identifier for identifier, text in exported.items() if 'Protocol:\nBrain:\n' in text) == [
+        'mri.brain-contrast', 'neuro.mri-brain-routine']
+
+
 def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
     """Peter, 2026-11-30: "add protocol and findings subheadings to all MRIs (with international standard protocols
     detailed)". Every performed MRI prints Protocol and Findings, and its protocol is written out in sentences
@@ -663,8 +685,8 @@ def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
     for identifier in mri:
         protocol = library[identifier]['technique']['normal']
         text = exported[identifier]
-        assert f'Protocol:\n{protocol}\n\nFindings:\n' in text, identifier
-        if identifier in protocols.UNCHANGED:
+        assert 'Protocol:\n' + '\n'.join(radproof_export.protocol_lines(protocol)) + '\n\nFindings:\n' in text, identifier
+        if identifier in protocols.UNCHANGED | protocols.OWN:
             continue
         assert protocol == protocols.PROTOCOLS[identifier] and protocol.count('. ') >= 1, identifier  # sentences, not one clause
         assert re.search(r'axial|coronal|sagittal|plane|axis|cine|station|3D', protocol, re.I), identifier

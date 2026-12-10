@@ -66,6 +66,10 @@ def _mri_or_ct(title):
     return bool(re.search(r'\bCT\b|\bHRCT\b|\bMRI?\b|\bMRCP\b', title))
 
 
+# Peter's own MRI brain protocol, as he types it (2026-12-10; tools/authoring/mri_protocols_20261130.py OWN).
+OWN_PROTOCOL = {'neuro.mri-brain-routine', 'mri.brain-contrast'}
+
+
 def test_every_mri_and_ct_has_its_own_acquisition_and_nothing_else_does():
     for identifier, item in rt.library().items():
         heading = rt.acquisition_heading(identifier, item)
@@ -81,7 +85,7 @@ def test_every_mri_and_ct_has_its_own_acquisition_and_nothing_else_does():
         # A CT technique is one line; an MRI protocol is set out sequence by sequence (tools/authoring/mri_protocols_20261130.py).
         assert len(protocol) <= (480 if heading == 'Protocol' else 165), (identifier, len(protocol))
         assert 'prescribed' not in protocol and 'the named' not in protocol and 'requested' not in protocol, (identifier, protocol)
-        if re.search(r'with contrast', item['title']) and heading == 'Protocol':
+        if re.search(r'with contrast', item['title']) and heading == 'Protocol' and identifier not in OWN_PROTOCOL:
             assert 'gadolinium' in ' '.join([protocol, *item['technique'].get('options', [])]), (identifier, protocol)
 
 
@@ -205,7 +209,7 @@ def test_one_spelling_for_one_term():
     variants = re.compile(r'Baker cyst|radio-opaque|runoff|bony abnormality|fat-suppressed|Informed consent\.')
     for identifier, item in rt.library().items():
         assert not variants.search(json.dumps(item, ensure_ascii=False)), identifier
-        if rt.acquisition_heading(identifier, item) == 'Protocol':
+        if rt.acquisition_heading(identifier, item) == 'Protocol' and identifier not in OWN_PROTOCOL:
             assert not re.search(r'\bDWI(?! with ADC| neurography)', item['technique']['normal']), identifier
         # A negative names one finding ("No fracture", never "No fractures"); AAST grades are Roman numerals.
         for section in item['sections']:
