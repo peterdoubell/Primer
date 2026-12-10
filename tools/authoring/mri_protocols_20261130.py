@@ -14,9 +14,9 @@ from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[2] / 'data' / 'radiology' / 'report-templates'
 UNCHANGED = {'neuro.mri-spine-cervical'}  # Peter's own protocol (2026-11-19: "keep protocol unchanged")
-# Peter's own MRI brain protocol as he types it (2026-12-10), outside the house wording of the others ("DWI with ADC", "after
+# Peter's own MRI brain and lumbar spine protocols as he types them (2026-12-10), outside the house wording of the others ("DWI with ADC", "after
 # gadolinium").
-OWN = {'neuro.mri-brain-routine', 'mri.brain-contrast'}
+OWN = {'neuro.mri-brain-routine', 'mri.brain-contrast', 'ra.mri-lumbar-disc'}
 
 BRAIN = 'Sagittal T1. Axial T2, FLAIR and T1, 5 mm. Axial DWI with ADC (b 0 and 1000). Axial SWI. Coronal T2.'
 BRAIN_OWN = ('Brain: Axial T2 FLAIR fat-sat, axial DWI and SWI, sagittal T1 FLAIR, axial and coronal T2. Axial T1. '
@@ -92,8 +92,8 @@ PROTOCOLS = {
                        'Axial and coronal T1 fat-sat after gadolinium, including the orbits and anterior cranial fossa.'),
     'ra.mri-neck-spaces': NECK, 'neck.mri-post-treatment': NECK, 'mri.neck-tumour': NECK,
     # Spine: ACR-ASNR-SCBT-MR-SSR practice parameter for MRI of the adult spine.
-    'ra.mri-lumbar-disc': ('Sagittal T1, T2 and STIR, 4 mm, T12 to the sacrum. Axial T2 through L3-4, L4-5 and L5-S1 and any other abnormal '
-                           'level. Axial T1 where a fat plane or a nerve root must be shown.'),
+    # Peter's own lumbar spine protocol (his typed report, 2026-12-10).
+    'ra.mri-lumbar-disc': 'Axial and sagittal T1 and T2 weighted sequences.',
     'mri.spine-lumbar-contrast': ('Sagittal T1, T2 and STIR, 4 mm, T12 to the sacrum. Axial T2 and T1 through the abnormal levels. Sagittal and '
                                   'axial T1 fat-sat after gadolinium.'),
     'msk.mri-spine-lumbar-postoperative': ('Sagittal T1, T2 and STIR, 4 mm. Axial T2 and T1 through the operated and adjacent levels. Sagittal '

@@ -637,6 +637,17 @@ OWN_REPORT['ra.chest-radiography'] = [
     '[]',
 ]
 
+# MRI lumbar spine (Peter, 2026-12-10: "update mri lumbar spine", with a photo of his own typed report): his lines word
+# for word, each level a blank of its own, set apart as he sets them; no free line after the last level.
+OWN_REPORT['ra.mri-lumbar-disc'] = [
+    '[] vertebral alignment.',
+    '[] vertebral body height loss.',
+    '[] marrow and disc signal.',
+    'Normal CSF signal.',
+    'The cord terminates normally at T12-L1.',
+    *[line for level in ('T12-L1', 'L1-2', 'L2-3', 'L3-4', 'L4-5', 'L5-S1') for line in ('', level + ': []')],
+]
+
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
@@ -648,8 +659,7 @@ def rapid(identifier, item):
 
 def lines(identifier, item):
     """The study's rapid text: his own, or for the remaining studies the template's normal report and a free line."""
-    if identifier in OWN_REPORT:  # as he types it, with its one free line last
-        assert OWN_REPORT[identifier][-1] == '[]' and OWN_REPORT[identifier].count('[]') == 1, identifier
+    if identifier in OWN_REPORT:  # as he types it
         return list(OWN_REPORT[identifier])
     if identifier in TEXT:
         return uniform(TEXT[identifier])

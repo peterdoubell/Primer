@@ -458,7 +458,7 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     used = {line for identifier, item in library.items() if rt.acquisition_heading(identifier, item) and rapid.rapid(identifier, item)
             for line in rapid.lines(identifier, item)}
     assert set(rapid.CT_MRI_MEASURES.values()) <= used and not set(rapid.CT_MRI_MEASURES) & used
-    assert ('L4-5: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\nL5-S1: no disc herniation' in exported['ra.mri-lumbar-disc']
+    assert ('L4-5: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\nL5-S1: no disc herniation' in exported['mri.spine-lumbar-contrast']
             and 'C7-T1: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\n' in exported['neuro.mri-spine-cervical'])
     seen = {line for identifier, item in library.items() if item['radiograph'] and rapid.rapid(identifier, item)
             for line in rapid.lines(identifier, item)}
@@ -509,10 +509,10 @@ def test_every_rapid_text_has_one_format():
     assert len(studies) >= 300
     for identifier in studies:
         lines = rapid.lines(identifier, library[identifier])
+        if identifier in rapid.OWN_REPORT:
+            continue  # Peter's own findings, word for word (2026-12-10)
         assert lines[-1] == '[]' and lines.count('[]') == 1, identifier  # one free line, last
         groups = {section.get('group') for section in library[identifier]['sections']}
-        if identifier in rapid.OWN_REPORT:
-            continue  # Peter's own MRI brain findings, word for word (2026-12-10)
         for line in lines[:-1]:
             where = (identifier, line)
             if line == '':
@@ -682,6 +682,16 @@ def test_chest_radiograph_is_peters_own_report():
     exported = {template['name']: template['text'] for template in [*templates, *radproof_export.practice_copies(templates)]}
     for name in ('Chest radiograph', 'Mobile chest radiograph'):
         assert '**__Chest radiograph{s}:__**\n' + lines + '**__Conclusion:__**' in exported[name], name
+
+
+def test_mri_lumbar_spine_is_peters_own_report():
+    """Peter, 2026-12-10: "update mri lumbar spine", with a photo of his own typed report: his protocol and lines word for
+    word, each level a blank of its own."""
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    levels = '\n\n'.join(level + ': []' for level in ('T12-L1', 'L1-2', 'L2-3', 'L3-4', 'L4-5', 'L5-S1'))
+    assert ('**__MRI lumbar spine:__**\nProtocol:\nAxial and sagittal T1 and T2 weighted sequences.\n\nFindings:\n'
+            '[] vertebral alignment.\n[] vertebral body height loss.\n[] marrow and disc signal.\nNormal CSF signal.\n'
+            'The cord terminates normally at T12-L1.\n\n' + levels + '\n\n**__Conclusion:__**') in exported['ra.mri-lumbar-disc']
 
 
 def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
