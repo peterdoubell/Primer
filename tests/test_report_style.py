@@ -208,7 +208,9 @@ def test_every_normal_sentence_names_its_subject():
 def test_one_spelling_for_one_term():
     variants = re.compile(r'Baker cyst|radio-opaque|runoff|bony abnormality|fat-suppressed|Informed consent\.')
     for identifier, item in rt.library().items():
-        assert not variants.search(json.dumps(item, ensure_ascii=False)), identifier
+        # Peter's own temporal bone wording ("No focal bony abnormality", 2026-12-10) stands in its dictation text.
+        checked = {key: value for key, value in item.items() if not (identifier == 'ra.ct-temporal-bone' and key == 'dictation')}
+        assert not variants.search(json.dumps(checked, ensure_ascii=False)), identifier
         if rt.acquisition_heading(identifier, item) == 'Protocol' and identifier not in OWN_PROTOCOL:
             assert not re.search(r'\bDWI(?! with ADC| neurography)', item['technique']['normal']), identifier
         # A negative names one finding ("No fracture", never "No fractures"); AAST grades are Roman numerals.
