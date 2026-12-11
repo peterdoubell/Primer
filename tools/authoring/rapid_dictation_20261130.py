@@ -648,6 +648,30 @@ OWN_REPORT['ra.mri-lumbar-disc'] = [
     *[line for level in ('T12-L1', 'L1-2', 'L2-3', 'L3-4', 'L4-5', 'L5-S1') for line in ('', level + ': []')],
 ]
 
+# CT abdomen and pelvis and the mammogram with breast ultrasound (Peter, 2026-12-11: "update mammo and abdo pelvis ct
+# templates", with photos of his own typed reports): his lines word for word, his free lines where he puts them. His CT
+# technique is in the template itself (abdomen.json).
+OWN_REPORT['ra.acute-abdomen'] = [
+    'No focal liver lesions or contour irregularity.',
+    'No intra or extrahepatic biliary dilatation. [] gallbladder.',
+    'Normal pancreas and spleen.',
+    'Normal adrenal glands, kidneys and urinary bladder.',
+    '[]',
+    'No gastric or bowel wall thickening.',
+    'No abdominopelvic adenopathy.',
+    'No peritoneal deposits or ascites.',
+    'The lung bases are clear. No pleural effusion.',
+    'No cardiomegaly or pericardial effusion.',
+    'No sinister bone lesions.',
+]
+OWN_REPORT['mg.mammogram-ultrasound'] = [
+    '[]',
+    'No breast masses, architectural distortion or pleomorphic calcification.',
+    '[]',
+    'No skin thickening or nipple retraction.',
+    'No mammographically occult lesions or adenopathy visualised on ultrasound.',
+]
+
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 

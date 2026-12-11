@@ -577,11 +577,18 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     assert owner['scaphoid'] == 'xr.scaphoid' and '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__{Side} scaphoid radiograph{s}:__**\nNo scaphoid fracture.\n' in exported['xr.scaphoid']['text']
     assert owner['abscess drainage'] == 'us.guided-drainage' and 'Drain size = [] Fr.' in exported['us.guided-drainage']['text']
     assert 'drain' not in ' '.join(exported['template:biopsy-safety-report']['names'])
-    # Every mammogram title the practice uses is its combined study: the mammogram, then the ultrasound, one category.
+    # Every mammogram title the practice uses is its combined study, in Peter's own words (2026-12-11).
     combined = exported['mg.mammogram-ultrasound']['text']
     assert owner['mammogram'] == owner['mammogram and ultrasound'] == owner['unilateral mammogram'] == 'mg.mammogram-ultrasound'
-    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Mammogram and breast ultrasound:__**\nMammogram:\nBreast density category = [].\n' in combined
-            and '\nUltrasound:\nNormal fibroglandular tissue.\n' in combined and combined.count('BI-RADS = [].') == 1)
+    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Mammogram and breast ultrasound:__**\n[]\n'
+            'No breast masses, architectural distortion or pleomorphic calcification.\n[]\nNo skin thickening or nipple retraction.\n'
+            'No mammographically occult lesions or adenopathy visualised on ultrasound.\n\n**__Conclusion:__**') in combined
+    # His CT abdomen and pelvis: his technique and lines word for word (2026-12-11).
+    assert ('**__CT abdomen and pelvis with contrast:__**\nTechnique:\nArterial phase upper abdomen, portal venous phase abdomen '
+            'and pelvis.\n\nFindings:\nNo focal liver lesions or contour irregularity.\nNo intra or extrahepatic biliary dilatation. '
+            '[] gallbladder.\nNormal pancreas and spleen.\nNormal adrenal glands, kidneys and urinary bladder.\n[]\nNo gastric or bowel '
+            'wall thickening.\nNo abdominopelvic adenopathy.\nNo peritoneal deposits or ascites.\nThe lung bases are clear. No pleural '
+            'effusion.\nNo cardiomegaly or pericardial effusion.\nNo sinister bone lesions.\n\n**__Conclusion:__**') in exported['ra.acute-abdomen']['text']
     assert rapid.TEXT['mg.mammogram-ultrasound'][7:11] == rapid.TEXT['ra.ultrasound-breast'][:4]
     # The narrower studies keep their own text and are still asked for by name.
     assert 'No hamstring' not in exported['mri.thigh']['text'] and owner['mri hamstrings'] == 'ra.mri-hamstring'
