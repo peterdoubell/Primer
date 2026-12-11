@@ -552,7 +552,9 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     # A plain CT brain is the routine study: no CT angiogram, no perfusion. The stroke protocol is asked for by name.
     routine = exported['neuro.ct-brain-routine']['text']
     assert owner['ct brain'] == owner['ct head'] == 'neuro.ct-brain-routine' and owner['ct stroke'] == 'ra.acute-stroke'
-    assert '**__CT brain without contrast:__**' in routine and 'Unenhanced, skull base to vertex' in routine
+    # Peter's own CT brain (2026-12-11): no technique, his lines word for word.
+    assert ('**__CT brain without contrast:__**\n[]\nThe surface sulci, basal cisterns and 4th ventricle are patent.\n' in routine
+            and 'No craniofacial fractures or sinister bone lesions.\n[]\n\n**__Conclusion:__**' in routine and 'Technique:' not in routine)
     assert not re.search(r'perfusion|ASPECTS|angiogram|vessel occlusion', routine)
     # With contrast is its own study, with its own technique and an enhancement line.
     for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', 'No abnormal parenchymal or meningeal enhancement.'),
@@ -630,7 +632,7 @@ def test_the_review_leaves_every_line_with_its_subject_and_said_once():
         assert not orphans & set(lines), where
         assert not re.search(r'^[A-Z][A-Za-z ]+: (?:no calcification|no focal or diffuse marrow lesion)\.$', '\n'.join(lines), re.M), where
         if identifier not in radproof_export.MULTI_REGION:
-            said = [line for line in lines if line]
+            said = [line for line in lines if line and line != '[]']  # free lines may stand more than once
             assert len(said) == len(set(said)), where
         text = '\n'.join(lines)
         if re.search(r'\bCT\b', item['title']):
@@ -745,7 +747,7 @@ def test_every_template_has_the_four_headings_plain_subheadings_and_grouped_find
         assert chr(0x2028) not in text, identifier  # a line separator shows as a box in Prism (2026-12-08)
         assert not any(line == '[]' and lines[position - 1].endswith(':') for position, line in enumerate(lines)), identifier
         # Findings parts the findings from a protocol or technique, and stands nowhere else (ultrasound, radiographs).
-        acquisition = rt.acquisition_heading(identifier, library[identifier])
+        acquisition = None if identifier in radproof_export.NO_ACQUISITION else rt.acquisition_heading(identifier, library[identifier])
         assert ('Findings:' in lines) == bool(acquisition) and (acquisition is None or lines[4] == acquisition + ':'), identifier
         assert ('Protocol:' in lines) == (acquisition == 'Protocol') and ('Technique:' in lines) == (acquisition == 'Technique'), identifier
     shoulder = exported['ra.mri-shoulder']

@@ -672,6 +672,21 @@ OWN_REPORT['mg.mammogram-ultrasound'] = [
     'No mammographically occult lesions or adenopathy visualised on ultrasound.',
 ]
 
+# CT brain (Peter, 2026-12-11: "update ct brain", with a photo of his own typed report): his lines word for word, a free
+# line under the study name and one at the end, and no technique (radproof_export.NO_ACQUISITION).
+OWN_REPORT['neuro.ct-brain-routine'] = [
+    '[]',
+    'The surface sulci, basal cisterns and 4th ventricle are patent.',
+    'Normal grey-white differentiation.',
+    'Normal midline and posterior fossa structures.',
+    'No intra or extra-axial space-occupying lesions or haemorrhage.',
+    'The midline is central. No hydrocephalus.',
+    'Normal orbital contents.',
+    'Paranasal sinuses and mastoid air cells clear.',
+    'No craniofacial fractures or sinister bone lesions.',
+    '[]',
+]
+
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 

@@ -150,6 +150,11 @@ def protocol_lines(protocol):
     return [part.strip() for part in PROTOCOL_PART.sub(r'\n\1:\n', protocol).strip().split('\n')]
 
 
+# Studies whose dictation template goes from the study name straight to the findings, with no technique, as Peter
+# types them (CT brain, 2026-12-11).
+NO_ACQUISITION = {'neuro.ct-brain-routine'}
+
+
 def dictation_text(item, acquisition, title):
     """Clinical history, comparison, the study name, the protocol or technique, the findings, conclusion and
     recommendation: Peter's own layout (his typed knee and MRI brain reports, 2026-12-08), each of the four
@@ -331,7 +336,7 @@ def export(*, dictation=False):
             lines.append(SECTION['Findings:'])
         lines += findings(item, identifier in MULTI_REGION)
         lines += ['', '**__Conclusion:__**', *impression]
-        text = dictation_text(item, acquisition, title) if dictation else '\n'.join(lines)
+        text = dictation_text(item, None if identifier in NO_ACQUISITION else acquisition, title) if dictation else '\n'.join(lines)
         # A title the practice files under several studies is carried by each of them.
         shared = [shared_title for shared_title, owners in prism.get('shared_titles', {}).items() if identifier in owners]
         out.append({'id': identifier, 'name': name, 'names': [*prism['titles'][identifier], *shared], 'text': text})
