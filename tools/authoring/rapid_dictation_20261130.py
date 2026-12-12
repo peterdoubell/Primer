@@ -551,7 +551,7 @@ REFINE = {
 CATEGORY = {
     'ra.mammography': 'BI-RADS = [].', 'template:breast-calcifications-report': 'BI-RADS = [].', 'ra.mri-breast': 'BI-RADS = [].',
     'ra.male-breast': 'BI-RADS = [].', 'us.male-breast': 'BI-RADS = [].', 'chest.ct-lung-screening': 'Lung-RADS = [].',
-    'ct.colonography': 'C-RADS = [].', 'us.adnexal-orads': 'O-RADS = [].',
+    'ct.colonography': 'C-RADS colonic = [], extracolonic = [].', 'us.adnexal-orads': 'O-RADS US = [].',
 }
 # Guideline review (Peter, 2026-12-05: "continue upgrading all templates"). A study named for, or always reported
 # by, a published system has a blank for its result; none of these lines states a threshold. Sources, read 2026-12-05:
@@ -567,7 +567,7 @@ CATEGORY.update({
     'ra.mri-bladder': 'VI-RADS = [].', 'mri.adnexal-mass': 'O-RADS MRI = [].',
     'ra.thoracolumbar-fractures': 'AO Spine classification = [].',
     # Peter, 2026-12-06: "add all". ACR NI-RADS gives the primary site and the neck separate categories (acr.org, read 2026-12-05).
-    'neck.ct-post-treatment': 'NI-RADS: primary = [], neck = [].', 'neck.mri-post-treatment': 'NI-RADS: primary = [], neck = [].',
+    'neck.ct-post-treatment': 'NI-RADS primary = [], neck = [].', 'neck.mri-post-treatment': 'NI-RADS primary = [], neck = [].',
 })
 GUIDELINE = {
     'mri.renal-cyst': [('No cystic renal mass.', 'No cystic renal mass. Bosniak class = [].')],
@@ -692,6 +692,11 @@ OWN_REPORT['neuro.ct-brain-routine'] = [
 # (peter_style_20261211.json). His own reports above take precedence. Left as they were: his own abdominal and pelvic ultrasound, the rapid texts written with him in the TEXT table above
 # text, his MRI cervical spine (2026-11-19), and the studies whose lines Primer's anatomy inventories trace line by line (soft tissue neck, CT chest, abdomen
 # and pelvis, the CT liver studies, CT and MRI lumbar spine with contrast).
+# Uniformity review (Peter, 2026-12-12: "review and refine all templates, with uniformity in formatting, style and
+# structure"): the same file now holds every template's lines but his own reports and the studies the anatomy inventories
+# trace, rewritten to one house style taken from his reports: one wording per finding, one skeleton per kind of study,
+# one rule for free lines, plural negatives, nothing preset that the report must give
+# (tests/test_report_structures.py::test_every_template_reads_in_one_house_style).
 OWN_REPORT = {**json.loads((Path(__file__).resolve().parent / 'peter_style_20261211.json').read_text(encoding='utf-8')), **OWN_REPORT}
 
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
