@@ -223,6 +223,9 @@ def receipt():
 
 def before_anorectal_figure_bindings(raw):
     """Exact earlier bytes of the evidence file; any other state is returned unchanged."""
+    # The checklist-row figures of 2026-12-05 came later, so they are undone first.
+    from tools.anatomy_sources.package_radiology_assistant_checklist_figures import before_radiology_assistant_checklist_figures
+    raw = before_radiology_assistant_checklist_figures(raw)
     record = receipt()
     if second.sha(raw) != record['after_sha256']:
         return raw
