@@ -494,8 +494,9 @@ def test_prostate_dictation_is_in_the_one_format():
     draft = rt.quick_report('ra.mri-prostate')['dictation']
     assert draft['title'] == 'MRI prostate, PI-RADS v2.1'
     assert '\nProtocol:\nT2 in axial, sagittal and coronal planes' in draft['text']  # headed as every MRI acquisition is
-    assert 'Findings:\nProstate volume = [] mL. PSA density = [] ng/mL².\nPeripheral zone: no focal lesion.\n' in draft['text']
-    assert 'Normal bladder and rectum.\nPI-RADS = [].\n[]\n\nImpression:' in draft['text']
+    # In Peter's style since 2026-12-11.
+    assert 'Findings:\nProstate volume = [] mL. PSA density = [] ng/mL².\nNo focal peripheral or transition zone lesions.\n' in draft['text']
+    assert 'Normal urinary bladder and rectum.\nPI-RADS = [].\n\nImpression:' in draft['text']
 
 
 def test_the_draft_acquisition_heading_has_an_exact_inverse():

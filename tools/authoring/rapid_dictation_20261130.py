@@ -687,6 +687,13 @@ OWN_REPORT['neuro.ct-brain-routine'] = [
     '[]',
 ]
 
+# Every other template in Peter's style (2026-12-11: "review all templates and update to fit my style"): written from
+# the reports above and his trauma, oncology, sinus and temporal bone reports, one file of lines per study
+# (peter_style_20261211.json). His own reports above take precedence. Left as they were: his own abdominal and pelvic ultrasound, the rapid texts written with him in the TEXT table above
+# text, his MRI cervical spine (2026-11-19), and the studies whose lines Primer's anatomy inventories trace line by line (soft tissue neck, CT chest, abdomen
+# and pelvis, the CT liver studies, CT and MRI lumbar spine with contrast).
+OWN_REPORT = {**json.loads((Path(__file__).resolve().parent / 'peter_style_20261211.json').read_text(encoding='utf-8')), **OWN_REPORT}
+
 OWN_TEXT = {'dxa.bone-densitometry'}  # written in the same format by densitometry_dictation_20261120.py
 NOT_PERFORMED = set(json.loads((ROOT / 'data' / 'radiology' / 'prism-titles.json').read_text())['not_performed_studies'])
 
