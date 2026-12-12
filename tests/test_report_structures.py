@@ -552,7 +552,9 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     # A plain CT brain is the routine study: no CT angiogram, no perfusion. The stroke protocol is asked for by name.
     routine = exported['neuro.ct-brain-routine']['text']
     assert owner['ct brain'] == owner['ct head'] == 'neuro.ct-brain-routine' and owner['ct stroke'] == 'ra.acute-stroke'
-    assert '**__CT brain without contrast:__**' in routine and 'Unenhanced, skull base to vertex' in routine
+    # Peter's own CT brain (2026-12-11): no technique, his lines word for word.
+    assert ('**__CT brain without contrast:__**\n[]\nThe surface sulci, basal cisterns and 4th ventricle are patent.\n' in routine
+            and 'No craniofacial fractures or sinister bone lesions.\n[]\n\n**__Conclusion:__**' in routine and 'Technique:' not in routine)
     assert not re.search(r'perfusion|ASPECTS|angiogram|vessel occlusion', routine)
     # With contrast is its own study, with its own technique and an enhancement line.
     for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', 'No abnormal parenchymal or meningeal enhancement.'),
@@ -577,11 +579,18 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     assert owner['scaphoid'] == 'xr.scaphoid' and '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__{Side} scaphoid radiograph{s}:__**\nNo scaphoid fracture.\n' in exported['xr.scaphoid']['text']
     assert owner['abscess drainage'] == 'us.guided-drainage' and 'Drain size = [] Fr.' in exported['us.guided-drainage']['text']
     assert 'drain' not in ' '.join(exported['template:biopsy-safety-report']['names'])
-    # Every mammogram title the practice uses is its combined study: the mammogram, then the ultrasound, one category.
+    # Every mammogram title the practice uses is its combined study, in Peter's own words (2026-12-11).
     combined = exported['mg.mammogram-ultrasound']['text']
     assert owner['mammogram'] == owner['mammogram and ultrasound'] == owner['unilateral mammogram'] == 'mg.mammogram-ultrasound'
-    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Mammogram and breast ultrasound:__**\nMammogram:\nBreast density category = [].\n' in combined
-            and '\nUltrasound:\nNormal fibroglandular tissue.\n' in combined and combined.count('BI-RADS = [].') == 1)
+    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Mammogram and breast ultrasound:__**\n[]\n'
+            'No breast masses, architectural distortion or pleomorphic calcification.\n[]\nNo skin thickening or nipple retraction.\n'
+            'No mammographically occult lesions or adenopathy visualised on ultrasound.\n\n**__Conclusion:__**') in combined
+    # His CT abdomen and pelvis: his technique and lines word for word (2026-12-11).
+    assert ('**__CT abdomen and pelvis with contrast:__**\nTechnique:\nArterial phase upper abdomen, portal venous phase abdomen '
+            'and pelvis.\n\nFindings:\nNo focal liver lesions or contour irregularity.\nNo intra or extrahepatic biliary dilatation. '
+            '[] gallbladder.\nNormal pancreas and spleen.\nNormal adrenal glands, kidneys and urinary bladder.\n[]\nNo gastric or bowel '
+            'wall thickening.\nNo abdominopelvic adenopathy.\nNo peritoneal deposits or ascites.\nThe lung bases are clear. No pleural '
+            'effusion.\nNo cardiomegaly or pericardial effusion.\nNo sinister bone lesions.\n\n**__Conclusion:__**') in exported['ra.acute-abdomen']['text']
     assert rapid.TEXT['mg.mammogram-ultrasound'][7:11] == rapid.TEXT['ra.ultrasound-breast'][:4]
     # The narrower studies keep their own text and are still asked for by name.
     assert 'No hamstring' not in exported['mri.thigh']['text'] and owner['mri hamstrings'] == 'ra.mri-hamstring'
@@ -623,7 +632,7 @@ def test_the_review_leaves_every_line_with_its_subject_and_said_once():
         assert not orphans & set(lines), where
         assert not re.search(r'^[A-Z][A-Za-z ]+: (?:no calcification|no focal or diffuse marrow lesion)\.$', '\n'.join(lines), re.M), where
         if identifier not in radproof_export.MULTI_REGION:
-            said = [line for line in lines if line]
+            said = [line for line in lines if line and line != '[]']  # free lines may stand more than once
             assert len(said) == len(set(said)), where
         text = '\n'.join(lines)
         if re.search(r'\bCT\b', item['title']):
@@ -738,7 +747,7 @@ def test_every_template_has_the_four_headings_plain_subheadings_and_grouped_find
         assert chr(0x2028) not in text, identifier  # a line separator shows as a box in Prism (2026-12-08)
         assert not any(line == '[]' and lines[position - 1].endswith(':') for position, line in enumerate(lines)), identifier
         # Findings parts the findings from a protocol or technique, and stands nowhere else (ultrasound, radiographs).
-        acquisition = rt.acquisition_heading(identifier, library[identifier])
+        acquisition = None if identifier in radproof_export.NO_ACQUISITION else rt.acquisition_heading(identifier, library[identifier])
         assert ('Findings:' in lines) == bool(acquisition) and (acquisition is None or lines[4] == acquisition + ':'), identifier
         assert ('Protocol:' in lines) == (acquisition == 'Protocol') and ('Technique:' in lines) == (acquisition == 'Technique'), identifier
     shoulder = exported['ra.mri-shoulder']
