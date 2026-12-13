@@ -145,7 +145,7 @@ def test_a_subheading_is_set_out_in_every_layout():
     assert ('\n\nIntrinsic ligaments:\nScapholunate ligament: []\nLunotriquetral ligament: []\n\nExtrinsic ligaments:\n'
             in radproof_export.dictation_text(plain, 'Protocol', 'MRI {side} wrist'))
     # Since 2026-11-30 the wrist's own dictation lines are rapid text, each structure under its subheading.
-    assert '\nIntact scapholunate and lunotriquetral ligaments.\n\nExtrinsic ligaments:\n' in dictation['msk.mri-wrist']
+    assert '\n[] scapholunate ligament.\nIntact lunotriquetral ligament.\n\nExtrinsic ligaments:\n' in dictation['msk.mri-wrist']
     # Every template opens with clinical history and comparison, then the study title: no heading is all capitals.
     assert dictation['msk.mri-wrist'].startswith(
         '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__MRI {side} wrist:__**\nProtocol:\n')
@@ -288,8 +288,8 @@ def test_mri_cervical_spine_keeps_its_protocol_in_the_uniform_layout():
     # Rapid text since 2026-11-30: its normal report already written under Findings, then a free line.
     assert dictation['neuro.mri-spine-cervical'].startswith(
         '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__MRI cervical spine:__**\nProtocol:\n'
-        + protocol + '\n\nFindings:\nNormal vertebral body alignment.\n')
-    assert dictation['neuro.mri-spine-cervical'].endswith('Clear lung apices.\n[]\n\n**__Conclusion:__**\x0b[]\n\n**__Recommendation:__**\x0b[]')
+        + protocol + '\n\nFindings:\n[] vertebral alignment.\n')
+    assert dictation['neuro.mri-spine-cervical'].endswith('C7-T1: [] Canal AP diameter = [] mm.\n\n**__Conclusion:__**\x0b[]\n\n**__Recommendation:__**\x0b[]')
     # The normal report says what his template says, in his words.
     normal = {template['id']: template['text'] for template in radproof_export.export()}['neuro.mri-spine-cervical']
     for sentence in ('Normal vertebral body alignment.', 'Normal marrow and intervertebral disc signal.',
@@ -453,14 +453,14 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     # Studies that report measurements have a blank for each.
     assert 'Crown-rump length = [] mm. Heart rate = [] bpm.' in exported['us.early-pregnancy']
     assert 'Right renal artery: patent. Peak systolic velocity = [] cm/s. Renal-aortic ratio = [].' in exported['us.renal-doppler']
-    assert 'Right ICA/CCA ratio = [].' in exported['ra.carotid-obstruction']
+    assert 'ICA/CCA ratio = [].' in exported['ra.carotid-obstruction']
     # A CT or an MRI has a blank where its normal line is about something the report measures; every such line is in use.
     used = {line for identifier, item in library.items() if rt.acquisition_heading(identifier, item) and rapid.rapid(identifier, item)
             for line in rapid.lines(identifier, item)}
     # The measured wording replaced the plain one; the studies rewritten in Peter's style (2026-12-11) word their own.
     assert not set(rapid.CT_MRI_MEASURES) & used
     assert ('L4-5: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\nL5-S1: no disc herniation' in exported['mri.spine-lumbar-contrast']
-            and 'C7-T1: no disc herniation or foraminal stenosis. Canal AP diameter = [] mm.\n' in exported['neuro.mri-spine-cervical'])
+            and 'C7-T1: [] Canal AP diameter = [] mm.\n' in exported['neuro.mri-spine-cervical'])
     seen = {line for identifier, item in library.items() if item['radiograph'] and rapid.rapid(identifier, item)
             for line in rapid.lines(identifier, item)}
     # As for CT and MRI: the studies rewritten in Peter's style (2026-12-11) word their own measured lines.
@@ -472,27 +472,27 @@ def test_abdomen_and_thyroid_ultrasound_keep_peters_rapid_reporting_text():
     assert 'Right internal carotid stenosis = [] % (NASCET).' in exported['ct.angiogram-carotids'] and 'RV/LV ratio = [].' in exported['ra.pulmonary-hypertension']
     assert 'Left internal carotid stenosis = [] % (NASCET).' in exported['mri.angiogram-carotids']
     assert 'Agatston score = [].' in exported['ct.calcium-score'] and 'Ascending aorta = [] mm.' in exported['ra.thoracic-aorta-measurement']
-    assert 'Normal compressible appendix. Diameter = [] mm.\n' in exported['ra.appendicitis']
+    assert 'Normal compressible appendix. Diameter = [] mm. No appendicolith.\n' in exported['ra.appendicitis']
     assert 'Cross-sectional area = [] mm².' in exported['msk.ultrasound-wrist']
-    assert 'Conus terminates at [] with normal pulsation.\n' in exported['ra.ultrasound-neonatal-spine']
+    assert 'The cord terminates at []. Normal cord pulsation.\n' in exported['ra.ultrasound-neonatal-spine']
     assert all('[]' in '\n'.join(rapid.lines(identifier, library[identifier])[:-1]) for identifier in rapid.MEASURES)
     assert 'Basilar artery: mean flow velocity = [] cm/s.' in exported['us.transcranial-doppler']
-    assert 'Left hip: stable. Alpha angle = [] degrees. Beta angle = [] degrees.' in exported['ra.ultrasound-ddh']
+    assert 'Left hip:\n[] femoral head.\nAlpha angle = [] degrees. Beta angle = [] degrees.' in exported['ra.ultrasound-ddh']
     listed = {identifier for identifier, item in _performed().items()
               if re.search(r'ltrasound|Doppler|duplex', item['title']) and 'dictation' not in item}
     assert not listed
     assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound {side} ankle:__**\nLateral ligaments:\n[] anterior talofibular ligament.\n' in exported['msk.ultrasound-ankle']
-            and exported['msk.ultrasound-ankle'].endswith('No ganglion, soft tissue mass or collection.\n[]\n\n**__Conclusion:__**\x0b[]\n\n**__Recommendation:__**\x0b[]'))
-    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound {side} knee:__**\nNormal quadriceps and patellar tendons.\n' in exported['msk.ultrasound-knee']
-    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound {side} shoulder:__**\nNormal long head of biceps tendon in the bicipital groove.\n'
+            and exported['msk.ultrasound-ankle'].endswith('No ganglion cysts, soft tissue masses or collections.\n[]\n\n**__Conclusion:__**\x0b[]\n\n**__Recommendation:__**\x0b[]'))
+    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound {side} knee:__**\nAnterior knee:\nIntact quadriceps and patellar tendons.\n' in exported['msk.ultrasound-knee']
+    assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound {side} shoulder:__**\nRotator cuff:\n[] supraspinatus tendon.\n'
             in exported['ra.ultrasound-shoulder'])
     assert 'No cervical lymphadenopathy.\nPatent carotid arteries and internal jugular veins.\n' in exported['us.soft-tissue-neck']
-    assert 'Normal epididymides.\nNo hydrocele or varicocele.\n[]\n' in exported['us.scrotum-adult']
-    assert ('Normal uterus. Endometrial thickness = [] mm.\nNormal ovaries.\nNo adnexal mass. No free fluid.\n'
-            'Normal urinary bladder.\n[]\n' in exported['ra.ultrasound-acute-gynaecology'])
+    assert 'Normal epididymides and spermatic cords.\nNo hydrocele or varicocele.\n' in exported['us.scrotum-adult']
+    assert ('Normal uterus. Endometrial thickness = [] mm.\nNormal right ovary. Volume = [] mL.\nNormal left ovary. Volume = [] mL.\n'
+            'No adnexal masses or free fluid.\nNormal urinary bladder.\n[]\n' in exported['ra.ultrasound-acute-gynaecology'])
     assert ('**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound kidneys and bladder:__**\nThe right kidney measures [] mm, the left [] mm in bipolar length.\n'
             in exported['us.renal-bladder'])
-    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound breast:__**\nNormal fibroglandular tissue.\nNo focal lesion.\n' in exported['ra.ultrasound-breast']
+    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Ultrasound breast:__**\n[]\nNormal fibroglandular tissue.\nNo breast masses or duct dilatation.\n' in exported['ra.ultrasound-breast']
     # Abdomen and pelvis, female and male, take the abdomen's text with the pelvic organs after the bladder.
     for identifier, lines in rapid.PELVIS.items():
         assert [line for line in rapid.TEXT[identifier] if line not in lines] == rapid.TEXT['us.abdomen']
@@ -534,7 +534,7 @@ def test_every_rapid_text_has_one_format():
     exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
     # In Peter's style since 2026-12-11.
     assert ('Informed consent obtained. Time-out completed.\nUltrasound-guided paracentesis at the marked site.\n'
-            'Straw-coloured ascites drained and sent for analysis. Volume drained = [] mL.\nNo immediate complications.\n[]\n'
+            'Fluid appearance = []. Volume drained = [] mL. Sent for analysis.\nNo immediate complications.\n[]\n'
             in exported['us.paracentesis'])
 
 
@@ -561,7 +561,7 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
             and 'No craniofacial fractures or sinister bone lesions.\n[]\n\n**__Conclusion:__**' in routine and 'Technique:' not in routine)
     assert not re.search(r'perfusion|ASPECTS|angiogram|vessel occlusion', routine)
     # With contrast is its own study, with its own technique and an enhancement line.
-    for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', 'No abnormal parenchymal or meningeal enhancement.'),
+    for identifier, name, line in (('ct.brain-contrast', 'CT brain with contrast', '[] enhancement.'),
                                    ('mri.brain-contrast', 'MRI brain with contrast', '[] enhancement.'),
                                    ('mri.spine-lumbar-contrast', 'MRI lumbar spine with contrast', 'No abnormal enhancement.')):
         text = exported[identifier]['text']
@@ -571,7 +571,7 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
         'without contrast', '')
     # A pelvis and hip radiograph is of native hips; the arthroplasty template is named for what it reports.
     assert owner['pelvis and hip'] == owner['both hips'] == 'xr.pelvis-hips' and owner['hip replacement'] == 'ra.hip-arthroplasty'
-    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Pelvis and hip radiograph{s}:__**\nPelvic ring intact.\n' in exported['xr.pelvis-hips']['text']
+    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__Pelvis and hip radiograph{s}:__**\nNo fractures or sinister bone lesions.\nPelvic ring intact.\n' in exported['xr.pelvis-hips']['text']
     assert 'arthroplasty' not in exported['xr.pelvis-hips']['text']
     assert '**__{Side} hip arthroplasty radiograph{s}:__**' in exported['ra.hip-arthroplasty']['text']
     # General studies of a region, not its cancer staging, trauma or hamstring protocol.
@@ -580,7 +580,7 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
     assert '**__CT lumbar spine:__**' in exported['ct.spine-lumbar']['text'] and 'Normal facet joints.' in exported['ct.spine-lumbar']['text']
     assert '**__CT thoracic spine:__**' in exported['ct.spine-thoracic']['text']
     assert owner['mri thigh'] == 'mri.thigh' and '**__MRI {side} thigh:__**' in exported['mri.thigh']['text']
-    assert owner['scaphoid'] == 'xr.scaphoid' and '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__{Side} scaphoid radiograph{s}:__**\nNo scaphoid fracture.\n' in exported['xr.scaphoid']['text']
+    assert owner['scaphoid'] == 'xr.scaphoid' and '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__{Side} scaphoid radiograph{s}:__**\nNo scaphoid fractures.\n' in exported['xr.scaphoid']['text']
     assert owner['abscess drainage'] == 'us.guided-drainage' and 'Drain size = [] Fr.' in exported['us.guided-drainage']['text']
     assert 'drain' not in ' '.join(exported['template:biopsy-safety-report']['names'])
     # Every mammogram title the practice uses is its combined study, in Peter's own words (2026-12-11).
@@ -613,7 +613,7 @@ def test_each_practice_study_is_answered_by_a_template_of_that_study():
             assert title in template['names'], (title, identifier)
             assert re.match(r'\*\*__Clinical history:__\*\*\x0b\[\]\n\*\*__Comparison:__\*\*\x0b\[\]\n\n\*\*__[^\n]+:__\*\*\n', template['text'])
     female = exported['mri.female-pelvis']['text']
-    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__MRI female pelvis:__**\nProtocol:\nSagittal T2. Axial and coronal T2, 4 mm,' in female and '\n\nFindings:\nNormal zonal anatomy and junctional zone.' in female
+    assert '**__Clinical history:__**\x0b[]\n**__Comparison:__**\x0b[]\n\n**__MRI female pelvis:__**\nProtocol:\nSagittal T2. Axial and coronal T2, 4 mm,' in female and '\n\nFindings:\nNormal uterus and zonal anatomy.' in female
     # The lumbar spine with contrast reports every level, as the lumbar spine does.
     lumbar = [section for section in library['ra.mri-lumbar-disc']['sections']]
     contrast = [section for section in library['mri.spine-lumbar-contrast']['sections'] if section['heading'] != 'Enhancement']
@@ -766,8 +766,7 @@ def test_every_template_has_the_four_headings_plain_subheadings_and_grouped_find
         assert ('Protocol:' in lines) == (acquisition == 'Protocol') and ('Technique:' in lines) == (acquisition == 'Technique'), identifier
     shoulder = exported['ra.mri-shoulder']
     # In Peter's style since 2026-12-11, its subheadings kept.
-    assert ('Findings:\nRotator cuff:\n[] supraspinatus tendon.\nIntact infraspinatus, subscapularis and teres minor tendons.\n'
-            'No muscle atrophy or fatty infiltration.\n\nBiceps:\n') in shoulder
+    assert 'Findings:\nBones:\nNo fractures, bone marrow oedema or sinister bone lesions.\n' in shoulder
     assert '\n\nLabrum and capsule:\n' in shoulder and '\n\nJoints:\n' in shoulder
     # Every study with subheadings sets them out; one said in a single line has no heading over it.
     grouped = 0
@@ -781,6 +780,45 @@ def test_every_template_has_the_four_headings_plain_subheadings_and_grouped_find
                 grouped += 1
                 assert position == 0 or lines[position - 1] == '', (identifier, line)
                 assert lines[position + 1] and lines[position + 2] and lines[position + 2] != '[]', (identifier, line)
-    assert grouped >= 90
+    assert grouped >= 60  # the uniformity review (2026-12-12) names some MSK groups by the house skeleton (Bones:, Joints:)
     for identifier in ('ra.mri-knee', 'ra.mri-ankle', 'msk.mri-hip', 'ra.mri-elbow', 'msk.mri-foot', 'msk.mri-wrist'):
-        assert re.search(r'\n[A-Z][a-z ,]+:\n[A-Z].+\.\n[A-Z].+\.\n', exported[identifier].split('Findings:\n')[1]), identifier
+        assert re.search(r'\n[A-Z][a-z ,]+:\n[A-Z\[].+\.\n[A-Z\[].+\.\n', '\n' + exported[identifier].split('Findings:\n')[1]), identifier
+
+
+def test_every_template_reads_in_one_house_style():
+    """Peter, 2026-12-12: "review and refine all templates, with uniformity in formatting, style and structure". Every
+    template's findings follow one house style taken from his own typed reports: one wording per finding, plural
+    negatives, his vocabulary ("adenopathy", "No sinister bone lesions."), one line form per kind of line. His own
+    reports stand as he typed them; the studies Primer's anatomy inventories trace line by line keep their lines."""
+    import rapid_dictation_20261130 as rapid
+    canon = {'ra.acute-abdomen', 'neuro.ct-brain-routine', 'neuro.mri-brain-routine', 'mri.brain-contrast', 'ra.chest-radiography',
+             'ra.mri-lumbar-disc', 'mg.mammogram-ultrasound', 'ct.sinuses', 'ra.ct-temporal-bone', 'ct.trauma-panscan',
+             'ct.oncology-staging', 'us.abdomen', 'ra.ultrasound-thyroid', 'dxa.bone-densitometry'}
+    traced = {'us.soft-tissue-neck', 'ct.chest-abdomen-pelvis', 'ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated',
+              'ct.spine-lumbar', 'mri.spine-lumbar-contrast', 'msk.mri-spine-lumbar-postoperative'}
+    rejected = re.compile(r'\blymphadenopathy\b|\bunremarkable\b|within normal limits|\bsignificant\b|^No fracture\.$|^No effusion\.$'
+                          r'|No soft tissue abnormality|\bfree gas\b|No suspicious|\bincluded\b|No hernia\.|\bfat stranding\b'
+                          r'|^Other(?: structures)?:$|^(?:Tendons|Ligaments|Nerves|Valves|Arteries|Veins):$|\b([CTLS])\d{1,2}-\1\d'
+                          r'|No (?:adnexal|focal|breast|soft tissue|intracranial) (?:mass|lesion|cyst)\b(?!es)')
+    level = re.compile(r'(?:[CTLS]\d{1,2}-[CTLS]?\d{1,2}|[A-Z][a-z -]+): \[\].*')  # a disc level or a labelled blank
+    library = rt.library()
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    checked = 0
+    for identifier, item in library.items():
+        if not rapid.rapid(identifier, item) or identifier in canon | traced:
+            continue
+        lines = rapid.lines(identifier, item)
+        checked += 1
+        # Free lines: at most three; the last line is one, unless the study follows his CT abdomen and pelvis (a free line
+        # after the solid organs, none at the end) or his lumbar spine (each level its own blank).
+        assert lines.count('[]') <= 3 and lines[0] != '', identifier
+        assert lines[-1] == '[]' or level.fullmatch(lines[-1]) or ('[]' in lines and lines[-1].startswith('No ')), identifier
+        for before, line in zip(['', *lines], lines):
+            where = (identifier, line)
+            assert not rejected.search(line), where
+            assert not (line == before == ''), where
+            assert line in ('', '[]') or line.endswith(('.', ':', '= []')) or level.fullmatch(line), where  # '= []' as in his chest radiograph
+    assert checked >= 300
+    # One bones line in every limb radiograph, as in his chest radiograph and CT brain.
+    for identifier in ('xr.knee', 'xr.ankle', 'xr.hip', 'xr.elbow', 'xr.hand', 'xr.foot', 'xr.shoulder', 'xr.wrist', 'xr.femur', 'xr.humerus'):
+        assert 'No fractures or sinister bone lesions.\n' in exported[identifier], identifier
