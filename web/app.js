@@ -651,7 +651,8 @@ function renderOnboarding() {
   // pronouns: the frame story speaks about the reader, so it has to know how.
   // Two sets are offered and one has to be pre-selected for the radiogroup to
   // have a starting point; the reader changes it here, or later from Today.
-  const data = { name: '', age: 8, hours_per_week: 6, breadth: 'balanced', pronouns: 'she', domains: [...sel] };
+  // A family profile already has a name; the book calls them by it.
+  const data = { name: (S.state && S.state.reader_name) || '', age: 8, hours_per_week: 6, breadth: 'balanced', pronouns: 'she', domains: [...sel] };
 
   function draw() {
     root.innerHTML = '';
@@ -7310,47 +7311,31 @@ async function renderJourney(page) {
 }
 
 /* ---------------- account ----------------
-   Google sign-in is a layer inside the password gate, not a replacement for
-   it: signing in keeps a profile safe across devices and browsers, but the
-   book opens and works with none at all. Whoever a session belongs to sees
-   this page render the same either way — signed out, freshly signed in with
-   an empty profile of their own, or a claimant of the one profile this copy
-   started with. */
+   Who is reading. Every reader is a family profile, a name with a PIN; a
+   parent also reaches the Family page, where the household is managed. A
+   local book nobody has made profiles for yet offers to set them up. */
 async function renderAccount(page) {
   const acct = await guard(page, () => api.get('/api/account'));
   if (!acct) return;
   page.append(pagehead('Whose book this is', 'Account',
-    'Sign in with Google to keep this profile — its mastery, its streak, its ' +
-    'story — tied to your account rather than just this browser. The book ' +
-    'still opens, and still remembers, with no account at all.'));
+    'Each reader has a profile of their own: a name and a four-digit PIN. ' +
+    'Parents look after the family\u2019s profiles and the settings children cannot change.'));
 
   const idCard = el('div', { class: 'card' });
-  if (acct.signed_in) {
-    const who = acct.name || acct.email || 'a Google account';
+  if (acct.profiles_enabled) {
     idCard.append(
-      el('p', {}, 'Signed in as ', el('b', {}, who),
-        acct.name && acct.email ? ' (' + acct.email + ')' : ''),
-      btn({ class: 'btn ghost', onclick: async () => {
-        try { await api.post('/api/account/sign-out'); toast('Signed out.'); boot(); }
-        catch (e) { toast('That did not take just now — try once more.'); }
-      } }, 'Sign out'));
-    if (acct.claimable) {
-      idCard.append(
-        el('p', { class: 'muted', style: 'margin-top:14px' },
-          'This copy still holds its original, un-claimed profile — the one ' +
-          'every reader here had before accounts existed. Claim it to make ' +
-          'it permanently, only yours.'),
-        btn({ class: 'btn gold', onclick: () => claimModal(() => boot()) },
-          'Claim this profile'));
-    }
+      el('p', {}, 'Reading as ', el('b', {}, acct.name), ' (' + (acct.is_parent ? 'parent' : 'child') + ')'),
+      el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' },
+        acct.is_parent ? btn({ class: 'btn gold', onclick: () => location.assign('/family') }, 'Family') : null,
+        btn({ class: 'btn ghost', onclick: async () => {
+          try { await api.post('/api/profiles/sign-out'); } catch (e) { /* leaving either way */ }
+          location.assign('/sign-in');
+        } }, 'Switch profile')));
   } else {
     idCard.append(
       el('p', { class: 'muted' },
-        'Not signed in. Without an account, this profile lives in this ' +
-        'browser alone — sign in to keep it safe if you ever change devices.'),
-      btn({ class: 'btn gold', onclick: () => {
-        location.assign('/auth/google/start?next=' + encodeURIComponent('#/account'));
-      } }, 'Sign in with Google'));
+        'This book has no family profiles yet. Make one to give each reader a name and a PIN.'),
+      btn({ class: 'btn gold', onclick: () => location.assign('/sign-in') }, 'Set up profiles'));
   }
   page.append(idCard);
 
@@ -7368,6 +7353,9 @@ async function renderAccount(page) {
       'Choose a field from your profile and its slider will appear here.'));
     return;
   }
+  if (!acct.is_parent) {
+    page.append(el('p', { class: 'muted' }, 'A parent can change these from the Family page.'));
+  }
   const domainStage = Object.assign({}, (prof.settings || {}).domain_stage || {});
   async function save(domainId, stage) {
     domainStage[domainId] = stage;
@@ -7381,7 +7369,7 @@ async function renderAccount(page) {
     const current = Number.isFinite(domainStage[d.id]) ? domainStage[d.id] : (prof.stage || 0);
     const out = el('b', {}, STAGE_NAMES[current]);
     const input = el('input', {
-      type: 'range', min: 0, max: 5, step: 1, value: current,
+      type: 'range', min: 0, max: 5, step: 1, value: current, disabled: acct.is_parent ? null : 'disabled',
       'aria-label': d.name + ' level', 'aria-valuetext': STAGE_NAMES[current],
       oninput: e => {
         syncRangeFill(e.target);
@@ -7398,43 +7386,6 @@ async function renderAccount(page) {
   });
   slidersCard.querySelectorAll('input[type=range]').forEach(syncRangeFill);
   page.append(slidersCard);
-}
-
-function claimModal(onDone) {
-  openModal({
-    label: 'Claim this profile', dismissable: true,
-    build: (modal, close) => {
-      let value = '';
-      const input = el('input', {
-        type: 'password', 'aria-label': 'The access word', autocomplete: 'off',
-        placeholder: 'The book’s access word',
-        oninput: e => { value = e.target.value; err.textContent = ''; },
-        onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } },
-      });
-      const err = el('p', { class: 'muted', style: 'color:var(--accent)' });
-      async function submit() {
-        try {
-          await api.post('/api/account/claim', { password: value });
-          close();
-          toast('This profile is now yours to keep.');
-          onDone();
-        } catch (e) {
-          err.textContent = (e && e.error) || 'That did not work — try again.';
-        }
-      }
-      modal.append(
-        el('div', { class: 'kicker' }, 'One-way'),
-        el('h2', { style: 'margin-top:4px' }, 'Make this profile yours'),
-        el('p', { class: 'muted' },
-          'Enter the book’s own access word once more, as proof you are meant ' +
-          'to keep this history — not a new password, the same one that let you in.'),
-        el('label', { class: 'field' }, input), err,
-        el('div', { style: 'display:flex;gap:10px;margin-top:14px' },
-          btn({ class: 'btn ghost', onclick: close }, 'Not now'),
-          btn({ class: 'btn gold', style: 'flex:1', onclick: submit }, 'Claim it')));
-      setTimeout(() => input.focus(), 0);
-    },
-  });
 }
 
 /* ---------------- Your Story ---------------- */

@@ -163,161 +163,7 @@ def test_a_locked_out_reader_is_sent_to_the_books_own_sign_in(monkeypatch):
     assert redirect.headers["location"] == "/sign-in?next=/api/curriculum"
     assert page.status_code == 200
     assert "The Primer" in page.text
-    assert "Open the book" in page.text
-
-
-def test_signing_in_opens_the_book_and_keeps_it_open(monkeypatch):
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    # https, because the cookie is Secure when hosted — over plain http a real
-    # browser would drop it exactly as this client does.
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        # The form has no action attribute, so a browser posts back to the
-        # URL the page was served from — ?next= travels in the query string,
-        # never in the page or the body.
-        posted = client.post(srv.SIGN_IN_PATH + "?next=/%23atlas",
-                             follow_redirects=False,
-                             data={"username": "reader", "password": "secret"})
-        # The cookie the redirect set is now the only credential in play.
-        after = client.get("/api/state")
-        signed_out = client.post("/sign-out", follow_redirects=False)
-        locked = client.get("/api/state")
-
-    assert posted.status_code == 303
-    assert posted.headers["location"] == "/#atlas"
-    assert posted.cookies[srv.ACCESS_COOKIE]
-    assert after.status_code == 200
-    assert signed_out.status_code == 303
-    assert locked.status_code == 401
-
-
-def test_the_unsuffixed_account_still_resolves_to_reader_one(monkeypatch):
-    """Slot 1 (PRIMER_ACCESS_USERNAME/PASSWORD, unsuffixed) is the original
-    single-tenant credential — signing in with it must land on reader_id=1,
-    the profile every deployment already had, exactly as before this
-    existed."""
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader", "password": "secret"})
-        account = client.get("/api/account").json()
-
-    assert account["reader_id"] == 1
-
-
-def test_a_second_account_opens_its_own_separate_profile(monkeypatch):
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV + "2", "reader2")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "secret2")
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader", "password": "secret"})
-        client.post("/api/profile", json={
-            "name": "First", "age": 8, "hours_per_week": 6,
-            "breadth": "balanced", "domains": ["math"]})
-        first_account = client.get("/api/account").json()
-
-        client.cookies.clear()
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader2", "password": "secret2"})
-        client.post("/api/profile", json={
-            "name": "Second", "age": 10, "hours_per_week": 6,
-            "breadth": "balanced", "domains": ["math"]})
-        second_account = client.get("/api/account").json()
-
-    assert first_account["reader_id"] != second_account["reader_id"]
-    assert second_account["reader_id"] != 1, \
-        "the second account must not land on the first account's profile"
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader", "password": "secret"})
-        assert client.get("/api/state").json()["profile"]["name"] == "First"
-        client.cookies.clear()
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader2", "password": "secret2"})
-        assert client.get("/api/state").json()["profile"]["name"] == "Second"
-
-
-def test_switching_accounts_on_one_browser_switches_the_active_reader(monkeypatch):
-    """Signing in again — even on the same cookie jar, without an explicit
-    sign-out first — must move the active reader to the new account, not
-    leave it pinned to whichever session cookie was set first."""
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV + "2", "reader2")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "secret2")
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader", "password": "secret"})
-        first_reader_id = client.get("/api/account").json()["reader_id"]
-
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader2", "password": "secret2"})
-        second_reader_id = client.get("/api/account").json()["reader_id"]
-
-    assert first_reader_id != second_reader_id
-
-
-def test_a_static_account_is_not_google_signed_in_or_claimable(monkeypatch):
-    """A static account already has its own permanent, password-backed
-    identity — it must never read as a Google sign-in, and must never be
-    offered the "claim the legacy profile" action meant for an ambiguous
-    Google identity."""
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV + "2", "reader2")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "secret2")
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, data={"username": "reader2", "password": "secret2"})
-        account = client.get("/api/account").json()
-        claim = client.post("/api/account/claim", json={"password": "secret"})
-
-    assert account["signed_in"] is False
-    assert account["claimable"] is False
-    assert claim.status_code == 400
-
-
-def test_rotating_one_accounts_password_does_not_sign_the_other_out(monkeypatch):
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV + "2", "reader2")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "secret2")
-
-    with TestClient(srv.app, base_url="https://testserver") as first:
-        first.post(srv.SIGN_IN_PATH, data={"username": "reader", "password": "secret"})
-        with TestClient(srv.app, base_url="https://testserver") as second:
-            second.post(srv.SIGN_IN_PATH, data={"username": "reader2", "password": "secret2"})
-            monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "a new secret")
-            second_after_rotation = second.get("/api/state")
-        first_after_rotation = first.get("/api/state")
-
-    assert second_after_rotation.status_code == 401
-    assert first_after_rotation.status_code == 200
-
-
-def test_a_wrong_word_is_refused_without_saying_which_half_was_wrong(monkeypatch):
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    with TestClient(srv.app) as client:
-        wrong_word = client.post(srv.SIGN_IN_PATH, follow_redirects=False,
-                                 data={"username": "reader", "password": "no"})
-        wrong_reader = client.post(srv.SIGN_IN_PATH, follow_redirects=False,
-                                   data={"username": "nobody", "password": "secret"})
-
-    assert wrong_word.status_code == 401
-    assert srv.ACCESS_COOKIE not in wrong_word.cookies
-    assert wrong_reader.status_code == 401
-    assert wrong_word.text == wrong_reader.text
-
+    assert "Who is reading?" in page.text
 
 def test_a_forged_cookie_does_not_open_the_book(monkeypatch):
     monkeypatch.setenv("VERCEL", "1")
@@ -325,47 +171,10 @@ def test_a_forged_cookie_does_not_open_the_book(monkeypatch):
 
     with TestClient(srv.app) as client:
         client.cookies.set(srv.ACCESS_COOKIE, "0" * 64)
+        client.cookies.set(srv.READER_COOKIE, "0" * 32)
         response = client.get("/api/state")
 
     assert response.status_code == 401
-
-
-def test_a_cookie_dies_with_the_password_that_signed_it(monkeypatch):
-    """Rotating the password is the whole session-revocation story."""
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        client.post(srv.SIGN_IN_PATH, follow_redirects=False,
-                    data={"username": "primer", "password": "secret"})
-        still_open = client.get("/api/state")
-        monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "a new secret")
-        rotated = client.get("/api/state")
-
-    assert still_open.status_code == 200
-    assert rotated.status_code == 401
-
-
-@pytest.mark.parametrize("hostile", [
-    "https://evil.example/steal", "//evil.example/steal", "/\\evil.example",
-    "/ok\r\nSet-Cookie: x=1", "not-a-path",
-])
-def test_next_cannot_be_bent_into_an_open_redirect(monkeypatch, hostile):
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    with TestClient(srv.app) as client:
-        # On the query string — the channel the handler actually reads now.
-        # A hostile value in the body is simply ignored, which is its own
-        # guarantee, but ignoring it is not what this test is here to prove.
-        import urllib.parse
-        posted = client.post(
-            srv.SIGN_IN_PATH + "?next=" + urllib.parse.quote(hostile, safe=""),
-            follow_redirects=False,
-            data={"username": "primer", "password": "secret"})
-
-    assert posted.headers["location"] == "/"
-
 
 def test_hosted_access_rejects_non_ascii_credentials_without_crashing(monkeypatch):
     monkeypatch.setenv("VERCEL", "1")
@@ -450,44 +259,6 @@ def test_safe_next_is_constructed_not_checked():
         out = _safe_next(raw)
         assert not any(c in out for c in "'\"<>:\\\r\n\t\x00"), (raw, out)
 
-
-def test_the_error_banner_renders_and_swallows_hostile_markup(monkeypatch):
-    """The one templating slot in sign-in.html can never carry a reader's markup.
-
-    The guarantee has lived only in _sign_in_page's use of html.escape and a
-    comment beside {{ERROR}}.  This pins it: a refused attempt must actually
-    render the banner (otherwise the rest proves nothing), the script tag the
-    stranger typed must be reflected nowhere, and the banner's own text must
-    be escaped rather than substituted raw.
-    """
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-
-    hostile = '<script>alert("xss")</script>'
-    with TestClient(srv.app) as client:
-        refused = client.post(srv.SIGN_IN_PATH + "?next=" + hostile,
-                              follow_redirects=False,
-                              data={"username": hostile, "password": hostile})
-
-    # The banner is on the page, so the escaping path below was exercised.
-    assert refused.status_code == 401
-    assert 'class="err"' in refused.text
-    assert "That is not the word this copy knows." in refused.text
-    assert "{{ERROR}}" not in refused.text
-
-    # Nothing the stranger typed comes back, in any form.
-    assert "<script>" not in refused.text
-    assert "alert(" not in refused.text
-    assert "xss" not in refused.text
-
-    # And the slot escapes what it is handed, rather than trusting the caller.
-    forged = srv._sign_in_page(hostile, 401)
-    body = forged.body.decode()
-    assert "<script>" not in body
-    assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in body
-
-
 def test_another_origins_page_cannot_drive_this_book(tmp_path):
     """The book answers its own pages, not whatever else the reader has open.
 
@@ -533,47 +304,6 @@ def test_another_origins_page_cannot_drive_this_book(tmp_path):
             assert c.get("/", headers={"Sec-Fetch-Site": "cross-site"}).status_code == 200
     finally:
         srv.learner, srv.wiki, srv.BACKUP_DIR = orig
-
-
-def test_repeat_static_login_handles_http_constraint_error_shape(monkeypatch):
-    """Turso HTTP may return an error envelope the client reads as KeyError."""
-    from contextlib import contextmanager
-    import sqlite3
-
-    monkeypatch.setenv("VERCEL", "1")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV, "reader")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV, "secret")
-    monkeypatch.setenv(srv.ACCESS_USERNAME_ENV + "2", "reader2")
-    monkeypatch.setenv(srv.ACCESS_PASSWORD_ENV + "2", "secret2")
-    reader_id = srv.learner.reader_for_static_account("static:2", "reader2")
-    original_conn = srv.learner._conn
-
-    class HttpErrorConnection:
-        def __init__(self, connection):
-            self.connection = connection
-
-        def execute(self, *args, **kwargs):
-            try:
-                return self.connection.execute(*args, **kwargs)
-            except sqlite3.IntegrityError:
-                raise KeyError("result")
-
-        def __getattr__(self, name):
-            return getattr(self.connection, name)
-
-    @contextmanager
-    def http_connection():
-        with original_conn() as connection:
-            yield HttpErrorConnection(connection)
-
-    monkeypatch.setattr(srv.learner, "_conn", http_connection)
-    with TestClient(srv.app, base_url="https://testserver") as client:
-        for _ in range(2):
-            response = client.post(srv.SIGN_IN_PATH, follow_redirects=False,
-                                   data={"username": "reader2", "password": "secret2"})
-            assert response.status_code == 303
-            assert client.get("/api/account").json()["reader_id"] == reader_id
-
 
 def test_hosted_source_media_redirects_only_after_access_gate(monkeypatch):
     monkeypatch.setenv('VERCEL', '1')

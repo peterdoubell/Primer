@@ -116,8 +116,9 @@ def test_opening_a_field_credits_the_reader_who_asked_not_the_default_profile(tm
         srv.wiki = WikiService(db)
         srv.BACKUP_DIR = str(tmp_path / "backups")
         with TestClient(srv.app) as client:
-            reader_id = srv.learner.upsert_google_reader(
-                "sub-open", "open@example.com", "Open")
+            # The first profile is reader 1, the default; this reader is another.
+            srv.learner.profiles.create("Default", "parent", "1234")
+            reader_id = srv.learner.profiles.create("Open", "parent", "1234")["id"]
             token = srv.learner.create_session(reader_id)
             # domain= matters: see _sign_in_as in test_reader_isolation.py —
             # an unqualified cookie lands in a second jar entry the real

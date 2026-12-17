@@ -33,6 +33,7 @@ import time
 from typing import Dict, List, Optional
 
 from . import store
+from . import profiles as profiles_mod
 
 log = logging.getLogger("primer.learner")
 
@@ -466,6 +467,7 @@ class LearnerStore:
     def __init__(self, db_path: str):
         self.db_path = db_path
         self._init_db()
+        self.profiles = profiles_mod.ProfileStore(self._conn, _lock)
 
     def _conn(self):
         # Local files by default, Turso when TURSO_DATABASE_URL is set. The
@@ -475,6 +477,10 @@ class LearnerStore:
 
     def _init_db(self):
         with _lock, self._conn() as c:
+            # Before anything else: a database from before family profiles is
+            # reset here, and every database gets its accounts table.
+            if profiles_mod.prepare(c):
+                log.warning("reset every reader for the family-profile model")
             c.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS profile (
@@ -2736,81 +2742,14 @@ class LearnerStore:
             _remove_backup(os.path.join(dest_dir, old))
         return dest
 
-    # ---------------- readers & sessions (Google identity) ----------------
-
-    def upsert_google_reader(self, google_sub: str, email: str, name: str) -> int:
-        """Find or create the reader row for this Google identity.
-
-        Keyed on `google_sub`, the stable identity key, never on email.
-        Resolve repeat sign-ins in SQL: the HTTP client can surface a UNIQUE
-        violation as a malformed result instead of sqlite3.IntegrityError.
-        A single UPSERT also handles concurrent first sign-ins atomically.
-        """
-        now = time.time()
-        with _lock, self._conn() as c:
-            c.execute(
-                "INSERT INTO readers(google_sub, email, name, created_at) "
-                "VALUES (?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET "
-                "email=excluded.email, name=excluded.name",
-                (google_sub, email, name, now))
-            row = c.execute("SELECT id FROM readers WHERE google_sub=?",
-                            (google_sub,)).fetchone()
-        return int(row[0])
-
-    def reader_for_static_account(self, slot_key: str, label: str) -> int:
-        """Find or create the reader row for a static username/password
-        account — see server.py's multi-account password gate.
-
-        The same identity-row shape Google sign-in uses, keyed by `slot_key`
-        (e.g. "static:2") instead of a real Google subject, so the two can
-        never collide — Google's own subject values are purely numeric,
-        never colon-separated. See `_is_real_google_sub` in server.py, which
-        is what keeps a static account from reading as Google-signed-in.
-        """
-        return self.upsert_google_reader(slot_key, "", label)
-
-    def get_reader(self, reader_id: int) -> Optional[Dict]:
-        with self._conn() as c:
-            row = c.execute(
-                "SELECT id, google_sub, email, name, created_at FROM readers "
-                "WHERE id=?", (reader_id,)).fetchone()
-        if row is None:
-            return None
-        return {"id": row[0], "google_sub": row[1], "email": row[2],
-                "name": row[3], "created_at": row[4]}
-
-    def claim_legacy_reader(self, reader_id: int, google_sub: str, email: str,
-                            name: str) -> bool:
-        """Move a Google identity onto reader_id=1, the one profile every
-        database had before this feature existed — one time, one direction.
-
-        `reader_id` is the caller's own (already-authenticated) reader id, the
-        empty row their Google sign-in was given by default. False means
-        reader_id=1 was already claimed — by this identity or another — and
-        nothing changed. The identity's placeholder row is freed of its
-        google_sub *before* reader_id=1 claims it, so the UNIQUE constraint on
-        google_sub never has to hold the same value on two rows at once; if a
-        crash lands between the two statements, the identity is briefly
-        homeless (both rows google_sub=NULL) but the caller's live session
-        still resolves via its own reader_id, and simply retrying the claim —
-        which re-checks reader_id=1 is still unclaimed — completes it.
-        """
-        with _lock, self._conn() as c:
-            row = c.execute("SELECT google_sub FROM readers WHERE id=1").fetchone()
-            if row is None or row[0] is not None or reader_id == 1:
-                return False
-            c.execute("UPDATE readers SET google_sub=NULL WHERE id=?", (reader_id,))
-            changed = c.execute(
-                "UPDATE readers SET google_sub=?, email=?, name=? "
-                "WHERE id=1 AND google_sub IS NULL",
-                (google_sub, email, name)).rowcount
-        return changed == 1
+    # ---------------- sessions ----------------
+    #
+    # Who a session belongs to is a family profile (see primer/profiles.py);
+    # signing in with its PIN mints one of these.
 
     def create_session(self, reader_id: int, ttl: float = 60 * 60 * 24 * 180) -> str:
         """A new session token for this reader, persisted so sign-out — a real
-        DELETE — can end it. The stateless HMAC cookie the password gate uses
-        has no such handle: there is nothing to delete, only a secret to
-        rotate, which is the outer gate's job, not this inner one's."""
+        DELETE — can end it, and so removing a profile ends its sessions."""
         token = secrets.token_urlsafe(24)
         now = time.time()
         with _lock, self._conn() as c:

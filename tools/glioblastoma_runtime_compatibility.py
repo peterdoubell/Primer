@@ -10,6 +10,9 @@ PROOF_SHA256 = "bb094f31f6d187d89cf28111e7fa57f47e6b8566a5814d2d83400cbfb0c9871d
 
 
 def before_glioblastoma_bytes(path, raw, allow_older=False):
+    # Newer link for the shared tests and the front and back end: family profiles.
+    from tools.family_profiles_compatibility import before_family_profiles_bytes
+    raw = before_family_profiles_bytes(path, raw)
     raw = before_knowledge_maps_bytes(path, raw)
     # Undo later reader links newest first so each exact hash reaches the next guard.
     if str(path) == "web/app.js" and hashlib.sha256(raw).hexdigest() == "9d93a0f6dd960989e74a874d7617da89e420785e33971fe607acebc3cd926868":

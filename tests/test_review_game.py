@@ -177,7 +177,9 @@ def test_ordinary_deck_can_still_record_a_genuine_early_failure(game_store):
 
 
 def test_a_card_revision_cannot_be_used_by_another_reader(game_store):
-    other = game_store.upsert_google_reader("garden-other", "other@example.com", "Other")
+    # The first profile is reader 1, whose card this is; the other is not.
+    game_store.profiles.create("Owner", "parent", "1234")
+    other = game_store.profiles.create("Other", "child", "1234")["id"]
     card = seed_card(game_store)
     before = snapshot(game_store)
     assert grade(game_store, card, 0, reader_id=other) == {"error": "no such card"}
@@ -315,7 +317,9 @@ def test_game_api_requires_a_finite_nonnegative_card_revision(game_api, game_sto
 
 def test_game_api_expired_session_does_not_write_to_either_reader(game_api, game_store):
     client, server = game_api
-    reader = game_store.upsert_google_reader("garden-session", "garden@example.com", "Garden")
+    # The first profile is reader 1, the default; this reader is another.
+    game_store.profiles.create("Owner", "parent", "1234")
+    reader = game_store.profiles.create("Garden", "child", "1234")["id"]
     token = game_store.create_session(reader)
     client.cookies.set(server.READER_COOKIE, token, domain="testserver.local")
     seed_card(game_store, reader_id=reader)
@@ -327,8 +331,9 @@ def test_game_api_expired_session_does_not_write_to_either_reader(game_api, game
         connection.execute("UPDATE sessions SET expires_at=? WHERE token=?", (NOW - 1, token))
     response = client.post("/api/review/game", json=request_grade(shown))
 
-    assert response.status_code == 200
-    assert response.json() == {"error": "no such card"}
+    # Once a book has profiles, an expired session is refused at the door
+    # rather than falling back to the default reader.
+    assert response.status_code == 401
     assert snapshot(game_store, reader) == before_reader
     assert snapshot(game_store) == before_default
 
