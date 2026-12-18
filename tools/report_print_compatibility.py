@@ -20,6 +20,8 @@ def before_graz_row_link(path, raw):
 
 
 def before_report_print_bytes(path, raw):
+    from tools.handheld_compatibility import before_handheld_bytes
+    raw = before_handheld_bytes(path, raw)
     if str(path) not in {'web/app.js', 'web/radiology-structured.js'}:
         return raw
     if str(path) == 'web/radiology-structured.js':

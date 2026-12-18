@@ -1014,7 +1014,7 @@ function spineFolded() {
   try { return localStorage.getItem(SPINE_KEY) === 'folded'; } catch (e) { return false; }
 }
 function setSpineFolded(folded, { remember = true, resize = true } = {}) {
-  document.documentElement.dataset.spine = folded ? 'folded' : 'open';
+  document.documentElement.dataset.spine = folded && !document.documentElement.dataset.handheld ? 'folded' : 'open';
   if (remember) { try { localStorage.setItem(SPINE_KEY, folded ? 'folded' : 'open'); } catch (e) { /* kept for this visit only */ } }
   const toggle = $('#spine-toggle');
   if (toggle) {
@@ -1066,10 +1066,12 @@ function applyScreenLayout() {
   const choice = savedLayout();
   const layout = choice === 'auto' ? detectHandheld() : choice;
   if (!layout || layout === 'standard' || innerWidth < 760 || innerHeight >= innerWidth) {
+    if (root.dataset.handheld) root.dataset.spine = spineFolded() ? 'folded' : 'open';
     delete root.dataset.handheld;
     root.style.removeProperty('--handheld-scale');
     return;
   }
+  root.dataset.spine = 'open';
   root.dataset.handheld = layout;
   // At 100% OS scaling desktop-sized text is tiny on a 7-inch panel. Size the
   // book against the outer window so browser zoom can still enlarge the page.

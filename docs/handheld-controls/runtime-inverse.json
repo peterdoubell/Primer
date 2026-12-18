@@ -1,0 +1,86 @@
+{
+  "web/app.js": {
+    "before": "ade2e1a6c1b75f9966af0e2a65c4be47d32b3d87dbb50ec364d3dc8b2b02b48b",
+    "after": "f366ec9132445c2de72a787c12e14fd0fafa4851a0bba685383d51be203861db",
+    "changes": [
+      {
+        "start": 613,
+        "end": 614,
+        "before": "",
+        "after": "  applyScreenLayout();\n"
+      },
+      {
+        "start": 1016,
+        "end": 1017,
+        "before": "  document.documentElement.dataset.spine = folded ? 'folded' : 'open';\n",
+        "after": "  document.documentElement.dataset.spine = folded && !document.documentElement.dataset.handheld ? 'folded' : 'open';\n"
+      },
+      {
+        "start": 1044,
+        "end": 1095,
+        "before": "",
+        "after": "// A laptop and a handheld can have identical viewports. Use the touch display's\n// aspect ratio (unaffected by browser toolbars) and keep overrides on this device.\nconst screenLayouts = [\n  ['auto', 'Automatic'], ['standard', 'Standard'],\n  ['ally-x', 'ROG Ally X · 7″'], ['legion-go-s', 'Lenovo Legion Go S · 8″'],\n];\nfunction savedLayout() {\n  const saved = localStorage.getItem('primer-layout');\n  return screenLayouts.some(([id]) => saved === id) ? saved : 'auto';\n}\nfunction detectHandheld() {\n  if (!navigator.maxTouchPoints && !matchMedia('(any-pointer: coarse)').matches) return;\n  const { width, height } = window.screen;\n  // Allow rounding at fractional display scales, plus the reduced 720p/800p modes.\n  const pixels = width * window.devicePixelRatio;\n  if (Math.abs(pixels - 1920) > 8 && Math.abs(pixels - 1280) > 8) return;\n  if (Math.abs(width / height - 16 / 9) < 0.01) return 'ally-x';\n  if (Math.abs(width / height - 16 / 10) < 0.01) return 'legion-go-s';\n}\nfunction applyScreenLayout() {\n  const root = document.documentElement;\n  const choice = savedLayout();\n  const layout = choice === 'auto' ? detectHandheld() : choice;\n  if (!layout || layout === 'standard' || innerWidth < 760 || innerHeight >= innerWidth) {\n    if (root.dataset.handheld) root.dataset.spine = spineFolded() ? 'folded' : 'open';\n    delete root.dataset.handheld;\n    root.style.removeProperty('--handheld-scale');\n    return;\n  }\n  root.dataset.spine = 'open';\n  root.dataset.handheld = layout;\n  // At 100% OS scaling desktop-sized text is tiny on a 7-inch panel. Size the\n  // book against the outer window so browser zoom can still enlarge the page.\n  const width = Math.min(screen.width, outerWidth || innerWidth);\n  const scale = width / (layout === 'ally-x' ? 1080 : 1200);\n  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(1.8, scale)));\n}\nwindow.addEventListener('resize', applyScreenLayout);\n\nfunction layoutPicker() {\n  const select = el('select', { id: 'layout-picker', onchange: () => {\n    localStorage.setItem('primer-layout', select.value);\n    // Keep the current lesson, model, report or quiz mounted.\n    applyScreenLayout();\n    if (document.documentElement.dataset.handheld) setSidebarExpanded(false, true);\n    else select.scrollIntoView({ block: 'nearest' });\n  } }, ...screenLayouts.map(([value, label]) => el('option', { value }, label)));\n  select.value = savedLayout();\n  return el('label', { class: 'layout-setting' }, 'Layout', select);\n}\n\n"
+      },
+      {
+        "start": 1101,
+        "end": 1102,
+        "before": "",
+        "after": "  if (document.documentElement.dataset.handheld) sidebar.scrollTop = 0;\n"
+      },
+      {
+        "start": 1182,
+        "end": 1183,
+        "before": "",
+        "after": "    layoutPicker(),\n"
+      },
+      {
+        "start": 1185,
+        "end": 1193,
+        "before": "",
+        "after": "  // The open handheld menu covers part of the page. Dismiss it on a tap\n  // outside or when keyboard focus moves back into the lesson.\n  const dismissMenu = event => {\n    if (document.documentElement.dataset.handheld && sidebar.dataset.navOpen === 'true'\n        && !sidebar.contains(event.target)) setSidebarExpanded(false, event.type === 'click');\n  };\n  book.addEventListener('click', dismissMenu);\n  book.addEventListener('focusin', dismissMenu);\n"
+      },
+      {
+        "start": 4243,
+        "end": 4244,
+        "before": "        if (window.matchMedia('(max-width: 900px)').matches) {\n",
+        "after": "        if (!document.documentElement.dataset.handheld && window.matchMedia('(max-width: 900px)').matches) {\n"
+      }
+    ]
+  },
+  "web/index.html": {
+    "before": "4f8b1b541d29a8186934a5b82057db8690241d2863817b882b5359b14442aac5",
+    "after": "eaade65e4d960357629fef9ec9abc7c55e7d50621b16f8d60dc629c9ac609add",
+    "changes": [
+      {
+        "start": 68,
+        "end": 69,
+        "before": "",
+        "after": "  <link rel=\"stylesheet\" href=\"/app/handheld.css\">\n"
+      },
+      {
+        "start": 175,
+        "end": 176,
+        "before": "",
+        "after": "  <script src=\"/app/gamepad.js\"></script>\n"
+      }
+    ]
+  },
+  "primer/server.py": {
+    "before": "5226128ce025ad59e4323bcb6b7da8d7d66e0d7fb97188021834696f71d7764a",
+    "after": "28f65f7afe50917b5a84f4d73698785c2d0baf3171daeac61e99bef7caf351a1",
+    "changes": [
+      {
+        "start": 308,
+        "end": 309,
+        "before": "",
+        "after": "    \"/app/gamepad.js\",\n"
+      },
+      {
+        "start": 4456,
+        "end": 4465,
+        "before": "",
+        "after": "        # Standalone lessons and embedded viewers use the same controller.\n        # Only transform HTML already resolved by StaticFiles within the app.\n        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200):\n            with open(full_path, encoding=\"utf-8\") as source:\n                page = source.read()\n            if \"/app/gamepad.js\" not in page:\n                page += '\\n<script src=\"/app/gamepad.js\"></script>'\n            return HTMLResponse(page, headers={\"Cache-Control\": \"no-cache\"})\n"
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@ import numpy as np
 from fastapi.testclient import TestClient
 
 from primer.server import app
+from tools.handheld_compatibility import before_handheld_bytes
 from tools.anatomy_sources.verify_medseg_liver_001 import verify
 from tools.medseg_liver_compatibility import before_medseg_liver_bytes
 
@@ -95,6 +96,7 @@ def test_new_delivery_inverse_preserves_prior_torso_and_form_history():
     proof=json.loads((DOC/'runtime-inverse.json').read_bytes())
     for path,row in proof.items():
         current=(ROOT/path).read_bytes()
+        current = before_handheld_bytes(path, current)
         assert sha(current) == row['after']
         prior=before_medseg_liver_bytes(path,current)
         assert sha(prior) == row['before']

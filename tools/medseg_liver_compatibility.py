@@ -8,6 +8,8 @@ PATHS = frozenset(['primer/server.py', 'vercel.json'])
 
 
 def before_medseg_liver_bytes(path, raw):
+    from tools.handheld_compatibility import before_handheld_bytes
+    raw = before_handheld_bytes(path, raw)
     if str(path) not in PATHS:
         return raw
     return _restore(path, raw, PROOF, PIN)

@@ -5043,21 +5043,21 @@ h1, h2, h3, h4 { letter-spacing: -0.01em; }
   #spine-toggle:hover { color: var(--chrome-hi); background: var(--chrome-hover); border-color: var(--chrome-rule); }
   #spine-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-  html[data-spine="folded"]:where(:not([data-handheld])) #book { --rail: 68px; }
-  html[data-spine="folded"]:where(:not([data-handheld])) #sidebar { padding: 16px 8px; overflow-x: hidden; }
-  html[data-spine="folded"]:where(:not([data-handheld])) #sidebar .brand { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 12px; }
-  html[data-spine="folded"]:where(:not([data-handheld])) #sidebar .brand h1,
-  html[data-spine="folded"]:where(:not([data-handheld])) #sidebar .brand .sub,
-  html[data-spine="folded"]:where(:not([data-handheld])) #reader-context-slot,
-  html[data-spine="folded"]:where(:not([data-handheld])) .statrow { display: none; }
-  html[data-spine="folded"]:where(:not([data-handheld])) #spine-toggle { position: static; }
-  html[data-spine="folded"]:where(:not([data-handheld])) .navbtn { justify-content: center; padding: 10px 0; }
-  html[data-spine="folded"]:where(:not([data-handheld])) .navbtn .ic { width: auto; }
-  html[data-spine="folded"]:where(:not([data-handheld])) .chrome-row { flex-direction: column; align-items: stretch; }
-  html[data-spine="folded"]:where(:not([data-handheld])) .chrome-row .chrome-toggle { padding: 9px 0; }
+  html[data-spine="folded"] #book { --rail: 68px; }
+  html[data-spine="folded"] #sidebar { padding: 16px 8px; overflow-x: hidden; }
+  html[data-spine="folded"] #sidebar .brand { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 12px; }
+  html[data-spine="folded"] #sidebar .brand h1,
+  html[data-spine="folded"] #sidebar .brand .sub,
+  html[data-spine="folded"] #reader-context-slot,
+  html[data-spine="folded"] .statrow { display: none; }
+  html[data-spine="folded"] #spine-toggle { position: static; }
+  html[data-spine="folded"] .navbtn { justify-content: center; padding: 10px 0; }
+  html[data-spine="folded"] .navbtn .ic { width: auto; }
+  html[data-spine="folded"] .chrome-row { flex-direction: column; align-items: stretch; }
+  html[data-spine="folded"] .chrome-row .chrome-toggle { padding: 9px 0; }
   /* Clipped, not hidden: the name stays in the accessibility tree. */
-  html[data-spine="folded"]:where(:not([data-handheld])) .navbtn .label,
-  html[data-spine="folded"]:where(:not([data-handheld])) .chrome-row .tt-label {
+  html[data-spine="folded"] .navbtn .label,
+  html[data-spine="folded"] .chrome-row .tt-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
