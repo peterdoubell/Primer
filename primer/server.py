@@ -29,10 +29,10 @@ from fastapi import FastAPI, Body, Request
 from fastapi.responses import (JSONResponse, Response, FileResponse, HTMLResponse,
                                RedirectResponse)
 from fastapi.staticfiles import StaticFiles
-from google.oauth2 import id_token as google_id_token
 from pydantic import BaseModel, Field, field_validator
 
-from . import library, practice, quiz, store, tutor
+from . import access, library, practice, quiz, store, tutor
+from . import profiles as profiles_mod
 from . import sittings as sittings_mod
 from . import story as story_mod
 from .curriculum import Curriculum, framework_digest
@@ -95,7 +95,8 @@ def init_services(db_path: str = None):
     global wiki, learner, curr, STORY
     db_path = db_path or DB_PATH
     wiki = WikiService(db_path)
-    curr = Curriculum()
+    # Each request sees only the curriculum its reader may (primer/access.py).
+    curr = access.TieredCurriculum(Curriculum())
     learner = LearnerStore(db_path)
     with open(STORY_PATH) as f:
         STORY = json.load(f)
@@ -286,17 +287,19 @@ async def _lifespan(_app):
 app.router.lifespan_context = _lifespan
 
 
-# The data model is deliberately one-reader: every table belongs to profile
-# id 1. A local process is private by topology, but a hosted deployment is not.
-# Vercel Authentication does not cover production aliases on every plan, so a
-# small application-level boundary protects both the HTML and every API route.
-# Health remains public for deployment monitoring and contains no reader data.
+# A hosted book is reached by anyone who finds its URL, so every page and API
+# route sits behind a profile: a name and a four-digit PIN (see "family
+# profiles" below and primer/profiles.py). The setup code
+# (PRIMER_ACCESS_PASSWORD) creates a hosted copy's first parent, and still
+# answers as Basic auth for the deployment's own health checks, curl and CI.
+# Health and the brand assets remain public and contain no reader data.
 ACCESS_PASSWORD_ENV = "PRIMER_ACCESS_PASSWORD"
 ACCESS_USERNAME_ENV = "PRIMER_ACCESS_USERNAME"
 
 
+# The cookie the old password door set. Nothing reads it any more; signing
+# out still deletes it so it does not linger in browsers that have it.
 ACCESS_COOKIE = "primer_access"
-ACCESS_MAX_AGE = 60 * 60 * 24 * 30       # a month of reading between sign-ins
 SIGN_IN_PATH = "/sign-in"
 PUBLIC_ASSET_PATHS = frozenset({
     "/app/apple-touch-icon.png",
@@ -310,33 +313,13 @@ PUBLIC_ASSET_PATHS = frozenset({
 })
 
 
-def _access_token(username: str, password: str) -> str:
-    """The cookie's value: an HMAC over the username, keyed by the password.
-
-    No new secret to configure, and no session table to keep — changing
-    PRIMER_ACCESS_PASSWORD invalidates every cookie ever issued, which is
-    exactly what changing the password should mean.
-    """
-    return hmac.new(password.encode("utf-8"),
-                    b"primer-access-v1:" + username.encode("utf-8"),
-                    hashlib.sha256).hexdigest()
-
-
 def _access_accounts() -> list:
-    """Every configured (username, password, slot) triple, in slot order.
+    """Every configured Basic credential as (username, password, slot).
 
-    Slot 1 — PRIMER_ACCESS_USERNAME/PRIMER_ACCESS_PASSWORD, unsuffixed — is
-    the original single-tenant credential and always resolves to
-    reader_id=1, the profile every deployment already had before this
-    existed; its slot is reported as None so callers never mistake it for a
-    provisioned static account. Slot 2, 3, ... (PRIMER_ACCESS_USERNAME2/
-    PRIMER_ACCESS_PASSWORD2, and so on) are additional named accounts — a
-    small household sharing one hosted copy without wanting Google sign-in.
-    Each gets its own reader the first time anyone signs in with it (see
-    `reader_for_static_account`); the credentials themselves are the only
-    thing distinguishing one from another, so misconfiguring two slots with
-    the same password would let either username open either account — a
-    deployer's mistake to avoid, not one this function can catch for them.
+    PRIMER_ACCESS_USERNAME/PRIMER_ACCESS_PASSWORD, then numbered pairs
+    (PRIMER_ACCESS_USERNAME2/PRIMER_ACCESS_PASSWORD2, ...). These open the
+    book for machines only — a Basic header is read as reader 1. People sign
+    in with a profile and its PIN.
     """
     accounts = []
     base_password = os.environ.get(ACCESS_PASSWORD_ENV)
@@ -428,11 +411,12 @@ CSP = (
 
 @app.middleware("http")
 async def _hosted_access_guard(request, call_next):
-    """Keep the single-reader store private whenever the app is hosted.
+    """Keep every reader's record private.
 
-    Local installs need no password. A Vercel deployment fails closed when its
-    password is missing, preventing a configuration mistake from silently
-    publishing the shared profile and cost-bearing tutor endpoints.
+    A hosted copy always needs a profile session (or the Basic door), and
+    fails closed when it has neither a profile nor a setup code. A local book
+    needs one once anybody has made a profile or a password is configured;
+    before that it opens as reader 1, as it always did.
     """
     # Starlette builds ``request.url`` from the untrusted Host header.  On
     # affected releases, a Host value containing a path can make
@@ -444,18 +428,42 @@ async def _hosted_access_guard(request, call_next):
     if path == "/healthz" or path in PUBLIC_ASSET_PATHS:
         return await call_next(request)
 
-    accounts = _access_accounts()
-    hosted = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
-    if not accounts:
-        return _access_challenge(503) if hosted else await call_next(request)
+    # The profile picker and the few calls it makes are the one door that
+    # must open while locked out.
+    if path in PROFILE_DOOR_PATHS:
+        return await call_next(request)
 
-    if _is_signed_in(request, accounts):
-        response = await call_next(request)
+    hosted = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+    accounts = _access_accounts()
+    reader_id = _session_reader(request)
+    if reader_id is None and _is_signed_in(request, accounts):
+        # Health checks, curl and CI: Basic with the setup code, never a person.
+        reader_id = 1
+    if reader_id is None and learner.profiles.count() == 0:
+        if not hosted and not accounts:
+            # A local book with no password and no profiles opens as it always did.
+            return await call_next(request)
+        if hosted and not accounts:
+            # Nobody could ever sign in: no profile exists and there is no
+            # setup code to make the first parent with. Fail closed.
+            return _access_challenge(503)
+    if reader_id is not None:
+        request.state.reader_id = reader_id
+        token = access.set_viewer(lambda: learner.profiles.tier(reader_id))
+        try:
+            # Checked only where it can matter, so a static file or an
+            # ordinary call costs no profile lookup.
+            if (path.startswith(access.OWNER_ONLY_PREFIX)
+                    and not access.path_allowed(access.current_tier(), path)):
+                # Hidden, not forbidden: the same answer as a module that
+                # does not exist.
+                return JSONResponse({"error": "not found"}, status_code=404,
+                                    headers=_no_store())
+            response = await call_next(request)
+        finally:
+            access.reset_viewer(token)
         response.headers.setdefault("Vary", "Authorization, Cookie")
         return response
-    # The sign-in page is the one door that must open while locked out.
-    if path == SIGN_IN_PATH:
-        return await call_next(request)
     if _wants_html(request) and request.method == "GET":
         # Carry the whole target across, query and all: a reader deep-linked to
         # #atlas or /api-less path should land back where they were aiming.
@@ -468,19 +476,14 @@ async def _hosted_access_guard(request, call_next):
 
 
 def _is_signed_in(request, accounts: list) -> bool:
-    """Either the cookie the sign-in page set, or a Basic header — checked
-    against every configured account, not just one.
-
-    Basic stays accepted — unadvertised — because the deployment's own health
-    checks, curl and CI authenticate that way and should not have to hold a
-    cookie jar to do it. Every account is checked rather than stopping at the
-    first match, so which slot a cookie or header belongs to is never
-    revealed by how quickly this returns.
+    """A Basic header carrying the setup code (PRIMER_ACCESS_PASSWORD, or a
+    numbered PRIMER_ACCESS_PASSWORD2...) — the door for the deployment's own
+    health checks, curl and CI. People never see it: they pick a profile and
+    give its PIN. Every account is checked rather than stopping at the first
+    match, so timing never reveals which one came close.
     """
-    cookie = request.cookies.get(ACCESS_COOKIE, "")
-    cookie_ok = cookie and any(
-        secrets.compare_digest(cookie, _access_token(username, password))
-        for username, password, _slot in accounts)
+    if not accounts:
+        return False
     try:
         scheme, encoded = request.headers.get("Authorization", "").split(" ", 1)
         if scheme.lower() != "basic" or len(encoded) > 8192:
@@ -488,59 +491,47 @@ def _is_signed_in(request, accounts: list) -> bool:
         supplied_user, supplied_password = base64.b64decode(
             encoded, validate=True).split(b":", 1)
     except (ValueError, UnicodeEncodeError, binascii.Error):
-        basic_ok = False
-    else:
-        basic_ok = any(
-            secrets.compare_digest(supplied_user, username.encode("utf-8"))
-            and secrets.compare_digest(supplied_password, password.encode("utf-8"))
-            for username, password, _slot in accounts)
-    return bool(cookie_ok) or basic_ok
+        return False
+    return any(
+        secrets.compare_digest(supplied_user, username.encode("utf-8"))
+        and secrets.compare_digest(supplied_password, password.encode("utf-8"))
+        for username, password, _slot in accounts)
 
 
-# ---------------- google identity (inner layer) ----------------
+# ---------------- family profiles ----------------
 
-# The password gate above is the outer door: it protects the hosted URL from
-# strangers finding it at all, and asks nothing of a young reader opening the
-# book on the family's own machine. Google sign-in is an inner layer that
-# decides *whose* profile is behind that door once inside. Every route below
-# still runs unauthenticated-by-Google by default — no cookie resolves to
-# reader_id=1, the one profile every database had before this feature
-# existed — so nothing about the single-tenant flow, or the tests written
-# against it, requires a Google account to keep working exactly as before.
-GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
-GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
-GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
-GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+# Whose book this is is decided by a profile: a name, a role (parent or
+# child) and a four-digit PIN — see primer/profiles.py. Choosing a profile and
+# giving its PIN mints a session; the session cookie is the only thing that
+# says who is reading. With no session, a local book that nobody has made
+# profiles for still opens as reader 1, as it always did, and so does a
+# request carrying the setup code as Basic (health checks, curl, CI).
 
 READER_COOKIE = "primer_reader"
-READER_MAX_AGE = 60 * 60 * 24 * 180      # half a year between Google sign-ins
-_OAUTH_STATE_COOKIE = "primer_oauth_state"
-_OAUTH_STATE_MAX_AGE = 600               # the round trip to Google and back
+READER_MAX_AGE = 60 * 60 * 24 * 180      # half a year on one device
+PROFILE_DOOR_PATHS = frozenset({
+    SIGN_IN_PATH, "/app/profiles.js", "/app/profiles.css",
+    "/api/profiles/door", "/api/profiles/setup", "/api/profiles/sign-in",
+    "/api/profiles/sign-out",
+})
 
 
-def _is_real_google_sub(sub: Optional[str]) -> bool:
-    """Whether a readers.google_sub value is an actual Google identity, as
-    opposed to the synthetic "static:N" key a static account is filed under
-    (see LearnerStore.reader_for_static_account). Google's own subject
-    values are purely numeric strings, never colon-separated, so the two can
-    never collide — this is what keeps a static account from reading as
-    Google-signed-in, or eligible to claim reader_id=1."""
-    return bool(sub) and not sub.startswith("static:")
+def _session_reader(request) -> Optional[int]:
+    token = request.cookies.get(READER_COOKIE, "")
+    return learner.reader_for_session(token) if token else None
 
 
 def current_reader(request: Request) -> int:
     """The reader whose profile this request reads and writes.
 
-    No session cookie — today's default, and every caller that predates
-    Google sign-in — resolves to reader_id=1. A cookie that no longer matches
-    a live session (expired, signed out) falls back the same way rather than
-    erroring: losing the Google session should read as "not signed in", never
-    as a broken app.
+    The access guard has already resolved it for any request it let through
+    with a session; without one (a local book with no profiles yet, or the
+    Basic door) it is reader 1.
     """
-    token = request.cookies.get(READER_COOKIE, "")
-    if not token:
-        return 1
-    reader_id = learner.reader_for_session(token)
+    resolved = getattr(request.state, "reader_id", None)
+    if resolved is not None:
+        return resolved
+    reader_id = _session_reader(request)
     return reader_id if reader_id is not None else 1
 
 
@@ -553,202 +544,341 @@ def _set_reader_cookie(response, token: str):
     return response
 
 
-class _HttpxAuthTransport:
-    """The google.auth.transport.Request shape, over the httpx this book
-    already depends on elsewhere — sparing a second HTTP client (`requests`,
-    the default transport's own dependency) for the one certificate fetch
-    signature verification needs.
-    """
-
-    def __call__(self, url, method="GET", body=None, headers=None,
-                 timeout=None, **kwargs):
-        resp = httpx.request(method, url, content=body, headers=headers,
-                             timeout=timeout or 10.0)
-        return _HttpxAuthResponse(resp)
+def _current_account(request) -> Optional[dict]:
+    """The signed-in profile, or None on a book with no profiles."""
+    return learner.profiles.get(current_reader(request))
 
 
-class _HttpxAuthResponse:
-    def __init__(self, resp):
-        self.status = resp.status_code
-        self.data = resp.content
-        self.headers = resp.headers
+def _is_parent(request) -> bool:
+    account = _current_account(request)
+    # No profiles at all (a local book, or the Basic door before any parent
+    # exists) is the book's owner, who may change anything.
+    return account is None or account["role"] == "parent"
 
 
-def _verify_google_id_token(raw: str) -> dict:
-    """Verify a Google ID token's signature, issuer, audience and expiry.
-
-    Raises on anything wrong. An unverified token is not an identity, and the
-    only safe response to a bad one is to refuse the sign-in — never to fall
-    back to trusting its claims unchecked.
-    """
-    return google_id_token.verify_oauth2_token(
-        raw, _HttpxAuthTransport(), GOOGLE_CLIENT_ID)
+def _profile_error(e: "profiles_mod.ProfileError") -> JSONResponse:
+    # Only the message written for the reader, never the exception itself.
+    return JSONResponse({"error": e.public_message}, status_code=e.status,
+                        headers=_no_store())
 
 
-def _google_redirect_uri(request: Request) -> str:
-    """Built from the request rather than a fixed env var, so one client id
-    serves both local dev and the hosted deployment — Google just needs every
-    value this can produce pre-registered on the OAuth client. TLS is decided
-    the same way the access cookie's Secure flag is (env, not request scheme):
-    Vercel terminates TLS in front of the app, so the request the app sees is
-    plain http even when the reader's browser spoke https to Vercel.
-    """
-    hosted = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
-    scheme = "https" if hosted else request.url.scheme
-    host = request.headers.get("host") or request.url.netloc
-    return "{}://{}/auth/google/callback".format(scheme, host)
+def _parent_only() -> JSONResponse:
+    return JSONResponse({"error": "Only a parent can do that."}, status_code=403,
+                        headers=_no_store())
 
 
-@app.get("/auth/google/start")
-def google_start(request: Request, next: str = "/"):
-    if not (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET):
-        return JSONResponse({"error": "Google sign-in is not configured"},
-                            status_code=503, headers=_no_store())
-    from .oauth_state import OAuthStateStore
+def _public_profile(p: dict) -> dict:
+    return {"id": p["id"], "name": p["name"], "role": p["role"]}
+
+
+def _hosted() -> bool:
+    return bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+
+
+@app.get("/api/profiles/door")
+def profiles_door():
+    """What the picker needs and nothing more: names and roles to tap."""
+    people = learner.profiles.list()
+    setup_needed = not people
+    return JSONResponse({
+        "profiles": [_public_profile(p) for p in people],
+        "setup_needed": setup_needed,
+        # Only a hosted copy asks for the setup code, so whoever finds the URL
+        # first cannot make themselves the parent.
+        "setup_code_required": setup_needed and _hosted(),
+        "setup_available": not (setup_needed and _hosted()
+                                and not profiles_mod.setup_code()),
+    }, headers=_no_store())
+
+
+class SetupIn(BaseModel):
+    name: str = Field(..., max_length=200)
+    pin: str = Field(..., max_length=16)
+    setup_code: str = Field("", max_length=1024)
+
+
+@app.post("/api/profiles/setup")
+def profiles_setup(body: SetupIn):
+    if _hosted():
+        code = profiles_mod.setup_code()
+        if not code:
+            return JSONResponse({"error": "This copy has no setup code configured."},
+                                status_code=503, headers=_no_store())
+        if not secrets.compare_digest(body.setup_code.encode("utf-8"),
+                                      code.encode("utf-8")):
+            return JSONResponse({"error": "That setup code is not right."},
+                                status_code=401, headers=_no_store())
     try:
-        state = OAuthStateStore(learner._conn).issue(_safe_next(next))
-    except Exception as exc:
-        log.warning("google sign-in state unavailable: %s", exc.__class__.__name__)
-        return JSONResponse({"error": "Sign-in is temporarily unavailable. Please try again."},
-                            status_code=503, headers=_no_store())
-    params = {
-        "client_id": GOOGLE_CLIENT_ID,
-        "redirect_uri": _google_redirect_uri(request),
-        "response_type": "code",
-        "scope": "openid email profile",
-        "state": state,
-        "prompt": "select_account",
-    }
-    url = GOOGLE_AUTH_URL + "?" + urllib.parse.urlencode(params)
-    response = RedirectResponse(url, status_code=303, headers=_no_store())
-    # The cookie and Google state contain only an opaque random nonce. The
-    # return path stays in the durable, expiring, single-use server record.
-    response.set_cookie(
-        _OAUTH_STATE_COOKIE,
-        state,
-        max_age=_OAUTH_STATE_MAX_AGE, httponly=True, samesite="lax",
-        secure=bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV")),
-        path="/auth/google")
-    return response
+        account = learner.profiles.create(body.name, "parent", body.pin,
+                                          only_if_empty=True)
+    except profiles_mod.ProfileError as e:
+        return _profile_error(e)
+    log.info("first parent profile created: reader_id=%s", account["id"])
+    response = JSONResponse({"profile": _public_profile(account)}, headers=_no_store())
+    return _set_reader_cookie(response, learner.create_session(account["id"]))
 
 
-@app.get("/auth/google/callback")
-async def google_callback(request: Request, code: str = "", state: str = "",
-                          error: str = ""):
-    expected_state = request.cookies.get(_OAUTH_STATE_COOKIE, "")
-    state_ok = bool(state and expected_state
-                    and secrets.compare_digest(state, expected_state))
-    next_path = None
-    if state_ok:
-        from .oauth_state import OAuthStateStore
-        try:
-            next_path = OAuthStateStore(learner._conn).consume(state)
-        except Exception as exc:
-            log.warning("google sign-in state unavailable: %s", exc.__class__.__name__)
-    state_ok = state_ok and next_path is not None
-    next_path = _safe_next(next_path or "/")
-    response = RedirectResponse(next_path, status_code=303, headers=_no_store())
-    response.delete_cookie(_OAUTH_STATE_COOKIE, path="/auth/google")
-    if error or not code or not state_ok:
-        log.warning("google sign-in refused: error=%r state_ok=%s", error, state_ok)
-        return response
-    if not (GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET):
-        return response
+class PinSignInIn(BaseModel):
+    id: int
+    pin: str = Field(..., max_length=16)
+
+
+@app.post("/api/profiles/sign-in")
+def profiles_sign_in(body: PinSignInIn, request: Request):
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            token_resp = await client.post(GOOGLE_TOKEN_URL, data={
-                "code": code,
-                "client_id": GOOGLE_CLIENT_ID,
-                "client_secret": GOOGLE_CLIENT_SECRET,
-                "redirect_uri": _google_redirect_uri(request),
-                "grant_type": "authorization_code",
-            })
-        token_resp.raise_for_status()
-        claims = _verify_google_id_token(token_resp.json()["id_token"])
-    except Exception as exc:
-        log.warning("google sign-in token exchange failed: %s: %s",
-                    exc.__class__.__name__, exc)
-        return response
-    google_sub = claims.get("sub")
-    if not google_sub:
-        return response
-    reader_id = learner.upsert_google_reader(
-        google_sub, claims.get("email", ""),
-        claims.get("name") or claims.get("given_name") or "")
-    session_token = learner.create_session(reader_id)
-    log.info("google sign-in: reader_id=%s", reader_id)
-    return _set_reader_cookie(response, session_token)
+        account = learner.profiles.verify(body.id, body.pin)
+    except profiles_mod.ProfileError as e:
+        log.info("profile sign-in refused: reader_id=%s status=%s", body.id, e.status)
+        # A 401 here is a wrong PIN, not a missing session: the picker reads
+        # the message instead of being sent back to itself.
+        return _profile_error(e)
+    old = request.cookies.get(READER_COOKIE, "")
+    if old:
+        learner.delete_session(old)
+    response = JSONResponse({"profile": _public_profile(account)}, headers=_no_store())
+    return _set_reader_cookie(response, learner.create_session(account["id"]))
 
 
-@app.post("/api/account/sign-out")
-def google_sign_out(request: Request):
+@app.post("/api/profiles/sign-out")
+def profiles_sign_out(request: Request):
     token = request.cookies.get(READER_COOKIE, "")
     if token:
         learner.delete_session(token)
     response = JSONResponse({"signed_out": True}, headers=_no_store())
     response.delete_cookie(READER_COOKIE, path="/")
+    response.delete_cookie(ACCESS_COOKIE, path="/")
     return response
 
 
 @app.get("/api/account")
 def account(request: Request):
-    reader_id = current_reader(request)
-    reader = learner.get_reader(reader_id)
-    legacy = reader if reader_id == 1 else learner.get_reader(1)
-    google_sub = (reader or {}).get("google_sub")
+    me = _current_account(request)
     return {
-        "reader_id": reader_id,
-        "signed_in": _is_real_google_sub(google_sub),
-        "email": (reader or {}).get("email") or None,
-        "name": (reader or {}).get("name") or None,
-        # Offered only to a reader who has actually signed in with Google
-        # AND whose sign-in is not already the one behind reader_id=1 —
-        # reader_id=1 unclaimed is the one thing that makes the button do
-        # something. A static account (see _is_real_google_sub) never
-        # qualifies: it already has its own permanent, password-backed
-        # identity, and "claiming" was only ever about an ambiguous Google
-        # sign-in landing on the pre-existing single profile.
-        "claimable": bool(
-            reader_id != 1 and _is_real_google_sub(google_sub)
-            and legacy and not _is_real_google_sub(legacy.get("google_sub"))),
+        "reader_id": current_reader(request),
+        "profiles_enabled": me is not None,
+        "name": me["name"] if me else None,
+        "role": me["role"] if me else "parent",
+        "is_parent": me is None or me["role"] == "parent",
+        "tier": access.current_tier(),
     }
 
 
-class ClaimIn(BaseModel):
-    password: str = Field(..., max_length=1024)
+class FamilyNewIn(BaseModel):
+    name: str = Field(..., max_length=200)
+    role: Literal["parent", "child"]
+    pin: str = Field(..., max_length=16)
 
 
-@app.post("/api/account/claim")
-def claim_profile(body: ClaimIn, request: Request):
-    """Re-entering the access password proves possession, one way, only while
-    reader_id=1 is unclaimed — not a new secret, since anyone reaching this
-    screen already passed the same password gate to get in at all."""
-    reader_id = current_reader(request)
-    if reader_id == 1:
-        return JSONResponse({"error": "you are already reading this profile"},
-                            status_code=409)
-    password = os.environ.get(ACCESS_PASSWORD_ENV)
-    if not password:
-        return JSONResponse({"error": "claiming is not available"}, status_code=503)
-    if not secrets.compare_digest(body.password.encode("utf-8"), password.encode("utf-8")):
-        return JSONResponse({"error": "that is not the word this copy knows"},
-                            status_code=401)
-    reader = learner.get_reader(reader_id)
-    if not reader or not _is_real_google_sub(reader.get("google_sub")):
-        return JSONResponse({"error": "sign in with Google first"}, status_code=400)
-    claimed = learner.claim_legacy_reader(
-        reader_id, reader["google_sub"], reader.get("email", ""), reader.get("name", ""))
-    if not claimed:
-        return JSONResponse({"error": "this profile has already been claimed"},
-                            status_code=409)
-    # The claim just moved this identity's row to reader_id=1; the live
-    # session must follow it, or the reader lands right back on the empty
-    # profile they were trying to leave.
-    old_token = request.cookies.get(READER_COOKIE, "")
-    if old_token:
-        learner.delete_session(old_token)
-    new_token = learner.create_session(1)
-    return _set_reader_cookie(JSONResponse({"claimed": True}), new_token)
+class FamilyEditIn(BaseModel):
+    name: Optional[str] = Field(None, max_length=200)
+    pin: Optional[str] = Field(None, max_length=16)
+
+
+class FamilySettingsIn(BaseModel):
+    speak: Optional[bool] = None
+    tutor_remote_ok: Optional[bool] = None
+    pronouns: Optional[Literal["she", "he"]] = None
+    hours_per_week: Optional[float] = Field(None, ge=0.5, le=40)
+
+
+def _progress(reader_id: int) -> dict:
+    prof = learner.get_profile(reader_id=reader_id)
+    with learner._conn() as c:
+        last = c.execute("SELECT MAX(at) FROM events WHERE reader_id=?",
+                         (reader_id,)).fetchone()
+        recent_rows = c.execute(
+            "SELECT node_id, first_mastered_at FROM mastery "
+            "WHERE reader_id=? AND first_mastered_at IS NOT NULL AND assumed=0 "
+            "ORDER BY first_mastered_at DESC LIMIT 6", (reader_id,)).fetchall()
+    recent = []
+    for row in recent_rows:
+        node = curr.node(row[0])
+        if not node:
+            continue  # a module the viewing parent may not see
+        recent.append({"node_id": row[0], "title": node.get("title") or row[0],
+                       "at": row[1]})
+    settings = (prof or {}).get("settings") or {}
+    return {
+        "onboarded": prof is not None,
+        "age": (prof or {}).get("age"),
+        "stage": STAGE_NAMES[(prof or {}).get("stage") or 0],
+        "hours_per_week": (prof or {}).get("hours_per_week"),
+        "xp": learner.total_xp(reader_id=reader_id),
+        "xp_today": learner.xp_today(reader_id=reader_id),
+        "streak_days": learner.streak_days(reader_id=reader_id),
+        "mastered": learner.mastered_count(reader_id=reader_id),
+        "last_active": last[0] if last else None,
+        "recent": recent,
+        "settings": {
+            "speak": bool(settings.get("speak")),
+            "tutor_remote_ok": settings.get("tutor_remote_ok") is not False,
+            "pronouns": settings.get("pronouns"),
+        },
+    }
+
+
+@app.get("/api/family")
+def family(request: Request):
+    if not _is_parent(request):
+        return _parent_only()
+    me = current_reader(request)
+    return {"me": me, "owner": learner.profiles.owner_id(),
+            "i_am_owner": access.current_tier() == access.OWNER, "profiles": [
+        dict(_public_profile(p), locked=p["locked_until"] > time.time(),
+             progress=_progress(p["id"]))
+        for p in learner.profiles.list()]}
+
+
+@app.post("/api/family")
+def family_add(body: FamilyNewIn, request: Request):
+    if not _is_parent(request):
+        return _parent_only()
+    try:
+        account = learner.profiles.create(body.name, body.role, body.pin,
+                                          created_by=current_reader(request))
+    except profiles_mod.ProfileError as e:
+        return _profile_error(e)
+    log.info("profile added: reader_id=%s role=%s", account["id"], account["role"])
+    return {"profile": _public_profile(account)}
+
+
+@app.post("/api/family/{reader_id}")
+def family_edit(reader_id: int, body: FamilyEditIn, request: Request):
+    if not _is_parent(request):
+        return _parent_only()
+    if (reader_id == learner.profiles.owner_id()
+            and access.current_tier() != access.OWNER):
+        return JSONResponse({"error": "Only the owner can change the owner's profile."},
+                            status_code=403, headers=_no_store())
+    try:
+        if body.name is not None:
+            learner.profiles.rename(reader_id, body.name)
+        if body.pin is not None:
+            learner.profiles.set_pin(reader_id, body.pin)
+    except profiles_mod.ProfileError as e:
+        return _profile_error(e)
+    account = learner.profiles.get(reader_id)
+    return {"profile": _public_profile(account)}
+
+
+@app.delete("/api/family/{reader_id}")
+def family_delete(reader_id: int, request: Request):
+    if not _is_parent(request):
+        return _parent_only()
+    if reader_id == current_reader(request):
+        return JSONResponse({"error": "Ask another parent to remove your own profile."},
+                            status_code=409, headers=_no_store())
+    try:
+        learner.profiles.delete(reader_id)
+    except profiles_mod.ProfileError as e:
+        return _profile_error(e)
+    log.info("profile removed: reader_id=%s", reader_id)
+    return {"deleted": reader_id}
+
+
+@app.get("/api/family/{reader_id}/progress")
+def family_progress(reader_id: int, request: Request):
+    if not _is_parent(request):
+        return _parent_only()
+    account = learner.profiles.get(reader_id)
+    if not account:
+        return JSONResponse({"error": "No such profile."}, status_code=404)
+    return dict(_public_profile(account), progress=_progress(reader_id))
+
+
+@app.post("/api/family/{reader_id}/settings")
+def family_settings(reader_id: int, body: FamilySettingsIn, request: Request):
+    """The settings a child cannot change for themselves, changed for them."""
+    if not _is_parent(request):
+        return _parent_only()
+    if not learner.profiles.get(reader_id):
+        return JSONResponse({"error": "No such profile."}, status_code=404)
+    prof = learner.get_profile(reader_id=reader_id)
+    if not prof:
+        return JSONResponse(
+            {"error": "This profile has not opened the book yet."}, status_code=409)
+    merged = dict(prof.get("settings") or {})
+    for key in ("speak", "tutor_remote_ok", "pronouns"):
+        if key in body.model_fields_set:
+            merged[key] = getattr(body, key)
+    hours = body.hours_per_week if "hours_per_week" in body.model_fields_set \
+        and body.hours_per_week is not None else prof["hours_per_week"]
+    learner.save_profile(prof["name"], prof["age"], hours, prof["breadth"],
+                         prof["stage"], prof["domains"], merged, reader_id=reader_id)
+    return {"progress": _progress(reader_id)}
+
+
+# ---------------- feedback ----------------
+
+# Adults other than the owner suggest edits; the owner answers them. See
+# primer/feedback.py.
+
+class FeedbackIn(BaseModel):
+    body: str = Field(..., max_length=8000)
+    node_id: Optional[str] = Field(None, max_length=200)
+
+
+class FeedbackAnswerIn(BaseModel):
+    status: Optional[Literal["new", "accepted", "implemented", "declined"]] = None
+    note: Optional[str] = Field(None, max_length=2000)
+
+
+def _feedback_view(item: dict, owner: bool) -> dict:
+    node = curr.node(item["node_id"]) if item.get("node_id") else None
+    out = {k: item[k] for k in ("id", "node_id", "body", "status", "note",
+                                "created_at", "updated_at")}
+    out["node_title"] = node["title"] if node else None
+    if owner:
+        out["author"] = item.get("author") or "A removed profile"
+    return out
+
+
+def _feedback_error(e) -> JSONResponse:
+    # Only the message written for the reader, never the exception itself.
+    return JSONResponse({"error": e.public_message}, status_code=e.status,
+                        headers=_no_store())
+
+
+@app.get("/api/feedback")
+def feedback_list(request: Request):
+    tier = access.current_tier()
+    if tier == access.CHILD:
+        return _parent_only()
+    owner = tier == access.OWNER
+    items = learner.feedback.all() if owner else learner.feedback.mine(current_reader(request))
+    return JSONResponse({"owner": owner,
+                         "items": [_feedback_view(i, owner) for i in items]},
+                        headers=_no_store())
+
+
+@app.post("/api/feedback")
+def feedback_add(body: FeedbackIn, request: Request):
+    if access.current_tier() == access.CHILD:
+        return _parent_only()
+    node_id = body.node_id or None
+    if node_id and not curr.node(node_id):
+        node_id = None  # unknown or hidden: keep the words, drop the link
+    from .feedback import FeedbackError
+    try:
+        item = learner.feedback.add(current_reader(request), body.body, node_id)
+    except FeedbackError as e:
+        return _feedback_error(e)
+    log.info("feedback added: id=%s reader_id=%s", item["id"], item["reader_id"])
+    return JSONResponse({"item": _feedback_view(item, access.current_tier() == access.OWNER)},
+                        headers=_no_store())
+
+
+@app.post("/api/feedback/{feedback_id}")
+def feedback_answer(feedback_id: int, body: FeedbackAnswerIn, request: Request):
+    if access.current_tier() != access.OWNER:
+        return JSONResponse({"error": "Only the owner answers suggestions."},
+                            status_code=403, headers=_no_store())
+    from .feedback import FeedbackError
+    try:
+        item = learner.feedback.answer(feedback_id, body.status, body.note)
+    except FeedbackError as e:
+        return _feedback_error(e)
+    return JSONResponse({"item": _feedback_view(item, True)}, headers=_no_store())
 
 
 @app.middleware("http")
@@ -1009,9 +1139,18 @@ def state(request: Request):
     profile = _profile_view(learner.get_profile(reader_id=reader_id))
     lib = wiki.library_status()
     tutor_remote = tutor.have_api_key() and _tutor_remote_allowed(profile)
+    account = learner.profiles.get(reader_id)
     return {
         "profile": profile,
         "onboarded": profile is not None,
+        # The family profile's own name, so onboarding can greet them by it.
+        "reader_name": account["name"] if account else None,
+        "reader_role": account["role"] if account else None,
+        # owner, adult or child: what the shell offers (Radiology for the
+        # owner, Feedback for adults). The server enforces it either way.
+        "reader_tier": access.current_tier(),
+        "feedback_open": (learner.feedback.open_count()
+                          if access.current_tier() == access.OWNER and account else 0),
         "library": lib,
         "tutor_engine": "claude" if tutor_remote else "book",
         # Machine-readable disclosure: when true, tutor messages and article
@@ -1034,6 +1173,13 @@ def state(request: Request):
 def save_profile(p: ProfileIn, request: Request):
     reader_id = current_reader(request)
     existing = learner.get_profile(reader_id=reader_id)
+    account = learner.profiles.get(reader_id)
+    # A child sets up their own book once; after that age, pace and fields
+    # are a parent's to change.
+    if existing and account and account["role"] == "child":
+        return _parent_only()
+    if account:
+        p.name = account["name"]
     # A new reader starts at the beginning. Age says how old they are, not what
     # they have been taught: placement is what moves stage above zero. Re-saving
     # an existing profile, however, is an edit to name/age/domains — it must not
@@ -1102,6 +1248,11 @@ class SettingsIn(BaseModel):
 
 
 READER_SETTINGS = set(SettingsIn.model_fields)
+# What a child cannot change for themselves: the tutor's privacy switch,
+# reading aloud, how the story addresses them, and the pace of each field.
+# Theme, text size and motion stay theirs — those are comfort, not rules.
+PARENT_SETTINGS = {"tutor_remote_ok", "speak", "pronouns", "name_pronunciation",
+                   "domain_stage"}
 
 
 @app.post("/api/profile/settings")
@@ -1113,6 +1264,8 @@ def save_settings(settings: SettingsIn, request: Request):
     rejected = sorted((settings.model_extra or {}).keys())
     if rejected:
         log.warning("refused client write to server-owned settings: %s", rejected)
+    if not _is_parent(request) and settings.model_fields_set & PARENT_SETTINGS:
+        return _parent_only()
     merged = dict(prof.get("settings", {}))
     merged.update({k: getattr(settings, k) for k in settings.model_fields_set
                    if k in READER_SETTINGS})
@@ -3451,7 +3604,10 @@ def story(request: Request):
     number = 0
     for i, ch in enumerate(STORY["chapters"]):
         c = _personalize(ch, name, story_mod.reader_pronouns(prof))
-        node = curr.node(ch.get("leads_to", "") or "")
+        node = curr.unfiltered.node(ch.get("leads_to", "") or "")
+        if node and not curr.node(node["id"]):
+            # A lesson this reader may not open is not one to point them at.
+            c.pop("leads_to", None)
         # A chapter skipped because its field was never chosen was not "read".
         c["set_aside"] = bool(node) and node["domain"] not in domains
         c["read"] = i < progress and not c["set_aside"]
@@ -3575,90 +3731,31 @@ def index():
 
 # ---------------- the door ----------------
 
-# A hosted book still has to ask who is knocking, but it should ask in its own
-# voice. The browser's Basic-auth dialog is a grey system box that names a host
-# and a port, cannot be styled, cannot be branded, and offers no way back — the
-# first thing a reader met was the least book-like surface in the product. The
-# page below is the same question asked by the book: its paper, its gold, its
-# register. Basic credentials are still accepted on the wire (see
-# _is_signed_in) for curl and CI; they are simply never demanded of a person.
-
-def _sign_in_page(error: str = "", status_code: int = 200):
-    """The door, rendered without a byte of user input in it.
-
-    The bounce target used to be templated into a hidden field, escaped and
-    allowlisted — defensible, but the stronger property is available for
-    free: the form posts back to its own URL, so ?next= rides the query
-    string and never touches the page. The only slot left is the error
-    banner, which carries the server's own sentence and nothing else.
-    """
-    with open(os.path.join(WEB_DIR, "sign-in.html")) as fh:
-        page = fh.read()
-    banner = ('<p class="err" role="alert">' + _escape(error) + "</p>") if error else ""
-    page = page.replace("{{ERROR}}", banner)
-    return HTMLResponse(page, status_code=status_code, headers=_no_store())
-
+# The picker: each profile's name to tap, then its four-digit PIN. The page
+# and its script are self-contained and public (PROFILE_DOOR_PATHS), because
+# the stylesheet and app behind the door are not. It carries no user input:
+# the names arrive by fetch from /api/profiles/door and are set as text.
 
 @app.get(SIGN_IN_PATH)
-def sign_in_form(next: str = "/"):
-    if not _access_accounts():
-        # Nothing to sign in to: locally there is no gate, and a hosted
-        # deployment without a password has already failed closed upstream.
-        return RedirectResponse(_safe_next(next), status_code=303,
-                                headers=_no_store())
-    return _sign_in_page()
+def sign_in_form():
+    return FileResponse(os.path.join(WEB_DIR, "profiles.html"),
+                        media_type="text/html", headers=_no_store())
 
 
-@app.post(SIGN_IN_PATH)
-async def sign_in(request: Request):
-    accounts = _access_accounts()
-    if not accounts:
+@app.get("/family")
+def family_page(request: Request):
+    if not _is_parent(request):
         return RedirectResponse("/", status_code=303, headers=_no_store())
-    # Parsed here rather than through request.form(): the form is urlencoded
-    # and this keeps the multipart parser — and its dependency — out of the
-    # one route an unauthenticated stranger can reach.
-    body = (await request.body())[:8192].decode("utf-8", "replace")
-    form = dict(urllib.parse.parse_qsl(body, keep_blank_values=True))
-    # The target arrives on the query string the form posted back to, not in
-    # the body: the page carries no user data, so there is no hidden field.
-    next_path = _safe_next(request.query_params.get("next") or "/")
-    supplied_user = (form.get("username") or "")[:512]
-    supplied_password = (form.get("password") or "")[:1024]
-    # Every account is checked, never stopping at the first match, so a wrong
-    # guess cannot learn which slot's credentials it came close to.
-    matched = None
-    for username, password, slot in accounts:
-        if (secrets.compare_digest(supplied_user.encode("utf-8"), username.encode("utf-8"))
-                and secrets.compare_digest(supplied_password.encode("utf-8"),
-                                           password.encode("utf-8"))):
-            matched = (username, password, slot)
-    if matched is None:
-        # One message for a wrong reader and a wrong word alike: naming which
-        # half was wrong tells an intruder which half to keep.
-        log.info("sign-in refused")
-        return _sign_in_page(
-            "That is not the word this copy knows. Try again.", 401)
-    username, password, slot = matched
-    # reader_id=1 for the original, unsuffixed pair — the profile every
-    # deployment already had; a named slot (2, 3, ...) gets its own reader,
-    # created the first time anyone signs in with it.
-    reader_id = 1 if slot is None else learner.reader_for_static_account(
-        "static:" + str(slot), username)
-    response = RedirectResponse(next_path, status_code=303, headers=_no_store())
-    secure = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
-    response.set_cookie(
-        ACCESS_COOKIE, _access_token(username, password),
-        max_age=ACCESS_MAX_AGE, httponly=True, samesite="lax",
-        # Secure only where there is TLS to be had: a Secure cookie is dropped
-        # silently over plain http, which would lock out a local run behind a
-        # password without ever saying why.
-        secure=secure, path="/")
-    # Always minted, even for the single, unsuffixed account: this is what
-    # makes switching accounts on one browser actually switch the active
-    # reader, rather than leaving current_reader() pinned to whichever
-    # session cookie was set first.
-    _set_reader_cookie(response, learner.create_session(reader_id))
-    return response
+    return FileResponse(os.path.join(WEB_DIR, "family.html"),
+                        media_type="text/html", headers=_no_store())
+
+
+@app.get("/feedback")
+def feedback_page(request: Request):
+    if access.current_tier() == access.CHILD:
+        return RedirectResponse("/", status_code=303, headers=_no_store())
+    return FileResponse(os.path.join(WEB_DIR, "feedback.html"),
+                        media_type="text/html", headers=_no_store())
 
 
 @app.post("/sign-out")

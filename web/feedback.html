@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback — The Primer</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#08090b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="icon" href="/app/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app/profiles.css">
+  <script src="/app/feedback.js" defer></script>
+  <script src="/app/gamepad.js" defer></script>
+</head>
+<body class="family feedback">
+  <main class="wide">
+    <div class="bar">
+      <h1 id="title">Feedback</h1>
+      <div class="actions">
+        <a class="ghost" href="/" id="back">Back to the book</a>
+      </div>
+    </div>
+    <p class="lede" id="lede"></p>
+    <p class="err hidden" id="err" role="alert"></p>
+
+    <section class="card hidden" id="compose">
+      <h2 style="margin:0 0 4px;font-size:20px">Suggest an edit</h2>
+      <form id="add-form" autocomplete="off">
+        <p class="muted hidden" id="about"></p>
+        <label class="stack"><span>What should change, and why?</span>
+          <textarea id="add-body" rows="6" maxlength="4000" required></textarea></label>
+        <div class="row"><button type="submit">Send suggestion</button></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" style="font-size:20px"></h2>
+      <div class="row hidden" id="filters" role="group" aria-label="Show"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+</body>
+</html>

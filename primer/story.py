@@ -183,8 +183,11 @@ def cursor(story: dict, curr, learner, prof: dict, reader_id: int = 1,
 
     def skippable(ch):
         # Only a chapter in a field the reader never chose is skipped. A
-        # chapter merely *ahead* of them must wait, not vanish.
-        node = curr.node(ch.get("leads_to", "") or "")
+        # chapter merely *ahead* of them must wait, not vanish. Read against
+        # the whole book: a field this reader may not see (radiology, for
+        # anyone but the owner) is one they never chose, while a lesson
+        # hidden from a child for being older than them is ahead, and waits.
+        node = getattr(curr, "unfiltered", curr).node(ch.get("leads_to", "") or "")
         if node is None:
             return False
         return node["domain"] not in domains

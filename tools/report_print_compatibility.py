@@ -20,8 +20,9 @@ def before_graz_row_link(path, raw):
 
 
 def before_report_print_bytes(path, raw):
-    from tools.handheld_compatibility import before_handheld_bytes
-    raw = before_handheld_bytes(path, raw)
+    # Newer link for the front end: family profiles (2026-12-17).
+    from tools.family_profiles_compatibility import before_family_profiles_bytes
+    raw = before_family_profiles_bytes(path, raw)
     if str(path) not in {'web/app.js', 'web/radiology-structured.js'}:
         return raw
     if str(path) == 'web/radiology-structured.js':

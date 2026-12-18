@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family — The Primer</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#08090b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="icon" href="/app/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app/profiles.css">
+  <script src="/app/family.js" defer></script>
+  <script src="/app/gamepad.js" defer></script>
+</head>
+<body class="family">
+  <main class="wide">
+    <div role="status" id="family-status"></div>
+    <div class="bar">
+      <h1>Family</h1>
+      <div class="actions">
+        <a class="ghost" href="/">Back to the book</a>
+        <button type="button" class="ghost" id="switch">Switch profile</button>
+      </div>
+    </div>
+    <p class="lede">Everyone who reads this copy. Children can only read as themselves. Parents can add people, reset a PIN, follow a child's progress, and change the settings a child can't.</p>
+    <p class="err hidden" id="err" role="alert"></p>
+    <div id="list"></div>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px;font-size:20px">Add someone</h2>
+      <form id="add-form" class="inline-form" autocomplete="off">
+        <label><span>Name</span><input type="text" id="add-name" maxlength="40" required autocomplete="off"></label>
+        <label><span>Parent or child</span>
+          <select id="add-role"><option value="child">Child</option><option value="parent">Parent</option></select></label>
+        <label><span>Four-digit PIN</span>
+          <input type="password" id="add-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label>
+        <button type="submit">Add profile</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
