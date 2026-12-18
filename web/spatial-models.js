@@ -342,7 +342,7 @@
     svg.addEventListener('pointerdown', event => {
       if (event.button !== 0 || !event.isPrimary) return;
       svg.focus({ preventScroll: true });
-      svg.setPointerCapture(event.pointerId);
+      if (event.isTrusted) svg.setPointerCapture(event.pointerId);
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY, ...camera };
     });
     svg.addEventListener('pointermove', event => {

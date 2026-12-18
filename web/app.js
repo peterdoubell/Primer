@@ -611,6 +611,7 @@ window.addEventListener('scroll', () => {
 
 /* ---------------- bootstrap ---------------- */
 async function boot() {
+  applyScreenLayout();
   S.state = await api.get('/api/state');
   S.domains = S.state.domains;
   applyTheme(localStorage.getItem('primer-theme'));
@@ -1041,12 +1042,62 @@ document.addEventListener('keydown', event => {
     setSpineFolded(document.documentElement.dataset.spine !== 'folded');
   }
 });
+// A laptop and a handheld can have identical viewports. Use the touch display's
+// aspect ratio (unaffected by browser toolbars) and keep overrides on this device.
+const screenLayouts = [
+  ['auto', 'Automatic'], ['standard', 'Standard'],
+  ['ally-x', 'ROG Ally X · 7″'], ['legion-go-s', 'Lenovo Legion Go S · 8″'],
+];
+function savedLayout() {
+  const saved = localStorage.getItem('primer-layout');
+  return screenLayouts.some(([id]) => saved === id) ? saved : 'auto';
+}
+function detectHandheld() {
+  if (!navigator.maxTouchPoints && !matchMedia('(any-pointer: coarse)').matches) return;
+  const { width, height } = window.screen;
+  // Allow rounding at fractional display scales, plus the reduced 720p/800p modes.
+  const pixels = width * window.devicePixelRatio;
+  if (Math.abs(pixels - 1920) > 8 && Math.abs(pixels - 1280) > 8) return;
+  if (Math.abs(width / height - 16 / 9) < 0.01) return 'ally-x';
+  if (Math.abs(width / height - 16 / 10) < 0.01) return 'legion-go-s';
+}
+function applyScreenLayout() {
+  const root = document.documentElement;
+  const choice = savedLayout();
+  const layout = choice === 'auto' ? detectHandheld() : choice;
+  if (!layout || layout === 'standard' || innerWidth < 760 || innerHeight >= innerWidth) {
+    delete root.dataset.handheld;
+    root.style.removeProperty('--handheld-scale');
+    return;
+  }
+  root.dataset.handheld = layout;
+  // At 100% OS scaling desktop-sized text is tiny on a 7-inch panel. Size the
+  // book against the outer window so browser zoom can still enlarge the page.
+  const width = Math.min(screen.width, outerWidth || innerWidth);
+  const scale = width / (layout === 'ally-x' ? 1080 : 1200);
+  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(1.8, scale)));
+}
+window.addEventListener('resize', applyScreenLayout);
+
+function layoutPicker() {
+  const select = el('select', { id: 'layout-picker', onchange: () => {
+    localStorage.setItem('primer-layout', select.value);
+    // Keep the current lesson, model, report or quiz mounted.
+    applyScreenLayout();
+    if (document.documentElement.dataset.handheld) setSidebarExpanded(false, true);
+    else select.scrollIntoView({ block: 'nearest' });
+  } }, ...screenLayouts.map(([value, label]) => el('option', { value }, label)));
+  select.value = savedLayout();
+  return el('label', { class: 'layout-setting' }, 'Layout', select);
+}
+
 function setSidebarExpanded(expanded, restoreFocus = false) {
   const sidebar = $('#sidebar'), toggle = $('#navigation-toggle');
   if (!sidebar || !toggle) return;
   sidebar.dataset.navOpen = String(expanded);
   toggle.setAttribute('aria-expanded', String(expanded));
   toggle.textContent = expanded ? 'Close menu' : 'Menu';
+  if (document.documentElement.dataset.handheld) sidebar.scrollTop = 0;
   if (restoreFocus) toggle.focus();
 }
 
@@ -1127,8 +1178,17 @@ function renderShell() {
     speakToggle(),
     themeToggle(),
     accountToggle(),
+    layoutPicker(),
   ));
   book.append(sidebar, el('main', { id: 'page' }));
+  // The open handheld menu covers part of the page. Dismiss it on a tap
+  // outside or when keyboard focus moves back into the lesson.
+  const dismissMenu = event => {
+    if (document.documentElement.dataset.handheld && sidebar.dataset.navOpen === 'true'
+        && !sidebar.contains(event.target)) setSidebarExpanded(false, event.type === 'click');
+  };
+  book.addEventListener('click', dismissMenu);
+  book.addEventListener('focusin', dismissMenu);
   const skip = btn({ class: 'skip-link', onclick: () => { const m = $('#page'); if (m) { m.setAttribute('tabindex', '-1'); m.focus(); } } }, 'Skip to content');
   $('#root').append(skip, book);
   setSidebarExpanded(navigationWasOpen);
@@ -4179,7 +4239,7 @@ async function renderNode(page, nodeId) {
       const visuals = page.querySelector('.lesson-media');
       if (visuals) {
         visuals.scrollIntoView({ block: 'start' });
-        if (window.matchMedia('(max-width: 900px)').matches) {
+        if (!document.documentElement.dataset.handheld && window.matchMedia('(max-width: 900px)').matches) {
           const header = document.getElementById('sidebar');
           window.scrollBy(0, -(header ? header.getBoundingClientRect().height + 12 : 0));
         }

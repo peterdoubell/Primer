@@ -544,7 +544,7 @@
     let previous = null;
     canvas.addEventListener("pointerdown", (e) => {
       pointers.set(e.pointerId, [e.clientX, e.clientY]);
-      canvas.setPointerCapture(e.pointerId);
+      if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
       previous = { x: e.clientX, y: e.clientY };
     });
     canvas.addEventListener("pointermove", (e) => {

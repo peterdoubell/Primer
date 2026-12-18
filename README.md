@@ -18,6 +18,28 @@ Then open <http://localhost:8747>.
 
 ---
 
+## Playing with a controller
+
+Use the handheld's Gamepad mode in a browser on HTTPS or localhost. Press
+**Y** for the guide. If the controls move the operating system pointer, switch
+the handheld from Desktop mode to Gamepad mode. In the book, open **Menu →
+Layout** to choose the 7-inch ROG Ally X or 8-inch Lenovo Legion Go S.
+
+| Control | Action |
+| --- | --- |
+| D-pad | Move focus, operate an activity or adjust a slider |
+| A / B | Activate or open a field / dismiss or go back |
+| LB / RB | Previous or next control in page order, including controls below the fold |
+| Menu | Open navigation |
+| Left stick | Aim a pointer. Hold A while moving to drag |
+| Right stick / triggers | Scroll the pointed or focused panel / page up or down |
+| X / Y | Edit a field / show controls |
+
+On the keyboard use **A** to type, **Y** to change case or symbols, **X**
+to erase, and **LB / RB** to move the caret. **Menu** saves the field,
+**Enter** submits it and **B** cancels the edit. Browser prompts and external
+sites use their own controls.
+
 ## What it is
 
 The Primer is three things woven together:

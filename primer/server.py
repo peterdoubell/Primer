@@ -306,6 +306,7 @@ PUBLIC_ASSET_PATHS = frozenset({
     "/app/icon-512.png",
     "/app/icon-1024.png",
     "/app/manifest.webmanifest",
+    "/app/gamepad.js",
 })
 
 
@@ -4453,6 +4454,15 @@ class _CachedStatic(StaticFiles):
     def file_response(self, *args, **kwargs):
         resp = super().file_response(*args, **kwargs)
         full_path = kwargs.get("full_path") or (args[0] if args else None)
+        # Standalone lessons and embedded viewers use the same controller.
+        # Only transform HTML already resolved by StaticFiles within the app.
+        if (full_path and os.fspath(full_path).endswith(".html")
+                and self is app.state.source_static and resp.status_code == 200):
+            with open(full_path, encoding="utf-8") as source:
+                page = source.read()
+            if "/app/gamepad.js" not in page:
+                page += '\n<script src="/app/gamepad.js"></script>'
+            return HTMLResponse(page, headers={"Cache-Control": "no-cache"})
         # Some slim serverless Python images do not ship an OS MIME database
         # entry for WebP, so Starlette falls back to text/plain.  The app also
         # sends nosniff; make the raster contract explicit and portable rather

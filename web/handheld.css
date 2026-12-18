@@ -1,0 +1,280 @@
+/* A local display choice lives alongside the other reading settings. */
+.layout-setting {
+  display: grid; flex: 1 1 100%; gap: 4px; min-width: 0;
+  font: 14px var(--sans); color: var(--chrome-ink-soft);
+}
+.layout-setting select {
+  width: 100%; min-width: 0; min-height: 44px; padding: 6px;
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--edge); border-radius: 8px;
+}
+.progress-toggle { display: none; }
+
+/* Leave the full landscape height to the page. Viewport units are measured
+   before CSS zoom, so use the logical screen height for panels and media. */
+html[data-handheld] {
+  --handheld-height: calc(100dvh / var(--handheld-scale));
+  --gutter: 12px;
+  --handheld-rail: 106px;
+  --title-size: 28px;
+}
+html[data-handheld="legion-go-s"] {
+  --handheld-rail: 170px;
+  --gutter: 18px;
+  --title-size: 32px;
+}
+html[data-handheld] body { zoom: var(--handheld-scale); }
+html[data-handheld] #book {
+  --rail: var(--handheld-rail);
+  min-height: var(--handheld-height);
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+html[data-handheld] #page {
+  min-height: var(--handheld-height); padding: var(--gutter) var(--gutter) 40px;
+}
+html[data-handheld] #sidebar {
+  height: var(--handheld-height); max-height: none;
+  align-self: start; z-index: 30; padding: 8px; gap: 6px;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+html[data-handheld] #sidebar > * { flex: none; }
+html[data-handheld] #sidebar :is(.spacer, .sub, #mobile-location) { display: none; }
+html[data-handheld] #sidebar .brand {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  margin: 0; padding-bottom: 8px; gap: 6px;
+}
+html[data-handheld] #sidebar .brand .mark svg { width: 25px; height: 25px; }
+html[data-handheld] #sidebar .brand h1 { margin: 0; font-size: 18px; }
+html[data-handheld] #navigation-toggle {
+  display: block; width: 100%; margin: 0; min-height: 46px; padding: 6px;
+  background: var(--chrome-hover); border: 1px solid var(--chrome-rule);
+  color: var(--chrome-hi); border-radius: 9px; font: 600 16px var(--sans);
+}
+html[data-handheld] #sidebar #primary-nav {
+  display: grid; align-content: start; gap: 5px; mask: none;
+  margin: 0; padding: 0; overflow: visible;
+}
+html[data-handheld] #sidebar .navbtn {
+  min-width: 0; min-height: 50px; padding: 8px; gap: 8px;
+  font-size: 16px; line-height: 1.15; hyphens: auto; overflow-wrap: anywhere;
+}
+html[data-handheld] #sidebar .navbtn .label { font-size: inherit; }
+html[data-handheld] #sidebar .navbtn .ic { display: flex; flex: none; }
+html[data-handheld] #sidebar .navbtn svg { width: 21px; height: 21px; }
+html[data-handheld] #sidebar .navbtn:focus-visible {
+  outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--focus);
+}
+html[data-handheld] #sidebar:not([data-nav-open="true"]) :is(#navigation-stats, #reading-settings),
+html[data-handheld] #sidebar:not([data-nav-open="true"]) .navbtn:not(
+  [data-nav="today"], [data-nav="atlas"], [data-nav="games"], [data-nav="pilot"],
+  [data-nav="outcomes"], [data-nav="review"], [data-nav="library-search"], .active
+) { display: none; }
+html[data-handheld] #sidebar:not([data-nav-open="true"]) #primary-nav {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin;
+  container: shortcuts / size;
+}
+html[data-handheld] #reader-context-slot { margin: 0; }
+html[data-handheld] .reader-context-toggle { min-height: 48px; align-items: center; padding: 7px; }
+html[data-handheld] .reader-context-copy { display: flex; flex-direction: column; }
+html[data-handheld] .reader-context-copy strong { white-space: nowrap; }
+html[data-handheld] #sidebar[data-nav-open="false"] .reader-context-toggle {
+  flex-wrap: wrap; justify-content: center; gap: 4px;
+}
+html[data-handheld] #sidebar[data-nav-open="false"] .reader-context-copy {
+  flex-basis: 100%; order: 1; text-align: center;
+}
+
+/* The 7-inch screen trades horizontal space for a stacked icon and label.
+   Keep the wider, single-line controls in the expanded menu on both devices. */
+html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .brand :is(h1, .mark) { display: none; }
+html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .navbtn {
+  flex-direction: column; justify-content: center; text-align: center;
+  gap: 4px; padding: 6px 2px; min-height: 60px; font-size: 15px;
+}
+html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .navbtn .ic { width: auto; }
+html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .navbtn svg { width: 24px; height: 24px; }
+html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .reader-context-copy span { display: none; }
+/* When the browser or reading navigator takes some height, keep the active
+   destination and the main shortcuts visible. Menu always has the full list. */
+@container shortcuts (height < 460px) {
+  html[data-handheld="ally-x"] #sidebar[data-nav-open="false"] .navbtn {
+    min-height: 52px; padding-block: 4px; gap: 2px;
+  }
+}
+@container shortcuts (height < 420px) {
+  html[data-handheld] #sidebar [data-nav="library-search"]:not(.active) { display: none; }
+}
+
+/* Let the menu cover the book without reflowing a lesson or resizing a canvas.
+   On short windows the whole menu scrolls, including the reading settings. */
+html[data-handheld] #book:has(#sidebar[data-nav-open="true"])::after {
+  content: ""; position: fixed; inset: 0; z-index: 29; background: var(--scrim);
+}
+html[data-handheld] #sidebar[data-nav-open="true"] {
+  width: min(760px, calc(100vw / var(--handheld-scale) - 24px));
+  padding: 12px 16px; gap: 10px; box-shadow: var(--elev-3);
+}
+html[data-handheld] #sidebar[data-nav-open="true"] .brand { justify-content: flex-start; gap: 10px; }
+html[data-handheld] #sidebar[data-nav-open="true"] #navigation-toggle {
+  width: auto; margin-left: auto; padding-inline: 16px;
+}
+html[data-handheld] #sidebar[data-nav-open="true"] #primary-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+html[data-handheld] #sidebar[data-nav-open="true"] .navbtn {
+  background-color: var(--chrome-hover);
+}
+html[data-handheld] #sidebar[data-nav-open="true"] .navbtn.active {
+  background-color: var(--chrome-active);
+}
+html[data-handheld] #navigation-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-handheld] #sidebar .stat { padding: 6px 8px; gap: 4px; flex-wrap: wrap; }
+html[data-handheld] #sidebar .stat b { overflow-wrap: anywhere; }
+html[data-handheld] #reading-settings {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0; padding-top: 10px; border-top: 1px solid var(--chrome-rule);
+}
+html[data-handheld] #reading-settings .chrome-toggle {
+  flex-direction: row; gap: 6px; min-height: 46px; padding: 5px;
+}
+html[data-handheld] #reading-settings .tt-label { white-space: normal; font-size: 14px; }
+html[data-handheld] #reading-settings label { grid-column: span 2; }
+html[data-handheld] .instruction-language { display: grid; gap: 4px; font: 14px var(--sans); padding: 0; }
+html[data-handheld] .instruction-language select { min-height: 44px; border-radius: 8px; }
+
+/* Keep the page heading, spoken prompt and the first action together. */
+html[data-handheld] .pagehead { margin-bottom: 12px; padding-bottom: 9px; }
+html[data-handheld] .pagehead h2 { font-size: var(--title-size); margin-top: 2px; }
+html[data-handheld] .pagehead p { margin-top: 4px; }
+html[data-handheld] #page > .pagehead:has(> div > .speak-btn) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 22%); column-gap: 10px;
+}
+html[data-handheld] #page > .pagehead > div:has(> .speak-btn) {
+  grid-area: 1 / 2 / 4; justify-content: end;
+}
+html[data-handheld] #page :is(.btn, .pronoun-swap, .chip, .node-dot, .req-chip),
+html[data-handheld] #overlay .btn { min-height: 46px; min-width: 46px; }
+html[data-handheld] :is(#page, #overlay) .speak-btn { min-width: 46px; min-height: 46px; }
+html[data-handheld] body:is([data-stage="4"], [data-stage="5"]) :is(.btn, .speak-btn, .navbtn)::after {
+  /* Replace the compact adult-mode hit areas with the visible controls. */
+  content: none;
+}
+html[data-handheld] #page .btn.small { padding: 9px 13px; font-size: 16px; }
+html[data-handheld] body:is([data-stage="0"], [data-stage="1"]) #page .btn {
+  min-height: 52px; font-size: 18px;
+}
+html[data-handheld] #page :is(.lesson-pathway-links, .model-button-row) .btn {
+  padding-inline: 10px; font-size: 16px;
+}
+html[data-handheld] .onboard { min-height: var(--handheld-height) !important; padding-block: 12px !important; }
+html[data-handheld] .onboard > .card { padding: 20px !important; margin: 0; }
+html[data-handheld] .onboard-steps { margin-bottom: 10px; }
+html[data-handheld] #overlay .modal {
+  max-height: calc(var(--handheld-height) - 24px); padding: 20px 24px; overscroll-behavior: contain;
+}
+html[data-handheld] .lightbox img { max-height: calc(var(--handheld-height) - 128px); }
+html[data-handheld] .lightbox-image-scroll.is-zoomed { max-height: calc(var(--handheld-height) - 120px); }
+
+/* Today still offers all subject levels, without putting the entire catalogue
+   between the learner and today's activities. */
+html[data-handheld] #subject-progress-title,
+html[data-handheld] .subject-progress { margin: 8px 0 12px; }
+html[data-handheld] #subject-progress-title > span,
+html[data-handheld] .subject-progress:has(.progress-toggle[aria-expanded="false"]) > :not(h2) { display: none; }
+html[data-handheld] .progress-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  min-height: 48px; padding: 8px 14px; font: 600 18px var(--serif);
+  color: var(--ink); background: var(--paper-2); border: 1px solid var(--edge); border-radius: 10px;
+}
+html[data-handheld] .progress-toggle::after {
+  content: ""; width: 9px; height: 9px; border: solid var(--gold-ink);
+  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+html[data-handheld] .progress-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+html[data-handheld] .quest { gap: 8px; margin-bottom: 10px; }
+html[data-handheld] .quest-item { padding: 10px; gap: 7px; flex-basis: 148px; }
+html[data-handheld] .quest-item .qt { min-width: 0; flex: 1 1 85px; }
+html[data-handheld] .pt-bands { margin: 10px 0 14px; }
+html[data-handheld] :is(.pt-start, .pt-board, .pt-lesson) { padding: 12px 14px; }
+html[data-handheld] .pt-activity img { max-height: calc(var(--handheld-height) * .68); object-fit: contain; }
+
+/* Fit the filters and the six stages to the space left by the rail. */
+html[data-handheld] .pathway-overview { container-type: inline-size; padding: 14px; }
+html[data-handheld] .pathway-find { margin: 12px 0; }
+html[data-handheld] .pathway-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-handheld] .pathway-stage { min-height: 90px; padding: 9px; }
+@container (min-width: 830px) {
+  html[data-handheld] .pathway-stages { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+html[data-handheld] .math-gallery-overview {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; padding: 12px;
+}
+html[data-handheld] .math-gallery-stats dd { overflow-wrap: anywhere; }
+html[data-handheld] .math-gallery-tools { margin-top: 12px; }
+html[data-handheld] .mg-empty { padding: 16px; }
+html[data-handheld] .mg-empty h3 { margin: 10px 0; font-size: 26px; }
+html[data-handheld] .mg-round-garden { margin-bottom: 12px; padding: 8px; }
+html[data-handheld] .mg-card { padding: 16px; }
+
+/* Keep the lesson map and steps within a thumb's reach on short screens. */
+html[data-handheld] .lesson-pathway-links { margin: 0 0 12px; }
+html[data-handheld] .module-mission.card { padding: 12px 14px; margin-bottom: 12px; }
+html[data-handheld] .module-mission-heading { gap: 10px; }
+html[data-handheld] .module-mission-heading h3 { margin: 3px 0; }
+html[data-handheld] .module-mission p { margin: 6px 0; }
+html[data-handheld] .module-mission progress { margin: 2px 0 8px; }
+html[data-handheld] .module-mission-trail {
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px;
+}
+html[data-handheld] .module-mission-stop {
+  min-height: 64px; min-width: 0; gap: 7px; padding: 9px; font-size: 15px; overflow-wrap: anywhere;
+}
+html[data-handheld] .module-mission-number { width: 25px; height: 25px; }
+html[data-handheld] .module-mission .ex-invitation { margin-top: 9px; padding: 8px 12px; }
+html[data-handheld] :is(.teaching-lesson, .teaching-step, .teaching-step-controls) { margin-top: 12px; }
+html[data-handheld] .teaching-step { padding-top: 12px; }
+html[data-handheld] :is(.teaching-lesson, .lesson-media, .module-mission ~ .grid, .ex-notes) {
+  scroll-margin-top: var(--gutter);
+}
+html[data-handheld] .teaching-lesson-heading .speak-row { display: flex; align-items: center; gap: 7px; }
+html[data-handheld] .lesson-media { max-width: 1100px; gap: 12px; }
+html[data-handheld] .lesson-illustration img {
+  max-height: calc(var(--handheld-height) * .76); width: auto; max-width: 100%;
+  margin-inline: auto; object-fit: contain;
+}
+
+/* Preserve a scrollable strip beside drag surfaces. The camera buttons
+   share a column with the controls for the model being inspected. */
+html[data-handheld] .spatial-model {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(248px, 1fr);
+  align-items: start; column-gap: 14px; padding: 14px;
+}
+html[data-handheld] .spatial-model > * { grid-column: 1 / -1; min-width: 0; }
+html[data-handheld] .spatial-model .spatial-canvas {
+  grid-area: 3 / 1 / 6; width: 100%; max-width: var(--handheld-height); justify-self: center;
+}
+html[data-handheld] .spatial-model :is(.spatial-help, .spatial-camera-controls, .spatial-controls) {
+  grid-column: 2; margin: 0 0 10px;
+}
+html[data-handheld] .spatial-camera-controls { display: grid; grid-template-columns: 1fr 1fr; }
+html[data-handheld] #page .spatial-camera-controls .btn { padding: 6px; font-size: 15px; }
+html[data-handheld] .spatial-camera-controls .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+html[data-handheld] .spatial-controls { gap: 10px; }
+html[data-handheld] .spatial-parameter :is(select, input[type=range]) { min-height: 44px; }
+html[data-handheld] .concept-svg { max-height: calc(var(--handheld-height) * .72); }
+html[data-handheld] .km-viewport { height: calc(var(--handheld-height) * .74); min-height: 260px; }
+html[data-handheld] .rad-walk-visual { max-height: calc(var(--handheld-height) - 24px); }
+
+/* The tutor fits next to a readable column, then wraps below it. */
+html[data-handheld] .reader-toolbar { gap: 8px; margin-bottom: 10px; }
+html[data-handheld] #reader-layout { display: flex; flex-wrap: wrap; gap: 16px; }
+html[data-handheld] #article { flex: 1 1 460px; font-size: 19px; margin-inline: auto; }
+html[data-handheld] #tutor {
+  position: sticky; top: 10px; margin: 0; min-width: 0; height: calc(var(--handheld-height) - 94px);
+  flex: 1 1 260px;
+}
+html[data-handheld] #tutor .th { padding: 10px 12px; }
+html[data-handheld] #tutor .speak-btn { color: var(--gold-bright); border-color: var(--chrome-rule); }
+html[data-handheld] #tutor .composer input { min-width: 0; min-height: 46px; }
+
+html[data-handheld] #spine-toggle { display: none; }
