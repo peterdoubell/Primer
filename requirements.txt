@@ -58,5 +58,12 @@ pycparser==2.23
 pyasn1==0.6.5
 pyasn1_modules==0.4.2
 
+# Spoken conversations with the book (primer/voice_agent.py). Used only when
+# ELEVENLABS_API_KEY is set and the reader has switched remote help on.
+elevenlabs==2.85.0
+requests==2.34.2
+charset-normalizer==3.5.3
+urllib3==2.8.1
+
 # Development/test dependencies are installed from requirements.lock.txt in CI.
 # Keep them out of the production function bundle.

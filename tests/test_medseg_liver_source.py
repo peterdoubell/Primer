@@ -94,7 +94,8 @@ def test_source_files_are_delivered_through_owned_app_paths_and_hosted_static_gz
 def test_new_delivery_inverse_preserves_prior_torso_and_form_history():
     proof=json.loads((DOC/'runtime-inverse.json').read_bytes())
     for path,row in proof.items():
-        current=(ROOT/path).read_bytes()
+        from tools.voice_agent_compatibility import before_voice_agent_bytes
+        current=before_voice_agent_bytes(path,(ROOT/path).read_bytes())
         assert sha(current) == row['after']
         prior=before_medseg_liver_bytes(path,current)
         assert sha(prior) == row['before']
