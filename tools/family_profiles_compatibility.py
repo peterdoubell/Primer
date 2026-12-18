@@ -21,7 +21,7 @@ from pathlib import Path
 from tools.colonvessels_compatibility import _restore
 
 PROOF = Path(__file__).resolve().parents[1] / "docs/family-profiles/runtime-inverse.json"
-PIN = "3c326864ec60876233cc59b502988f74b29d4abbe063299e13f312131bdbbc41"
+PIN = "c5c545f37011fa1b874ab57e84067f03a1f4cd5ad15141808015373544d4762e"
 PATHS = frozenset(["primer/server.py", "web/app.js", "tests/test_api.py",
                    "tests/test_hosted_safety.py"])
 

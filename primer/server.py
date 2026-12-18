@@ -555,9 +555,10 @@ def _is_parent(request) -> bool:
     return account is None or account["role"] == "parent"
 
 
-def _profile_error(e) -> JSONResponse:
-    status = getattr(e, "status", 400)
-    return JSONResponse({"error": str(e)}, status_code=status, headers=_no_store())
+def _profile_error(e: "profiles_mod.ProfileError") -> JSONResponse:
+    # Only the message written for the reader, never the exception itself.
+    return JSONResponse({"error": e.public_message}, status_code=e.status,
+                        headers=_no_store())
 
 
 def _parent_only() -> JSONResponse:
@@ -609,7 +610,7 @@ def profiles_setup(body: SetupIn):
     try:
         account = learner.profiles.create(body.name, "parent", body.pin,
                                           only_if_empty=True)
-    except (ValueError, profiles_mod.ProfileError) as e:
+    except profiles_mod.ProfileError as e:
         return _profile_error(e)
     log.info("first parent profile created: reader_id=%s", account["id"])
     response = JSONResponse({"profile": _public_profile(account)}, headers=_no_store())
@@ -734,7 +735,7 @@ def family_add(body: FamilyNewIn, request: Request):
     try:
         account = learner.profiles.create(body.name, body.role, body.pin,
                                           created_by=current_reader(request))
-    except (ValueError, profiles_mod.ProfileError) as e:
+    except profiles_mod.ProfileError as e:
         return _profile_error(e)
     log.info("profile added: reader_id=%s role=%s", account["id"], account["role"])
     return {"profile": _public_profile(account)}
@@ -753,7 +754,7 @@ def family_edit(reader_id: int, body: FamilyEditIn, request: Request):
             learner.profiles.rename(reader_id, body.name)
         if body.pin is not None:
             learner.profiles.set_pin(reader_id, body.pin)
-    except (ValueError, profiles_mod.ProfileError) as e:
+    except profiles_mod.ProfileError as e:
         return _profile_error(e)
     account = learner.profiles.get(reader_id)
     return {"profile": _public_profile(account)}
@@ -832,7 +833,8 @@ def _feedback_view(item: dict, owner: bool) -> dict:
 
 
 def _feedback_error(e) -> JSONResponse:
-    return JSONResponse({"error": str(e)}, status_code=getattr(e, "status", 400),
+    # Only the message written for the reader, never the exception itself.
+    return JSONResponse({"error": e.public_message}, status_code=e.status,
                         headers=_no_store())
 
 
@@ -3734,28 +3736,25 @@ def index():
 # the names arrive by fetch from /api/profiles/door and are set as text.
 
 @app.get(SIGN_IN_PATH)
-def sign_in_form(next: str = "/"):
-    with open(os.path.join(WEB_DIR, "profiles.html")) as fh:
-        page = fh.read()
-    return HTMLResponse(page, headers=_no_store())
+def sign_in_form():
+    return FileResponse(os.path.join(WEB_DIR, "profiles.html"),
+                        media_type="text/html", headers=_no_store())
 
 
 @app.get("/family")
 def family_page(request: Request):
     if not _is_parent(request):
         return RedirectResponse("/", status_code=303, headers=_no_store())
-    with open(os.path.join(WEB_DIR, "family.html")) as fh:
-        page = fh.read()
-    return HTMLResponse(page, headers=_no_store())
+    return FileResponse(os.path.join(WEB_DIR, "family.html"),
+                        media_type="text/html", headers=_no_store())
 
 
 @app.get("/feedback")
 def feedback_page(request: Request):
     if access.current_tier() == access.CHILD:
         return RedirectResponse("/", status_code=303, headers=_no_store())
-    with open(os.path.join(WEB_DIR, "feedback.html")) as fh:
-        page = fh.read()
-    return HTMLResponse(page, headers=_no_store())
+    return FileResponse(os.path.join(WEB_DIR, "feedback.html"),
+                        media_type="text/html", headers=_no_store())
 
 
 @app.post("/sign-out")

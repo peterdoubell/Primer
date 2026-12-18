@@ -94,16 +94,16 @@ def prepare(c) -> bool:
 def clean_name(raw) -> str:
     name = " ".join(str(raw or "").split())
     if not name:
-        raise ValueError("A profile needs a name.")
+        raise ProfileError("A profile needs a name.")
     if len(name) > NAME_MAX:
-        raise ValueError("Keep the name to %d letters or fewer." % NAME_MAX)
+        raise ProfileError("Keep the name to %d letters or fewer." % NAME_MAX)
     return name
 
 
 def check_pin(raw) -> str:
     pin = str(raw or "")
     if not PIN_RE.match(pin):
-        raise ValueError("A PIN is exactly four digits.")
+        raise ProfileError("A PIN is exactly four digits.")
     return pin
 
 
@@ -118,9 +118,11 @@ def _lock_seconds(misses: int) -> float:
     return min(MAX_LOCK_SECONDS, FIRST_LOCK_SECONDS * 2 ** (misses - FREE_MISSES))
 
 
-class ProfileError(Exception):
+class ProfileError(ValueError):
+    """A refusal written for the reader: `public_message` is safe to show."""
     def __init__(self, message: str, status: int = 400):
         super().__init__(message)
+        self.public_message = message
         self.status = status
 
 

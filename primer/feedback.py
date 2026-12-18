@@ -28,9 +28,11 @@ CREATE TABLE IF NOT EXISTS feedback (
 """
 
 
-class FeedbackError(Exception):
+class FeedbackError(ValueError):
+    """A refusal written for the reader: `public_message` is safe to show."""
     def __init__(self, message: str, status: int = 400):
         super().__init__(message)
+        self.public_message = message
         self.status = status
 
 
