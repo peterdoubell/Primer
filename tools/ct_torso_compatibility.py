@@ -10,6 +10,9 @@ PATHS = frozenset(['docs/radiology-fidelity-scope.json', 'primer/curriculum.py',
 
 
 def before_torso_bytes(path, raw):
+    # Newest link for primer/server.py: the voice-agent router (2026-12-17).
+    from tools.voice_agent_compatibility import before_voice_agent_bytes
+    raw = before_voice_agent_bytes(path, raw)
     from tools.medseg_liver_compatibility import before_medseg_liver_bytes
     raw = before_medseg_liver_bytes(path, raw)
     from tools.report_working_draft_compatibility import before_working_draft_bytes

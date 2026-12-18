@@ -82,6 +82,8 @@ from .reporting_bridge import router as reporting_router
 app.include_router(reporting_router)
 from .learning_games import router as learning_games_router
 app.include_router(learning_games_router)
+from .voice_agent import router as voice_router
+app.include_router(voice_router)
 
 
 def init_services(db_path: str = None):
