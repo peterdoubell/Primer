@@ -66,30 +66,30 @@
     ]
   },
   "primer/server.py": {
-    "before": "597afa8564ac8c59a709837824f31cd75f0a91ef48104e8872e5f97c52bfa30c",
-    "after": "683640dba29759245ca1f8a116452c123c175b1a3b839eb330400eea615f1a0d",
+    "before": "37e9dd3d7e0e8fa426e580f19b41c462749ae59a89e174ab18483a50755f8bea",
+    "after": "f6fffbb83d757dfb44105d537fea8c08403720b875bc4afe699b3758a3c30b42",
     "changes": [
       {
-        "start": 311,
-        "end": 312,
+        "start": 313,
+        "end": 314,
         "before": "",
         "after": "    \"/app/gamepad.js\",\n"
       },
       {
-        "start": 4547,
-        "end": 4568,
+        "start": 4549,
+        "end": 4570,
         "before": "",
         "after": "class _ActivityPage(FileResponse):\n    \"\"\"Stream the existing static page, then load the shared controller.\"\"\"\n    _controls = b'\\n<script src=\"/app/gamepad.js\"></script>'\n\n    async def __call__(self, scope, receive, send):\n        # Preserve Starlette's normal byte ranges. A full GET and HEAD must\n        # agree on the size, even for an activity with a large embedded atlas.\n        if any(name.lower() == b\"range\" for name, _ in scope[\"headers\"]):\n            return await super().__call__(scope, receive, send)\n        self.headers[\"content-length\"] = str(self.stat_result.st_size + len(self._controls))\n\n        async def stream(message):\n            if (message[\"type\"] == \"http.response.body\" and not message.get(\"more_body\")\n                    and scope[\"method\"] != \"HEAD\"):\n                message = {**message, \"body\": message.get(\"body\", b\"\") + self._controls}\n            await send(message)\n\n        # A zero-copy path response has no final body chunk to append to.\n        await super().__call__({**scope, \"extensions\": {}}, receive, stream)\n\n\n"
       },
       {
-        "start": 4574,
-        "end": 4584,
+        "start": 4576,
+        "end": 4586,
         "before": "",
         "after": "        scope = kwargs.get(\"scope\") or (args[2] if len(args) > 2 else None)\n        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200\n                and os.path.dirname(os.fspath(full_path)) != os.path.realpath(WEB_DIR)):\n            # Enrich only navigations. Fetches and downloads of a source document\n            # must keep the original bytes for offline use and hash verification.\n            dest = dict(scope.get(\"headers\", ())).get(b\"sec-fetch-dest\") if scope else None\n            if dest in (b\"document\", b\"iframe\"):\n                resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type=\"text/html\")\n            resp.headers.add_vary_header(\"Authorization, Cookie, Sec-Fetch-Dest\")\n"
       },
       {
-        "start": 4595,
-        "end": 4595,
+        "start": 4597,
+        "end": 4597,
         "before": "        scope = kwargs.get(\"scope\") or (args[2] if len(args) > 2 else None)\n",
         "after": ""
       }

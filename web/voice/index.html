@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk with the Primer</title>
+  <link rel="icon" href="/app/favicon.ico">
+  <link rel="stylesheet" href="/app/styles.css">
+  <link rel="stylesheet" href="/app/voice/voice.css">
+</head>
+<body>
+  <main class="voice-page">
+    <a class="voice-back" href="/">← Back to the book</a>
+    <p class="voice-kicker">TALK WITH THE BOOK</p>
+    <h1 id="voice-title">Talk with the Primer</h1>
+    <p id="voice-page-name" class="voice-muted"></p>
+
+    <div class="voice-orb" id="voice-orb" data-state="idle" aria-hidden="true"></div>
+    <p id="voice-status" class="voice-status" role="status" aria-live="polite">Ready when you are.</p>
+
+    <div class="voice-controls">
+      <button id="voice-start" class="voice-button" type="button">Start talking</button>
+      <button id="voice-stop" class="voice-button ghost" type="button" hidden>Stop</button>
+    </div>
+
+    <p id="voice-disclosure" class="voice-disclosure">Talking sends your voice and this conversation to ElevenLabs, with the page's title and a passage from it, your first name and your reading level. Nothing from your learning record is sent.</p>
+
+    <section class="voice-transcript" aria-label="What was said">
+      <ol id="voice-lines"></ol>
+    </section>
+  </main>
+  <script src="/source-media/voice/vendor/elevenlabs-client.iife.js"></script>
+  <script src="/app/voice/voice.js"></script>
+  <script src="/app/gamepad.js"></script>
+</body>
+</html>

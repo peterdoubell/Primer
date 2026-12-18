@@ -1,0 +1,34 @@
+/* Talk with the book — a single quiet page built on the book's own palette. */
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); margin: 0; }
+.voice-page { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; text-align: center; }
+.voice-back { display: inline-block; float: left; color: var(--gold-ink); text-decoration: none; font-size: .95rem; }
+.voice-back:hover, .voice-back:focus-visible { text-decoration: underline; }
+.voice-kicker { clear: both; padding-top: 1.5rem; margin: 0; font-family: var(--mono); letter-spacing: var(--track);
+  font-size: .75rem; color: var(--gold-ink); }
+.voice-page h1 { margin: .35rem 0 .25rem; font-size: 1.9rem; font-weight: 650; }
+.voice-muted { color: var(--ink-soft); margin: 0 0 1.5rem; min-height: 1.2em; }
+
+.voice-orb { width: 9rem; height: 9rem; margin: 1rem auto 1.25rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--paper-hi), var(--gold-bright) 55%, var(--gold) 100%);
+  box-shadow: 0 0 0 1px var(--paper-edge), 0 10px 30px var(--shadow); transition: transform .4s ease; }
+.voice-orb[data-state="connecting"] { animation: voice-breathe 1.6s ease-in-out infinite; }
+.voice-orb[data-state="listening"] { box-shadow: 0 0 0 4px var(--green), 0 10px 30px var(--shadow); }
+.voice-orb[data-state="speaking"] { animation: voice-speak .9s ease-in-out infinite; }
+@keyframes voice-breathe { 50% { transform: scale(.94); opacity: .8; } }
+@keyframes voice-speak { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .voice-orb { animation: none !important; } }
+
+.voice-status { font-size: 1.15rem; min-height: 1.5em; margin: 0 0 1.25rem; }
+.voice-controls { display: flex; gap: .75rem; justify-content: center; margin-bottom: 1rem; }
+.voice-button { font: inherit; font-size: 1.1rem; padding: .75rem 1.75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--paper-hi); min-height: 3rem; }
+.voice-button.ghost { background: transparent; color: var(--accent); }
+.voice-button:disabled { opacity: .6; cursor: default; }
+.voice-button:focus-visible, .voice-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.voice-disclosure { font-size: .85rem; color: var(--ink-faint); max-width: 30rem; margin: 0 auto 1.5rem; }
+
+.voice-transcript ol { list-style: none; padding: 0; margin: 0; text-align: left; }
+.voice-line { padding: .6rem .8rem; margin: .4rem 0; border-radius: .6rem; background: var(--paper-2); }
+.voice-line.reader { background: var(--field); border: 1px solid var(--rule); }
+.voice-who { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: var(--track);
+  text-transform: uppercase; color: var(--gold-ink); margin-bottom: .15rem; }

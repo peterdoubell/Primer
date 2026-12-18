@@ -7,7 +7,20 @@
   const pad = document.createElement('div');
   pad.setAttribute('data-instruction-rendered', '');
   const ui = pad.attachShadow({mode:'open'});
-  ui.innerHTML = `<style>
+  // Construct the two static sheets without requiring inline styles in the
+  // standalone voice tutor's content security policy.
+  function styles(host, css) {
+    if ('adoptedStyleSheets' in host) {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      host.adoptedStyleSheets = [...host.adoptedStyleSheets, sheet];
+    } else {
+      const style = document.createElement('style');
+      style.textContent = css;
+      (host.head || host).append(style);
+    }
+  }
+  styles(ui, `
     :host { font:16px system-ui,sans-serif; }
     dialog, #tip { background:#182631; color:#fff6e6; border:1px solid #a68b60;
       box-shadow:0 8px 32px #0006; border-radius:14px; padding:14px; }
@@ -27,12 +40,11 @@
       background:#263e50; min-height:44px; border-radius:8px; overflow-wrap:anywhere; }
     button:focus { color:#172331; background:#ffd380; outline:2px solid white; }
     small { display:block; margin-top:10px; color:#cddbe6; }
-  </style><div id="tip" hidden role="status"></div><div id="cursor" hidden></div><dialog></dialog>`;
+  `);
+  ui.innerHTML = `<div id="tip" hidden role="status"></div><div id="cursor" hidden></div><dialog></dialog>`;
   pad.style.display = 'contents';
   document.body.append(pad);
-  const style = document.createElement('style');
-  style.textContent = 'html.pad-active :focus:not(body,main,#page){outline:3px solid #ffbf40!important;outline-offset:2px;box-shadow:0 0 0 6px #17334b!important;scroll-margin:12px}';
-  document.head.append(style);
+  styles(document, 'html.pad-active :focus:not(body,main,#page){outline:3px solid #ffbf40!important;outline-offset:2px;box-shadow:0 0 0 6px #17334b!important;scroll-margin:12px}');
   const dialog = ui.querySelector('dialog'), cursor = ui.querySelector('#cursor'), tip = ui.querySelector('#tip');
   let timer, panelKey, editing, held, pointer = false, x = innerWidth/2, y = innerHeight/2;
   const arrows = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];

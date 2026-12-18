@@ -91,7 +91,8 @@ def test_source_integration_has_an_exact_inverse_for_every_shared_file():
     proof=json.loads((ROOT/'docs/ct-torso-s0028/runtime-inverse.json').read_bytes())
     for name,row in proof.items():
         if name=='lessons': continue
-        raw = before_medseg_liver_bytes(name, (ROOT/name).read_bytes())
+        from tools.voice_agent_compatibility import before_voice_agent_bytes
+        raw = before_medseg_liver_bytes(name, before_voice_agent_bytes(name, (ROOT/name).read_bytes()))
         raw = before_working_draft_bytes(name, raw)
         raw = before_source_requests_bytes(name, raw)
         assert sha(raw)==row['after'] and sha(before_torso_bytes(name,raw))==row['before']
