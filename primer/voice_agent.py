@@ -31,7 +31,7 @@ KEY = "ELEVENLABS_API_KEY"
 SIGNED_URL_ENDPOINT = "https://api.elevenlabs.io/v1/convai/conversation/get-signed-url"
 
 # The page's own policy: the app's CSP plus the one host the conversation uses.
-# Audio worklets are served from /app/voice/vendor, so script-src stays 'self'.
+# Audio worklets are served from /source-media/voice/vendor, so script-src stays 'self'.
 CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
     "connect-src 'self' wss://api.elevenlabs.io https://api.elevenlabs.io; "
@@ -143,6 +143,30 @@ def voice_page():
         "Referrer-Policy": "no-referrer",
         # The page asks for the microphone; nothing else may.
         "Permissions-Policy": "microphone=(self), camera=()",
+    })
+
+
+VENDOR_DIR = ROOT / "web/voice/vendor"
+VENDOR_FILES = frozenset({
+    "elevenlabs-client.iife.js",
+    "libsamplerate.worklet.js",
+    "worklets/audioConcatProcessor.js",
+    "worklets/rawAudioProcessor.js",
+})
+
+
+@router.get("/source-media/voice/vendor/{asset:path}", include_in_schema=False)
+def voice_vendor(asset: str):
+    """The vendored browser client, for local runs.
+
+    On Vercel these files are static assets (vercel.json) and never reach the
+    function, which is close to its 225 MB size limit.
+    """
+    if asset not in VENDOR_FILES:
+        return JSONResponse({"detail": "Not found"}, status_code=404)
+    return FileResponse(VENDOR_DIR / asset, media_type="text/javascript", headers={
+        "Cache-Control": "public, max-age=3600",
+        "X-Content-Type-Options": "nosniff",
     })
 
 

@@ -88,11 +88,26 @@ def test_the_page_opens_the_microphone_and_one_host_only(client):
     assert "frame-ancestors 'none'" in csp
     assert r.headers["permissions-policy"] == "microphone=(self), camera=()"
     # Every script the page loads is served from the book itself.
-    for src in ("/app/voice/vendor/elevenlabs-client.iife.js", "/app/voice/voice.js"):
+    for src in ("/source-media/voice/vendor/elevenlabs-client.iife.js", "/app/voice/voice.js"):
         assert '<script src="%s"></script>' % src in r.text
         assert client.get(src).status_code == 200
+    vendor = "/source-media/voice/vendor/"
+    assert "const VENDOR = '%s';" % vendor in (ROOT / "web/voice/voice.js").read_text()
     for worklet in ("worklets/rawAudioProcessor.js", "worklets/audioConcatProcessor.js", "libsamplerate.worklet.js"):
-        assert client.get("/app/voice/vendor/" + worklet).status_code == 200
+        got = client.get(vendor + worklet)
+        assert got.status_code == 200 and got.headers["content-type"].startswith("text/javascript")
+    assert client.get(vendor + "LICENSES.txt").status_code == 404
+    assert client.get(vendor + "../voice.js").status_code == 404
+
+
+def test_the_vendored_client_is_static_on_vercel_not_in_the_function():
+    # The function bundle is within a few MB of Vercel's 225 MB limit.
+    config = json.loads((ROOT / "vercel.json").read_text())
+    python = next(b for b in config["builds"] if b["use"] == "@vercel/python")
+    assert python["config"]["excludeFiles"].endswith(",web/voice/vendor/**}")
+    assert {"src": "web/voice/vendor/**", "use": "@vercel/static"} in config["builds"]
+    route = next(r for r in config["routes"] if r.get("src") == "/source-media/(.*)")
+    assert route["dest"] == "/web/$1"
 
 
 def test_the_page_states_what_leaves_the_machine(client):

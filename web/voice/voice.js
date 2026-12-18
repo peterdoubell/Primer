@@ -9,7 +9,7 @@
   const $ = id => document.getElementById(id);
   const status = $('voice-status'), orb = $('voice-orb');
   const start = $('voice-start'), stop = $('voice-stop'), lines = $('voice-lines');
-  const VENDOR = '/app/voice/vendor/';
+  const VENDOR = '/source-media/voice/vendor/';
   let conversation = null;
 
   if (title) $('voice-page-name').textContent = 'About: ' + title;
