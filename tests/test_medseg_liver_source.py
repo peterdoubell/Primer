@@ -93,8 +93,10 @@ def test_source_files_are_delivered_through_owned_app_paths_and_hosted_static_gz
 
 def test_new_delivery_inverse_preserves_prior_torso_and_form_history():
     proof=json.loads((DOC/'runtime-inverse.json').read_bytes())
+    from tools.family_profiles_compatibility import before_family_profiles_bytes
     for path,row in proof.items():
-        current=(ROOT/path).read_bytes()
+        # The newer family-profiles link is undone first, as the chain does.
+        current=before_family_profiles_bytes(path,(ROOT/path).read_bytes())
         assert sha(current) == row['after']
         prior=before_medseg_liver_bytes(path,current)
         assert sha(prior) == row['before']

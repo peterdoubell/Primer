@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who is reading? — The Primer</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#08090b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="icon" href="/app/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app/profiles.css">
+  <script src="/app/profiles.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.2 7 4.8 3.4 5.5v12.6c3.6-.7 6.6-.3 8.6 1.1"/><path d="M12 6.6c2-1.4 5-1.8 8.6-1.1v12.6c-3.6-.7-6.6-.3-8.6 1.1"/><path d="M12 6.6v12.6"/><path stroke-width=".85" d="M5.4 9c1.8-.3 3.6-.2 4.8.4M5.4 11.6c1.8-.3 3.6-.2 4.8.4M5.4 14.2c1.8-.3 3.6-.2 4.8.4M13.8 9.4c1.2-.6 3-.7 4.8-.4"/><path d="M15 18.4v3.4l1-.9 1 .9v-3.8"/><path d="M12 1.4l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6z" fill="currentColor" stroke="none"/></svg></div>
+    <h1>The Primer</h1>
+    <p class="sub">A living book of all knowledge</p>
+    <hr class="rule">
+    <p class="err hidden" id="err" role="alert"></p>
+
+    <!-- Who is reading: one tile per profile, filled in by profiles.js. -->
+    <section id="pick" class="hidden">
+      <p class="lede">Who is reading?</p>
+      <div class="people" id="people"></div>
+    </section>
+
+    <!-- The PIN for the chosen profile. -->
+    <section id="pin" class="hidden">
+      <div class="pin-head">
+        <div class="avatar big" id="pin-avatar" aria-hidden="true"></div>
+        <div class="who" id="pin-name"></div>
+        <p class="note" style="margin:6px 0 0">Enter your four-digit PIN</p>
+      </div>
+      <form id="pin-form" autocomplete="off">
+        <label class="sr-only" for="pin-input">PIN</label>
+        <input class="sr-only" id="pin-input" type="password" inputmode="numeric"
+               pattern="[0-9]*" maxlength="4" autocomplete="off">
+        <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="pad" id="pad"></div>
+      </form>
+      <button type="button" class="link" id="pin-back">Not you? Choose again</button>
+    </section>
+
+    <!-- A book with no profiles yet: make the first parent. -->
+    <section id="setup" class="hidden">
+      <p class="lede">Make the first parent profile. A parent adds the rest of the family, children and other parents, from the Family page.</p>
+      <form id="setup-form" autocomplete="off">
+        <label><span>Your name</span>
+          <input type="text" id="setup-name" maxlength="40" required autocomplete="off"></label>
+        <label><span>Choose a four-digit PIN</span>
+          <input type="password" id="setup-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label>
+        <label><span>Same PIN again</span>
+          <input type="password" id="setup-pin2" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password"></label>
+        <label id="setup-code-wrap" class="hidden"><span>Setup code</span>
+          <input type="password" id="setup-code" autocomplete="off"></label>
+        <p class="note hidden" id="setup-code-note">The setup code is this copy's access password. It is needed only this once, so that whoever finds the address first cannot make themselves the parent.</p>
+        <button type="submit">Make my profile</button>
+      </form>
+    </section>
+    <p class="foot">This device stays signed in for six months, or until you switch profile.</p>
+  </main>
+</body>
+</html>
