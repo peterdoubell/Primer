@@ -4581,7 +4581,7 @@ class _CachedStatic(StaticFiles):
             dest = dict(scope.get("headers", ())).get(b"sec-fetch-dest") if scope else None
             if dest in (b"document", b"iframe"):
                 resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type="text/html")
-            resp.headers.add_vary_header("Sec-Fetch-Dest")
+            resp.headers.add_vary_header("Authorization, Cookie, Sec-Fetch-Dest")
         # Some slim serverless Python images do not ship an OS MIME database
         # entry for WebP, so Starlette falls back to text/plain.  The app also
         # sends nosniff; make the raster contract explicit and portable rather

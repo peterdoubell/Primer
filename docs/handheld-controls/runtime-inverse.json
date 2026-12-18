@@ -67,7 +67,7 @@
   },
   "primer/server.py": {
     "before": "597afa8564ac8c59a709837824f31cd75f0a91ef48104e8872e5f97c52bfa30c",
-    "after": "dde953a2e62f1d3e33d68d1a271fc051a23c5a8bd0bf3627b4cfbf6e2732ac27",
+    "after": "683640dba29759245ca1f8a116452c123c175b1a3b839eb330400eea615f1a0d",
     "changes": [
       {
         "start": 311,
@@ -85,7 +85,7 @@
         "start": 4574,
         "end": 4584,
         "before": "",
-        "after": "        scope = kwargs.get(\"scope\") or (args[2] if len(args) > 2 else None)\n        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200\n                and os.path.dirname(os.fspath(full_path)) != os.path.realpath(WEB_DIR)):\n            # Enrich only navigations. Fetches and downloads of a source document\n            # must keep the original bytes for offline use and hash verification.\n            dest = dict(scope.get(\"headers\", ())).get(b\"sec-fetch-dest\") if scope else None\n            if dest in (b\"document\", b\"iframe\"):\n                resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type=\"text/html\")\n            resp.headers.add_vary_header(\"Sec-Fetch-Dest\")\n"
+        "after": "        scope = kwargs.get(\"scope\") or (args[2] if len(args) > 2 else None)\n        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200\n                and os.path.dirname(os.fspath(full_path)) != os.path.realpath(WEB_DIR)):\n            # Enrich only navigations. Fetches and downloads of a source document\n            # must keep the original bytes for offline use and hash verification.\n            dest = dict(scope.get(\"headers\", ())).get(b\"sec-fetch-dest\") if scope else None\n            if dest in (b\"document\", b\"iframe\"):\n                resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type=\"text/html\")\n            resp.headers.add_vary_header(\"Authorization, Cookie, Sec-Fetch-Dest\")\n"
       },
       {
         "start": 4595,

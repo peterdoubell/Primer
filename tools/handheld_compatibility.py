@@ -3,7 +3,7 @@ from pathlib import Path
 from tools.colonvessels_compatibility import _restore
 
 PROOF = Path(__file__).resolve().parents[1] / 'docs/handheld-controls/runtime-inverse.json'
-PIN = 'a7cd55a299381bb4153ae9ed8de7276b859bfff62ce051afb9f303b875567fc4'
+PIN = '793e3f00f3b2ba47949d432c88a81cd52eebc5c57242f044a4f8413ec8645a61'
 
 
 def before_handheld_bytes(path, raw):

@@ -8,12 +8,13 @@ def test_standalone_controller_delivery(monkeypatch):
     with TestClient(server.app) as client:
         source = client.get(path)
         assert b"gamepad.js" not in source.content
-        assert "Sec-Fetch-Dest" in source.headers["vary"]
+        assert {"Authorization", "Cookie", "Sec-Fetch-Dest"} <= set(source.headers["vary"].split(", "))
         navigation = {"Sec-Fetch-Dest": "document"}
         page = client.get(path, headers=navigation)
         assert page.content.startswith(source.content)
         assert client.get(path, headers={"Sec-Fetch-Dest": "iframe"}).content == page.content
         assert page.status_code == 200
+        assert page.headers["vary"] == source.headers["vary"]
         assert page.content.count(b'/app/gamepad.js') == 1
         assert int(client.head(path, headers=navigation).headers['content-length']) == len(page.content)
         sample = client.get(path, headers={'Range': 'bytes=0-9'})
