@@ -9,6 +9,7 @@ import os
 import sys
 import types
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -129,7 +130,8 @@ def test_a_session_carries_the_page_and_name_as_bounded_data(client, signed):
     assert r.status_code == 200, r.text
     assert r.headers["cache-control"] == "no-store"
     body = r.json()
-    assert body["signed_url"].startswith("wss://api.elevenlabs.io/")
+    url = urlsplit(body["signed_url"])
+    assert (url.scheme, url.hostname) == ("wss", "api.elevenlabs.io")
     assert "test-key" not in r.text  # the key never reaches the page
     v = body["dynamic_variables"]
     assert v["lesson_title"] == "Plants Grow"
