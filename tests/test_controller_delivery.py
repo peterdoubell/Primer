@@ -6,10 +6,16 @@ def test_standalone_controller_delivery(monkeypatch):
     monkeypatch.delenv("PRIMER_ACCESS_PASSWORD", raising=False)
     path = "/app/language/spelling-endings/index.html"
     with TestClient(server.app) as client:
-        page = client.get(path)
+        source = client.get(path)
+        assert b"gamepad.js" not in source.content
+        assert "Sec-Fetch-Dest" in source.headers["vary"]
+        navigation = {"Sec-Fetch-Dest": "document"}
+        page = client.get(path, headers=navigation)
+        assert page.content.startswith(source.content)
+        assert client.get(path, headers={"Sec-Fetch-Dest": "iframe"}).content == page.content
         assert page.status_code == 200
         assert page.content.count(b'/app/gamepad.js') == 1
-        assert int(client.head(path).headers['content-length']) == len(page.content)
+        assert int(client.head(path, headers=navigation).headers['content-length']) == len(page.content)
         sample = client.get(path, headers={'Range': 'bytes=0-9'})
         assert sample.status_code == 206 and sample.content == page.content[:10]
         assert client.get('/').content.count(b'/app/gamepad.js') == 1
