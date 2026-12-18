@@ -1,5 +1,9 @@
 Vendored so the voice page's CSP can stay script-src 'self'. Do not edit; replace from npm.
 
+One local change in elevenlabs-client.iife.js: SDPUtils.generateSessionId uses
+crypto.getRandomValues instead of Math.random (CodeQL js/insecure-randomness).
+Reapply it when replacing the file.
+
 elevenlabs-client.iife.js, worklets/*.js — @elevenlabs/client 1.44.0 (dist/lib.iife.js, worklets/), bundles livekit-client (Apache-2.0)
 MIT License
 

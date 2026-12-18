@@ -28,6 +28,7 @@ AGENT_FILE = ROOT / "data" / "voice" / "agent.json"
 PAGE = ROOT / "web" / "voice" / "index.html"
 ENV_FILE = ROOT / ".env"
 KEY = "ELEVENLABS_API_KEY"
+SIGNED_URL_ENDPOINT = "https://api.elevenlabs.io/v1/convai/conversation/get-signed-url"
 
 # The page's own policy: the app's CSP plus the one host the conversation uses.
 # Audio worklets are served from /app/voice/vendor, so script-src stays 'self'.
@@ -91,6 +92,25 @@ def register_for(prof: Optional[dict]) -> str:
     return REGISTERS[index]
 
 
+def fetch_signed_url(key: str, agent: str) -> str:
+    """Ask ElevenLabs for a short-lived session URL for the agent.
+
+    One HTTPS GET with the standard library: the ElevenLabs SDK would add about
+    45 MB to a function bundle that is already near Vercel's size limit.
+    """
+    import urllib.parse
+    import urllib.request
+
+    url = SIGNED_URL_ENDPOINT + "?" + urllib.parse.urlencode({"agent_id": agent})
+    req = urllib.request.Request(url, headers={"xi-api-key": key, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310 - fixed https endpoint
+        signed = json.loads(resp.read().decode("utf-8")).get("signed_url")
+    parts = urllib.parse.urlsplit(signed or "")
+    if parts.scheme != "wss" or parts.hostname != "api.elevenlabs.io":
+        raise ValueError("unexpected signed URL from ElevenLabs")
+    return signed
+
+
 def page_context(node: str, title: str) -> tuple:
     """The page's title and a passage from it, looked up on the server."""
     srv = _host()
@@ -151,11 +171,10 @@ def voice_session(body: SessionIn, request: Request) -> JSONResponse:
         "register": register_for(prof),
     }
 
-    from elevenlabs import ElevenLabs
     try:
-        signed = ElevenLabs(api_key=key).conversational_ai.conversations.get_signed_url(agent_id=agent)
+        signed_url = fetch_signed_url(key, agent)
     except Exception:
         srv.log.exception("ElevenLabs signed URL request failed")
         return JSONResponse({"error": "could not reach ElevenLabs"}, status_code=502, headers=headers)
-    return JSONResponse({"signed_url": signed.signed_url, "dynamic_variables": variables,
+    return JSONResponse({"signed_url": signed_url, "dynamic_variables": variables,
                          "disclosure": DISCLOSURE}, headers=headers)

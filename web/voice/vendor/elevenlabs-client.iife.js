@@ -1719,7 +1719,7 @@ var ElevenLabsClient = (function(exports) {
 				return output.join("");
 			};
 			SDPUtils.generateSessionId = function() {
-				return Math.random().toString().substr(2, 22);
+				return Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString().padStart(10, "0")).join("").substr(0, 22);
 			};
 			SDPUtils.writeSessionBoilerplate = function(sessId, sessVer, sessUser) {
 				let sessionId;

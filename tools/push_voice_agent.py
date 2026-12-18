@@ -22,7 +22,12 @@ def main() -> int:
 
     from dotenv import load_dotenv
     load_dotenv(args.env, override=False)
-    from elevenlabs import ElevenLabs
+    try:
+        from elevenlabs import ElevenLabs
+    except ImportError:
+        print("This tool needs the ElevenLabs SDK, which the app itself does not use:\n"
+              "  pip install elevenlabs==2.85.0", file=sys.stderr)
+        return 1
 
     spec = json.loads(DEFINITION.read_text())
     fields = {k: spec[k] for k in ("name", "conversation_config", "platform_settings")}

@@ -7,7 +7,6 @@ import hashlib
 import json
 import os
 import sys
-import types
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -45,18 +44,12 @@ def signed(monkeypatch, tmp_path):
     monkeypatch.setenv(voice_agent.KEY, "test-key")
     calls = []
 
-    class Conversations:
-        def get_signed_url(self, agent_id):
-            calls.append(agent_id)
-            return types.SimpleNamespace(signed_url="wss://api.elevenlabs.io/v1/convai/conversation?token=t")
+    def fake_fetch(key, agent):
+        calls.append(("key", key))
+        calls.append(agent)
+        return "wss://api.elevenlabs.io/v1/convai/conversation?token=t"
 
-    class Fake:
-        def __init__(self, api_key):
-            calls.append(("key", api_key))
-            self.conversational_ai = types.SimpleNamespace(conversations=Conversations())
-
-    import elevenlabs
-    monkeypatch.setattr(elevenlabs, "ElevenLabs", Fake)
+    monkeypatch.setattr(voice_agent, "fetch_signed_url", fake_fetch)
     return calls
 
 
@@ -167,10 +160,41 @@ def test_register_follows_age_then_stage():
 
 def test_the_vendored_client_is_the_recorded_release():
     pins = {
-        "elevenlabs-client.iife.js": "7bbbc8ce2b3911fada422c3dbbbc1e34769653edaac7681fa48c062feda11f2a",
+        "elevenlabs-client.iife.js": "1949414f867fb0157c89e9e5bf57da91fc825854e3542b22719997e709fac024",
         "libsamplerate.worklet.js": "ca6e162f194d3ee5a2d2cd3c3b49641d31e56845aeae507feca1cdf8aa8116cb",
         "worklets/audioConcatProcessor.js": "08b6ef29d021e1147e2abf11b25f797710c66780b740b83db2d8876986c3ef70",
         "worklets/rawAudioProcessor.js": "f882535462a5239d65b80dfe9dfb9ba2c67bedc4b087f42ee9433f487cec0326",
     }
     for name, digest in pins.items():
         assert hashlib.sha256((ROOT / "web/voice/vendor" / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_the_signed_url_call_sends_the_key_as_a_header_and_checks_the_answer(monkeypatch):
+    import io
+    import urllib.request
+
+    from primer import voice_agent
+
+    seen = {}
+    answer = {"signed_url": "wss://api.elevenlabs.io/v1/convai/conversation?token=t"}
+
+    class Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fake_urlopen(req, timeout):
+        seen["url"], seen["key"], seen["timeout"] = req.full_url, req.get_header("Xi-api-key"), timeout
+        return Response(json.dumps(answer).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    assert voice_agent.fetch_signed_url("k", "agent_x") == answer["signed_url"]
+    assert seen["url"] == voice_agent.SIGNED_URL_ENDPOINT + "?agent_id=agent_x"
+    assert seen["key"] == "k" and "k" not in seen["url"].split("?")[1].replace("agent_x", "")
+    assert seen["timeout"] == 10
+
+    answer["signed_url"] = "wss://api.elevenlabs.io.evil.example/x"
+    with pytest.raises(ValueError):
+        voice_agent.fetch_signed_url("k", "agent_x")
