@@ -116,8 +116,15 @@ def test_opening_a_field_credits_the_reader_who_asked_not_the_default_profile(tm
         srv.wiki = WikiService(db)
         srv.BACKUP_DIR = str(tmp_path / "backups")
         with TestClient(srv.app) as client:
-            reader_id = srv.learner.upsert_google_reader(
-                "sub-open", "open@example.com", "Open")
+            # Reader 1 is the default a request without a session falls back
+            # to. Radiology is the owner's alone (the first profile made), so
+            # the owner here is made at a later id than that default.
+            with srv.learner._conn() as c:
+                c.execute("INSERT INTO sqlite_sequence(name, seq) VALUES ('accounts', 4)")
+            reader_id = srv.learner.profiles.create("Open", "parent", "1234")["id"]
+            assert reader_id != 1
+            other = srv.learner.profiles.create("Other", "parent", "1234")["id"]
+            other_token = srv.learner.create_session(other)
             token = srv.learner.create_session(reader_id)
             # domain= matters: see _sign_in_as in test_reader_isolation.py —
             # an unqualified cookie lands in a second jar entry the real
@@ -138,6 +145,13 @@ def test_opening_a_field_credits_the_reader_who_asked_not_the_default_profile(tm
             # ...and the default profile was never touched on their behalf.
             legacy = srv.learner.gate_map(reader_id=1)
             assert not any(legacy.get(n, 0) >= 0.8 for n in credited)
+
+            # Another adult has no radiology field to open.
+            client.cookies.set(srv.READER_COOKIE, other_token, domain="testserver.local")
+            assert client.post("/api/domain/open",
+                               json={"domain": "radiology"}).status_code == 404
+            assert not any(srv.learner.gate_map(reader_id=other).get(n, 0) >= 0.8
+                           for n in credited)
     finally:
         srv.learner, srv.wiki, srv.BACKUP_DIR = orig
 

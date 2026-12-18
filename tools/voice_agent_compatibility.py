@@ -5,7 +5,7 @@ from tools.colonvessels_compatibility import _restore
 
 PROOF = Path(__file__).resolve().parents[1] / 'docs/voice-agent/runtime-inverse.json'
 PATHS = frozenset(['primer/server.py', 'vercel.json'])
-PIN = '64035f482f3cc57fea7320bdb4be172e460e9f13731ac35e68915cd491f8753e'
+PIN = '2c4b54ada45b2cde878f8cb7248fcf9f5c428b6393bda75570e4138678d82e8a'
 
 
 def before_voice_agent_bytes(path, raw):
