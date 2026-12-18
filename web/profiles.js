@@ -64,7 +64,8 @@
     $('pin-name').textContent = p.name;
     setPin('');
     show('pin');
-    $('pin-input').focus();
+    if (document.documentElement.classList.contains('pad-active')) $('pad').querySelector('button').focus();
+    else $('pin-input').focus();
   }
 
   function setPin(v) {
@@ -100,7 +101,7 @@
         if (k === 'back') setPin(pin.slice(0, -1));
         else if (k === 'clear') setPin('');
         else setPin(pin + k);
-        $('pin-input').focus();
+        if (!document.documentElement.classList.contains('pad-active')) $('pin-input').focus();
       });
       pad.append(b);
     });

@@ -27,6 +27,11 @@ PATHS = frozenset(["primer/server.py", "web/app.js", "tests/test_api.py",
 
 
 def before_family_profiles_bytes(path, raw):
+    from tools.handheld_compatibility import before_handheld_bytes
+    raw = before_handheld_bytes(path, raw)
+    if str(path) == 'primer/server.py':
+        from tools.voice_agent_compatibility import before_voice_agent_bytes
+        raw = before_voice_agent_bytes(path, raw)
     if str(path) not in PATHS:
         return raw
     return _restore(path, raw, PROOF, PIN)

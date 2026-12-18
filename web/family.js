@@ -39,11 +39,26 @@
   }
   function stat(value, label) { return el('div', { class: 'stat' }, el('b', {}, String(value)), el('span', {}, label)); }
 
-  function askPin(title) {
-    const v = prompt(title + '\n\nType four digits.');
-    if (v == null) return null;
-    if (!/^\d{4}$/.test(v)) { error('A PIN is exactly four digits.'); return null; }
-    return v;
+  // Keep family actions inside the page so a controller can operate them.
+  // Cancellation is the default for a destructive action.
+  function ask(title, action, field = null) {
+    return new Promise(resolve => {
+      const cancel = el('button', {type:'button', class:'ghost', onclick:()=>box.close()}, 'Cancel');
+      const submit = el('button', {type:'submit'}, action);
+      const form = el('form', {onsubmit:event=>{
+        event.preventDefault();
+        box.close('accepted');
+      }}, el('p', {}, title), field, el('div', {class:'family-actions'}, cancel, submit));
+      const box = el('dialog', {'aria-label':title, onclose:()=>{
+        box.remove();
+        resolve(box.returnValue === 'accepted' ? (field ? field.value : true) : null);
+      }, onkeydown:event=>{
+        if (event.key === 'Escape') { event.preventDefault(); box.close(); }
+      }}, form);
+      document.body.append(box);
+      box.showModal();
+      (field || cancel).focus();
+    });
   }
 
   function card(p) {
@@ -103,19 +118,19 @@
   }
 
   async function rename(p) {
-    const v = prompt('New name for ' + p.name, p.name);
+    const v = await ask('New name for ' + p.name, 'Save', el('input', {type:'text', value:p.name, maxlength:40, required:true, 'aria-label':'New name'}));
     if (v == null || !v.trim() || v.trim() === p.name) return;
     try { await call('POST', '/api/family/' + p.id, { name: v.trim() }); error(''); load(); }
     catch (e) { error(e.message); }
   }
   async function resetPin(p) {
-    const v = askPin('New PIN for ' + p.name);
+    const v = await ask('New PIN for ' + p.name, 'Save', el('input', {type:'password', inputmode:'numeric', maxlength:4, required:true, pattern:'[0-9]{4}', 'aria-label':'Four-digit PIN'}));
     if (!v) return;
-    try { await call('POST', '/api/family/' + p.id, { pin: v }); error(''); load(); alert('The PIN for ' + p.name + ' is changed.'); }
+    try { await call('POST', '/api/family/' + p.id, { pin: v }); error(''); await load(); $('family-status').textContent = 'The PIN for ' + p.name + ' is changed.'; }
     catch (e) { error(e.message); }
   }
   async function remove(p) {
-    if (!confirm('Remove ' + p.name + '?\n\nThis deletes their profile and everything they have learned in the book. It cannot be undone.')) return;
+    if (!await ask('Remove ' + p.name + '?\n\nThis deletes their profile and everything they have learned in the book. It cannot be undone.', 'Remove profile')) return;
     try { await call('DELETE', '/api/family/' + p.id); error(''); load(); }
     catch (e) { error(e.message); }
   }
