@@ -316,6 +316,16 @@ reading; **Switch profile** on the Account page ends it.
   level).
 - **Children** read as themselves only. They set up their own book once and
   keep theme, text size and motion as their own.
+- **Who sees what.** The **owner** is the first profile ever made (the parent
+  created with the setup code); they read the whole book, cannot be removed,
+  and only they change their own name or PIN. **Other adults** read
+  everything except the radiology field and send the owner suggested edits
+  from the **Feedback** page (`/feedback`), optionally about the lesson they
+  were on; the owner answers each one there (accepted, implemented or
+  declined, with a note) and the adult sees the answer. **Children** see only
+  the modules for ages 3 to 13 (Seedling, Sprout and Sapling) and no
+  radiology. The server enforces this (`primer/access.py`): a hidden module
+  does not exist for that reader, so a direct link to it is a 404.
 - **Wrong PINs lock a profile**: five misses in a row lock it for five
   minutes, and each further miss doubles the lock, up to a day. A parent
   resetting the PIN unlocks it.

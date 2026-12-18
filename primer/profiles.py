@@ -55,6 +55,7 @@ READER_TABLES = (
     "profile", "mastery", "srs_cards", "reading_log", "events",
     "attempt_effort_claims", "placement", "burned", "readers", "sessions",
     "sittings", "oauth_states", "lg_steps", "lg_sequences", "lg_days",
+    "feedback",
 )
 
 
@@ -85,6 +86,8 @@ def prepare(c) -> bool:
         if "sqlite_sequence" in tables:
             c.execute("DELETE FROM sqlite_sequence WHERE name IN ('readers')")
     c.execute(ACCOUNTS_DDL)
+    from .feedback import FEEDBACK_DDL
+    c.execute(FEEDBACK_DDL)
     return legacy
 
 
@@ -144,6 +147,31 @@ class ProfileStore:
     def count(self) -> int:
         with self._conn() as c:
             return int(c.execute("SELECT COUNT(*) FROM accounts").fetchone()[0])
+
+    def owner_id(self) -> Optional[int]:
+        """The owner is the first profile ever made: the parent created with
+        the setup code. Reader ids are never reused and the owner cannot be
+        removed, so the lowest id stays theirs."""
+        with self._conn() as c:
+            row = c.execute("SELECT MIN(reader_id) FROM accounts").fetchone()
+        return int(row[0]) if row and row[0] is not None else None
+
+    def tier(self, reader_id: int) -> str:
+        """owner, adult or child (see primer/access.py). A book with no
+        profiles has nobody to hide anything from: that is the owner."""
+        with self._conn() as c:
+            row = c.execute(
+                "SELECT role, reader_id = (SELECT MIN(reader_id) FROM accounts) "
+                "FROM accounts WHERE reader_id=?", (reader_id,)).fetchone()
+            if row is None:
+                anyone = c.execute("SELECT 1 FROM accounts LIMIT 1").fetchone()
+        if row is None:
+            # No profiles at all: a local book, or the setup-code door before
+            # the first parent. A session for a removed profile is nobody.
+            return "owner" if anyone is None else "child"
+        if row[1]:
+            return "owner"
+        return "adult" if row[0] == "parent" else "child"
 
     def get(self, reader_id: int) -> Optional[Dict]:
         with self._conn() as c:
@@ -245,6 +273,9 @@ class ProfileStore:
                             (reader_id,)).fetchone()
             if row is None:
                 raise ProfileError("No such profile.", 404)
+            owner = c.execute("SELECT MIN(reader_id) FROM accounts").fetchone()[0]
+            if owner is not None and int(owner) == reader_id:
+                raise ProfileError("The book's owner cannot be removed.", 409)
             if row[0] == "parent" and int(c.execute(
                     "SELECT COUNT(*) FROM accounts WHERE role='parent'").fetchone()[0]) <= 1:
                 raise ProfileError("The book needs at least one parent.", 409)

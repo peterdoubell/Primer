@@ -37,7 +37,7 @@ def _host():
 
 
 def _catalog():
-    return catalog_module.for_curriculum(_host().curr)
+    return catalog_module.for_curriculum(getattr(_host().curr, "unfiltered", _host().curr))
 
 
 def _asset_url(name: str) -> str:

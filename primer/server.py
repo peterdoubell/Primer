@@ -31,7 +31,7 @@ from fastapi.responses import (JSONResponse, Response, FileResponse, HTMLRespons
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
-from . import library, practice, quiz, store, tutor
+from . import access, library, practice, quiz, store, tutor
 from . import profiles as profiles_mod
 from . import sittings as sittings_mod
 from . import story as story_mod
@@ -95,7 +95,8 @@ def init_services(db_path: str = None):
     global wiki, learner, curr, STORY
     db_path = db_path or DB_PATH
     wiki = WikiService(db_path)
-    curr = Curriculum()
+    # Each request sees only the curriculum its reader may (primer/access.py).
+    curr = access.TieredCurriculum(Curriculum())
     learner = LearnerStore(db_path)
     with open(STORY_PATH) as f:
         STORY = json.load(f)
@@ -447,7 +448,19 @@ async def _hosted_access_guard(request, call_next):
             return _access_challenge(503)
     if reader_id is not None:
         request.state.reader_id = reader_id
-        response = await call_next(request)
+        token = access.set_viewer(lambda: learner.profiles.tier(reader_id))
+        try:
+            # Checked only where it can matter, so a static file or an
+            # ordinary call costs no profile lookup.
+            if (path.startswith(access.OWNER_ONLY_PREFIX)
+                    and not access.path_allowed(access.current_tier(), path)):
+                # Hidden, not forbidden: the same answer as a module that
+                # does not exist.
+                return JSONResponse({"error": "not found"}, status_code=404,
+                                    headers=_no_store())
+            response = await call_next(request)
+        finally:
+            access.reset_viewer(token)
         response.headers.setdefault("Vary", "Authorization, Cookie")
         return response
     if _wants_html(request) and request.method == "GET":
@@ -644,6 +657,7 @@ def account(request: Request):
         "name": me["name"] if me else None,
         "role": me["role"] if me else "parent",
         "is_parent": me is None or me["role"] == "parent",
+        "tier": access.current_tier(),
     }
 
 
@@ -676,7 +690,9 @@ def _progress(reader_id: int) -> dict:
             "ORDER BY first_mastered_at DESC LIMIT 6", (reader_id,)).fetchall()
     recent = []
     for row in recent_rows:
-        node = curr.node(row[0]) or {}
+        node = curr.node(row[0])
+        if not node:
+            continue  # a module the viewing parent may not see
         recent.append({"node_id": row[0], "title": node.get("title") or row[0],
                        "at": row[1]})
     settings = (prof or {}).get("settings") or {}
@@ -704,7 +720,8 @@ def family(request: Request):
     if not _is_parent(request):
         return _parent_only()
     me = current_reader(request)
-    return {"me": me, "profiles": [
+    return {"me": me, "owner": learner.profiles.owner_id(),
+            "i_am_owner": access.current_tier() == access.OWNER, "profiles": [
         dict(_public_profile(p), locked=p["locked_until"] > time.time(),
              progress=_progress(p["id"]))
         for p in learner.profiles.list()]}
@@ -727,6 +744,10 @@ def family_add(body: FamilyNewIn, request: Request):
 def family_edit(reader_id: int, body: FamilyEditIn, request: Request):
     if not _is_parent(request):
         return _parent_only()
+    if (reader_id == learner.profiles.owner_id()
+            and access.current_tier() != access.OWNER):
+        return JSONResponse({"error": "Only the owner can change the owner's profile."},
+                            status_code=403, headers=_no_store())
     try:
         if body.name is not None:
             learner.profiles.rename(reader_id, body.name)
@@ -783,6 +804,78 @@ def family_settings(reader_id: int, body: FamilySettingsIn, request: Request):
     learner.save_profile(prof["name"], prof["age"], hours, prof["breadth"],
                          prof["stage"], prof["domains"], merged, reader_id=reader_id)
     return {"progress": _progress(reader_id)}
+
+
+# ---------------- feedback ----------------
+
+# Adults other than the owner suggest edits; the owner answers them. See
+# primer/feedback.py.
+
+class FeedbackIn(BaseModel):
+    body: str = Field(..., max_length=8000)
+    node_id: Optional[str] = Field(None, max_length=200)
+
+
+class FeedbackAnswerIn(BaseModel):
+    status: Optional[Literal["new", "accepted", "implemented", "declined"]] = None
+    note: Optional[str] = Field(None, max_length=2000)
+
+
+def _feedback_view(item: dict, owner: bool) -> dict:
+    node = curr.node(item["node_id"]) if item.get("node_id") else None
+    out = {k: item[k] for k in ("id", "node_id", "body", "status", "note",
+                                "created_at", "updated_at")}
+    out["node_title"] = node["title"] if node else None
+    if owner:
+        out["author"] = item.get("author") or "A removed profile"
+    return out
+
+
+def _feedback_error(e) -> JSONResponse:
+    return JSONResponse({"error": str(e)}, status_code=getattr(e, "status", 400),
+                        headers=_no_store())
+
+
+@app.get("/api/feedback")
+def feedback_list(request: Request):
+    tier = access.current_tier()
+    if tier == access.CHILD:
+        return _parent_only()
+    owner = tier == access.OWNER
+    items = learner.feedback.all() if owner else learner.feedback.mine(current_reader(request))
+    return JSONResponse({"owner": owner,
+                         "items": [_feedback_view(i, owner) for i in items]},
+                        headers=_no_store())
+
+
+@app.post("/api/feedback")
+def feedback_add(body: FeedbackIn, request: Request):
+    if access.current_tier() == access.CHILD:
+        return _parent_only()
+    node_id = body.node_id or None
+    if node_id and not curr.node(node_id):
+        node_id = None  # unknown or hidden: keep the words, drop the link
+    from .feedback import FeedbackError
+    try:
+        item = learner.feedback.add(current_reader(request), body.body, node_id)
+    except FeedbackError as e:
+        return _feedback_error(e)
+    log.info("feedback added: id=%s reader_id=%s", item["id"], item["reader_id"])
+    return JSONResponse({"item": _feedback_view(item, access.current_tier() == access.OWNER)},
+                        headers=_no_store())
+
+
+@app.post("/api/feedback/{feedback_id}")
+def feedback_answer(feedback_id: int, body: FeedbackAnswerIn, request: Request):
+    if access.current_tier() != access.OWNER:
+        return JSONResponse({"error": "Only the owner answers suggestions."},
+                            status_code=403, headers=_no_store())
+    from .feedback import FeedbackError
+    try:
+        item = learner.feedback.answer(feedback_id, body.status, body.note)
+    except FeedbackError as e:
+        return _feedback_error(e)
+    return JSONResponse({"item": _feedback_view(item, True)}, headers=_no_store())
 
 
 @app.middleware("http")
@@ -1050,6 +1143,11 @@ def state(request: Request):
         # The family profile's own name, so onboarding can greet them by it.
         "reader_name": account["name"] if account else None,
         "reader_role": account["role"] if account else None,
+        # owner, adult or child: what the shell offers (Radiology for the
+        # owner, Feedback for adults). The server enforces it either way.
+        "reader_tier": access.current_tier(),
+        "feedback_open": (learner.feedback.open_count()
+                          if access.current_tier() == access.OWNER and account else 0),
         "library": lib,
         "tutor_engine": "claude" if tutor_remote else "book",
         # Machine-readable disclosure: when true, tutor messages and article
@@ -3503,7 +3601,10 @@ def story(request: Request):
     number = 0
     for i, ch in enumerate(STORY["chapters"]):
         c = _personalize(ch, name, story_mod.reader_pronouns(prof))
-        node = curr.node(ch.get("leads_to", "") or "")
+        node = curr.unfiltered.node(ch.get("leads_to", "") or "")
+        if node and not curr.node(node["id"]):
+            # A lesson this reader may not open is not one to point them at.
+            c.pop("leads_to", None)
         # A chapter skipped because its field was never chosen was not "read".
         c["set_aside"] = bool(node) and node["domain"] not in domains
         c["read"] = i < progress and not c["set_aside"]
@@ -3644,6 +3745,15 @@ def family_page(request: Request):
     if not _is_parent(request):
         return RedirectResponse("/", status_code=303, headers=_no_store())
     with open(os.path.join(WEB_DIR, "family.html")) as fh:
+        page = fh.read()
+    return HTMLResponse(page, headers=_no_store())
+
+
+@app.get("/feedback")
+def feedback_page(request: Request):
+    if access.current_tier() == access.CHILD:
+        return RedirectResponse("/", status_code=303, headers=_no_store())
+    with open(os.path.join(WEB_DIR, "feedback.html")) as fh:
         page = fh.read()
     return HTMLResponse(page, headers=_no_store())
 

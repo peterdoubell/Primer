@@ -468,6 +468,8 @@ class LearnerStore:
         self.db_path = db_path
         self._init_db()
         self.profiles = profiles_mod.ProfileStore(self._conn, _lock)
+        from .feedback import FeedbackStore
+        self.feedback = FeedbackStore(self._conn, _lock)
 
     def _conn(self):
         # Local files by default, Turso when TURSO_DATABASE_URL is set. The

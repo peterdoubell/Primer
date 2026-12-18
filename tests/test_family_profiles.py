@@ -254,7 +254,9 @@ def test_a_parent_adds_another_parent_who_can_manage_too(client):
     client.cookies.clear()
     _sign_in(client, dad["id"], "1111")
     assert client.get("/api/family").status_code == 200
-    assert client.delete("/api/family/%d" % parent["id"]).status_code == 200
+    assert client.delete("/api/family/%d" % kid["id"]).status_code == 200
+    # The first parent is the book's owner, whom nobody removes.
+    assert client.delete("/api/family/%d" % parent["id"]).status_code == 409
 
 
 def test_names_are_unique_and_renames_reach_the_profile(client):

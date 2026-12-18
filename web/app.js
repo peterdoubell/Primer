@@ -463,6 +463,13 @@ function parseHash() {
   if (!KNOWN_VIEWS.has(view)) return { view: 'today', arg: null, corrected: true };
   return { view, arg: null };
 }
+// Feedback is its own page; a suggestion made from a lesson is filed
+// against that lesson.
+function openFeedback() {
+  const { view, arg } = parseHash();
+  const node = view === 'node' ? arg : view === 'reader' && arg ? arg.node : null;
+  location.assign('/feedback' + (node ? '?node=' + encodeURIComponent(node) : ''));
+}
 function go(view, arg) {
   const target = hashFor(view, arg);
   if (location.hash === target) renderRoute();
@@ -494,6 +501,7 @@ function renderRoute() {
   // no nav item marked current, and a reload landed nowhere.
   if (corrected) { location.replace('#/' + view); return; }
   if (view !== 'maps') S.knowledgeMapIndex = null;
+  if (view === 'radiology' && (S.state.reader_tier || 'owner') !== 'owner') { location.replace('#/today'); return; }
   S.view = view;
   document.querySelectorAll('.navbtn').forEach(b => {
     const active = b.dataset.nav === view || (view === 'review-game' && b.dataset.nav === 'review')
@@ -1064,6 +1072,14 @@ function renderShell() {
     ['math-images', 'gallery', 'Visual Gallery'], ['review', 'review', 'Review'],
     ['library-search', 'lookup', 'Look Up'], ['story', 'story', 'Your Story'], ['journey', 'journey', 'Journey'],
     ['roadmap', 'path', 'Your Path'], ['library', 'shelf', 'The Shelf']];
+  // The owner reads everything; other adults and children never see the
+  // radiology field (the server hides it too). Adults suggest edits from the
+  // Feedback page, and the owner answers them there.
+  const tier = S.state.reader_tier || 'owner';
+  if (tier !== 'owner') nav.splice(nav.findIndex(([id]) => id === 'radiology'), 1);
+  if (S.state.reader_role && tier !== 'child')
+    nav.push(['feedback', 'quill', tier === 'owner'
+      ? 'Suggestions' + (S.state.feedback_open ? ' (' + S.state.feedback_open + ')' : '') : 'Feedback']);
   const sidebar = el('nav', { id: 'sidebar', 'aria-label': 'Main' },
     el('div', { class: 'brand' }, el('div', { class: 'mark', 'aria-hidden': 'true' }, glyph('story', 34)), el('h1', {}, 'The Primer'),
       el('div', { class: 'sub' }, p.title || p.stage_name),
@@ -1086,7 +1102,7 @@ function renderShell() {
   // shuffled all fourteen into a ragged grid with "Today" beside the title.
   const navlist = el('div', { class: 'navlist', id: 'primary-nav' });
   nav.forEach(([id, ic, label]) => {
-    const b = btn({ class: 'navbtn', dataset: { nav: id }, onclick: () => go(id) },
+    const b = btn({ class: 'navbtn', dataset: { nav: id }, onclick: () => id === 'feedback' ? openFeedback() : go(id) },
       el('span', { class: 'ic', 'aria-hidden': 'true' }, glyph(ic)), el('span', { class: 'label' }, label));
     // A pre-reader hears where they are going: focus or hover speaks the label.
     if (p.stage <= 1) {
@@ -6135,10 +6151,13 @@ async function renderVisualGallery(page, selection = {}) {
   const spatialCount = items.filter(isSpatialModel).length;
   const stageCounts = STAGE_NAMES.map((_, stage) =>
     items.filter(item => item.stage === stage).length);
+  // A child's book holds Seedling to Sapling only.
+  const shownStages = learningStages().filter(stage => stageCounts[stage.i]);
 
   page.append(pagehead('Whole curriculum · ' + items.length + ' visuals',
     'Visual Gallery',
-    'Lesson diagrams and interactive models from age 3 to master’s level. Choose a field and learning stage, then open a picture or its lesson to explore.'));
+    'Lesson diagrams and interactive models ' + (shownStages.length === STAGE_NAMES.length || !shownStages.length ? 'from age 3 to master’s level'
+      : 'from ' + shownStages[0].name + ' to ' + shownStages[shownStages.length - 1].name) + '. Choose a field and learning stage, then open a picture or its lesson to explore.'));
 
   const overview = el('section', { class: 'card math-gallery-overview',
     'aria-label': 'Visual explanation coverage' },
@@ -6150,7 +6169,7 @@ async function renderVisualGallery(page, selection = {}) {
       el('div', {}, el('dt', {}, String(counts.illustrations || 0)), el('dd', {}, 'lesson plates')),
       el('div', {}, el('dt', {}, String(counts.models || 0)), el('dd', {}, 'interactive models')),
       el('div', {}, el('dt', {}, String(domains.length)), el('dd', {}, 'fields')),
-      el('div', {}, el('dt', {}, String(STAGE_NAMES.length)), el('dd', {}, 'learning stages'))));
+      el('div', {}, el('dt', {}, String(shownStages.length)), el('dd', {}, 'learning stages'))));
 
   const search = el('input', { id: 'visual-search', type: 'search',
     placeholder: 'Try “fractions”, “genes” or “climate”…', autocomplete: 'off',
@@ -6166,7 +6185,7 @@ async function renderVisualGallery(page, selection = {}) {
     el('option', { value: domain.id }, domain.name + ' · ' + domain.items)));
   const stageFilter = el('select', { id: 'visual-stage-filter', onchange: () => paint() },
     el('option', { value: 'all' }, 'All stages · ' + items.length));
-  learningStages().forEach(stage => stageFilter.append(
+  shownStages.forEach(stage => stageFilter.append(
     el('option', { value: String(stage.i) }, stageLabel(stage.i) + ' · ' + stageCounts[stage.i])));
   if (domains.some(domain => domain.id === selection.domain)) domainFilter.value = selection.domain;
   if (Number.isInteger(selection.stage) && learningStages().some(stage => stage.i === selection.stage)) {
@@ -6331,10 +6350,14 @@ async function renderAtlas(page, selection = {}) {
   const g = await guard(page, () => api.get('/api/curriculum'));
   if (!g) return;
   S.curriculum = g;
+  // A child's book holds Seedling to Sapling only; stages with nothing in
+  // them are not offered.
+  const stages = learningStages().filter(stage => g.nodes.some(node => node.stage === stage.i));
+  const reach = stages.length === STAGE_NAMES.length || !stages.length ? 'from age 3 to master’s level'
+    : 'from ' + stages[0].name + ' to ' + stages[stages.length - 1].name;
   page.append(pagehead('The whole journey', 'The Atlas',
-    'Explore learning pathways from age 3 to master’s level. Choose a field and a stage to find your next idea. Golden tiles are open now; locked tiles explain the groundwork to learn first.'));
+    'Explore learning pathways ' + reach + '. Choose a field and a stage to find your next idea. Golden tiles are open now; locked tiles explain the groundwork to learn first.'));
 
-  const stages = learningStages();
   let selectedStage = stages.some(stage => stage.i === selection.stage) ? selection.stage : null;
   let activeFilter = 0;
   const fieldFilter = el('select', { id: 'atlas-field-filter', onchange: () => paint() },

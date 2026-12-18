@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  let me = null;
+  let me = null, owner = null, iAmOwner = false;
 
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
@@ -48,13 +48,16 @@
 
   function card(p) {
     const pr = p.progress;
-    const isMe = p.id === me;
+    const isMe = p.id === me, isOwner = p.id === owner;
+    // Only the owner changes the owner's profile, and nobody removes it.
+    const locked = isOwner && !iAmOwner;
     const head = el('div', { class: 'card-head' },
       el('div', { class: 'avatar' + (p.role === 'child' ? ' child' : ''), 'aria-hidden': 'true' },
         (Array.from(p.name.trim())[0] || '?').toUpperCase()),
       el('div', {},
         el('h2', {}, p.name,
           el('span', { class: 'badge' }, p.role === 'child' ? 'Child' : 'Parent'),
+          isOwner ? el('span', { class: 'badge' }, 'Owner') : null,
           isMe ? el('span', { class: 'badge' }, 'You') : null,
           p.locked ? el('span', { class: 'badge warn' }, 'Locked') : null),
         el('div', { class: 'muted' }, pr.onboarded
@@ -72,9 +75,9 @@
       if (p.role === 'child') body.push(settings(p));
     }
     const actions = el('div', { class: 'row' },
-      el('button', { type: 'button', class: 'ghost', onclick: () => rename(p) }, 'Rename'),
-      el('button', { type: 'button', class: 'ghost', onclick: () => resetPin(p) }, p.locked ? 'Reset PIN and unlock' : 'Reset PIN'),
-      isMe ? null : el('button', { type: 'button', class: 'ghost danger', onclick: () => remove(p) }, 'Remove'));
+      locked ? null : el('button', { type: 'button', class: 'ghost', onclick: () => rename(p) }, 'Rename'),
+      locked ? null : el('button', { type: 'button', class: 'ghost', onclick: () => resetPin(p) }, p.locked ? 'Reset PIN and unlock' : 'Reset PIN'),
+      isMe || isOwner ? null : el('button', { type: 'button', class: 'ghost danger', onclick: () => remove(p) }, 'Remove'));
     body.push(actions);
     return el('section', { class: 'card' }, body);
   }
@@ -119,7 +122,7 @@
 
   async function load() {
     const data = await call('GET', '/api/family');
-    me = data.me;
+    me = data.me; owner = data.owner; iAmOwner = !!data.i_am_owner;
     const list = $('list');
     list.textContent = '';
     data.profiles.forEach(p => list.append(card(p)));

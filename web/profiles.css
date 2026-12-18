@@ -202,3 +202,15 @@ body.family main { margin: 0 auto; }
 .inline-form label { margin: 0; }
 .muted { color: var(--ink-faint); font-size: 14px; }
 h3 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-ink); margin: 14px 0 8px; }
+
+/* ---- feedback page ---- */
+body.feedback textarea {
+  width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--edge);
+  border-radius: 7px; font-size: 16px; background: var(--field); color: var(--ink);
+  font-family: var(--sans); resize: vertical;
+}
+body.feedback label.stack { display: block; margin: 10px 0 0; }
+body.feedback label.stack > span { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink-soft); font-family: var(--sans); }
+body.feedback .card-head .badge { margin-left: 0; }
+.feedback-body { white-space: pre-wrap; margin: 0; }
+body.feedback button.ghost.on { border-color: var(--gold-ink); color: var(--gold-ink); }
