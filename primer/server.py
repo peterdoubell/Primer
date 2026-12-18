@@ -4448,21 +4448,38 @@ async def prenatal_frame_delivery(asset: str, request: Request):
     return await app.state.source_static.get_response("reference-media/prenatal-development/" + asset, request.scope)
 
 
+class _ActivityPage(FileResponse):
+    """Stream the existing static page, then load the shared controller."""
+    _controls = b'\n<script src="/app/gamepad.js"></script>'
+
+    async def __call__(self, scope, receive, send):
+        # Preserve Starlette's normal byte ranges. A full GET and HEAD must
+        # agree on the size, even for an activity with a large embedded atlas.
+        if any(name.lower() == b"range" for name, _ in scope["headers"]):
+            return await super().__call__(scope, receive, send)
+        self.headers["content-length"] = str(self.stat_result.st_size + len(self._controls))
+
+        async def stream(message):
+            if (message["type"] == "http.response.body" and not message.get("more_body")
+                    and scope["method"] != "HEAD"):
+                message = {**message, "body": message.get("body", b"") + self._controls}
+            await send(message)
+
+        # A zero-copy path response has no final body chunk to append to.
+        await super().__call__({**scope, "extensions": {}}, receive, stream)
+
+
 class _CachedStatic(StaticFiles):
     """Fingerprinted assets may be cached hard; everything else revalidates."""
 
     def file_response(self, *args, **kwargs):
         resp = super().file_response(*args, **kwargs)
         full_path = kwargs.get("full_path") or (args[0] if args else None)
-        # Standalone lessons and embedded viewers use the same controller.
-        # Only transform HTML already resolved by StaticFiles within the app.
         if (full_path and os.fspath(full_path).endswith(".html")
-                and self is app.state.source_static and resp.status_code == 200):
-            with open(full_path, encoding="utf-8") as source:
-                page = source.read()
-            if "/app/gamepad.js" not in page:
-                page += '\n<script src="/app/gamepad.js"></script>'
-            return HTMLResponse(page, headers={"Cache-Control": "no-cache"})
+                and self is app.state.source_static and resp.status_code == 200
+                and os.path.dirname(os.fspath(full_path)) != os.path.realpath(WEB_DIR)):
+            # Only the bundled standalone activities need the extra script.
+            resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type="text/html")
         # Some slim serverless Python images do not ship an OS MIME database
         # entry for WebP, so Starlette falls back to text/plain.  The app also
         # sends nosniff; make the raster contract explicit and portable rather

@@ -67,7 +67,7 @@
   },
   "primer/server.py": {
     "before": "5226128ce025ad59e4323bcb6b7da8d7d66e0d7fb97188021834696f71d7764a",
-    "after": "28f65f7afe50917b5a84f4d73698785c2d0baf3171daeac61e99bef7caf351a1",
+    "after": "9be5d6c95ac555ce4f857bd5648f9c0e595db74f5d6047191f69dd570602bd93",
     "changes": [
       {
         "start": 308,
@@ -76,10 +76,16 @@
         "after": "    \"/app/gamepad.js\",\n"
       },
       {
-        "start": 4456,
-        "end": 4465,
+        "start": 4450,
+        "end": 4471,
         "before": "",
-        "after": "        # Standalone lessons and embedded viewers use the same controller.\n        # Only transform HTML already resolved by StaticFiles within the app.\n        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200):\n            with open(full_path, encoding=\"utf-8\") as source:\n                page = source.read()\n            if \"/app/gamepad.js\" not in page:\n                page += '\\n<script src=\"/app/gamepad.js\"></script>'\n            return HTMLResponse(page, headers={\"Cache-Control\": \"no-cache\"})\n"
+        "after": "class _ActivityPage(FileResponse):\n    \"\"\"Stream the existing static page, then load the shared controller.\"\"\"\n    _controls = b'\\n<script src=\"/app/gamepad.js\"></script>'\n\n    async def __call__(self, scope, receive, send):\n        # Preserve Starlette's normal byte ranges. A full GET and HEAD must\n        # agree on the size, even for an activity with a large embedded atlas.\n        if any(name.lower() == b\"range\" for name, _ in scope[\"headers\"]):\n            return await super().__call__(scope, receive, send)\n        self.headers[\"content-length\"] = str(self.stat_result.st_size + len(self._controls))\n\n        async def stream(message):\n            if (message[\"type\"] == \"http.response.body\" and not message.get(\"more_body\")\n                    and scope[\"method\"] != \"HEAD\"):\n                message = {**message, \"body\": message.get(\"body\", b\"\") + self._controls}\n            await send(message)\n\n        # A zero-copy path response has no final body chunk to append to.\n        await super().__call__({**scope, \"extensions\": {}}, receive, stream)\n\n\n"
+      },
+      {
+        "start": 4477,
+        "end": 4482,
+        "before": "",
+        "after": "        if (full_path and os.fspath(full_path).endswith(\".html\")\n                and self is app.state.source_static and resp.status_code == 200\n                and os.path.dirname(os.fspath(full_path)) != os.path.realpath(WEB_DIR)):\n            # Only the bundled standalone activities need the extra script.\n            resp = _ActivityPage(resp.path, stat_result=resp.stat_result, media_type=\"text/html\")\n"
       }
     ]
   }
