@@ -7,8 +7,14 @@
   let busy = false;
 
   function nextPath() {
+    // Only a path on this site: resolve against our own origin, refuse any
+    // other origin, then rebuild the address from our origin.
     const raw = new URLSearchParams(location.search).get('next') || '/';
-    return raw.startsWith('/') && !raw.startsWith('//') && !/[\\\r\n]/.test(raw) ? raw : '/';
+    if (!raw.startsWith('/') || raw.startsWith('//') || /[\\\r\n]/.test(raw)) return location.origin + '/';
+    let u;
+    try { u = new URL(raw, location.origin); } catch (e) { return location.origin + '/'; }
+    if (u.origin !== location.origin) return location.origin + '/';
+    return location.origin + u.pathname + u.search + u.hash;
   }
   function show(id) {
     ['pick', 'pin', 'setup'].forEach(s => $(s).classList.toggle('hidden', s !== id));
