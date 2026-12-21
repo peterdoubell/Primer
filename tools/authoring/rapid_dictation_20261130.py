@@ -687,6 +687,36 @@ OWN_REPORT['neuro.ct-brain-routine'] = [
     '[]',
 ]
 
+# MRI knee (Peter, 2026-12-17: "update mri knee template", with a photo of his own typed report): his lines word for
+# word under his compartment subheadings, set apart as he sets them, and the one free line last that every template
+# carries (his photo has none; a dictation draft needs a blank). Tidied: one space between sentences, and a full stop
+# after "iliotibial band intact".
+OWN_REPORT['ra.mri-knee'] = [
+    'Periarticular soft tissue:',
+    'No significant soft tissue oedema.',
+    'Small joint effusions.',
+    '',
+    'Medial compartment:',
+    'Normal meniscus.',
+    'No chondromalacia.',
+    'Normal marrow signal. No contusion.',
+    'Medial collateral ligament intact. Normal pes anserinus.',
+    '',
+    'Lateral compartment:',
+    'Normal meniscus.',
+    'No chondromalacia.',
+    'Normal marrow signal. No contusion.',
+    'Collateral ligament, popliteus tendon, meniscopopliteal fascicles, proximal tibiofibular joint and iliotibial band intact.',
+    '',
+    'Intercondylar compartment:',
+    'ACL and PCL intact.',
+    '',
+    'Femoropatellar compartment:',
+    'Normal alignment.',
+    'No chondromalacia.',
+    '[]',
+]
+
 # Every other template in Peter's style (2026-12-11: "review all templates and update to fit my style"): written from
 # the reports above and his trauma, oncology, sinus and temporal bone reports, one file of lines per study
 # (peter_style_20261211.json). His own reports above take precedence. Left as they were: his own abdominal and pelvic ultrasound, the rapid texts written with him in the TEXT table above
