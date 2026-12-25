@@ -717,6 +717,22 @@ def test_mri_lumbar_spine_is_peters_own_report():
             'The cord terminates normally at T12-L1.\n\n' + levels + '\n\n**__Conclusion:__**') in exported['ra.mri-lumbar-disc']
 
 
+def test_mri_knee_is_peters_own_report():
+    """Peter, 2026-12-17: "update mri knee template", with a photo of his own typed report: his protocol and his lines
+    word for word under his compartment subheadings, and the one free line last."""
+    exported = {template['id']: template['text'] for template in radproof_export.export(dictation=True)}
+    assert ('**__MRI {side} knee:__**\nProtocol:\nCoronal T1 and STIR, sagittal 3D PD fat-sat, axial PD fat-sat, sagittal T2.\n\n'
+            'Findings:\nPeriarticular soft tissue:\nNo significant soft tissue oedema.\nSmall joint effusions.\n\n'
+            'Medial compartment:\nNormal meniscus.\nNo chondromalacia.\nNormal marrow signal. No contusion.\n'
+            'Medial collateral ligament intact. Normal pes anserinus.\n\n'
+            'Lateral compartment:\nNormal meniscus.\nNo chondromalacia.\nNormal marrow signal. No contusion.\n'
+            'Collateral ligament, popliteus tendon, meniscopopliteal fascicles, proximal tibiofibular joint and iliotibial band intact.\n\n'
+            'Intercondylar compartment:\nACL and PCL intact.\n\n'
+            'Femoropatellar compartment:\nNormal alignment.\nNo chondromalacia.\n[]\n\n**__Conclusion:__**') in exported['ra.mri-knee']
+    # The postoperative knee keeps the ESSR protocol and its own lines.
+    assert 'Coronal T1 and STIR, sagittal 3D PD fat-sat' not in exported['msk.mri-knee-postoperative']
+
+
 def test_every_mri_sets_out_its_protocol_sequence_by_sequence():
     """Peter, 2026-11-30: "add protocol and findings subheadings to all MRIs (with international standard protocols
     detailed)". Every performed MRI prints Protocol and Findings, and its protocol is written out in sentences
@@ -793,7 +809,7 @@ def test_every_template_reads_in_one_house_style():
     import rapid_dictation_20261130 as rapid
     canon = {'ra.acute-abdomen', 'neuro.ct-brain-routine', 'neuro.mri-brain-routine', 'mri.brain-contrast', 'ra.chest-radiography',
              'ra.mri-lumbar-disc', 'mg.mammogram-ultrasound', 'ct.sinuses', 'ra.ct-temporal-bone', 'ct.trauma-panscan',
-             'ct.oncology-staging', 'us.abdomen', 'ra.ultrasound-thyroid', 'dxa.bone-densitometry'}
+             'ct.oncology-staging', 'us.abdomen', 'ra.ultrasound-thyroid', 'dxa.bone-densitometry', 'ra.mri-knee'}
     traced = {'us.soft-tissue-neck', 'ct.chest-abdomen-pelvis', 'ct.liver-mass', 'ct.liver-lirads', 'ct.liver-lirads-calculated',
               'ct.spine-lumbar', 'mri.spine-lumbar-contrast', 'msk.mri-spine-lumbar-postoperative'}
     rejected = re.compile(r'\blymphadenopathy\b|\bunremarkable\b|within normal limits|\bsignificant\b|^No fracture\.$|^No effusion\.$'

@@ -14,9 +14,9 @@ from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[2] / 'data' / 'radiology' / 'report-templates'
 UNCHANGED = {'neuro.mri-spine-cervical'}  # Peter's own protocol (2026-11-19: "keep protocol unchanged")
-# Peter's own MRI brain and lumbar spine protocols as he types them (2026-12-10), outside the house wording of the others ("DWI with ADC", "after
-# gadolinium").
-OWN = {'neuro.mri-brain-routine', 'mri.brain-contrast', 'ra.mri-lumbar-disc'}
+# Peter's own MRI brain and lumbar spine protocols as he types them (2026-12-10), and his MRI knee protocol (2026-12-17),
+# outside the house wording of the others ("DWI with ADC", "after gadolinium").
+OWN = {'neuro.mri-brain-routine', 'mri.brain-contrast', 'ra.mri-lumbar-disc', 'ra.mri-knee'}
 
 BRAIN = 'Sagittal T1. Axial T2, FLAIR and T1, 5 mm. Axial DWI with ADC (b 0 and 1000). Axial SWI. Coronal T2.'
 BRAIN_OWN = ('Brain: Axial T2 FLAIR fat-sat, axial DWI and SWI, sagittal T1 FLAIR, axial and coronal T2. Axial T1. '
@@ -177,7 +177,9 @@ PROTOCOLS = {
     'mri.whole-body': ('Coronal T1 and STIR, vertex to toes, in stations. Axial DWI with ADC (b 50 and 900), vertex to mid-thigh, with inverted '
                        'MIP. Sagittal T1 and STIR of the whole spine. Dixon T1 for fat fraction where marrow disease is the question.'),
     # Joints and limbs: ESSR recommended protocols.
-    'ra.mri-knee': KNEE, 'msk.mri-knee-postoperative': KNEE + ' Metal artefact reduction around hardware.',
+    # Peter's own MRI knee protocol (his typed report, 2026-12-17); the postoperative knee keeps the ESSR protocol.
+    'ra.mri-knee': 'Coronal T1 and STIR, sagittal 3D PD fat-sat, axial PD fat-sat, sagittal T2.',
+    'msk.mri-knee-postoperative': KNEE + ' Metal artefact reduction around hardware.',
     'ra.mri-shoulder': SHOULDER, 'msk.mri-shoulder-postoperative': SHOULDER + ' Metal artefact reduction around anchors.',
     'ra.mri-elbow': ('Axial T1 and PD fat-sat, distal humerus to radial tuberosity. Coronal T1 and PD fat-sat parallel to the epicondyles. '
                      'Sagittal PD fat-sat. 3 mm slices.'),
