@@ -1,6 +1,6 @@
 # Pinned so that a reinstall years from now reproduces a working book.
 # Regenerate with: .venv/bin/pip freeze > requirements.lock.txt
-fastapi==0.143.0
+fastapi==0.165.0
 # fastapi requires opentelemetry-api>=1.44.0 and calls its get_logger with positional arguments. 1.46.0 made
 # those arguments keyword-only, and every request then failed with a TypeError. Pinned at the last release this
 # book was verified against.
