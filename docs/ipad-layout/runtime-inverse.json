@@ -1,0 +1,32 @@
+{
+  "web/app.js": {
+    "before": "d3278ac63253293ca353c0f93c1fbc30e1a8becd6f70414ee84924d901e45b51",
+    "after": "c55e91ea515c2ad739151c56fcdb5ed9c4eab3c6b23b3479b588cb99c0a422bf",
+    "changes": [
+      {
+        "start": 1058,
+        "end": 1059,
+        "before": "",
+        "after": "  ['ipad-pro-12', 'iPad Pro · 12.9″ second screen'],\n"
+      },
+      {
+        "start": 1060,
+        "end": 1062,
+        "before": "",
+        "after": "// The width in CSS pixels each layout is drawn at, whatever the display scaling.\nconst layoutWidths = { 'ally-x': 1080, 'legion-go-s': 1200, 'ipad-pro-12': 1366 };\n"
+      },
+      {
+        "start": 1071,
+        "end": 1076,
+        "before": "",
+        "after": "  // A 12.9 or 13-inch iPad Pro, as a handheld's second screen or on its own,\n  // is the only 4:3 panel here. Safari reports the portrait size in landscape.\n  const long = Math.max(width, height), short = Math.min(width, height);\n  if (Math.abs(long / short - 4 / 3) < 0.01 && [2732, 1366].some(\n    size => Math.abs(long * window.devicePixelRatio - size) <= size / 100)) return 'ipad-pro-12';\n"
+      },
+      {
+        "start": 1095,
+        "end": 1098,
+        "before": "  const scale = width / (layout === 'ally-x' ? 1080 : 1200);\n  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(1.8, scale)));\n",
+        "after": "  const scale = width / layoutWidths[layout];\n  // At 100% scaling the iPad's 2732 pixels need the book doubled.\n  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(layout === 'ipad-pro-12' ? 2 : 1.8, scale)));\n"
+      }
+    ]
+  }
+}

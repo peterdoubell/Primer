@@ -23,6 +23,11 @@ html[data-handheld="legion-go-s"] {
   --gutter: 18px;
   --title-size: 32px;
 }
+html[data-handheld="ipad-pro-12"] {
+  --handheld-rail: 214px;
+  --gutter: 28px;
+  --title-size: 38px;
+}
 html[data-handheld] body { zoom: var(--handheld-scale); }
 html[data-handheld] #book {
   --rail: var(--handheld-rail);
@@ -65,7 +70,7 @@ html[data-handheld] #sidebar .navbtn:focus-visible {
   outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--focus);
 }
 html[data-handheld] #sidebar:not([data-nav-open="true"]) :is(#navigation-stats, #reading-settings),
-html[data-handheld] #sidebar:not([data-nav-open="true"]) .navbtn:not(
+html[data-handheld]:not([data-handheld="ipad-pro-12"]) #sidebar:not([data-nav-open="true"]) .navbtn:not(
   [data-nav="today"], [data-nav="atlas"], [data-nav="games"], [data-nav="pilot"],
   [data-nav="outcomes"], [data-nav="review"], [data-nav="library-search"], .active
 ) { display: none; }
@@ -278,3 +283,15 @@ html[data-handheld] #tutor .speak-btn { color: var(--gold-bright); border-color:
 html[data-handheld] #tutor .composer input { min-width: 0; min-height: 46px; }
 
 html[data-handheld] #spine-toggle { display: none; }
+
+/* A 12.9-inch iPad Pro beside the handheld is tall enough for every
+   destination, so the rail lists them all. Menu still holds the settings. */
+html[data-handheld="ipad-pro-12"] #sidebar { padding: 14px 12px; gap: 10px; }
+html[data-handheld="ipad-pro-12"] #sidebar .brand h1 { font-size: 21px; }
+html[data-handheld="ipad-pro-12"] #sidebar #primary-nav { gap: 7px; }
+html[data-handheld="ipad-pro-12"] #sidebar .navbtn { min-height: 54px; padding: 8px 12px; gap: 11px; font-size: 18px; }
+html[data-handheld="ipad-pro-12"] #sidebar[data-nav-open="true"] { width: min(900px, calc(100vw / var(--handheld-scale) - 24px)); }
+html[data-handheld="ipad-pro-12"] #page { padding-bottom: 56px; }
+html[data-handheld="ipad-pro-12"] #sidebar:not([data-nav-open="true"]) #navigation-stats {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+}

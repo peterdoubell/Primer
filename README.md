@@ -23,7 +23,10 @@ Then open <http://localhost:8747>.
 Use the handheld's Gamepad mode in a browser on HTTPS or localhost. Press
 **Y** for the guide. If the controls move the operating system pointer, switch
 the handheld from Desktop mode to Gamepad mode. In the book, open **Menu →
-Layout** to choose the 7-inch ROG Ally X or 8-inch Lenovo Legion Go S.
+Layout** to choose the 7-inch ROG Ally X or 8-inch Lenovo Legion Go S, or the
+12.9-inch iPad Pro when it is the handheld's second screen. The iPad layout
+lists every destination in the side rail and keeps the same size at any
+display scaling. Automatic picks it for a landscape 4:3 iPad Pro screen.
 
 | Control | Action |
 | --- | --- |
