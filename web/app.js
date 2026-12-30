@@ -1056,7 +1056,10 @@ document.addEventListener('keydown', event => {
 const screenLayouts = [
   ['auto', 'Automatic'], ['standard', 'Standard'],
   ['ally-x', 'ROG Ally X · 7″'], ['legion-go-s', 'Lenovo Legion Go S · 8″'],
+  ['ipad-pro-12', 'iPad Pro · 12.9″ second screen'],
 ];
+// The width in CSS pixels each layout is drawn at, whatever the display scaling.
+const layoutWidths = { 'ally-x': 1080, 'legion-go-s': 1200, 'ipad-pro-12': 1366 };
 function savedLayout() {
   const saved = localStorage.getItem('primer-layout');
   return screenLayouts.some(([id]) => saved === id) ? saved : 'auto';
@@ -1066,6 +1069,11 @@ function detectHandheld() {
   const { width, height } = window.screen;
   // Allow rounding at fractional display scales, plus the reduced 720p/800p modes.
   const pixels = width * window.devicePixelRatio;
+  // A 12.9 or 13-inch iPad Pro, as a handheld's second screen or on its own,
+  // is the only 4:3 panel here. Safari reports the portrait size in landscape.
+  const long = Math.max(width, height), short = Math.min(width, height);
+  if (Math.abs(long / short - 4 / 3) < 0.01 && [2732, 1366].some(
+    size => Math.abs(long * window.devicePixelRatio - size) <= size / 100)) return 'ipad-pro-12';
   if (Math.abs(pixels - 1920) > 8 && Math.abs(pixels - 1280) > 8) return;
   if (Math.abs(width / height - 16 / 9) < 0.01) return 'ally-x';
   if (Math.abs(width / height - 16 / 10) < 0.01) return 'legion-go-s';
@@ -1085,8 +1093,9 @@ function applyScreenLayout() {
   // At 100% OS scaling desktop-sized text is tiny on a 7-inch panel. Size the
   // book against the outer window so browser zoom can still enlarge the page.
   const width = Math.min(screen.width, outerWidth || innerWidth);
-  const scale = width / (layout === 'ally-x' ? 1080 : 1200);
-  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(1.8, scale)));
+  const scale = width / layoutWidths[layout];
+  // At 100% scaling the iPad's 2732 pixels need the book doubled.
+  root.style.setProperty('--handheld-scale', Math.max(1, Math.min(layout === 'ipad-pro-12' ? 2 : 1.8, scale)));
 }
 window.addEventListener('resize', applyScreenLayout);
 
